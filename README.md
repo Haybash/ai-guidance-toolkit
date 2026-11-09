@@ -96,6 +96,8 @@ facts. Do not install this full bootstrap as always-on project instructions.
 apply explicitly; the agent may make unambiguous guidance-only edits after
 discovery but must still ask about policy conflicts or material unknowns. Apply
 does not authorize new tools, application refactoring, CI changes or publishing.
+For every `MODE` and `REMEDIATION` pairing with example prompts, see
+[mode and remediation combinations](#mode-and-remediation-combinations).
 
 No input preparation is required when the repository and clients are clear.
 Unresolved policy or agent choices are questions, not blanks the agent may guess.
@@ -205,7 +207,9 @@ The public name and folder name are **AI Guidance Toolkit**; the current source
 identifier is `ai-guidance-toolkit`. **1.0.0 is the first production release**,
 containing the finalized rules and workflows as one initial baseline. All eighteen
 rule revisions, all four component revisions and the metadata schema start at 1.
-Future changes follow the versioning process below.
+**1.0.1 is the current release**: an editorial patch that adds usage examples to
+this guide without changing any rule or component revision. Future changes follow
+the versioning process below.
 
 The toolkit has not yet been deployed to a target repository. Production is the
 maintainer's release designation, not evidence of target adoption, client loading
@@ -282,6 +286,73 @@ bounded rollback preserving local work and reassessment. No remediation has been
 performed merely by creating or loading this kit. Reports stay in the conversation
 unless an artifact is separately requested. These are agent instructions, not
 deterministic enforcement or a new tool/gate.
+
+## Mode and remediation combinations
+
+A quick reference for choosing settings. It summarizes the
+[bootstrap inputs](bootstrap.md#optional-inputs) and the
+[remediation invocation](remediation.md#invocation-and-authority), which remain
+the authoritative definitions. Two independent settings apply:
+
+| Setting | Options | Default | Controls |
+| --- | --- | --- | --- |
+| `MODE` | audit, propose, apply | propose | Guidance files. Only apply writes, and only guidance/documentation |
+| `REMEDIATION` | off, audit, plan | off from the bootstrap; audit when remediation is run directly | Assessment of existing code against **approved** rules. Always read-only |
+
+Remediation assesses only approved rules. With `MODE=audit` or `propose`, nothing
+new is approved in that run, so on a repository without approved rules Phase 6
+returns the required decisions instead of findings.
+
+### Bootstrap combinations
+
+| # | MODE | REMEDIATION | Result | Typical use |
+| --- | --- | --- | --- | --- |
+| 1 | audit | off | Report current guidance state | What guidance exists? |
+| 2 | audit | audit | Report guidance; assess code against existing approved rules | Health check of an already-governed repository |
+| 3 | audit | plan | As 2, plus ranked remediation batches | Full read-only review of an already-governed repository |
+| 4 | propose | off | Report and design guidance changes; no edits | Normal first step (both defaults) |
+| 5 | propose | audit | Propose changes; assess code against existing approved rules; proposals stay pending | Revise rules while seeing current adherence |
+| 6 | propose | plan | As 5, plus ranked remediation batches | As 5, with a plan |
+| 7 | apply | off | Write approved guidance and ledger only | Normal second step after approving 4 |
+| 8 | apply | audit | Write guidance, then assess code against the newly approved rules | Setup and adherence check in one run |
+| 9 | apply | plan | As 8, plus ranked remediation batches | Most complete single run |
+
+No combination edits application code, runs project tests or authorizes
+implementation. Fixing code is always a separate, explicitly approved request.
+
+### Direct remediation (approved rules already exist)
+
+| # | Invocation | REMEDIATION | Result |
+| --- | --- | --- | --- |
+| 10 | remediation workflow | audit (default; need not be stated) | Per-rule findings, coverage, gaps/unknowns and candidate responses |
+| 11 | remediation workflow | plan (must be stated) | As 10, plus ranked, dependency-aware batches |
+
+### Example prompts
+
+For bootstrap runs, start from the [sample deployment prompt](#sample-deployment-prompt)
+and change only its `MODE` and `REMEDIATION` lines. The fragments below are
+shorthand for those lines, not replacements for the source-verification steps.
+
+| # | Setting lines or request |
+| --- | --- |
+| 1 | `MODE=audit` and `REMEDIATION=off` |
+| 4 | `MODE=propose` and `REMEDIATION=off` (the sample as written) |
+| 7 | After reviewing 4 in the same conversation: "Approved, apply the proposal." |
+| 9 | `MODE=apply` and `REMEDIATION=plan` |
+| 10 | "Run the AI Guidance Toolkit remediation workflow on \<TARGET_REPOSITORY_ROOT\> using its approved rules." |
+| 11 | As 10, adding `REMEDIATION=plan` |
+
+Make [remediation.md](remediation.md) accessible or attach it for 2, 3, 5, 6, 8,
+9, 10 and 11; a link alone does not load it.
+
+### Common paths
+
+- **New repository, step by step:** 4 → approve → 7 → 10 or 11.
+- **New repository, one run:** 9.
+- **Existing approved rules, code check only:** 10 or 11.
+- **New toolkit release:** 4 with the requested `SOURCE_RELEASE` → approve → 7,
+  following the [versioning workflow](versioning.md#reconciliation-procedure);
+  optionally 10 afterwards.
 
 ## Deployment options, ranked
 

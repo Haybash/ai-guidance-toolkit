@@ -11,6 +11,21 @@ For maintainers locating exact source baselines used by deployments. The
 This index owns only preserved package locators, integrity pins and preparation
 evidence. It is not another rulebook or proof of adoption in a target repository.
 
+## 1.0.1 — editorial patch: usage examples
+
+- Kit identity: `ai-guidance-toolkit`.
+- Source package: [1.0.1/source.tar.gz](1.0.1/source.tar.gz).
+- File inventory: [1.0.1/SHA256SUMS](1.0.1/SHA256SUMS).
+- Pinned inventory SHA-256:
+  `92ca538244a13f89317d31c7e170d3bf4f9751bd0ea089c0820b7da57a440dad`.
+- Pinned archive SHA-256:
+  `ca0c9e46a5eb3f021de6febaa6469b6acaff44f13ace2baa0ad625da5323c501`.
+
+Finalized on 2026-11-08. Adds the mode and remediation combinations quick
+reference to the deployment guide; all rule/component revisions and the schema
+remain 1. bootstrap.md and remediation.md are byte-identical to 1.0.0. Same
+archive layout as 1.0.0. See the [release history](../versioning.md#release-history).
+
 ## 1.0.0 — initial production release
 
 - Kit identity: `ai-guidance-toolkit`.

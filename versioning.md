@@ -239,6 +239,21 @@ modes remain read-only.
 
 ## Release history
 
+### 1.0.1 — 2026-11-08 — editorial patch: usage examples
+
+- Adds a "Mode and remediation combinations" quick reference to the deployment
+  guide (README): option/default tables, all nine bootstrap `MODE` × `REMEDIATION`
+  pairings, the two direct remediation invocations, example prompts and common
+  paths, plus a pointer from Quick start and a current-release note.
+- Editorial and meaning-preserving: it summarizes existing bootstrap and
+  remediation contracts without changing them. All eighteen rule revisions, all
+  four component revisions (including deployment-guide) and the schema remain 1.
+- Only README.md, release.json and this history changed; bootstrap.md and
+  remediation.md are byte-identical to 1.0.0. The 1.0.0 snapshot is unchanged.
+- Target action: none required. Deployments reconciled against 1.0.0 have no
+  rule or component changes to review; record "checked against 1.0.1" only after
+  an actual reconciliation.
+
 ### 1.0.0 — 2026-11-08 — initial production release
 
 - Establishes the finalized AI Guidance Toolkit as one initial production
