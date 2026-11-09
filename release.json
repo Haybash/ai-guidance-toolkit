@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kit_id": "ai-guidance-toolkit",
+  "name": "AI Guidance Toolkit",
+  "release": "1.0.0",
+  "maturity": "production",
+  "released_on": "2026-11-08",
+  "author": "Aneez Bashorun",
+  "components": {
+    "bootstrap": {"revision": 1, "owner": "bootstrap.md"},
+    "remediation": {"revision": 1, "owner": "remediation.md"},
+    "versioning": {"revision": 1, "owner": "versioning.md"},
+    "deployment-guide": {"revision": 1, "owner": "README.md"}
+  },
+  "rules": {
+    "R01": {"revision": 1, "status": "active", "owner": "bootstrap.md#r01--evidence-and-existing-conventions"},
+    "R02": {"revision": 1, "status": "active", "owner": "bootstrap.md#r02--scope-and-approval"},
+    "R03": {"revision": 1, "status": "active", "owner": "bootstrap.md#r03--simple-purposeful-design-and-reuse"},
+    "R04": {"revision": 1, "status": "active", "owner": "bootstrap.md#r04--architecture-ownership-and-public-contracts"},
+    "R05": {"revision": 1, "status": "active", "owner": "bootstrap.md#r05--explicit-error-handling"},
+    "R06": {"revision": 1, "status": "active", "owner": "bootstrap.md#r06--boundary-validation-and-resource-handling"},
+    "R07": {"revision": 1, "status": "active", "owner": "bootstrap.md#r07--accurate-python-typing"},
+    "R08": {"revision": 1, "status": "active", "owner": "bootstrap.md#r08--compatibility-packaging-and-dependencies"},
+    "R09": {"revision": 1, "status": "active", "owner": "bootstrap.md#r09--meaningful-tests-of-behavior"},
+    "R10": {"revision": 1, "status": "active", "owner": "bootstrap.md#r10--test-integrity"},
+    "R11": {"revision": 1, "status": "active", "owner": "bootstrap.md#r11--existing-validation-and-honest-evidence"},
+    "R12": {"revision": 1, "status": "active", "owner": "bootstrap.md#r12--secrets-artifacts-and-execution-safety"},
+    "R13": {"revision": 1, "status": "active", "owner": "bootstrap.md#r13--external-references-and-supply-chain-boundaries"},
+    "R14": {"revision": 1, "status": "active", "owner": "bootstrap.md#r14--one-authoritative-documentation-owner-per-topic"},
+    "R15": {"revision": 1, "status": "active", "owner": "bootstrap.md#r15--purposeful-documents-navigation-and-clear-prose"},
+    "R16": {"revision": 1, "status": "active", "owner": "bootstrap.md#r16--effective-agent-aware-instruction-delivery"},
+    "R17": {"revision": 1, "status": "active", "owner": "bootstrap.md#r17--organization-policy-and-human-accountability"},
+    "R18": {"revision": 1, "status": "active", "owner": "bootstrap.md#r18--review-local-work-preservation-and-handoff"}
+  }
+}
