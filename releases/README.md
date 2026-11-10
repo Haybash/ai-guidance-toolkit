@@ -11,6 +11,24 @@ For maintainers locating exact source baselines used by deployments. The
 This index owns only preserved package locators, integrity pins and preparation
 evidence. It is not another rulebook or proof of adoption in a target repository.
 
+## 1.1.0 — minor release: rule refinements and diagnostic logging
+
+- Kit identity: `ai-guidance-toolkit`.
+- Source package: [1.1.0/source.tar.gz](1.1.0/source.tar.gz).
+- File inventory: [1.1.0/SHA256SUMS](1.1.0/SHA256SUMS).
+- Pinned inventory SHA-256:
+  `c6763a98cde996cb4383e1660a7c2ff4cf013a25874eee6eefe266d8eb6555a9`.
+- Pinned archive SHA-256:
+  `36ef8947465d875a7cb7d41ac72cbb368fe869cfdadff4a4d468049004ae0d8e`.
+
+Finalized on 2026-11-09. Adds R19 (diagnostic logging, split from R05) and
+moves twelve rules and the bootstrap, remediation and versioning components to
+revision 2; see the [release history](../versioning.md#release-history). Built
+with `.githooks/build-release` as plain ustar without filesystem metadata
+(uid/gid 0, mode 0644, times 2026-11-09 00:00 UTC, `gzip -n -9`), using bsdtar
+3.5.3 (libarchive 3.5.3, zlib 1.2.12) and Apple gzip 448.80.1. A byte-identical
+rebuild needs the same tools; the pinned digests are what verify the package.
+
 ## 1.0.1 — editorial patch: usage examples
 
 - Kit identity: `ai-guidance-toolkit`.
@@ -44,9 +62,9 @@ inventory at its root; the inventory excludes itself. Future releases follow the
 
 ## Integrity and preparation limits
 
-The toolkit has not yet been deployed to a target repository. Production is the
-maintainer's release designation, not deployment, client-loading or adherence
-evidence; preparing this baseline does not publish it remotely.
+This index records no target deployments. Production is the maintainer's
+release designation, not deployment, client-loading or adherence evidence;
+preparing a release does not publish it remotely.
 
 Integrity pins are not publisher authentication, policy
 approval or security guarantees; retain an approved provenance/reference when
@@ -54,8 +72,15 @@ distributing or adopting the package. Files are write-once by maintenance
 convention, not OS-immutable. Inspect/verify archives without executing content
 or automatically extracting them into a target.
 
+The 1.0.1 archive also stores macOS extended attributes in pax headers:
+`com.apple.provenance` on all six members, and `com.apple.quarantine` (flags, a
+timestamp and a random identifier; no names, paths or URLs) on bootstrap.md and
+remediation.md. macOS `tar` restores them on extraction. They do not change
+member contents or the pinned digests. Archives from 1.1.0 on are built without
+filesystem metadata.
+
 Static Markdown/metadata/integrity checks and document-based selective-update
 scenario review are preparation evidence only. No external target deployment,
 fresh-client loading test, repository-wide adherence audit or application
-remediation is asserted. No Git tag/commit, launcher, updater or new tool/gate
-is created merely to establish a baseline.
+remediation is asserted. Merged releases are tagged `vX.Y.Z` in the toolkit's
+own repository; no launcher, updater or target-side tool or gate is created.

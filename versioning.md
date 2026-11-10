@@ -243,6 +243,52 @@ modes remain read-only.
 
 ## Release history
 
+### 1.1.0 — 2026-11-09 — minor release: rule refinements and diagnostic logging
+
+- Adds R19 (Diagnostic logging), split out of R05. R19 now owns the logging
+  guidance, the severity table and Python logger defaults. R05 keeps error
+  handling, logs or reports each failure once at the boundary that handles it,
+  and points to R19. When reconciling, map local R05 logging clauses to R19.
+- Rule revision 2:
+  - R02, R03: proportionate refactoring that supports the agreed task and
+    proactive reuse of existing helpers are normal scope; broader
+    consolidation needs a proposal and approval.
+  - R04, R06: contract docstrings move from R06 to R04, and R04 adds how to
+    handle a deliberate public-contract change.
+  - R05: as above, plus `raise ... from err` for preserving causes.
+  - R08: confirm a dependency's identity, source and license from
+    authoritative metadata before adding it or changing where it resolves from.
+  - R09: deterministic, isolated tests; negative checks; unit-level or other
+    suitable coverage for reusable helpers; characterization tests before
+    refactoring untested behavior.
+  - R10: golden files and test snapshots are assertions too.
+  - R11: no check suppressions just to pass; evidence-based attribution of
+    preexisting failures.
+  - R13: read-only reference research versus separately approved package
+    acquisition; external queries stay free of secrets.
+  - R17: notice and license headers change only when policy requires it or the
+    task covers them.
+  - R18: remove temporary debugging code you added.
+- Component revision 2:
+  - bootstrap: stricter catalog rules (such as R12, R13 and R18) also govern
+    the setup run; generated guidance must work without fetching external
+    advice; Phase 6 treats guidance applied and validated under `MODE=apply`
+    as approved for the assessment, with findings marked as resting on
+    guidance not yet human-reviewed.
+  - remediation: the matching `RULE_SOURCES` exception; characterization
+    tests record existing behavior and whether it is approved.
+  - versioning: an unreleased working copy may still declare the previous
+    release but must not be presented or deployed as it; bootstrap decisions
+    map explicitly to ledger outcomes.
+- Unchanged at revision 1: R01, R07, R12, R14, R15, R16 and the deployment
+  guide, whose edits (Quick start input names, combination notes, the rule
+  summary table, count-free wording) only summarize the changes above. The
+  schema stays 1.
+- Target action: reconcile the changed rules and components through the
+  [reconciliation procedure](#reconciliation-procedure), including R19's
+  applicability. Record "checked against 1.1.0" only after an actual
+  reconciliation.
+
 ### 1.0.1 — 2026-11-08 — editorial patch: usage examples
 
 - Adds a "Mode and remediation combinations" quick reference to the deployment
