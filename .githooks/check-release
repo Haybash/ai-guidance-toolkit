@@ -1,39 +1,120 @@
 #!/bin/sh
-# Usage: .githooks/check-release [<commit>]   (default: HEAD)
+# Usage: .githooks/check-release [<commit> [<base>]]   (default commit: HEAD)
 #
-# Succeeds only when the commit's five toolkit source files exactly match the
-# release declared in its release.json: the preserved inventory, the archive
-# members and the pins in releases/README.md. Reads committed content only.
+# Succeeds only when the commit is a complete, consistent release:
+# - the five toolkit source files match the release declared in release.json,
+#   its inventory and its archive, whose true members (read with Python's
+#   tarfile, which hides nothing) are exactly those files plus SHA256SUMS;
+# - archives of releases after 1.0.1 are also exactly what build-release makes:
+#   no extended headers, uid/gid 0 with empty owner names, mode 0644, times at
+#   released_on 00:00 UTC, and a gzip header without a file name or time;
+# - versioning.md has the release-history entry, and releases/README.md pins
+#   both digests under the release's own heading;
+# - release.json's active rules are exactly bootstrap.md's rule headings, and
+#   each active rule's owner anchor names a heading.
+# With <base> (main before this change), it also fails if the commit lowers the
+# release or changes a release <base> already had: its releases/<version>/
+# files or its index entry. Without <base> those checks are skipped, with a
+# note. Reads committed content only.
 set -u
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+. "$here/release-lib.sh"
 c="${1:-HEAD}"
-fail() { echo "release check: $*" >&2; exit 1; }
-blob() { git cat-file blob "$c:$1" 2>/dev/null; }
-digest() { shasum -a 256 | cut -d' ' -f1; }
+base="${2:-}"
+blob() { git cat-file blob "$1:$2" 2>/dev/null; }
+has() { git cat-file -e "$1:$2" 2>/dev/null; }
+sorted() { LC_ALL=C sort | tr '\n' ' '; }
+# Prints the releases/README.md entry headed "## <version> ...".
+entry() { awk -v h="## $1 " 'index($0, h) == 1 {p = 1; print; next} p && /^## / {exit} p'; }
+# Turns Markdown heading text into GitHub-style anchors.
+anchors() { LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C sed 's/[^a-z0-9 _-]//g; s/ /-/g'; }
 
-rel=$(blob release.json | sed -n 's/^ *"release": *"\([^"]*\)".*/\1/p' | head -n 1)
+command -v python3 >/dev/null 2>&1 || fail "python3 is needed to read archive members exactly"
+git rev-parse -q --verify "$c^{commit}" >/dev/null || fail "unknown commit: $c"
+manifest=$(blob "$c" release.json)
+rel=$(printf '%s\n' "$manifest" | manifest_field release)
 [ -n "$rel" ] || fail "cannot read the release from release.json"
+valid_version "$rel" || fail "release \"$rel\" in release.json is not an X.Y.Z version"
 dir="releases/$rel"
-git cat-file -e "$c:$dir/SHA256SUMS" 2>/dev/null ||
+has "$c" "$dir/SHA256SUMS" ||
   fail "release $rel has no preserved inventory ($dir/SHA256SUMS)"
-git cat-file -e "$c:$dir/source.tar.gz" 2>/dev/null ||
+has "$c" "$dir/source.tar.gz" ||
   fail "release $rel has no source archive ($dir/source.tar.gz)"
-inv=$(blob "$dir/SHA256SUMS")
+inv=$(blob "$c" "$dir/SHA256SUMS")
+[ "$(printf '%s\n' "$inv" | awk 'NF {print $2}' | sorted)" = "$(printf '%s\n' $release_files | sorted)" ] ||
+  fail "$dir/SHA256SUMS must list exactly: $release_files"
 
-for f in README.md bootstrap.md release.json remediation.md versioning.md; do
+strict=
+case " $legacy_releases " in
+  *" $rel "*) ;;
+  *)
+    day=$(printf '%s\n' "$manifest" | manifest_field released_on)
+    printf '%s\n' "$day" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' ||
+      fail "release.json needs released_on as YYYY-MM-DD"
+    strict="--strict --released-on $day" ;;
+esac
+listing=$(blob "$c" "$dir/source.tar.gz" |
+  python3 -I "$here/inspect-archive.py" $strict $release_files SHA256SUMS) ||
+  fail "$dir/source.tar.gz: $listing"
+member() { printf '%s\n' "$listing" | awk -v f="$1" '$2 == f {print $1}'; }
+
+for f in $release_files; do
+  has "$c" "$f" || fail "$f is missing from the commit"
   want=$(printf '%s\n' "$inv" | awk -v f="$f" '$2 == f {print $1}')
-  [ -n "$want" ] || fail "$f is missing from $dir/SHA256SUMS"
-  [ "$(blob "$f" | digest)" = "$want" ] ||
+  [ "$(blob "$c" "$f" | digest)" = "$want" ] ||
     fail "$f does not match release $rel (unreleased changes)"
-  [ "$(blob "$dir/source.tar.gz" | tar -xzOf - "$f" 2>/dev/null | digest)" = "$want" ] ||
+  [ "$(member "$f")" = "$want" ] ||
     fail "$f in $dir/source.tar.gz does not match its inventory"
 done
-
-inv_digest=$(blob "$dir/SHA256SUMS" | digest)
-[ "$(blob "$dir/source.tar.gz" | tar -xzOf - SHA256SUMS 2>/dev/null | digest)" = "$inv_digest" ] ||
+inv_digest=$(blob "$c" "$dir/SHA256SUMS" | digest)
+[ "$(member SHA256SUMS)" = "$inv_digest" ] ||
   fail "the inventory inside $dir/source.tar.gz differs from $dir/SHA256SUMS"
-index=$(blob releases/README.md)
-for d in "$inv_digest" "$(blob "$dir/source.tar.gz" | digest)"; do
-  printf '%s' "$index" | grep -q "$d" ||
-    fail "release $rel pins are missing from releases/README.md"
+
+blob "$c" versioning.md | awk -v h="### $rel — " 'index($0, h) == 1 {found = 1} END {exit !found}' ||
+  fail "versioning.md has no release-history entry for $rel"
+index_entry=$(blob "$c" releases/README.md | entry "$rel")
+[ -n "$index_entry" ] || fail "releases/README.md has no entry headed \"## $rel\""
+for d in "$inv_digest" "$(blob "$c" "$dir/source.tar.gz" | digest)"; do
+  printf '%s\n' "$index_entry" | grep -q "$d" ||
+    fail "release $rel pins are missing from its entry in releases/README.md"
+done
+
+# release.json keeps each rule on one line: "Rnn": {... "status": ..., "owner": ...}.
+keys=$(printf '%s\n' "$manifest" | grep -o '"R[0-9][0-9]*" *:' | grep -c .)
+rules=$(printf '%s\n' "$manifest" |
+  sed -n 's/^ *"\(R[0-9][0-9]*\)": *{.*"status": *"\([a-z]*\)".*"owner": *"\([^"]*\)".*/\1 \2 \3/p')
+[ "$(printf '%s\n' "$rules" | grep -c .)" = "$keys" ] ||
+  fail "release.json rule entries must each be one line with a status and an owner"
+active=$(printf '%s\n' "$rules" | awk '$2 == "active" {print $1}' | sorted)
+catalog=$(blob "$c" bootstrap.md | sed -n 's/^### \(R[0-9][0-9]*\) — .*/\1/p' | sorted)
+[ "$active" = "$catalog" ] ||
+  fail "release.json active rules ($active) differ from bootstrap.md rule headings ($catalog)"
+heading_anchors=$(blob "$c" bootstrap.md | sed -n 's/^#\{1,6\} \(.*\)/\1/p' | anchors)
+for owner in $(printf '%s\n' "$rules" | awk '$2 == "active" {print $3}'); do
+  case $owner in
+    bootstrap.md\#*)
+      printf '%s\n' "$heading_anchors" | grep -qxF -- "${owner#bootstrap.md#}" ||
+        fail "release.json owner $owner matches no bootstrap.md heading" ;;
+    *) fail "release.json owner $owner is not a bootstrap.md heading" ;;
+  esac
+done
+
+if [ -z "$base" ]; then
+  echo "${0##*/}: note: no base given, so release order and already-released snapshots were not checked" >&2
+  exit 0
+fi
+git rev-parse -q --verify "$base^{commit}" >/dev/null || fail "unknown base commit: $base"
+old=$(blob "$base" release.json | manifest_field release)
+if [ -n "$old" ]; then
+  valid_version "$old" || fail "the base's release \"$old\" is not an X.Y.Z version"
+  newest=$(printf '%s\n%s\n' "$old" "$rel" | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
+  [ "$newest" = "$rel" ] || fail "release $rel is older than the base's release $old"
+fi
+for path in $(git ls-tree -d --name-only "$base" releases/); do
+  v=${path#releases/}
+  [ "$(git rev-parse -q --verify "$c:$path")" = "$(git rev-parse -q --verify "$base:$path")" ] ||
+    fail "released snapshot $path/ was changed or removed"
+  [ "$(blob "$c" releases/README.md | entry "$v")" = "$(blob "$base" releases/README.md | entry "$v")" ] ||
+    fail "the releases/README.md entry for released $v was changed or removed"
 done
 exit 0

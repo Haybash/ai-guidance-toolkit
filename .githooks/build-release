@@ -1,0 +1,81 @@
+#!/bin/sh
+# Usage: .githooks/build-release <version>
+#
+# Freezes the five toolkit source files from the working tree into
+# releases/<version>/SHA256SUMS and releases/<version>/source.tar.gz. Run it
+# after release.json (release, released_on, revisions) and the release-history
+# entry in versioning.md are final, because both files go into the archive.
+#
+# The archive is plain ustar with no filesystem metadata: fixed member order,
+# uid/gid 0 with empty owner names, mode 0644, every mtime at released_on
+# 00:00 UTC, then gzip -n -9. The script builds twice to confirm identical
+# output, checks the true members with inspect-archive.py, and prints the
+# digests to pin plus the tool versions to record in the release index.
+# Byte-identical rebuilds need the same tar and gzip implementations; the
+# pinned digests, not a rebuild, are how a release is verified.
+set -u
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+. "$here/release-lib.sh"
+ver="${1:-}"
+[ -n "$ver" ] || fail "usage: build-release <version>"
+valid_version "$ver" || fail "\"$ver\" is not an X.Y.Z version"
+top=$(git rev-parse --show-toplevel) || exit 1
+cd "$top" || exit 1
+
+[ "$(manifest_field release < release.json)" = "$ver" ] ||
+  fail "release.json does not declare release $ver yet; update the manifest first"
+day=$(manifest_field released_on < release.json)
+printf '%s\n' "$day" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' ||
+  fail "release.json needs released_on as YYYY-MM-DD"
+awk -v h="### $ver — " 'index($0, h) == 1 {found = 1} END {exit !found}' versioning.md ||
+  fail "versioning.md has no release-history entry for $ver yet; add it first"
+dir="releases/$ver"
+if git cat-file -e "main:$dir" 2>/dev/null; then
+  fail "$dir is already released on main; released snapshots are never rebuilt"
+fi
+if command -v bsdtar >/dev/null 2>&1; then tar=bsdtar
+elif tar --version 2>/dev/null | grep -q bsdtar; then tar=tar
+else fail "bsdtar (libarchive) is required"; fi
+command -v python3 >/dev/null 2>&1 || fail "python3 is required to check the archive"
+for f in $release_files; do [ -f "$f" ] || fail "$f is missing"; done
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+stamp="$(printf '%s' "$day" | tr -d -- -)0000"
+
+build() { # build <name>: archive fresh copies of the sources as $work/<name>.tar.gz
+  stage="$work/$1"
+  mkdir "$stage" || exit 1
+  for f in $release_files; do cat "$f" > "$stage/$f" || exit 1; done
+  (cd "$stage" && for f in $release_files; do printf '%s  %s\n' "$(digest < "$f")" "$f"; done > SHA256SUMS)
+  chmod 0644 "$stage"/*
+  TZ=UTC0 touch -t "$stamp" "$stage"/*
+  (cd "$stage" && COPYFILE_DISABLE=1 "$tar" --format ustar --no-xattrs --no-acls \
+    --no-fflags --no-mac-metadata --uid 0 --gid 0 --uname "" --gname "" \
+    -cf "$work/$1.tar" $release_files SHA256SUMS) || fail "tar failed"
+  gzip -n -9 -c "$work/$1.tar" > "$work/$1.tar.gz" || fail "gzip failed"
+}
+build first
+sleep 1  # a second build at a later time must give identical bytes
+build second
+cmp -s "$work/first.tar.gz" "$work/second.tar.gz" ||
+  fail "two builds differ, so the archive is not reproducible with these tools"
+python3 -I "$here/inspect-archive.py" --strict --released-on "$day" $release_files SHA256SUMS \
+  < "$work/first.tar.gz" > "$work/members" ||
+  fail "the built archive failed inspection: $(cat "$work/members")"
+for f in $release_files SHA256SUMS; do
+  src=$f
+  [ "$f" = SHA256SUMS ] && src="$work/first/SHA256SUMS"
+  [ "$(awk -v f="$f" '$2 == f {print $1}' "$work/members")" = "$(digest < "$src")" ] ||
+    fail "$f in the built archive does not match its source"
+done
+
+mkdir -p "$dir"
+cp "$work/first/SHA256SUMS" "$dir/SHA256SUMS"
+cp "$work/first.tar.gz" "$dir/source.tar.gz"
+echo "Built $dir from the working tree (mtimes $day 00:00 UTC)."
+echo "Pinned inventory SHA-256: $(digest < "$dir/SHA256SUMS")"
+echo "Pinned archive SHA-256:   $(digest < "$dir/source.tar.gz")"
+echo "Built with: $("$tar" --version | head -n 1 | sed 's/ *$//'); $(gzip --version 2>&1 | head -n 1)"
+echo "Next: pin both digests and the tools under \"## $ver — ...\" in releases/README.md,"
+echo "commit, then run .githooks/check-release HEAD main."

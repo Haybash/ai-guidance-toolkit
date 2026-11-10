@@ -1,12 +1,14 @@
 #!/bin/sh
-# Warns right after a merge or pull that leaves main with unreleased changes.
-# It cannot block the merge; the pre-push hook blocks pushing it.
+# Warns right after a merge or pull that leaves main inconsistent with its
+# release or changes an already-released snapshot. It cannot block the merge;
+# the pre-push hook blocks pushing it.
 [ "$(git symbolic-ref --short -q HEAD)" = "main" ] || exit 0
-if ! "$(dirname "$0")/check-release" HEAD; then
+base=$(git rev-parse -q --verify ORIG_HEAD)
+if ! "$(dirname "$0")/check-release" HEAD $base; then
   cat >&2 <<'EOF'
 
-Warning: main now has unreleased changes, so pushing it will be blocked.
-Either prepare the release on main before pushing, or undo the merge with:
+Warning: main is now inconsistent with its release, so pushing it will be
+blocked. Undo the merge, prepare the release on the branch, then merge again:
   git reset --merge ORIG_HEAD
 EOF
 fi

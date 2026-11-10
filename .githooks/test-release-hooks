@@ -1,0 +1,268 @@
+#!/bin/sh
+# Usage: .githooks/test-release-hooks
+#
+# Regression tests for check-release, build-release, inspect-archive.py,
+# pre-push and post-merge. Runs this working tree's scripts against the
+# committed history (tags v1.0.0 and v1.0.1 must exist) in a temporary clone
+# whose origin is removed; pushes go only to a temporary bare repository. This
+# repository's refs, settings and remotes are never touched. Needs git, perl,
+# python3 and bsdtar; the AppleDouble case runs only where xattr exists (macOS).
+set -u
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo=$(CDPATH= cd -- "$here/.." && pwd)
+. "$here/release-lib.sh"
+CR="$here/check-release"
+BR="$here/build-release"
+PP="$here/pre-push"
+command -v perl >/dev/null 2>&1 || fail "perl is required"
+command -v python3 >/dev/null 2>&1 || fail "python3 is required"
+if command -v bsdtar >/dev/null 2>&1; then TAR=bsdtar
+elif tar --version 2>/dev/null | grep -q bsdtar; then TAR=tar
+else fail "bsdtar is required"; fi
+work=$(mktemp -d) || exit 1
+trap 'cd / && rm -rf "$work"' EXIT
+passed=0
+failed=0
+
+pass() { passed=$((passed + 1)); echo "PASS  $1"; }
+flunk() { failed=$((failed + 1)); echo "FAIL  $1"; }
+# check ok|fail <expected output text, or -> <description> <command...>
+check() {
+  want=$1 text=$2 desc=$3
+  shift 3
+  out=$("$@" 2>&1)
+  rc=$?
+  if [ "$want" = ok ] && [ "$rc" -ne 0 ]; then flunk "$desc (exit $rc): $out"
+  elif [ "$want" = fail ] && [ "$rc" -eq 0 ]; then flunk "$desc (unexpectedly passed): $out"
+  elif [ "$text" != - ] && ! printf '%s' "$out" | grep -qF -- "$text"; then
+    flunk "$desc (expected \"$text\"): $out"
+  else pass "$desc"; fi
+}
+g() { git -c user.name=release-test -c user.email=release-test@example.invalid -c core.hooksPath=/dev/null "$@"; }
+fresh() { g checkout -q -B "$1" "${2:-v1.0.1}"; }
+commit() {
+  g add -A
+  g diff --cached --quiet && flunk "$1: the test setup changed nothing"
+  g commit -q --allow-empty -m "$1"
+}
+# inspect_strict <archive> <released_on>: the strict check build-release applies.
+inspect_strict() {
+  python3 -I "$here/inspect-archive.py" --strict --released-on "$2" $release_files SHA256SUMS < "$1"
+}
+# Sets release.json to <version> (released 2026-11-09) and adds its history entry.
+declare_release() {
+  perl -pi -e "s/\"release\": \"[^\"]*\"/\"release\": \"$1\"/; s/\"released_on\": \"[^\"]*\"/\"released_on\": \"2026-11-09\"/" release.json
+  perl -0pi -e "s/## Release history\n\n/## Release history\n\n### $1 — 2026-11-09 — test release\n\n- Test entry.\n\n/" versioning.md
+}
+# Adds a releases/README.md entry pinning <version>'s inventory and archive.
+pin_release() {
+  i=$(digest < "releases/$1/SHA256SUMS")
+  a=$(digest < "releases/$1/source.tar.gz")
+  perl -0pi -e "s/(## 1\\.0\\.1 — )/## $1 — test release\n\n- Pinned inventory SHA-256:\n  \`$i\`.\n- Pinned archive SHA-256:\n  \`$a\`.\n\n\$1/" releases/README.md
+}
+# Builds and pins the declared release with build-release.
+built_release() {
+  "$BR" "$1" > "$work/build.log" 2>&1 || flunk "build-release $1 failed: $(cat "$work/build.log")"
+  pin_release "$1"
+}
+# hand_release <version> <options> <tar command...> builds and pins <version>
+# by hand. Options, comma-separated: xattr marks the staged files with an
+# extended attribute; stamp sets their times to 2026-11-09 00:00 UTC;
+# plain-gzip compresses without -n, keeping a file name and time in the header.
+hand_release() {
+  v=$1 opts=",$2,"
+  shift 2
+  s="$work/stage"
+  rm -rf "$s" && mkdir "$s"
+  for f in $release_files; do cat "$f" > "$s/$f"; done
+  (cd "$s" && for f in $release_files; do printf '%s  %s\n' "$(digest < "$f")" "$f"; done > SHA256SUMS)
+  chmod 0644 "$s"/*
+  case $opts in *,xattr,*) xattr -w com.example.test 1 "$s"/* ;; esac
+  case $opts in *,stamp,*) TZ=UTC0 touch -t 202611090000 "$s"/* ;; esac
+  (cd "$s" && "$@" -cf "$work/hand.tar" $release_files SHA256SUMS) || flunk "hand-built tar failed"
+  case $opts in
+    *,plain-gzip,*) gzip -9 -c "$work/hand.tar" > "$work/hand.tar.gz" ;;
+    *) gzip -n -9 -c "$work/hand.tar" > "$work/hand.tar.gz" ;;
+  esac
+  mkdir -p "releases/$v"
+  cp "$s/SHA256SUMS" "releases/$v/SHA256SUMS"
+  cp "$work/hand.tar.gz" "releases/$v/source.tar.gz"
+  pin_release "$v"
+}
+
+git clone -q --no-hardlinks "$repo" "$work/clone" || fail "cannot clone $repo"
+cd "$work/clone" || exit 1
+git rev-parse -q --verify 'v1.0.0^{commit}' >/dev/null &&
+  git rev-parse -q --verify 'v1.0.1^{commit}' >/dev/null || fail "tags v1.0.0 and v1.0.1 are required"
+
+echo "== this repository's main"
+check ok - "main passes" "$CR" origin/main
+g checkout -q --detach
+git remote remove origin
+g branch -q -f main v1.0.1   # the scenarios below start from a fixed main
+
+echo "== published releases"
+check ok "note: no base given" "v1.0.1 passes and notes the skipped base checks" "$CR" v1.0.1
+check ok - "v1.0.0 passes" "$CR" v1.0.0
+check ok - "v1.0.1 leaves 1.0.0 untouched (base v1.0.0)" "$CR" v1.0.1 v1.0.0
+check fail "extended (pax) headers" "the strict archive check would reject 1.0.1's macOS metadata" \
+  inspect_strict releases/1.0.1/source.tar.gz 2026-11-08
+
+echo "== broken releases"
+fresh t-unreleased; echo "unreleased edit" >> README.md; commit t-unreleased
+check fail "does not match release 1.0.1 (unreleased changes)" "an unreleased edit is rejected" "$CR" t-unreleased
+fresh t-missing; g rm -q bootstrap.md; commit t-missing
+check fail "bootstrap.md is missing from the commit" "a missing source file is named" "$CR" t-missing
+fresh t-inventory; echo "$(printf x | digest)  extra.md" >> releases/1.0.1/SHA256SUMS; commit t-inventory
+check fail "must list exactly" "an extra inventory line is rejected" "$CR" t-inventory
+fresh t-member
+mkdir "$work/member"
+"$TAR" --no-xattrs -xzf releases/1.0.1/source.tar.gz -C "$work/member"
+echo extra > "$work/member/EXTRA"
+(cd "$work/member" && COPYFILE_DISABLE=1 "$TAR" --format ustar --no-xattrs --no-mac-metadata \
+  -czf "$work/member.tar.gz" $release_files SHA256SUMS EXTRA)
+cp "$work/member.tar.gz" releases/1.0.1/source.tar.gz; commit t-member
+check fail "archive members are" "an extra archive member is rejected" "$CR" t-member
+fresh t-heading; perl -pi -e 's/^## 1\.0\.1 — /## 1.0.1x — /' releases/README.md; commit t-heading
+check fail 'no entry headed "## 1.0.1"' "a missing index entry is rejected" "$CR" t-heading
+fresh t-pin
+pin=$(digest < releases/1.0.1/SHA256SUMS)
+perl -0pi -e "s/$pin/$(printf '%064d' 0)/; s/(## Integrity and preparation limits)/- Misplaced pin: \`$pin\`.\n\n\$1/" releases/README.md
+commit t-pin
+check fail "pins are missing from its entry" "a pin under another release's heading is rejected" "$CR" t-pin
+fresh t-version; perl -pi -e 's/"release": "1\.0\.1"/"release": "1.1"/' release.json; commit t-version
+check fail "is not an X.Y.Z version" "a malformed release number is rejected" "$CR" t-version
+
+echo "== building a new release (9.9.9)"
+fresh t-build
+check fail "does not declare release 9.9.9" "build-release needs the manifest updated first" "$BR" 9.9.9
+perl -pi -e 's/"release": "1\.0\.1"/"release": "9.9.9"/; s/"released_on": "[^"]*"/"released_on": "2026-11-09"/' release.json
+check fail "no release-history entry for 9.9.9" "build-release needs the history entry first" "$BR" 9.9.9
+declare_release 9.9.9
+check ok "Pinned archive SHA-256" "build-release builds the release" "$BR" 9.9.9
+first=$(digest < releases/9.9.9/source.tar.gz)
+check ok - "build-release rebuilds an unmerged release" "$BR" 9.9.9
+if [ "$(digest < releases/9.9.9/source.tar.gz)" = "$first" ]; then pass "a rebuild is byte-identical"
+else flunk "a rebuild changed the archive"; fi
+check ok - "the built archive passes the strict check" inspect_strict releases/9.9.9/source.tar.gz 2026-11-09
+pin_release 9.9.9; commit t-build
+check ok - "a complete new release passes" "$CR" t-build
+check ok - "a complete new release leaves older releases untouched (base main)" "$CR" t-build main
+g checkout -q main
+check fail "already released on main" "build-release refuses to rebuild a released version" "$BR" 1.0.1
+
+echo "== manifest and rule catalog"
+fresh t-catalog; declare_release 9.9.9; printf '\n### R19 — Test rule\n\nTest.\n' >> bootstrap.md
+built_release 9.9.9; commit t-catalog
+check fail "differ from bootstrap.md rule headings" "a rule heading missing from release.json is rejected" "$CR" t-catalog
+fresh t-anchor; declare_release 9.9.9; perl -pi -e 's/(#r01--evidence-and-existing-conventions)/$1-typo/' release.json
+built_release 9.9.9; commit t-anchor
+check fail "matches no bootstrap.md heading" "an owner anchor without a heading is rejected" "$CR" t-anchor
+fresh t-split; declare_release 9.9.9; perl -pi -e 's/("R01": \{"revision": 1,) /$1\n      /' release.json
+built_release 9.9.9; commit t-split
+check fail "must each be one line" "a rule entry split across lines is rejected" "$CR" t-split
+fresh t-retired; declare_release 9.9.9
+perl -pi -e 's/("R18": \{"revision": 1, "status": )"active"/$1"retired"/' release.json
+perl -ni -e 'print unless /^### R18 — /' bootstrap.md
+built_release 9.9.9; commit t-retired
+check ok - "a retired rule needs no heading" "$CR" t-retired
+
+echo "== archive format"
+clean_tar() {
+  env COPYFILE_DISABLE=1 "$TAR" --format ustar --no-xattrs --no-mac-metadata \
+    --uid 0 --gid 0 --uname "" --gname "" "$@"
+}
+fresh t-hand; declare_release 9.9.9; hand_release 9.9.9 stamp clean_tar; commit t-hand
+check ok - "a hand-built archive that follows the recipe passes" "$CR" t-hand
+if command -v xattr >/dev/null 2>&1; then
+  fresh t-appledouble; declare_release 9.9.9
+  hand_release 9.9.9 xattr,stamp env -u COPYFILE_DISABLE "$TAR"; commit t-appledouble
+  check fail "._README.md" "AppleDouble members that macOS tar hides are rejected" "$CR" t-appledouble
+else
+  echo "SKIP  AppleDouble members (needs xattr, macOS)"
+fi
+fresh t-pax; declare_release 9.9.9
+hand_release 9.9.9 stamp env COPYFILE_DISABLE=1 "$TAR" --format pax --no-xattrs --no-mac-metadata \
+  --uid 0 --gid 0 --uname "" --gname ""
+commit t-pax
+check fail "extended (pax) headers" "a new release with extended headers is rejected" "$CR" t-pax
+fresh t-owner; declare_release 9.9.9
+hand_release 9.9.9 stamp env COPYFILE_DISABLE=1 "$TAR" --format ustar --no-xattrs --no-mac-metadata \
+  --uid 501 --gid 20 --uname someone --gname staff
+commit t-owner
+check fail "not owned by uid/gid 0" "a new release with personal owner names is rejected" "$CR" t-owner
+fresh t-mtime; declare_release 9.9.9; hand_release 9.9.9 "" clean_tar; commit t-mtime
+check fail "not timestamped 2026-11-09 00:00 UTC" "a new release with build-time timestamps is rejected" "$CR" t-mtime
+fresh t-gzip; declare_release 9.9.9; hand_release 9.9.9 stamp,plain-gzip clean_tar; commit t-gzip
+check fail "gzip header keeps" "a gzip header with a file name and time is rejected" "$CR" t-gzip
+
+echo "== release order and released snapshots"
+fresh t-rollback main; g checkout -q v1.0.0 -- $release_files; commit t-rollback
+check ok "note: no base given" "without a base a rollback is not caught, and the note says so" "$CR" t-rollback
+check fail "older than the base's release 1.0.1" "rolling main back to 1.0.0 is rejected" "$CR" t-rollback main
+fresh t-old-snapshot; printf '\n' >> releases/1.0.0/SHA256SUMS; commit t-old-snapshot
+check fail "released snapshot releases/1.0.0/ was changed" "an edited 1.0.0 snapshot is rejected" "$CR" t-old-snapshot main
+fresh t-old-entry
+perl -pi -e 's/as the first production source baseline/as the very first production source baseline/' releases/README.md
+commit t-old-entry
+check fail "entry for released 1.0.0 was changed" "an edited 1.0.0 index entry is rejected" "$CR" t-old-entry main
+fresh t-shared
+perl -pi -e 's/^The toolkit has not yet been deployed to a target repository\. /This index records no target deployments. /' releases/README.md
+commit t-shared
+check ok - "editing the shared limits section is allowed" "$CR" t-shared main
+
+echo "== missing tools"
+for d in sha none nopy; do mkdir -p "$work/tools/$d"; done
+for t in git sed awk sort tr cut grep head dirname xcrun; do
+  p=$(command -v "$t" 2>/dev/null) || continue
+  for d in sha none nopy; do ln -s "$p" "$work/tools/$d/$t"; done
+done
+py=$(python3 -c 'import sys; print(sys.executable)')
+ln -s "$py" "$work/tools/sha/python3"
+ln -s "$py" "$work/tools/none/python3"
+if p=$(command -v sha256sum 2>/dev/null); then
+  ln -s "$p" "$work/tools/sha/sha256sum"
+else
+  printf '#!/bin/sh\nexec %s -a 256 "$@"\n' "$(command -v shasum)" > "$work/tools/sha/sha256sum"
+  chmod +x "$work/tools/sha/sha256sum"
+fi
+cp -P "$work/tools/sha/sha256sum" "$work/tools/nopy/sha256sum"
+check ok - "works when only sha256sum is available" env PATH="$work/tools/sha" "$CR" v1.0.1
+check fail "neither shasum nor sha256sum" "fails clearly without a SHA-256 tool" env PATH="$work/tools/none" "$CR" v1.0.1
+check fail "python3 is needed" "fails clearly without python3" env PATH="$work/tools/nopy" "$CR" v1.0.1
+
+echo "== pre-push"
+v100=$(git rev-parse 'v1.0.0^{commit}')
+v101=$(git rev-parse 'v1.0.1^{commit}')
+zero=0000000000000000000000000000000000000000
+pp() { printf 'refs/heads/%s %s refs/heads/%s %s\n' "$1" "$2" "$1" "$3" | "$PP" origin "$work/remote.git"; }
+check ok - "allows main 1.0.0 -> 1.0.1" pp main "$v101" "$v100"
+check ok "note: no base given" "allows creating main at 1.0.1" pp main "$v101" "$zero"
+check ok - "allows main 1.0.1 -> a complete new release" pp main "$(git rev-parse t-build)" "$v101"
+check fail "unreleased changes" "blocks unreleased work on main" pp main "$(git rev-parse t-unreleased)" "$v101"
+check fail "prepare the" "the block message gives branch-first advice" pp main "$(git rev-parse t-unreleased)" "$v101"
+check fail "released snapshot releases/1.0.0/" "blocks an edited old snapshot" pp main "$(git rev-parse t-old-snapshot)" "$v101"
+check fail "older than" "blocks a rollback" pp main "$(git rev-parse t-rollback)" "$v101"
+check fail "not available locally" "blocks an unknown remote main" pp main "$v101" 1111111111111111111111111111111111111111
+check ok - "ignores other branches" pp feature "$(git rev-parse t-unreleased)" "$v101"
+git init -q --bare "$work/remote.git"
+check ok - "a real push creating main at 1.0.1 succeeds" \
+  g -c core.hooksPath="$here" push -q "$work/remote.git" 'v1.0.1^{commit}:refs/heads/main'
+check fail "Push to main blocked" "a real push of unreleased work to main is rejected" \
+  g -c core.hooksPath="$here" push -q "$work/remote.git" t-unreleased:refs/heads/main
+check ok - "a real push of a complete new release succeeds" \
+  g -c core.hooksPath="$here" push -q "$work/remote.git" t-build:refs/heads/main
+
+echo "== post-merge"
+g checkout -q main
+check ok "prepare the release on the branch" "warns after merging unreleased work into main" \
+  g -c core.hooksPath="$here" merge -q --ff-only t-unreleased
+g reset -q --merge ORIG_HEAD
+out=$(g -c core.hooksPath="$here" merge -q --ff-only t-build 2>&1)
+case $out in
+  *Warning*) flunk "post-merge warned after merging a complete release: $out" ;;
+  *) pass "silent after merging a complete release" ;;
+esac
+
+echo "$passed passed, $failed failed"
+[ "$failed" -eq 0 ]
