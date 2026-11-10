@@ -1,0 +1,39 @@
+#!/bin/sh
+# Usage: .githooks/check-release [<commit>]   (default: HEAD)
+#
+# Succeeds only when the commit's five toolkit source files exactly match the
+# release declared in its release.json: the preserved inventory, the archive
+# members and the pins in releases/README.md. Reads committed content only.
+set -u
+c="${1:-HEAD}"
+fail() { echo "release check: $*" >&2; exit 1; }
+blob() { git cat-file blob "$c:$1" 2>/dev/null; }
+digest() { shasum -a 256 | cut -d' ' -f1; }
+
+rel=$(blob release.json | sed -n 's/^ *"release": *"\([^"]*\)".*/\1/p' | head -n 1)
+[ -n "$rel" ] || fail "cannot read the release from release.json"
+dir="releases/$rel"
+git cat-file -e "$c:$dir/SHA256SUMS" 2>/dev/null ||
+  fail "release $rel has no preserved inventory ($dir/SHA256SUMS)"
+git cat-file -e "$c:$dir/source.tar.gz" 2>/dev/null ||
+  fail "release $rel has no source archive ($dir/source.tar.gz)"
+inv=$(blob "$dir/SHA256SUMS")
+
+for f in README.md bootstrap.md release.json remediation.md versioning.md; do
+  want=$(printf '%s\n' "$inv" | awk -v f="$f" '$2 == f {print $1}')
+  [ -n "$want" ] || fail "$f is missing from $dir/SHA256SUMS"
+  [ "$(blob "$f" | digest)" = "$want" ] ||
+    fail "$f does not match release $rel (unreleased changes)"
+  [ "$(blob "$dir/source.tar.gz" | tar -xzOf - "$f" 2>/dev/null | digest)" = "$want" ] ||
+    fail "$f in $dir/source.tar.gz does not match its inventory"
+done
+
+inv_digest=$(blob "$dir/SHA256SUMS" | digest)
+[ "$(blob "$dir/source.tar.gz" | tar -xzOf - SHA256SUMS 2>/dev/null | digest)" = "$inv_digest" ] ||
+  fail "the inventory inside $dir/source.tar.gz differs from $dir/SHA256SUMS"
+index=$(blob releases/README.md)
+for d in "$inv_digest" "$(blob "$dir/source.tar.gz" | digest)"; do
+  printf '%s' "$index" | grep -q "$d" ||
+    fail "release $rel pins are missing from releases/README.md"
+done
+exit 0
