@@ -54,7 +54,7 @@ permissions; license terms require a separate explicit decision.
 ## Recommended approach
 
 Use [the self-contained bootstrap](bootstrap.md) as the single reusable input.
-It audits the target, maps eighteen portable rule groups to existing owners,
+It audits the target, maps each portable rule group to existing owners,
 clarifies material unknowns, proposes minimal changes and applies only authorized
 guidance. Its content is agent-neutral; the generated entry points are agent-aware.
 
@@ -75,15 +75,23 @@ facts. Do not install this full bootstrap as always-on project instructions.
    is not assurance that the agent used it. For tracked deployment with accessible
    kit resources, use the [sample invocation](#sample-deployment-prompt) below.
 3. Supply any known optional inputs. None require credentials:
-   - Target root: \<TARGET_REPOSITORY_ROOT\> if the workspace is ambiguous.
-   - Mode: **propose** (default), **audit**, or **apply**.
-   - Intended agents: \<CLIENTS_AND_USAGE_MODES\>; include versions if known.
-   - Existing guide/policy: \<GUIDE_LOCATION\>, \<APPROVED_POLICY_REFERENCE\> if known.
-   - Work item/exceptions: \<OPTIONAL_REQUIREMENTS\>, \<APPROVED_EXCEPTIONS\>.
+   - Target root (`TARGET_ROOT`): \<TARGET_REPOSITORY_ROOT\> if the workspace is
+     ambiguous.
+   - Mode (`MODE`): **propose** (default), **audit**, or **apply**.
+   - Remediation (`REMEDIATION`): **off** (default), **audit**, or **plan**.
+   - Intended agents (`TARGET_AGENTS`): \<CLIENTS_AND_USAGE_MODES\>; include
+     versions if known.
+   - Existing guide (`GUIDANCE_OWNER`) and policy (`POLICY_SOURCES`):
+     \<GUIDE_LOCATION\>, \<APPROVED_POLICY_REFERENCE\> if known.
+   - Work item (`WORK_ITEM`) and exceptions (`APPROVED_EXCEPTIONS`):
+     \<OPTIONAL_REQUIREMENTS\>, \<APPROVED_EXCEPTIONS\>.
    - Kit source: \<GUIDANCE_KIT_ROOT\>, separately from the target repository.
+     Use a released copy: a modified or development copy is unreleased and suits
+     only clearly labeled previews ([preserved sources](versioning.md#preserved-source-snapshots)).
      For tracked adoption, resolve the release declared in its manifest to a
-     verified preserved reference, or supply an exact approved release explicitly.
-     Make required kit resources accessible or explicitly attach them.
+     verified preserved reference (`SOURCE_RELEASE`), or supply an exact approved
+     release explicitly. Make required kit resources accessible or explicitly
+     attach them.
 4. Review the evidence, applicability decisions, ownership and proposed files.
    Answer material questions, then approve the proposed guidance edits. One prompt
    can continue through these phases in the same conversation.
@@ -92,10 +100,11 @@ facts. Do not install this full bootstrap as always-on project instructions.
    intended client—not project execution or runtime validation. Commit through
    the repository's normal human review process.
 
-**For a read-only assessment:** choose audit. **For fewer interactions:** choose
-apply explicitly; the agent may make unambiguous guidance-only edits after
-discovery but must still ask about policy conflicts or material unknowns. Apply
-does not authorize new tools, application refactoring, CI changes or publishing.
+**For a read-only guidance review:** choose `MODE=audit`.
+**For fewer interactions:** choose `MODE=apply` explicitly; the agent may make
+unambiguous guidance-only edits after discovery but must still ask about policy
+conflicts or material unknowns. Apply does not authorize new tools, application
+refactoring, CI changes or publishing.
 For every `MODE` and `REMEDIATION` pairing with example prompts, see
 [mode and remediation combinations](#mode-and-remediation-combinations).
 
@@ -204,22 +213,21 @@ deployment; the setup prompt need not run again for every code change.
 ## Version tracking and selective updates
 
 The public name and folder name are **AI Guidance Toolkit**; the current source
-identifier is `ai-guidance-toolkit`. **1.0.0 is the first production release**,
+identifier is `ai-guidance-toolkit`. **1.0.0 was the first production release**,
 containing the finalized rules and workflows as one initial baseline. All eighteen
-rule revisions, all four component revisions and the metadata schema start at 1.
-**1.0.1 is the current release**: an editorial patch that adds usage examples to
-this guide without changing any rule or component revision. Future changes follow
-the versioning process below.
+rule revisions, all four component revisions and the metadata schema started at 1.
+Subsequent changes follow the versioning process below; the live manifest owns
+the current release and revisions.
 
-The toolkit has not yet been deployed to a target repository. Production is the
-maintainer's release designation, not evidence of target adoption, client loading
-or application adherence. First deployment still requires repository-specific
+Production is the maintainer's release designation, not evidence of target
+adoption, client loading or application adherence; this repository does not
+record target deployments. Every deployment still requires repository-specific
 review, approved decisions and the applicable validation.
 
 The [release manifest](release.json) is the single owner of the kit release,
 per-rule revisions and workflow/component revisions. The
 [versioning workflow](versioning.md) owns release maintenance, the compact target
-ledger format, three-way reconciliation and initial release history. Frozen
+ledger format, three-way reconciliation and release history. Frozen
 release directories preserve source archives and an integrity inventory; they
 are historical comparison evidence, not competing live rulebooks.
 
@@ -301,7 +309,9 @@ the authoritative definitions. Two independent settings apply:
 
 Remediation assesses only approved rules. With `MODE=audit` or `propose`, nothing
 new is approved in that run, so on a repository without approved rules Phase 6
-returns the required decisions instead of findings.
+returns the required decisions instead of findings. With `MODE=apply`, guidance
+applied and validated in that run counts as approved for the assessment, and the
+findings say they rest on guidance not yet human-reviewed.
 
 ### Bootstrap combinations
 
@@ -313,7 +323,7 @@ returns the required decisions instead of findings.
 | 4 | propose | off | Report and design guidance changes; no edits | Normal first step (both defaults) |
 | 5 | propose | audit | Propose changes; assess code against existing approved rules; proposals stay pending | Revise rules while seeing current adherence |
 | 6 | propose | plan | As 5, plus ranked remediation batches | As 5, with a plan |
-| 7 | apply | off | Write approved guidance and ledger only | Normal second step after approving 4 |
+| 7 | apply | off | Write approved guidance only (and, for verified tracked adoption, the ledger) | Normal second step after approving 4 |
 | 8 | apply | audit | Write guidance, then assess code against the newly approved rules | Setup and adherence check in one run |
 | 9 | apply | plan | As 8, plus ranked remediation batches | Most complete single run |
 
@@ -440,22 +450,24 @@ these documents. Report every unavailable check honestly.
 
 The [bootstrap's rule catalog](bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
 is the single portable rule inventory. This table is navigation, not a second
-policy definition. Each execution must explain all eighteen dispositions.
+policy definition. Each execution must explain every rule group's disposition.
 
 | Groups | Coverage |
 | --- | --- |
-| [R01](bootstrap.md#r01--evidence-and-existing-conventions)–[R04](bootstrap.md#r04--architecture-ownership-and-public-contracts) | Evidence, scope/approval, reuse, purposeful design, ownership and contracts |
-| [R05](bootstrap.md#r05--explicit-error-handling)–[R08](bootstrap.md#r08--compatibility-packaging-and-dependencies) | Python errors, diagnostic logging/levels, validation/resources, contract docstrings, verified typing, compatibility, packaging and dependencies |
-| [R09](bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, meaningful coverage, failing-test integrity and actual validation evidence |
-| [R12](bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, external-content trust and provenance |
+| [R01](bootstrap.md#r01--evidence-and-existing-conventions)–[R04](bootstrap.md#r04--architecture-ownership-and-public-contracts) | Evidence, proactive reuse, proportionate task-supporting refactoring within scope, approval before scope expansion, purposeful design, ownership, contracts, deliberate contract changes and contract docstrings |
+| [R05](bootstrap.md#r05--explicit-error-handling)–[R08](bootstrap.md#r08--compatibility-packaging-and-dependencies) | Python errors and single-boundary failure reporting, boundary validation, resources and trust-boundary security, verified typing, compatibility, packaging, dependencies and new-dependency vetting |
+| [R09](bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, deterministic and isolated tests, contract-relevant negative checks, proportionate unit-level or suitable alternative coverage, characterization tests before refactoring untested behavior, failing-test and stored-output integrity, no unjustified check suppressions, evidence-based failure attribution and actual validation evidence |
+| [R12](bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, read-only reference research versus separately approved package acquisition/workflow activation, external-content trust and provenance |
 | [R14](bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and client-aware delivery |
-| [R17](bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, local work and honest handoff |
+| [R17](bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, diff review including leftover debugging code, local work and honest handoff |
+| [R19](bootstrap.md#r19--diagnostic-logging) | Diagnostic logging: useful safe context, standard severity levels, no noise or secrets, existing logger ownership and Python logger defaults |
 
 Adaptation distinguishes safeguards from discovered repository facts and
 conditional organization/client rules. It does not impose someone else's package
 names, paths, credential examples, Python minimum, policy wording, test framework,
 package manager or source layout. It adds no unrelated domain workflow, automatic
-refactoring requirement, test-per-function mandate, blanket new test category,
+refactoring requirement, test-per-function or per-wrapper mandate,
+repository-wide retrofit merely from guidance adoption, blanket new test category,
 mandatory review template, coverage threshold or new tool/enforcement gate.
 Existing approved requirements remain applicable; exclusions are not permission
 to weaken stronger local standards.

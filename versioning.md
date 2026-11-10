@@ -81,8 +81,10 @@ traversal entries, symlinks or unlisted members are not part of this format.
 Read from the archive or use separately authorized safe local inspection, not
 automatic extraction into a target. Two snapshots with the same release label
 but different bytes are a source conflict, not an ordinary update. An unreleased
-modified working copy must not claim the preserved release identity; preview
-proposals need a distinct unreleased label/content reference until release.
+modified working copy is not the preserved release, even while its manifest still
+declares that release: it fails snapshot verification and must not be presented,
+distributed or deployed as that release. Preview proposals need a distinct
+unreleased label/content reference until release.
 
 These directories are maintained as write-once historical records by convention.
 Hashes make accidental/content changes observable; the filesystem is not made
@@ -139,9 +141,11 @@ without pretending the source revision changed or automatically discarding it.
 
 Initial/recovered deployments account for all source IDs, including excluded or
 pending ones. Each subsequent check accounts for unchanged, changed, added and
-retired IDs; preserve previous rows and local extras. Applicability decisions in
-the bootstrap map to ledger outcomes, but a proposal's "retain"/"adapt" is not
-itself evidence of applied adoption.
+retired IDs; preserve previous rows and local extras. Bootstrap applicability
+decisions map to ledger outcomes: retain → adopted and adapt → adapted once
+approved and applied; not applicable → excluded once approved; needs decision →
+pending. Deferred records an update that was considered but not applied. A
+proposal's "retain"/"adapt" is not itself evidence of applied adoption.
 
 Illustrative row only; placeholders are deliberately **not an adoption record**:
 
@@ -225,17 +229,17 @@ modes remain read-only.
    changes and propose affected revisions. Keep stable IDs/anchors where possible.
 2. Update live owners, the manifest and this change history consistently. Record
    changed IDs/components, rationale, compatibility/retirement implications and
-  target decisions required. Record changes against actual released baselines.
+   target decisions required. Record changes against actual released baselines.
 3. Validate metadata, rules/anchors, relative links, scope, security/placeholders
    and preservation of mode/approval boundaries using existing safe facilities.
 4. Under authorized release preparation, freeze the exact five source files in a
-  source archive in a new release directory, generate/verify their inventory
-  and pin the inventory/archive digests in the release index.
-  Never overwrite an existing released snapshot. Publication to remote storage
+   source archive in a new release directory, generate/verify their inventory
+   and pin the inventory/archive digests in the release index.
+   Never overwrite an existing released snapshot. Publication to remote storage
    or Git release actions require their own authorization.
 5. Report actual static, client-inclusion and adherence evidence and its limits.
-  Validate representative deployments and selective updates when separately
-  authorized; the production label and static validity do not supply that evidence.
+   Validate representative deployments and selective updates when separately
+   authorized; the production label and static validity do not supply that evidence.
 
 ## Release history
 

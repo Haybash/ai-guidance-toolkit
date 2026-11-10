@@ -23,6 +23,9 @@ or unapproved bootstrap draft is not an audit requirement.
 - `RULE_SOURCES`: \<approved rule owners and any agreed applicability mapping\>.
   Discover existing sources and confirm approval where unclear. Record their
   revision/date or content state; do not assume generated prose is approved.
+  Exception: when the bootstrap runs this workflow after `MODE=apply`, guidance
+  applied and validated in that run counts as approved, and findings must say
+  they rest on guidance not yet human-reviewed.
 - `ASSESSMENT_SCOPE`: \<packages, paths, rule groups and inspection depth\>.
   By default account for every applicable approved rule across first-party source,
   tests, configuration and docs, with honest inspected versus uninspected coverage.
@@ -86,9 +89,10 @@ but must not generate confirmed violations or automatic remediation work.
 ## Stage B — Assess each applicable rule
 
 Map every approved rule (and relevant clauses within multi-part groups) to
-evidence. Reuse retained R01–R18 identifiers when available; preserve additional
-local rule identifiers too. Do not silently omit a group because it is hard to
-assess, or claim it passed because one clause/example was checked.
+evidence. Reuse retained catalog identifiers (R01 onward) when available;
+preserve additional local rule identifiers too. Do not silently omit a group
+because it is hard to assess, or claim it passed because one clause/example
+was checked.
 
 Use these statuses:
 
@@ -196,8 +200,9 @@ work before risky changes; then localized improvements; consider large moves
 only when their value and validation justify them. This is a strategy, not a
 universal sequence or requirement to complete every item.
 
-If characterization tests are proposed, explain which approved behavior they
-protect; do not canonize a known defect merely because current code exhibits it.
+If characterization tests are proposed, explain which existing behavior they
+record and whether it is approved or needs a decision; do not canonize a known
+defect merely because current code exhibits it.
 Missing tests increase uncertainty; proposing relevant tests in an existing
 setup is normal scoped work, but introducing infrastructure needs approval.
 Do not replace weak evidence by weakening expected outcomes, mocks or checks.
