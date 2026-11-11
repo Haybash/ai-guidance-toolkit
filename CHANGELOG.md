@@ -14,6 +14,53 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 1.2.0 — 2026-11-10 — minor release: skill packaging, release tags and layered delivery
+
+- Packages the kit as an agent skill. SKILL.md at the repository root is a thin
+  launcher for the bootstrap: it names the kit and target folders, the files to
+  read and how to check the release. `disable-model-invocation: true` and
+  agents/openai.yaml keep Claude Code, VS Code, Cursor and Codex from starting
+  it on their own. The README covers installing it as a personal skill, running
+  and updating it, and a short paste fallback for clients without skills.
+- Makes git tags the release record. Each release is the annotated tag
+  `vX.Y.Z`; a source reference is kit ID, release, tag and commit, and previous
+  releases are read with `git show <tag>:<path>`. The `releases/` archives are
+  removed from `main`: the 1.0.0–1.1.0 tags keep them, and the entries below
+  list their digests, so archive-style ledger references stay valid. The
+  release history moves here from versioning.md, which keeps a pointer.
+- Rule revision 2:
+  - R16: delivers rules in layers. Essentials stay in each client's always-on
+    instructions; file-specific rules go in file-scoped instructions where the
+    client supports them; task-triggered detail is never the only place a
+    critical rule appears.
+- Component revision 3:
+  - bootstrap: Phase 1 pins the release's tag and commit. Phase 3 adds layered
+    delivery (core, file-scoped and task-triggered, with a default layer per
+    rule) and Cursor and Antigravity rows; Antigravity's CLI replaced Gemini
+    CLI. Phases 2, 4 and 5 plan, write and verify the layers. Phase 6 allows an
+    assessment record the user approves saving.
+  - remediation: an assessment record next to the ledger, saved only with
+    approval, holding each run's kit release and commit, method, assessed
+    target commit, rule baselines and scope, plus a finding register that
+    persists across runs. Fix commits can carry `Remediation-Finding`,
+    `Remediation-Batch` and `Guidance-Kit` trailers. A rerun compares itself
+    with the record and reassesses only what changed.
+  - versioning: tag-based source references and verification; the release
+    history moves to this changelog and the detailed release steps to the
+    repository's maintainer instructions; the components include the skill.
+- Component revision 2: deployment guide (README), for installing and running
+  the skill, re-ranked deployment options, the shorter paste fallback, links to
+  bootstrap Phases 3 and 5 in place of restated copies, and a reworded
+  "1.0.0 began with eighteen rules" line.
+- New component at revision 1: skill (SKILL.md, with agents/openai.yaml).
+- All other rules keep their revisions. The schema stays 1: archive-style
+  ledger references remain valid.
+- Target action: reconcile R16 and the changed components through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure), including
+  a layer plan for each intended client. Tracked ledgers may keep archive-style
+  references or move to tag and commit. Record "checked against 1.2.0" only
+  after an actual reconciliation.
+
 ## 1.1.0 — 2026-11-09 — minor release: rule refinements and diagnostic logging
 
 Tag `v1.1.0`, commit `6e9a3c151b79689f3ee1b9a1f60f28448eceb970`.

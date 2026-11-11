@@ -10,8 +10,7 @@ skill folder; agents running the skill do not load this file.
 - Make the content changes you are asked for. Never bump the version or prepare
   a release as a side effect of a change, however small.
 - Release preparation means any of: any change to `release.json`; adding a new
-  release's entry to `CHANGELOG.md`; adding, changing or removing anything under
-  `releases/`; or creating a git tag.
+  release's entry to `CHANGELOG.md`; or creating a git tag.
 - Prepare a release only when the maintainer explicitly asks for it in the
   current conversation ("bump", "release", "cut 1.1.0"). Approving a change or
   saying it looks good is not a release request. If unsure, ask.
@@ -103,20 +102,4 @@ Recorded so they are not proposed again without new information.
 Accepted but not started. Each goes into the next release when the maintainer
 asks for it.
 
-- **Release the skill-based deployment**, only when the maintainer asks. Its
-  content is on branch `skill-deployment`: the skill packaging, release tags as
-  the release record with CHANGELOG.md and tag-based hooks, layered rule
-  delivery (Cursor and Antigravity rows; Antigravity's CLI replaced Gemini CLI),
-  the remediation assessment record, and the README tidy, which includes the
-  reworded "1.0.0 began with eighteen rules" line. It is one minor release,
-  1.2.0:
-  - Push `v1.1.0` first; GitHub does not have it yet.
-  - Remove `releases/`; the 1.0.0–1.1.0 tags keep it.
-  - release.json: rule R16 to revision 2; components bootstrap, remediation and
-    versioning to 3 and deployment-guide to 2; add a `skill` component
-    (SKILL.md and agents/openai.yaml) at revision 1; schema stays 1, since
-    archive-style ledger references stay valid.
-  - CHANGELOG.md entry with the target action: reconcile R16 and the changed
-    components; tracked ledgers may keep archive-style references.
-  - Then the usual check, fast-forward merge, tag, and push of `main` with the
-    tag.
+Nothing is pending.
