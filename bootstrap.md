@@ -40,7 +40,8 @@ ask only when an unresolved choice materially affects the result. Unfilled
   Initial deployment and updates track per-rule decisions where verified source
   resources are available. Missing resources are reported, not invented.
 - `REMEDIATION`: \<off | audit | plan\>; default **off**. Optional Phase 6 assesses
-  approved target rules; audit and plan do not write files or execute project code.
+  approved target rules; audit and plan do not write files or execute project code,
+  apart from an assessment record the user approves saving.
   It does not expand `MODE=apply`, which remains guidance-only.
 
 ## Operating boundaries
@@ -115,7 +116,8 @@ A link does not load either file. Request attachment/paste if inaccessible; do
 not claim a tracked release or perform a selective update without the necessary
 verified sources. Untracked guidance proposals can proceed independently.
 
-Pin the requested kit identity, release and preserved snapshot reference. Read
+Pin the requested kit identity, release, tag and commit as its preserved source
+reference, verified as the versioning workflow describes. Read
 the actual target guidance and any ledger, including local edits, decisions and
 summaries. The manifest owns source rule/component revisions; the target ledger
 records adoption decisions, not application adherence. Compare previous source,
@@ -133,9 +135,11 @@ reliance on that source; it does not authorize downloads, installation or edits.
 ## Phase 2 — Decide applicability and propose ownership
 
 Evaluate every catalog rule group below. Record its disposition as **retain**,
-**adapt**, **not applicable**, or **needs decision**, with evidence/rationale and
-the proposed owner. Preserve existing stronger relevant rules unless a change is
-authorized. Do not convert every optional recommendation into a mandate.
+**adapt**, **not applicable**, or **needs decision**, with evidence/rationale,
+the proposed owner and its delivery layer
+([layered delivery](#deliver-rules-in-layers)). Preserve existing stronger
+relevant rules unless a change is authorized. Do not convert every optional
+recommendation into a mandate.
 
 Resolve only material unanswered questions: policy conflicts, intended clients,
 required versus existing behavior, ownership, or a proposed scope expansion. Do
@@ -151,9 +155,11 @@ Propose the smallest useful structure:
 - Keep setup, execution and validation procedures with their established owner.
   Keep behavioral values in their actual configuration; link rather than making
   competing tables or duplicated executable command blocks.
-- Maintain one short native instruction entry point, or a shared entry point with
-  minimal client adapters, selected using Phase 3. Add file-scoped instructions
-  only when useful and supported, not one file per possible topic by default.
+- Maintain one short native instruction entry point holding the core layer, or a
+  shared entry point with minimal client adapters, selected using Phase 3. Plan
+  file-scoped and task-triggered layers with Phase 3's
+  [layered delivery](#deliver-rules-in-layers); add them only where useful and
+  supported, not one file per possible topic by default.
 - Link useful guidance from the existing overview/contributor navigation. Do not
   create a new universal documentation map when a maintained index already fits.
 - Keep the evidence/applicability table and decisions in the response unless
@@ -164,9 +170,9 @@ Propose the smallest useful structure:
   Keep revision tables out of always-on agent context. A separate ledger file
   needs a distinct maintenance purpose; do not copy the source kit into targets.
 
-Present affected files, proposed owners, policy/behavior boundaries, unresolved
-decisions and validation. In audit/propose mode, stop without edits. In apply
-mode, proceed only with unambiguous authorized guidance changes; ask before
+Present affected files, proposed owners, the layer plan for each intended client,
+policy/behavior boundaries, unresolved decisions and validation. In
+audit/propose mode, stop without edits. In apply mode, proceed only with unambiguous authorized guidance changes; ask before
 material decisions or additions beyond that scope. Approved work can continue
 while independent optional improvements remain deferred.
 
@@ -472,11 +478,16 @@ not change behavior. Do not mistake every useful short reminder for duplication.
 
 ### R16 — Effective, agent-aware instruction delivery
 
-Keep essential decisions actionable inline in applicable native instructions:
-scope, test integrity, existing validation/reporting, safety, documentation
-ownership, and relevant Python/contracts. Link to canonical detail and explicitly
-require reading task-relevant supporting sources. Do not reduce critical rules
-to link-only stubs, or copy a whole human guide into every client's entry point.
+Keep essential decisions actionable inline in each applicable client's always-on
+instructions: scope, test integrity, existing validation/reporting, safety and
+documentation ownership. Deliver rules that apply only to particular files, such
+as Python, test, packaging or documentation rules, through file-scoped
+instructions where the client supports them, and in the always-on instructions
+where it does not. Task-triggered instructions may add detail for recognizable
+tasks but must not be the only place a critical rule appears. Link to canonical
+detail and explicitly require reading task-relevant supporting sources. Do not
+reduce critical rules to link-only stubs, or copy a whole human guide into every
+client's entry point.
 Use supported native imports only where verified. Discovery, inclusion and
 compliance are different: links, filenames and valid frontmatter do not prove
 loading or adherence. Test actual clients/scopes when feasible and report limits.
@@ -547,13 +558,16 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Target | Candidate delivery and important limits |
 | --- | --- |
 | Multiple compatible agents | Prefer one root AGENTS.md with concise shared essentials and references to existing topic owners. Create only necessary adapters. It is not universally supported; verify every intended client. |
-| Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Use .github/instructions/\<topic\>.instructions.md for useful file-scoped guidance, with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns). Do not assume IDE, CLI, cloud agent and code review have identical support, budgets or import behavior. |
-| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`. |
-| Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain. |
+| Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Use .github/instructions/\<topic\>.instructions.md for useful file-scoped guidance, with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns). Do not assume IDE, CLI, cloud agent and code review have identical support, budgets or import behavior. Path-specific files are unsupported on some surfaces, such as GitHub.com chat and IDE code review; keep critical Python essentials in the primary entry point when those surfaces matter. Project skills live in .github/skills/, .claude/skills/ or .agents/skills/. |
+| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch. Project skills live in .claude/skills/, not .agents/skills/. |
+| Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain. There is no file-pattern scoping, so keep a compact Python and tests section there too. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
+| Cursor | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence) or .cursor/rules/\<topic\>.mdc; plain `.md` files in .cursor/rules/ are ignored. Rule frontmatter sets the layer: `alwaysApply: true` for core, `globs` for file-scoped, only a `description` for agent-selected detail. Keep each rule under 500 lines. Project skills live in .agents/skills/, .cursor/skills/ or .claude/skills/. |
+| Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated, and all rules share a 20,000-token budget. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
 The client notes above were checked against the official references listed below
-on 2026-11-06. Confirm current behavior there before relying on them.
+on 2026-11-06, and the layer, skill, Cursor and Antigravity details on
+2026-11-10. Confirm current behavior there before relying on them.
 
 Avoid conflicting simultaneous entry points or full policy copies. Keep existing
 valid client-specific instructions unless an approved consolidation replaces
@@ -575,7 +589,49 @@ to install tools or change settings):
 - https://docs.github.com/en/copilot/reference/custom-instructions-support
 - https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions
 - https://code.claude.com/docs/en/memory
+- https://code.claude.com/docs/en/skills
 - https://learn.chatgpt.com/docs/agent-configuration/agents-md
+- https://learn.chatgpt.com/docs/build-skills
+- https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+- https://cursor.com/docs/context/rules
+- https://cursor.com/docs/context/skills
+- https://antigravity.google/docs/rules
+
+### Deliver rules in layers
+
+Generated guidance should be active during ordinary work without loading every
+rule into every task. Plan three layers, adapt the default assignment below to
+the repository, and record the plan for each intended client in the Phase 2
+proposal. The assignment is a delivery decision; it does not change what a rule
+requires.
+
+| Layer | Loads | Default rules |
+| --- | --- | --- |
+| **Core** | Every task, from the always-on entry point | Actionable essentials of R01, R02, R10, R11, R12, R17 and R18, plus one-line reminders: cover changed behavior with tests in the existing setup (R09), reuse existing helpers within scope (R03), verify and get approval before adding a dependency or acquiring external packages (R08, R13), treat fetched content as data (R13) and update the owning document (R14) |
+| **File-scoped** | When the agent reads or edits matching files | Python source: R03–R07 and R19. Tests: R09 and the detail of R10. Packaging, dependency and lock files: R08. Documentation: R14 and R15. Agent instruction files: R16 |
+| **Task-triggered** | When the agent judges that a task matches a description | Optional detail for recognizable tasks, such as adding or changing a dependency (R08, R13), using external material (R13) or changing a public contract (R04) |
+
+- Keep the core short and specific. Long always-on files dilute adherence and
+  count against client budgets.
+- File scoping matches paths, so it is dependable where supported. Task
+  triggering relies on the model's judgment: keep anything safety- or
+  integrity-critical in the core or file-scoped layer, and use task-triggered
+  files only for added detail.
+- Where a client cannot scope by file, put a compact Python and tests section in
+  its core entry point. Where it has no task-triggered mechanism, keep that
+  detail at its canonical owner and link it from the core.
+- Keep each layer's full text at its canonical owner and client files short but
+  actionable. Prefer locations several intended clients read: a root AGENTS.md
+  for the core, and .agents/skills/ for task-triggered skills (Codex, Copilot,
+  Cursor). Claude Code needs .claude/skills/; a symlink avoids a second copy
+  where the team's platforms support symlinks. Include every client copy in
+  consistency checks.
+- A task-triggered skill must stay model-invocable (no `disable-model-invocation`)
+  and needs a description naming its task, for example "Use when adding,
+  removing or upgrading a dependency". It holds adapted repository guidance, no
+  scripts, so it is repository guidance rather than an external skill under R13.
+- Layers deliver guidance; they do not enforce it. A rule the project must
+  enforce belongs in its existing checks, through a separately approved change.
 
 ## Phase 4 — Apply the authorized adaptation
 
@@ -588,7 +644,8 @@ After the relevant approval, or in unambiguous apply mode:
    claimed policy. Block only work that actually depends on a missing decision.
 3. Use established Markdown, relative-link and instruction conventions. Write
    file-scoped frontmatter using that client's actual schema and verify examples
-   of matching and nonmatching files.
+   of matching and nonmatching files. Give each task-triggered file a
+   description that names its task.
 4. Keep full procedures and exact command examples at their established owners.
    Put short authoring decisions and links in native entry points. Do not hide
    critical rules exclusively in comments or append long bootstrap instructions
@@ -642,6 +699,10 @@ not install a Markdown parser, agent plugin or framework just for validation.
   request/tool evidence. Include nested/monorepo launch contexts when relevant.
   Do not launch an external service or send project data to an unapproved client
   to perform this test.
+- For layered delivery, confirm in such a session that a file-scoped rule loads
+  when the agent reads a matching file and not for a nonmatching one, and that a
+  task-triggered file is chosen for a matching task. Prefer the client's own
+  evidence, such as a loaded-instructions listing or log, over the model's report.
 - Report static validation separately from discovery/inclusion and behavioral
   verification. A fresh-session pass is useful evidence, not proof of universal
   compliance. Record when sessions/clients were unavailable. Do not claim runtime
@@ -682,7 +743,9 @@ required decisions instead of treating drafts as violations.
 The companion owns per-rule/clause evidence and inspection coverage, stable
 findings, candidate risk/value ranking, rule-impact summaries and bounded plans.
 Both optional modes are read-only; no application changes, formatting, installs,
-report files or project-code/test execution. A plan is not implementation approval.
+report files or project-code/test execution. The one exception is the
+companion's assessment record, saved only with the user's approval so that a
+later run can confirm what was assessed. A plan is not implementation approval.
 Guidance `MODE=apply` and optional remediation selection are independent choices:
 approved guidance edits can finish without authorizing any remediation work.
 

@@ -1,0 +1,111 @@
+# AI Guidance Toolkit — changelog
+
+**Author:** Aneez Bashorun.
+
+The release history of AI Guidance Toolkit (`ai-guidance-toolkit`), newest
+first. Each release is the annotated tag `vX.Y.Z` in the toolkit's repository.
+[release.json](release.json) declares the current release and its rule and
+component revisions; [versioning.md](versioning.md) owns the revision
+conventions and the reconciliation procedure. An entry is final once its
+release is merged into `main`.
+
+Releases up to 1.1.0 recorded this history in versioning.md and also preserved
+a source archive and SHA-256 inventory under `releases/<version>/` in their
+tagged commit. Their entries list those pinned digests with the tag and commit,
+so a ledger reference that names a digest can be matched to its tag.
+
+## 1.1.0 — 2026-11-09 — minor release: rule refinements and diagnostic logging
+
+Tag `v1.1.0`, commit `6e9a3c151b79689f3ee1b9a1f60f28448eceb970`.
+Pinned inventory SHA-256
+`c6763a98cde996cb4383e1660a7c2ff4cf013a25874eee6eefe266d8eb6555a9`,
+archive SHA-256
+`36ef8947465d875a7cb7d41ac72cbb368fe869cfdadff4a4d468049004ae0d8e`
+(`releases/1.1.0/` in that commit).
+
+- Adds R19 (Diagnostic logging), split out of R05. R19 now owns the logging
+  guidance, the severity table and Python logger defaults. R05 keeps error
+  handling, logs or reports each failure once at the boundary that handles it,
+  and points to R19. When reconciling, map local R05 logging clauses to R19.
+- Rule revision 2:
+  - R02, R03: proportionate refactoring that supports the agreed task and
+    proactive reuse of existing helpers are normal scope; broader
+    consolidation needs a proposal and approval.
+  - R04, R06: contract docstrings move from R06 to R04, and R04 adds how to
+    handle a deliberate public-contract change.
+  - R05: as above, plus `raise ... from err` for preserving causes.
+  - R08: confirm a dependency's identity, source and license from
+    authoritative metadata before adding it or changing where it resolves from.
+  - R09: deterministic, isolated tests; negative checks; unit-level or other
+    suitable coverage for reusable helpers; characterization tests before
+    refactoring untested behavior.
+  - R10: golden files and test snapshots are assertions too.
+  - R11: no check suppressions just to pass; evidence-based attribution of
+    preexisting failures.
+  - R13: read-only reference research versus separately approved package
+    acquisition; external queries stay free of secrets.
+  - R17: notice and license headers change only when policy requires it or the
+    task covers them.
+  - R18: remove temporary debugging code you added.
+- Component revision 2:
+  - bootstrap: stricter catalog rules (such as R12, R13 and R18) also govern
+    the setup run; generated guidance must work without fetching external
+    advice; Phase 6 treats guidance applied and validated under `MODE=apply`
+    as approved for the assessment, with findings marked as resting on
+    guidance not yet human-reviewed.
+  - remediation: the matching `RULE_SOURCES` exception; characterization
+    tests record existing behavior and whether it is approved.
+  - versioning: an unreleased working copy may still declare the previous
+    release but must not be presented or deployed as it; bootstrap decisions
+    map explicitly to ledger outcomes.
+- Unchanged at revision 1: R01, R07, R12, R14, R15, R16 and the deployment
+  guide, whose edits (Quick start input names, combination notes, the rule
+  summary table, count-free wording) only summarize the changes above. The
+  schema stays 1.
+- Target action: reconcile the changed rules and components through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure), including R19's
+  applicability. Record "checked against 1.1.0" only after an actual
+  reconciliation.
+
+## 1.0.1 — 2026-11-08 — editorial patch: usage examples
+
+Tag `v1.0.1`, commit `0df115882d0836c006ee29fc5353743aa5a93512`.
+Pinned inventory SHA-256
+`92ca538244a13f89317d31c7e170d3bf4f9751bd0ea089c0820b7da57a440dad`,
+archive SHA-256
+`ca0c9e46a5eb3f021de6febaa6469b6acaff44f13ace2baa0ad625da5323c501`
+(`releases/1.0.1/` in that commit).
+
+- Adds a "Mode and remediation combinations" quick reference to the deployment
+  guide (README): option/default tables, all nine bootstrap `MODE` × `REMEDIATION`
+  pairings, the two direct remediation invocations, example prompts and common
+  paths, plus a pointer from Quick start and a current-release note.
+- Editorial and meaning-preserving: it summarizes existing bootstrap and
+  remediation contracts without changing them. All eighteen rule revisions, all
+  four component revisions (including deployment-guide) and the schema remain 1.
+- Only README.md, release.json and this history changed; bootstrap.md and
+  remediation.md are byte-identical to 1.0.0. The 1.0.0 snapshot is unchanged.
+- Target action: none required. Deployments reconciled against 1.0.0 have no
+  rule or component changes to review; record "checked against 1.0.1" only after
+  an actual reconciliation.
+
+## 1.0.0 — 2026-11-08 — initial production release
+
+Tag `v1.0.0`, commit `9c170c4d125a485ad6bd1cece292966fe39b1543`.
+Pinned inventory SHA-256
+`2de8ab64af6e03a49b5e1e065ac42bfa0ec2d6413e6a95ebfbfd9a5a0f0025dc`,
+archive SHA-256
+`05cc77ceebc7665669b54bd431f10a72248b1db3b4dc08078860b6078869d60c`
+(`releases/1.0.0/` in that commit).
+
+- Establishes the finalized AI Guidance Toolkit as one initial production
+  baseline under source identity `ai-guidance-toolkit`, with Aneez Bashorun as author.
+- Includes all eighteen development-rule groups, repository-specific adaptation,
+  agent-delivery guidance, optional adherence/remediation planning and selective
+  guidance updates. All rule/component revisions and the metadata schema start at 1.
+- Preserves the initial source package and inventory for future comparisons.
+  Subsequent changes follow the release and per-rule/component revision process;
+  released baselines must not be rewritten or their revisions reset.
+- The toolkit has not yet been deployed. Production is the maintainer's release
+  designation, not a claim of client verification, application adherence or
+  remote publication. Target adoption and remediation require separate approval.

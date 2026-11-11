@@ -42,8 +42,9 @@ make those clauses universal or add support for other languages automatically.
 
 This is a documentation-and-workflow toolkit, not an executable application,
 installable Python distribution, application scaffold or enforcement system.
-Source archives are distribution/comparison bundles, not runtime packages. No
-native agent skill or launcher is installed simply by storing these documents.
+It is packaged as an on-demand agent skill: [SKILL.md](SKILL.md) starts the
+bootstrap. Each release is a git tag. Storing or cloning these documents
+installs nothing; see [install the skill](#install-the-skill).
 
 ## Authorship and licensing
 
@@ -53,12 +54,16 @@ permissions; license terms require a separate explicit decision.
 
 ## Recommended approach
 
-Use [the self-contained bootstrap](bootstrap.md) as the single reusable input.
-It audits the target, maps each portable rule group to existing owners,
-clarifies material unknowns, proposes minimal changes and applies only authorized
-guidance. Its content is agent-neutral; the generated entry points are agent-aware.
+Install the kit once as a personal agent skill and run it in each target
+repository. The skill only starts [the self-contained bootstrap](bootstrap.md),
+which stays the single workflow owner. The bootstrap audits the target, maps each
+portable rule group to existing owners, clarifies material unknowns, proposes
+minimal changes and applies only authorized guidance. Its content is
+agent-neutral; the generated entry points are agent-aware. For a client without
+skill support, paste or attach the bootstrap instead.
 
-Keep this toolkit outside target repositories. The bootstrap needs no companion,
+Keep this toolkit outside target repositories: install it as a personal skill,
+never as a project skill inside a target. The bootstrap needs no companion,
 network access, installed skill or script to express/adapt its rules. Verified
 release tracking and selective updates explicitly load the
 [manifest](release.json) and [versioning workflow](versioning.md); the optional
@@ -66,14 +71,82 @@ remediation phase explicitly loads its separate workflow.
 Verifying current client behavior may need official documentation or user-supplied
 facts. Do not install this full bootstrap as always-on project instructions.
 
+## Install the skill
+
+The skill is this repository's root folder: [SKILL.md](SKILL.md) and the files it
+reads. Install it once per machine as a **personal** skill, from a release tag.
+Nothing is added to any target repository or to your agent settings.
+
+1. Clone the repository outside any target repository, into a folder named
+   exactly `ai-guidance-toolkit` (a skill's name must match its folder name), and
+   check out a release tag. Cloning needs access to the repository.
+
+   ```sh
+   git clone https://github.com/Haybash/ai-guidance-toolkit.git ~/src/ai-guidance-toolkit
+   git -C ~/src/ai-guidance-toolkit checkout vX.Y.Z
+   ```
+
+   Any location works; `~/src` is an example. Releases made before the skill
+   packaging have no SKILL.md: use the paste method with them. A branch or a
+   modified clone is unreleased and suits only labeled previews.
+
+2. Link the clone into the personal skills folder of each client you use:
+
+   | Client | Personal skills folder |
+   | --- | --- |
+   | Claude Code | `~/.claude/skills/` |
+   | Codex | `~/.agents/skills/` |
+   | Copilot CLI and VS Code | `~/.agents/skills/` or `~/.copilot/skills/`; VS Code also reads `~/.claude/skills/` |
+
+   ```sh
+   mkdir -p ~/.claude/skills ~/.agents/skills
+   ln -s ~/src/ai-guidance-toolkit ~/.claude/skills/ai-guidance-toolkit
+   ln -s ~/src/ai-guidance-toolkit ~/.agents/skills/ai-guidance-toolkit
+   ```
+
+   These two links cover all three clients. For another client, check its
+   documentation for a personal skills folder; if it has none, use the paste
+   method.
+
+3. Start a new session and confirm the skill is listed: type `/` in Claude Code or
+   VS Code, or use `/skills` in Codex.
+
+The skill is meant to run only when you call it. Claude Code, VS Code and Cursor
+document honoring `disable-model-invocation` in SKILL.md, and Codex honors
+[agents/openai.yaml](agents/openai.yaml); there, an ordinary coding task does
+not start a setup or audit run. Copilot CLI's documentation does not list that
+setting, so it may choose the skill from its description, and Gemini CLI, which
+also reads `~/.agents/skills/`, asks for confirmation before activating any
+skill. In those clients the skill's narrow description, which limits it to
+explicit requests, is the only guard: decline a start you did not ask for.
+
+Install notes:
+
+- Use a full clone. A shallow clone (`--depth`) lacks older release tags, which
+  updates need for reading previous releases.
+- A zip download has no git data, so every run is labeled a preview.
+- On Windows, creating symlinks needs Developer Mode or administrator rights;
+  without them, clone straight into each client's skills folder instead.
+- Claude Code may ask permission for the git commands the skill runs in the kit
+  folder. If they cannot run, the run is labeled unverified.
+
+**Update:** run `git -C ~/src/ai-guidance-toolkit fetch --tags`, read the new
+release's [changelog](CHANGELOG.md) entry, then check out its tag.
+Updating the installed kit changes no target repository; run the skill in a
+target to [reconcile it](#version-tracking-and-selective-updates) with the new
+release. **Remove:** delete the links.
+
 ## Quick start
 
-1. Open the **target** repository in an approved agent with repository file access.
-   Do not run against whichever workspace happens to be open accidentally.
-2. Paste the entire [bootstrap](bootstrap.md), or attach it and explicitly ask the
+1. [Install the skill](#install-the-skill) once, then open the **target**
+   repository in an approved agent with repository file access. Do not run
+   against whichever workspace happens to be open accidentally.
+2. Run the skill with any inputs, for example `/ai-guidance-toolkit MODE=propose`
+   (in Codex, `$ai-guidance-toolkit MODE=propose`). Without skill support, paste
+   the entire [bootstrap](bootstrap.md), or attach it and explicitly ask the
    agent to read the whole file and perform the workflow. A bare attachment/link
-   is not assurance that the agent used it. For tracked deployment with accessible
-   kit resources, use the [sample invocation](#sample-deployment-prompt) below.
+   is not assurance that the agent used it. For tracked deployment that way, use
+   the [sample deployment prompt](#sample-deployment-prompt) below.
 3. Supply any known optional inputs. None require credentials:
    - Target root (`TARGET_ROOT`): \<TARGET_REPOSITORY_ROOT\> if the workspace is
      ambiguous.
@@ -85,9 +158,10 @@ facts. Do not install this full bootstrap as always-on project instructions.
      \<GUIDE_LOCATION\>, \<APPROVED_POLICY_REFERENCE\> if known.
    - Work item (`WORK_ITEM`) and exceptions (`APPROVED_EXCEPTIONS`):
      \<OPTIONAL_REQUIREMENTS\>, \<APPROVED_EXCEPTIONS\>.
-   - Kit source: \<GUIDANCE_KIT_ROOT\>, separately from the target repository.
-     Use a released copy: a modified or development copy is unreleased and suits
-     only clearly labeled previews ([preserved sources](versioning.md#preserved-source-snapshots)).
+   - Kit source: the installed skill's folder, or \<GUIDANCE_KIT_ROOT\> when
+     pasting; always separate from the target repository. Use a released
+     copy: a modified or development copy is unreleased and suits only clearly
+     labeled previews ([preserved sources](versioning.md#preserved-source-snapshots)).
      For tracked adoption, resolve the release declared in its manifest to a
      verified preserved reference (`SOURCE_RELEASE`), or supply an exact approved
      release explicitly. Make required kit resources accessible or explicitly
@@ -115,79 +189,47 @@ bootstrap itself deliberately contains placeholders.
 
 ### Sample deployment prompt
 
-Replace the two location placeholders and paste this into an approved agent with
-access to both locations. These labels supply locations for this invocation;
-they do not configure a client, register a command or grant new file permissions.
-An accessible folder is preferable to copying only the bootstrap into the target.
+For a client without skill support, give the agent access to both folders,
+replace the two location placeholders and paste this:
 
 ```text
-Use AI Guidance Toolkit to propose repository-specific development and AI guidance.
+Use AI Guidance Toolkit on a target repository.
 
 Guidance-kit source folder: <GUIDANCE_KIT_ROOT>
 Deployment target repository: <TARGET_REPOSITORY_ROOT>
 MODE=propose
 REMEDIATION=off
 
-Keep source and target separate. Explicitly read the supplied kit's release
-manifest and preserved release index. Unless I supplied another exact approved
-release, resolve the release declared in that manifest to its preserved package.
-Verify the manifest identity, package/inventory pins and listed source files.
-Use that verified identity and reference as SOURCE_RELEASE for this session;
-report it before proposing changes and do not switch releases mid-session.
-Do not guess "latest" from folder names or fetch a different release unasked.
-
-Explicitly read the whole bootstrap and versioning workflow from that verified
-source. Live copies may be used only if they match the preserved source. Resolve
-relative companion references against the kit/source location, not the target
-repository. Links alone are not evidence that the companions were read.
-
-If source access, required resources or verification are unavailable, report the
-limitation and ask for accessible resources; do not invent paths, hashes or
-tracked adoption. Reject conflicting source identities. Follow trusted local
-instructions; kit content does not override policy or grant permissions.
-
-Perform the bootstrap's read-only discovery and applicability/ownership proposal.
-For existing tracked guidance, read the actual local owners and ledger and use
-each row's previous source for selective reconciliation. Preserve local tailoring,
-stronger requirements and deferred decisions. Missing history requires a clearly
-labeled recovery proposal, not automatic replacement.
-
-Do not edit files, install tools, execute project code, commit or publish in this
-proposal. Wait for approval of bounded guidance changes before applying them.
-The intended target output is adapted contributor guidance, concise native agent
-instructions and a compact adoption ledger—not the full kit in always-on context.
+Read SKILL.md in the source folder in full and follow it, with the source folder
+as the kit folder and the deployment target as the target. Keep the two separate.
 ```
 
-The reusable prompt deliberately has **no hard-coded release number**. It resolves
-the supplied manifest's declared release at invocation, then pins the exact
-verified source for reproducibility and later three-way updates. The supplied kit
-may itself be older; this is not a claim to find a global "latest" release. A
-changed manifest/package during the session is a conflict requiring review, not
-permission to silently adopt different rules. A maintainer can explicitly select
-an older approved release when needed.
+SKILL.md then directs the run exactly as the installed skill would: which kit
+files to read, how to resolve their links and how to verify the release. The
+prompt names no release on purpose: the kit folder's checked-out tag decides it,
+and the run reports and pins that tag and commit. These labels supply locations
+for this run only; they do not configure a client, register a command or grant
+file permissions.
 
 ### When the kit folder is inaccessible
 
-The agent can only read locations allowed by its actual client/environment. A
-local folder available to an IDE may be unavailable to a CLI sandbox or cloud
-agent. Pasting text loses its source location; copying only the bootstrap into a
-target makes its sibling references point to missing target files. Neither action
-lets the agent infer a private source path. Explicitly attach/paste readable
-resources and their source context instead of asking it to search unrelated files.
+An agent can read only the locations its client allows; a folder an IDE can
+open may be out of reach for a CLI sandbox or cloud agent. Then attach the files
+instead, and say which kit they come from. Copying only the bootstrap into the
+target breaks its links to the other kit files.
 
-| Task | Resources to supply explicitly when folder access is unavailable |
+| Task | Files to attach |
 | --- | --- |
-| Ordinary untracked proposal | Whole bootstrap; no verified release/adoption claim |
-| Tracked deployment | Bootstrap, manifest, versioning workflow, release index/integrity pins and corresponding preserved source package in a form the client can safely inspect/verify |
-| Selective update | Tracked-deployment resources plus previous source baselines referenced by the target ledger |
-| Optional adherence audit/planning | Remediation companion and approved target rules; opt in separately |
+| Untracked proposal | The bootstrap; no verified release or adoption claim |
+| Tracked setup | Bootstrap, manifest and versioning workflow, plus the release's tag and commit and a way to confirm the files match them, such as a readable clone |
+| Selective update | As tracked setup, plus the previous releases the target's ledger refers to |
+| Adherence audit or plan | The remediation workflow and the target's approved rules |
 
-If package inspection or digest verification is unsupported, report that limit;
-do not replace verification with an agent's assurance. An untracked bootstrap
-proposal remains possible, but it is not the tracked deployment above. No
-automatic archive extraction into the target, tool installation or external
-service access is implied. Loading the remediation companion alone does not opt
-into it; its default remains off.
+If the client cannot verify the release, report that limit; do not replace
+verification with an agent's assurance. An untracked proposal is still possible,
+but it is not a tracked deployment. Nothing is extracted into the target or
+installed. Attaching the remediation workflow does not opt into it; its default
+remains off.
 
 ### What "not always-on" means
 
@@ -203,21 +245,25 @@ paste/import its full contents into the native always-on entry point, or configu
 every coding session to load the whole kit. That wastes context and can turn an
 ordinary feature request into an unintended setup/audit/update task.
 
-This does **not** mean omitting rules from everyday development. Keep essential
-scope, test-integrity, safety, validation/reporting and documentation-ownership
-decisions actionable in the generated native instructions; read canonical detail
-when relevant. Keep release ledgers, archives and setup/remediation procedures
-outside routine automatic context. The target guidance remains in effect after
+This does **not** mean omitting rules from everyday development. The generated
+guidance works in [three layers](bootstrap.md#deliver-rules-in-layers): an
+always-on core with the essential scope, test-integrity, safety,
+validation/reporting and documentation-ownership decisions; file-scoped rules
+that load when the agent works on matching files, such as Python, tests or docs;
+and optional task-triggered detail the agent pulls in for a matching task. Each
+task gets the rules that apply to it, without being asked and without every rule
+in context. Keep release ledgers and setup/remediation procedures outside
+routine automatic context. The target guidance remains in effect after
 deployment; the setup prompt need not run again for every code change.
 
 ## Version tracking and selective updates
 
 The public name and folder name are **AI Guidance Toolkit**; the current source
-identifier is `ai-guidance-toolkit`. **1.0.0 was the first production release**,
-containing the finalized rules and workflows as one initial baseline. All eighteen
-rule revisions, all four component revisions and the metadata schema started at 1.
-Subsequent changes follow the versioning process below; the live manifest owns
-the current release and revisions.
+identifier is `ai-guidance-toolkit`. **1.0.0 was the first production release**:
+it began with eighteen rules, four components and the metadata schema, all at
+revision 1. Later changes follow the versioning process below;
+[release.json](release.json) records the current release and revisions, and the
+[changelog](CHANGELOG.md) records what changed in each release.
 
 Production is the maintainer's release designation, not evidence of target
 adoption, client loading or application adherence; this repository does not
@@ -226,9 +272,9 @@ review, approved decisions and the applicable validation.
 
 The [release manifest](release.json) is the single owner of the kit release,
 per-rule revisions and workflow/component revisions. The
-[versioning workflow](versioning.md) owns release maintenance, the compact target
-ledger format, three-way reconciliation and release history. Frozen
-release directories preserve source archives and an integrity inventory; they
+[versioning workflow](versioning.md) owns the revision conventions, the compact
+target ledger format and three-way reconciliation; the [changelog](CHANGELOG.md)
+owns the release history. Release tags preserve each release's exact files; they
 are historical comparison evidence, not competing live rulebooks.
 
 For the first deployment, use a verified preserved release, adapt applicable rules
@@ -237,7 +283,8 @@ Do not mark rules adopted merely because the toolkit or target guidance exists.
 
 For a later update, invoke the same bootstrap with `SOURCE_RELEASE` pinned to the
 requested release and begin in propose mode. Explicitly load its manifest and
-versioning workflow, plus previous source snapshots used by the target ledger.
+versioning workflow, plus the previous releases used by the target ledger, read
+from their tags.
 The agent compares previous source, new source and actual local guidance, proposes
 only relevant owner/summary changes and preserves local variations. Approve the
 bounded guidance changes before apply; adoption metadata advances only for actual
@@ -262,7 +309,7 @@ define another rulebook or automatically modernize the application.
 | Selection | Result | Authority |
 | --- | --- | --- |
 | `REMEDIATION=off` | Existing guidance-setup behavior; default | No adherence audit or application remediation |
-| `REMEDIATION=audit` | Per-rule/clause assessment, inspection scope, evidence, gaps/unknowns and candidate responses | Read-only; no project-code/test execution or file edits |
+| `REMEDIATION=audit` | Per-rule/clause assessment, inspection scope, evidence, gaps/unknowns and candidate responses | Read-only; no project-code/test execution or file edits, apart from an assessment record you approve saving |
 | `REMEDIATION=plan` | Audit plus prioritized candidates, separate risk/value analysis, rule-impact summary and bounded implementation batches | Read-only; a plan does not authorize implementation |
 | Later explicit batch approval | Smallest approved implementation and validation under the separate execution contract | Only the named reviewed plan; no automatic next batch or broad cleanup |
 
@@ -292,8 +339,13 @@ The companion also defines safeguards for a later separately approved execution:
 baseline recheck, existing checks, narrow batches, test integrity, stop conditions,
 bounded rollback preserving local work and reassessment. No remediation has been
 performed merely by creating or loading this kit. Reports stay in the conversation
-unless an artifact is separately requested. These are agent instructions, not
-deterministic enforcement or a new tool/gate.
+unless an artifact is separately requested. A compact
+[assessment record](remediation.md#assessment-record), saved next to the ledger
+only with your approval, lets a later run confirm what was assessed, with which
+kit release and rules, and what happened to each finding; that run then
+reassesses only what changed. Commits that fix approved findings can carry
+`Remediation-Finding` and `Guidance-Kit` trailers linking them to the record.
+These are agent instructions, not deterministic enforcement or a new tool/gate.
 
 ## Mode and remediation combinations
 
@@ -304,8 +356,8 @@ the authoritative definitions. Two independent settings apply:
 
 | Setting | Options | Default | Controls |
 | --- | --- | --- | --- |
-| `MODE` | audit, propose, apply | propose | Guidance files. Only apply writes, and only guidance/documentation |
-| `REMEDIATION` | off, audit, plan | off from the bootstrap; audit when remediation is run directly | Assessment of existing code against **approved** rules. Always read-only |
+| `MODE` | audit, propose, apply | propose | Guidance files. Only apply writes, and only guidance/documentation; the one exception is an assessment record you approve saving |
+| `REMEDIATION` | off, audit, plan | off from the bootstrap; audit when remediation is run directly | Assessment of existing code against **approved** rules. Read-only, apart from an assessment record you approve saving |
 
 Remediation assesses only approved rules. With `MODE=audit` or `propose`, nothing
 new is approved in that run, so on a repository without approved rules Phase 6
@@ -319,7 +371,7 @@ findings say they rest on guidance not yet human-reviewed.
 | --- | --- | --- | --- | --- |
 | 1 | audit | off | Report current guidance state | What guidance exists? |
 | 2 | audit | audit | Report guidance; assess code against existing approved rules | Health check of an already-governed repository |
-| 3 | audit | plan | As 2, plus ranked remediation batches | Full read-only review of an already-governed repository |
+| 3 | audit | plan | As 2, plus ranked remediation batches | Full review of an already-governed repository, read-only apart from an approved assessment record |
 | 4 | propose | off | Report and design guidance changes; no edits | Normal first step (both defaults) |
 | 5 | propose | audit | Propose changes; assess code against existing approved rules; proposals stay pending | Revise rules while seeing current adherence |
 | 6 | propose | plan | As 5, plus ranked remediation batches | As 5, with a plan |
@@ -339,9 +391,11 @@ implementation. Fixing code is always a separate, explicitly approved request.
 
 ### Example prompts
 
-For bootstrap runs, start from the [sample deployment prompt](#sample-deployment-prompt)
-and change only its `MODE` and `REMEDIATION` lines. The fragments below are
-shorthand for those lines, not replacements for the source-verification steps.
+With the skill, put the settings after the command, for example
+`/ai-guidance-toolkit MODE=apply REMEDIATION=plan`. Without it, start from the
+[sample deployment prompt](#sample-deployment-prompt) and change only its `MODE`
+and `REMEDIATION` lines. The fragments below are shorthand for those settings,
+not replacements for the source-verification steps.
 
 | # | Setting lines or request |
 | --- | --- |
@@ -352,8 +406,9 @@ shorthand for those lines, not replacements for the source-verification steps.
 | 10 | "Run the AI Guidance Toolkit remediation workflow on \<TARGET_REPOSITORY_ROOT\> using its approved rules." |
 | 11 | As 10, adding `REMEDIATION=plan` |
 
-Make [remediation.md](remediation.md) accessible or attach it for 2, 3, 5, 6, 8,
-9, 10 and 11; a link alone does not load it.
+The skill finds [remediation.md](remediation.md) in its own folder. Without the
+skill, make it accessible or attach it for 2, 3, 5, 6, 8, 9, 10 and 11; a link
+alone does not load it.
 
 ### Common paths
 
@@ -371,24 +426,24 @@ existing Python projects. It is not a claim that one method fits every team.
 
 | Rank | Option | Advantages | Trade-offs / best fit |
 | --- | --- | --- | --- |
-| **1 — delivered** | One neutral bootstrap, pasted or explicitly attached | Works with any capable approved coding agent; self-contained; no installation/dependencies; inspects rather than imposing a layout | Requires an invocation and review for each repository; agent execution is nondeterministic; audit consumes context. Best default across different repositories/clients. |
-| **2** | Thin personal prompt/command launcher pointing to this bootstrap | Convenient repeat invocation; one maintained workflow; no runtime dependency | Registration, arguments and file-access rules differ by client; launcher must explicitly load the source, not merely link it. Best if one client is used repeatedly. |
-| **3** | On-demand skill bundle with shared rule catalog and staged resources | Strong fit for repeated multi-phase onboarding and larger maintained assets; can separate discovery, implementation and verification | Skill discovery/schema/support vary; resources can fail to load; packaging, trust review and installation add maintenance. Best when reuse volume justifies a maintained bundle. |
+| **1 — delivered** | Personal agent skill that starts the bootstrap | One command per run; the agent finds the kit's companion files itself; nothing loads until called; one SKILL.md format shared by many clients; inspects rather than imposing a layout | Skill support and invocation still differ by client and version; installing and updating is a git clone per machine; agent execution is nondeterministic; audit consumes context. Best default where the intended clients support skills. |
+| **2 — delivered** | The same bootstrap, pasted or explicitly attached | Works with any capable approved coding agent; self-contained; no installation/dependencies | Each run needs the full prompt, and tracked runs need the kit's location and resources supplied by hand. Best for clients without skill support. |
+| **3** | Install helper: a plugin marketplace or cross-client skill installer pointing at a release tag | One-command install and update | Client- or tool-specific; adds a dependency, trust review and installation maintenance. Best when many people install the kit. |
 | **4** | Versioned template repository or generator | Reviewable releases; consistent fleet distribution; deterministic structure checks are possible | Static scaffolds do not infer correct local policy; generated copies drift; a generator adds code, updates and tests. Best for an organization intentionally funding central maintenance. |
 | **5** | Manually copy a checklist/document skeleton | Easy to inspect; works offline without an agent; no integration required | Most manual work, omissions and stale copies; weak repository discovery unless the maintainer performs it. Best where automation or file-editing agents are unavailable. |
 
-Only option 1, with passive release tracking and source snapshots, is created here.
-No personal launcher, skill, hook, generator,
-repository entry point or editor/global setting has been installed or changed.
-Those are deployment alternatives, not prerequisites or hidden next steps.
+Options 1 and 2 are delivered here, with passive release tracking through
+release tags. Storing or cloning the kit installs nothing: the skill is linked only
+when you follow [install the skill](#install-the-skill), and no hook, generator,
+repository entry point or editor/global setting is installed or changed. Options
+3–5 are deployment alternatives, not prerequisites or hidden next steps.
 
-If choosing option 2 later, use the client's supported user-level prompt/command
-location. A thin launcher should explicitly read the maintained bootstrap and
-forward user inputs, leaving the full workflow in one owner. For VS Code prompt
-files, native registration uses a prompt file in a supported prompt location;
-putting this Markdown in an arbitrary personal folder does **not** register a
-slash command. Avoid hard-coding a model, private absolute path or global policy
-into a team-shared launcher. Verify support before installing anything.
+Install the skill at user level, never as a project skill inside a target
+repository: that would put the whole kit into the target, against the
+[recommended approach](#recommended-approach). Keep SKILL.md a thin launcher that
+reads the maintained bootstrap, leaving the full workflow in one owner. Avoid
+hard-coding a model, private absolute path or global policy into a shared
+install. Verify each intended client's skill support before relying on it.
 
 ## What should be generated in a target repository?
 
@@ -399,7 +454,9 @@ Usually the smallest useful result is:
 - A short native instruction entry point, or one shared entry point with only
   necessary client adapters.
 - A direct link from existing contributor/overview navigation.
-- Optional scoped Python guidance if it materially reduces always-on context.
+- File-scoped rules for Python, tests, packaging and documentation where the
+  client supports them, and optional task-triggered skills or rules, following
+  the [layered delivery](bootstrap.md#deliver-rules-in-layers) plan.
 - For verified tracked adoption, a compact ledger section at an existing owner,
   linking actual local rules and their source baselines—not another rulebook.
 
@@ -410,41 +467,25 @@ The discovery report and rule-coverage table normally stay in the conversation.
 
 ### Agent selection, not model selection
 
-Standard agent filenames below are interoperability identifiers, not examples
-borrowed from another Python project. Select only what the actual client needs.
-
-| Client situation | Recommended decision |
-| --- | --- |
-| Multiple compatible agents | Prefer shared AGENTS.md essentials plus canonical detail at an existing documentation owner. Add a thin native adapter only where necessary and verified. |
-| Copilot | Verify support for the exact IDE/CLI/cloud/review feature. Choose AGENTS.md or .github/copilot-instructions.md as primary, not two complete rulebooks. Optional .github/instructions/\<topic\>.instructions.md uses `applyTo` and a meaningful description. |
-| Claude Code | Verify version, settings and ancestor/local CLAUDE files. Current native AGENTS.md support is conditional, not universal. A supported CLAUDE.md `@AGENTS.md` import can bridge incompatible configurations without a body copy. Optional .claude/rules/\<topic\>.md uses `paths`, not `applyTo`. |
-| Codex | Use the applicable AGENTS.md chain. Working directory, existing overrides and context budget matter; editing a nested file does not itself guarantee nested guidance loaded. |
-| Other or unknown clients | Verify their native mechanism. If unavailable, explicitly attach/read shared guidance and report manual activation rather than claiming auto-discovery. |
-
-Native imports and Markdown links are different. An import can load content where
-the client supports it; a link alone does not guarantee inclusion. Imports still
-consume context. Do not solve discoverability by importing every document or
-maintaining full copies for each agent. Avoid changing personal or managed
-settings as a side effect of repository setup.
+Delivery depends on the client and how it is used, not on the model. The
+bootstrap's [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
+owns the per-client choices for Claude Code, Codex, Copilot, Cursor and
+Antigravity: their native files, how each loads the
+[three layers](bootstrap.md#deliver-rules-in-layers), and their limits. In short,
+prefer one shared AGENTS.md for the core, with thin adapters only where a client
+verifiably needs them. An import loads content where the client supports it; a
+link alone does not, and neither should pull every document into context.
+Repository setup does not change personal or managed settings.
 
 ### Verification and evidence limits
 
-Check separately:
-
-1. **Static correctness:** content, ownership, links/anchors, frontmatter, scopes,
-   placeholders, preservation of existing rules and absence of unintended edits.
-2. **Discovery and inclusion:** the intended client actually finds/includes the
-   applicable entry points and reads needed supporting documents.
-3. **Observed behavior:** a fresh-session representative task follows the rules
-   without the user restating them. Use safe read-only tasks in relevant launch
-   directories/scopes; this is guidance-delivery verification, not authorization
-   for project-code execution or a runtime check during remediation audit/plan.
-
-None proves universal compliance. Syntax/link validation cannot substitute for
-client checks; an agent saying it loaded a file is not independent proof. Guidance
-does not enforce behavior or replace human review, permissions or existing CI.
-Do not transmit code to unapproved agents or trigger real side effects to test
-these documents. Report every unavailable check honestly.
+The bootstrap's [Phase 5](bootstrap.md#phase-5--validate-and-hand-off) owns
+validation. It reports three kinds of evidence separately: the files' static
+correctness, whether each intended client actually loads them (including the
+file-scoped layer), and behavior in a fresh session on a safe read-only task.
+None proves universal compliance, an agent saying it loaded a file is not
+independent proof, and guidance does not replace human review, permissions or
+existing CI. Unavailable checks are reported, not assumed.
 
 ## Rule coverage and adaptation
 
@@ -458,7 +499,7 @@ policy definition. Each execution must explain every rule group's disposition.
 | [R05](bootstrap.md#r05--explicit-error-handling)–[R08](bootstrap.md#r08--compatibility-packaging-and-dependencies) | Python errors and single-boundary failure reporting, boundary validation, resources and trust-boundary security, verified typing, compatibility, packaging, dependencies and new-dependency vetting |
 | [R09](bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, deterministic and isolated tests, contract-relevant negative checks, proportionate unit-level or suitable alternative coverage, characterization tests before refactoring untested behavior, failing-test and stored-output integrity, no unjustified check suppressions, evidence-based failure attribution and actual validation evidence |
 | [R12](bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, read-only reference research versus separately approved package acquisition/workflow activation, external-content trust and provenance |
-| [R14](bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and client-aware delivery |
+| [R14](bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and layered, client-aware delivery |
 | [R17](bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, diff review including leftover debugging code, local work and honest handoff |
 | [R19](bootstrap.md#r19--diagnostic-logging) | Diagnostic logging: useful safe context, standard severity levels, no noise or secrets, existing logger ownership and Python logger defaults |
 
@@ -489,3 +530,16 @@ web documentation may describe features unavailable in an installed client.
 - [Copilot CLI discovery, imports and session refresh](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - [Claude Code memory, native imports and AGENTS.md conditions](https://code.claude.com/docs/en/memory)
 - [Codex instruction discovery and working-directory chain](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- [Cursor rule types and AGENTS.md](https://cursor.com/docs/context/rules) (checked 2026-11-10)
+- [Antigravity rule locations and triggers](https://antigravity.google/docs/rules) (checked 2026-11-10)
+
+Skill packaging and installation details were checked against these official
+sources on 2026-11-10:
+
+- [Agent Skills format specification](https://agentskills.io/specification)
+- [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
+- [Codex skills: locations, symlinks and implicit invocation](https://learn.chatgpt.com/docs/build-skills)
+- [VS Code agent skills: locations and manual invocation](https://code.visualstudio.com/docs/agent-customization/agent-skills)
+- [Copilot agent skills: project and personal locations](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
+- [Copilot CLI skills: frontmatter fields](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-skills)
+- [Cursor skills: locations and `disable-model-invocation`](https://cursor.com/docs/context/skills)

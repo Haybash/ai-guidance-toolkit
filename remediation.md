@@ -42,8 +42,10 @@ new tool permissions, approval from another person, or authority to change polic
 
 **Audit/plan must not edit files, format code, create reports in the repository,
 install tools, execute project code, import project modules, invoke build/setup
-hooks or run tests.** Inspect definitions and existing evidence instead. A command
-called "check" or "dry-run" may have side effects; executing validation belongs
+hooks or run tests.** The one exception is the
+[assessment record](#assessment-record), written only after the user approves
+saving it. Inspect definitions and existing evidence instead. A command called
+"check" or "dry-run" may have side effects; executing validation belongs
 to a separately authorized step, not discovery. Use existing safe read-only
 inspection without downloading analyzers or inspecting secrets/private payloads.
 
@@ -63,6 +65,10 @@ pushes, publishing, deployments or remote-record edits without authorization.
    Assess the locally approved clauses, not a newer kit release automatically.
    A source-revision match does not establish adherence; stale/missing tracking
    is a maintenance limitation, not by itself an application-rule violation.
+   Note the kit release, tag and commit in use and this workflow's revision from
+   the kit's manifest. If an [assessment record](#assessment-record) exists,
+   read it and compare it with this run as the
+   [rerun table](#handoff-and-repeat-assessment) describes.
 2. Identify which clauses are requirements, conditional advice, prospective rules
    for new/touched code, or approved repository-wide obligations. Adoption does
    not automatically authorize retroactive cleanup. Flag contradictory rules or
@@ -192,6 +198,7 @@ For each proposed batch, record:
   approve intentional changes. Do not assert unrun checks passed.
 - A bounded rollback approach that preserves preexisting work, plus stop
   conditions and the approvals required for execution or controlled effects.
+- The assessment-record update and commit trailers the batch will add, if any.
 
 Prefer coherent, small, reversible batches over a repository-wide rename or
 rewrite. Keep structural migrations, behavior corrections and incidental cleanup
@@ -258,9 +265,63 @@ For an approved implementation only:
    resets, cleans or deletion of ignored/untracked files. External/data effects
    need their own approved recovery, not an assumed source-code revert.
 8. Reassess affected findings and document what is resolved, residual, deferred or
-   unverified. Review the next batch's readiness before execution; this approval
+   unverified. Update the assessment record when the batch plan includes it, and
+   add the [commit trailers](#assessment-record) when the batch is committed.
+   Review the next batch's readiness before execution; this approval
    does not extend to all other findings. Follow normal review/disclosure policy;
    do not stage, commit, push, publish or modify remote records without authority.
+
+## Assessment record
+
+A compact, durable record lets a later run confirm what was assessed, with which
+kit release and rules, and what happened to each finding. Full reports stay in
+the conversation; the record holds only what a rerun needs.
+
+**Approval.** Audit and plan stay read-only. Each returns the proposed record
+text in the response; write it only when the user approves saving it. That
+approval covers the record alone. Updating the record after an approved
+implementation batch is part of that batch when its plan names the update.
+
+**Location.** Next to the adoption ledger at its guidance owner, or another
+agreed owner when there is no ledger. Keep it out of always-on agent context,
+like the ledger. Rule adoption stays in the ledger; the record holds adherence
+evidence only.
+
+**Contents.** One row per assessment run, and one finding register that
+persists across runs:
+
+| Run field | Value |
+| --- | --- |
+| Assessment | Stable ID and date, for example `A-003` and its date |
+| Kit | Release, tag and commit of the kit used, or "unverified" with the reason |
+| Method | This workflow's revision from the kit's manifest, and the mode (audit or plan) |
+| Target | Assessed commit, noting any uncommitted changes that were included |
+| Rules | The approved rule sources assessed and their ledger baselines or content state |
+| Scope | Inspected packages, paths and rules, and the areas left uninspected |
+
+| Finding field | Value |
+| --- | --- |
+| ID and rule | Stable finding ID, such as `F-001`, and the rule and clauses |
+| Status | Open, deferred, approved exception, resolved, superseded or not reproduced |
+| Found / last checked | The assessment IDs that found it and last checked it |
+| Resolution | Batch ID and resolving commits, once evidence confirms the fix |
+
+Do not record secret values, sensitive evidence or full report text. The record
+shows what was assessed; it is not proof of adherence beyond its scope.
+
+**Commit trailers.** When an approved batch is committed, by the user or under
+explicit authorization, add trailers linking the change to its findings and the
+kit, unless the repository's commit conventions say otherwise:
+
+```text
+Remediation-Finding: F-003, F-007
+Remediation-Batch: B-02
+Guidance-Kit: ai-guidance-toolkit <release> (<kit commit>)
+```
+
+`git log --grep "Remediation-Finding: .*F-003"` then lists the commits for a
+finding. Trailers are a convenience, not a gate; add them only to the batch's
+own commits.
 
 ## Handoff and repeat assessment
 
@@ -275,9 +336,31 @@ Return:
    review, valid instructions or targeted test pass as full repository compliance.
 5. Deferred debt, exceptions requiring approval, remaining risks and next human
    decisions. State explicitly whether anything was changed or executed.
+6. The proposed assessment-record update (a new run row and finding-register
+   changes) and whether it was saved.
 
-On rerun, reconcile the recorded baseline, approved exceptions and existing IDs;
-do not duplicate the backlog or reclassify deferred items as resolved. Recheck only
-supported claims, report new uncertainty and preserve useful stable references.
-Persist a backlog/report only when an agreed maintenance purpose and approval
-justify it; reuse its owner rather than creating parallel policy/report files.
+On rerun, read the assessment record if one exists, and compare its latest run
+with this one before assessing:
+
+| Compared with the latest recorded run | Rerun response |
+| --- | --- |
+| No record | Assess as a first run and say that no earlier baseline was found |
+| Same kit commit, workflow revision, rule baselines and target commit, with no uncommitted changes | Report that run's ID and that nothing has changed since. Reassess only if the user asks, for example for an area its scope left out |
+| Target changed | Reassess open, deferred and partial findings, and the rules covering content changed since the assessed commit (`git diff <assessed commit>`) |
+| Rule baselines changed | Reassess the changed rules across the agreed scope |
+| Workflow revision changed | Say the method changed and recommend a full reassessment; do not mix statuses from both methods without saying so |
+| Commits carry `Remediation-Finding` trailers | Check those findings against current evidence; mark them resolved only when the evidence supports it |
+
+When comparing the target, ignore changes confined to the assessment record and
+the ledger: saving the record moves the commit without changing what was
+assessed. Any other change still counts as "Target changed", including other
+sections of the same file and other files in the same commit. A different kit
+commit with the same workflow revision and rule baselines needs no reassessment
+by itself; record it. An earlier baseline that included
+uncommitted changes cannot be compared exactly: reassess the affected areas.
+Keep finding IDs stable across runs; do not duplicate the backlog or reclassify
+deferred items as resolved. Recheck only supported claims, report new
+uncertainty and preserve useful stable references. Persist anything beyond the
+record, such as a full report or backlog, only when an agreed maintenance purpose
+and approval justify it; reuse its owner rather than creating parallel
+policy/report files.

@@ -1,13 +1,14 @@
 # Shared definitions for the release scripts in this folder; sourced, not run.
 
-# The release set: the five toolkit source files, in archive order. Each
-# release's SHA256SUMS lists them; its source.tar.gz holds them plus SHA256SUMS.
-release_files="README.md bootstrap.md release.json remediation.md versioning.md"
+# Repository-only paths, outside the release content (see AGENTS.md). Every
+# other tracked file is release content: a release's annotated tag vX.Y.Z fixes
+# it, and main must match the tag of the release its release.json declares.
+repo_only="AGENTS.md CLAUDE.md .gitignore .githooks"
 
-# Releases built before build-release existed. They are final, so the strict
-# archive-format checks skip them (1.0.1 carries macOS extended attributes).
-# Never add to this list: a listed release silently loses those checks.
-legacy_releases="1.0.0 1.0.1"
+# Releases made before tags became the release record. Their history is in
+# versioning.md, they have no SKILL.md or CHANGELOG.md, and their tagged commits
+# keep their source archives under releases/<version>/. Never add to this list.
+legacy_releases="1.0.0 1.0.1 1.1.0"
 
 fail() { echo "${0##*/}: $*" >&2; exit 1; }
 
@@ -19,10 +20,11 @@ valid_version() {
 # Prints a top-level string field of the release.json text on standard input.
 manifest_field() { sed -n "s/^ *\"$1\": *\"\\([^\"]*\\)\".*/\\1/p" | head -n 1; }
 
-if command -v shasum >/dev/null 2>&1; then
-  digest() { shasum -a 256 | cut -d' ' -f1; }
-elif command -v sha256sum >/dev/null 2>&1; then
-  digest() { sha256sum | cut -d' ' -f1; }
-else
-  fail "neither shasum nor sha256sum is available"
-fi
+# same_content <commit> <commit>: succeeds when both have identical release
+# content, that is, identical tracked files apart from the repository-only paths.
+same_content() {
+  a=$1 b=$2
+  set -- ':/'
+  for p in $repo_only; do set -- "$@" ":(top,exclude)$p"; done
+  git diff --quiet "$a" "$b" -- "$@"
+}

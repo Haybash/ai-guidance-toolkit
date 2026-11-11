@@ -1,7 +1,8 @@
 #!/bin/sh
 # Warns right after a merge or pull that leaves main inconsistent with its
-# release or changes an already-released snapshot. It cannot block the merge;
-# the pre-push hook blocks pushing it.
+# release, lowers it or changes a released CHANGELOG.md entry. It cannot block
+# the merge; the pre-push hook blocks pushing it. A just-merged release has no
+# tag yet; check-release notes that, and the release is tagged next.
 [ "$(git symbolic-ref --short -q HEAD)" = "main" ] || exit 0
 base=$(git rev-parse -q --verify ORIG_HEAD)
 if ! "$(dirname "$0")/check-release" HEAD $base; then

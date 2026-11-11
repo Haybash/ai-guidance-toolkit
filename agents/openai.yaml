@@ -1,0 +1,6 @@
+# Codex skill settings. Codex starts this skill only when the user names it
+# ($ai-guidance-toolkit or /skills), never on its own: a setup or audit run must
+# not begin from an ordinary coding task. Claude Code and VS Code read the
+# matching setting, disable-model-invocation, from SKILL.md.
+policy:
+  allow_implicit_invocation: false
