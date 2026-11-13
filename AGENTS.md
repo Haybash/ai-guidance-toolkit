@@ -82,7 +82,8 @@ Recorded so they are not proposed again without new information.
   - Lazy `%s` logging arguments as a rule; projects that want them use linters.
   - One shared reference list; the bootstrap must stay self-contained.
   - Renaming one of the `audit` values.
-  - A LICENSE file; no license has been chosen and the repository is private.
+  - A LICENSE file: declined while the repository was private; reopened for
+    2.0.0 (To do, step 9).
   - A Phase 2 pointer to the ledger mapping; tracked setup reads all of
     versioning.md.
   - Trimming the overlap between R03, R07 and R11.
@@ -91,9 +92,16 @@ Recorded so they are not proposed again without new information.
     paste wholesale".
   - Defaulting `check-release` to compare against `main`; that fails on older
     tags.
+  - Integrating or targeting rule-sync tools (Ruler, rulesync, APM): an extra
+    dependency, and a combined output drops the file-scoped layer. Also a
+    custom command-line tool, and copying the kit into targets or adding it as
+    a submodule.
 - **Deferred:** a rule on performance and concurrency regressions (such as N+1
   queries, unbounded memory or blocking calls in async code), and a
-  meaning-preserving tightening pass on the bootstrap.
+  meaning-preserving tightening pass on the bootstrap. Also an update-reminder
+  bot: if ever adopted, it only opens an issue and never edits the lock file,
+  because changing the lock without a reconciliation would claim adoption that
+  never happened.
 - **Set aside:** hardware, system and integration test-level rules (a new R20,
   hardware wording in R12, Phase 1 test-level discovery).
 
@@ -102,4 +110,65 @@ Recorded so they are not proposed again without new information.
 Accepted but not started. Each goes into the next release when the maintainer
 asks for it.
 
-Nothing is pending.
+- **Package-style distribution: major release 2.0.0, only when the maintainer
+  asks.** Anyone installs the kit with one command, with or without git; a copy
+  proves which release it is; updating a target works like updating a package.
+  The five functions stay as they are, including the three delivery layers. The
+  repository will become public. Nobody has deployed the kit, so no
+  compatibility with existing deployments or ledgers is needed. Do steps 1–8 in
+  this order:
+  1. **Layout.** Move the skill into `skills/ai-guidance-toolkit/`: SKILL.md,
+     agents/openai.yaml, bootstrap.md, remediation.md, versioning.md,
+     release.json, CHANGELOG.md, CHECKSUMS and rule-history.md. The root keeps
+     README.md, AGENTS.md, CLAUDE.md, `.githooks/`, `.gitignore`, a new
+     `.gitattributes` and, once chosen, LICENSE. Release content is the skill
+     folder plus README.md. Update links, hook paths and the repository-only
+     list in `release-lib.sh`. The hooks still accept the root layout of tags
+     up to v1.2.0.
+  2. **`.gitattributes`.** Skill-folder files stay byte-identical on every
+     platform (LF, no conversion), so checksums match on Windows.
+  3. **CHECKSUMS.** SHA-256 of every skill-folder file except CHECKSUMS, written
+     by a new release script in `.githooks/`. A copy verifies only if every
+     listed file matches and no unlisted file exists, ignoring operating-system
+     noise such as `.DS_Store` and `Thumbs.db`. A run reports the SHA-256 of
+     CHECKSUMS; the annotated tag message records it. CHANGELOG.md cannot,
+     because CHECKSUMS lists it.
+  4. **SKILL.md release check.** Verified means a clean clone at the release tag
+     (as now) or a CHECKSUMS match plus release.json, using any available
+     hasher: shasum, sha256sum, PowerShell `Get-FileHash` or Python. Anything
+     else is a labeled preview.
+  5. **rule-history.md.** Full text of every earlier revision of each rule,
+     keyed by rule ID, revision and the release that introduced it, generated
+     from the tags by the release script. R05 revision 1 stays whole, from
+     before R19 was split out. Header: "Earlier rule revisions for updates. Not
+     current rules." SKILL.md reads it only during an update; it lets
+     three-way reconciliation work without git.
+  6. **Target lock file** (name to be decided), replacing the ledger's
+     machine-readable part. Fields: schema_version, kit_id, release, CHECKSUMS
+     digest; per rule: revision, disposition, layer, local owners, a digest of
+     the reviewed local text (versioning.md's section-digest rule) and the date
+     last checked. The Markdown ledger keeps only reasons, approvals and
+     exceptions; no field lives in both, and both stay out of always-on
+     context. An update run reports installed versus available revisions, like
+     `npm outdated`, and changes the lock only for rules it reconciled. Remove
+     the Markdown-only ledger format and archive-style references; released
+     CHANGELOG entries stay as they are.
+  7. **Install docs (README.md).** Main:
+     `npx skills@<pinned version> add Haybash/ai-guidance-toolkit#vX.Y.Z -g`.
+     Equal alternative: a git clone of the tag, linked as now. Update: install
+     the new tag, then run the skill in update mode in each target. Check the
+     `skills` command's flags, ref pinning and copy-versus-link behavior against
+     its documentation. Remove the "cloning needs access" note. A Claude Code
+     plugin marketplace file is optional and can wait.
+  8. **Hooks and tests.** check-release validates the layout, CHECKSUMS in both
+     directions (changed and unlisted files), a rebuilt rule-history.md
+     matching the shipped one, and the SKILL.md and openai.yaml settings at
+     their new paths. Add a test for each, and one showing the root-layout tags
+     up to v1.2.0 still pass.
+  9. **Public readiness.** The maintainer chooses a license; the earlier decline
+     assumed a private repository. Check release content for private paths and
+     other personal details before the repository goes public.
+  10. **Revisions.** Release 2.0.0, major because the layout and ledger format
+      change. Raise bootstrap, versioning, skill and deployment-guide; raise
+      remediation only if its assessment record changes to refer to the lock
+      file. Rule revisions and delivery layers stay as they are.
