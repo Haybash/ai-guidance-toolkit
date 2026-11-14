@@ -3,6 +3,13 @@
 #
 # Succeeds only when the commit is a complete, consistent release:
 # - release.json declares an X.Y.Z release, a released_on date and a kit_id;
+# - the layout fits the release: from 2.0.0, the kit's files are in the skill
+#   folder (release-lib.sh), and the repository root holds only README.md,
+#   LICENSE, the skills folder and the repository-only paths; releases up to
+#   1.2.0 keep their files at the root;
+# - from 2.0.0, a LICENSE is in the skill folder, so installed copies carry it,
+#   and at the root, where GitHub detects it: both or neither, identical, with a
+#   license: line in SKILL.md's frontmatter;
 # - the release has its history entry: in CHANGELOG.md, headed
 #   "## X.Y.Z — <released_on> — ..."; legacy releases (release-lib.sh) instead
 #   have "### X.Y.Z — " in versioning.md;
@@ -10,12 +17,16 @@
 #   disable-model-invocation: true, and agents/openai.yaml sets
 #   allow_implicit_invocation: false under policy, so agents do not start the
 #   skill on their own (not for legacy releases, which predate the skill);
+# - from 2.0.0, CHECKSUMS lists exactly the skill folder's files with their
+#   SHA-256, so it fails on changed, unlisted and missing files, and
+#   rule-history.md equals one rebuilt from the older release tags;
 # - release.json's active rules are exactly bootstrap.md's rule headings, and
 #   each active rule's owner anchor names a heading;
 # - if tag vX.Y.Z exists, it is annotated, it is on a commit declaring X.Y.Z,
-#   and that commit's release content equals this commit's: every tracked file
-#   except the repository-only paths in release-lib.sh. A release being
-#   prepared has no tag yet; the note says so.
+#   that commit's release content equals this commit's (every tracked file
+#   except the repository-only paths in release-lib.sh) and, from 2.0.0, its
+#   message records the SHA-256 of CHECKSUMS. A release being prepared has no
+#   tag yet; the note says so.
 # With <base> (main before this change), it also fails if the commit lowers the
 # release, changes release content without raising the release, or changes or
 # removes the CHANGELOG.md entry of a release <base> already had. Without
@@ -28,6 +39,7 @@ base="${2:-}"
 blob() { git cat-file blob "$1:$2" 2>/dev/null; }
 has() { git cat-file -e "$1:$2" 2>/dev/null; }
 sorted() { LC_ALL=C sort | tr '\n' ' '; }
+listed() { case " $2 " in *" $1 "*) return 0 ;; esac; return 1; }
 # Prints the CHANGELOG.md entry headed "## <version> — ...".
 entry() { awk -v h="## $1 — " 'index($0, h) == 1 {p = 1; print; next} p && /^## / {exit} p'; }
 # Turns Markdown heading text into GitHub-style anchors.
@@ -36,7 +48,7 @@ anchors() { LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C sed 's/[^a-z0-9 _-]//g; s/ /-/g';
 has_heading() { awk -v h="$1" 'index($0, h) == 1 {found = 1} END {exit !found}'; }
 # Succeeds when the commit's SKILL.md frontmatter has the exact line $1.
 skill_field() {
-  blob "$c" SKILL.md | awk -v k="$1" '
+  blob "$c" "${d}SKILL.md" | awk -v k="$1" '
     NR == 1 { if ($0 != "---") exit; next }
     $0 == "---" { exit }
     $0 == k { found = 1 }
@@ -44,8 +56,9 @@ skill_field() {
 }
 
 git rev-parse -q --verify "$c^{commit}" >/dev/null || fail "unknown commit: $c"
-has "$c" release.json || fail "release.json is missing from the commit"
-manifest=$(blob "$c" release.json)
+d=$(kit_dir "$c")
+has "$c" "${d}release.json" || fail "release.json is missing from the commit"
+manifest=$(blob "$c" "${d}release.json")
 rel=$(printf '%s\n' "$manifest" | manifest_field release)
 [ -n "$rel" ] || fail "cannot read the release from release.json"
 valid_version "$rel" || fail "release \"$rel\" in release.json is not an X.Y.Z version"
@@ -54,6 +67,7 @@ printf '%s\n' "$day" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' ||
   fail "release.json needs released_on as YYYY-MM-DD"
 kit=$(printf '%s\n' "$manifest" | manifest_field kit_id)
 [ -n "$kit" ] || fail "release.json needs a kit_id"
+if listed "$rel" "$root_layout_releases"; then root_layout=1; else root_layout=; fi
 
 # First, so that unreleased work on top of a release reports exactly that.
 tag="v$rel"
@@ -61,36 +75,98 @@ if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
   [ "$(git cat-file -t "refs/tags/$tag")" = tag ] ||
     fail "tag $tag is not annotated; release tags are made with git tag -a"
   tagged=$(git rev-parse "refs/tags/$tag^{commit}")
-  [ "$(blob "$tagged" release.json | manifest_field release)" = "$rel" ] ||
+  [ "$(release_of "$tagged")" = "$rel" ] ||
     fail "tag $tag is on a commit that does not declare release $rel"
   same_content "$tagged" "$c" ||
     fail "release content differs from tag $tag (unreleased changes)"
+  if [ -z "$root_layout" ]; then
+    digest=$(blob "$c" "${d}CHECKSUMS" | sha256)
+    git cat-file tag "refs/tags/$tag" | grep -qxF "CHECKSUMS SHA-256: $digest" ||
+      fail "the message of tag $tag must record \"CHECKSUMS SHA-256: $digest\""
+  fi
 else
   echo "${0##*/}: note: tag $tag does not exist yet, so the content was not compared with a tag" >&2
 fi
 
-case " $legacy_releases " in
-  *" $rel "*)
-    blob "$c" versioning.md | has_heading "### $rel — " ||
-      fail "versioning.md has no release-history entry for $rel" ;;
-  *)
-    has "$c" CHANGELOG.md || fail "CHANGELOG.md is missing from the commit"
-    blob "$c" CHANGELOG.md | has_heading "## $rel — $day — " ||
-      fail "CHANGELOG.md has no entry headed \"## $rel — $day — ...\""
-    has "$c" SKILL.md || fail "SKILL.md is missing from the commit"
-    skill_field "name: $kit" ||
-      fail "SKILL.md frontmatter must contain \"name: $kit\" (release.json's kit_id)"
-    skill_field "disable-model-invocation: true" ||
-      fail "SKILL.md frontmatter must contain \"disable-model-invocation: true\" so agents do not start the skill on their own"
-    has "$c" agents/openai.yaml ||
-      fail "agents/openai.yaml is missing; Codex needs it to keep the skill from starting on its own"
-    blob "$c" agents/openai.yaml | awk '
-      /^policy:[[:space:]]*$/ { inpolicy = 1; next }
-      /^[^[:space:]#]/ { inpolicy = 0 }
-      inpolicy && /^[[:space:]]+allow_implicit_invocation:[[:space:]]*false[[:space:]]*$/ { found = 1 }
+if [ -n "$root_layout" ]; then
+  [ -z "$d" ] || fail "release $rel predates the skill folder; its files belong at the repository root"
+else
+  [ -n "$d" ] || fail "release.json must be in $skill_dir/; from 2.0.0 the kit's files are in the skill folder"
+  for f in SKILL.md agents/openai.yaml bootstrap.md remediation.md versioning.md \
+    release.json CHANGELOG.md CHECKSUMS rule-history.md; do
+    has "$c" "$d$f" || fail "$d$f is missing from the commit"
+  done
+  git ls-tree --name-only "$c" | while IFS= read -r p; do
+    [ "$p" = README.md ] || [ "$p" = LICENSE ] || [ "$p" = skills ] || listed "$p" "$repo_only" ||
+      fail "$p is at the repository root; release files belong in $skill_dir/, and only README.md, LICENSE and the repository-only files stay at the root"
+  done || exit 1
+  git ls-tree --name-only "$c" skills/ | while IFS= read -r p; do
+    [ "$p" = "$skill_dir" ] || fail "$p is not the skill folder; skills/ holds only $skill_dir/"
+  done || exit 1
+  git ls-tree -r --name-only "$c" -- "$skill_dir/" | awk -F/ -v noise=" $os_noise " '
+    index(noise, " " $NF " ") { print; exit 1 }' >/dev/null ||
+    fail "operating-system metadata (such as .DS_Store) is committed in $skill_dir/"
+  if has "$c" LICENSE || has "$c" "${d}LICENSE"; then
+    has "$c" "${d}LICENSE" || fail "LICENSE must also be in $skill_dir/, so installed copies carry it"
+    has "$c" LICENSE || fail "LICENSE must also be at the repository root, where GitHub detects it"
+    [ "$(git rev-parse "$c:LICENSE")" = "$(git rev-parse "$c:${d}LICENSE")" ] ||
+      fail "the root LICENSE and ${d}LICENSE differ; keep them identical"
+    blob "$c" "${d}SKILL.md" | awk '
+      NR == 1 { if ($0 != "---") exit; next }
+      $0 == "---" { exit }
+      /^license:[[:space:]]*[^[:space:]]/ { found = 1 }
       END { exit !found }' ||
-      fail "agents/openai.yaml must set allow_implicit_invocation: false under policy" ;;
-esac
+      fail "SKILL.md frontmatter needs a license: line naming the license, for example an SPDX ID"
+  fi
+fi
+
+if listed "$rel" "$legacy_releases"; then
+  blob "$c" versioning.md | has_heading "### $rel — " ||
+    fail "versioning.md has no release-history entry for $rel"
+else
+  has "$c" "${d}CHANGELOG.md" || fail "${d}CHANGELOG.md is missing from the commit"
+  blob "$c" "${d}CHANGELOG.md" | has_heading "## $rel — $day — " ||
+    fail "CHANGELOG.md has no entry headed \"## $rel — $day — ...\""
+  has "$c" "${d}SKILL.md" || fail "${d}SKILL.md is missing from the commit"
+  skill_field "name: $kit" ||
+    fail "SKILL.md frontmatter must contain \"name: $kit\" (release.json's kit_id)"
+  skill_field "disable-model-invocation: true" ||
+    fail "SKILL.md frontmatter must contain \"disable-model-invocation: true\" so agents do not start the skill on their own"
+  has "$c" "${d}agents/openai.yaml" ||
+    fail "${d}agents/openai.yaml is missing; Codex needs it to keep the skill from starting on its own"
+  blob "$c" "${d}agents/openai.yaml" | awk '
+    /^policy:[[:space:]]*$/ { inpolicy = 1; next }
+    /^[^[:space:]#]/ { inpolicy = 0 }
+    inpolicy && /^[[:space:]]+allow_implicit_invocation:[[:space:]]*false[[:space:]]*$/ { found = 1 }
+    END { exit !found }' ||
+    fail "agents/openai.yaml must set allow_implicit_invocation: false under policy"
+fi
+
+if [ -z "$root_layout" ]; then
+  fix="rewrite it with .githooks/write-release-files"
+  if [ "$(checksums_text "$c" | sha256)" != "$(blob "$c" "${d}CHECKSUMS" | sha256)" ]; then
+    want=$(checksums_text "$c")
+    have=$(blob "$c" "${d}CHECKSUMS")
+    # A CHECKSUMS line is 64 hex digits, two spaces and the path.
+    paths() { printf '%s\n' "$1" | sed -n 's/^[0-9a-f]\{64\}  //p' | LC_ALL=C sort; }
+    line_for() { printf '%s\n' "$1" | awk -v f="$2" 'substr($0, 67) == f'; }
+    for f in $(paths "$want"); do
+      paths "$have" | grep -qxF -- "$f" ||
+        fail "CHECKSUMS does not list $f (unlisted file); $fix"
+    done
+    for f in $(paths "$have"); do
+      paths "$want" | grep -qxF -- "$f" ||
+        fail "CHECKSUMS lists $f, which is not in $skill_dir/; $fix"
+    done
+    for f in $(paths "$want"); do
+      [ "$(line_for "$want" "$f")" = "$(line_for "$have" "$f")" ] ||
+        fail "CHECKSUMS has a wrong SHA-256 for $f (changed file); $fix"
+    done
+    fail "CHECKSUMS is not in the expected format; $fix"
+  fi
+  [ "$(rule_history_text "$c" | sha256)" = "$(blob "$c" "${d}rule-history.md" | sha256)" ] ||
+    fail "rule-history.md differs from one rebuilt from the release tags; $fix"
+fi
 
 # release.json keeps each rule on one line: "Rnn": {... "status": ..., "owner": ...}.
 keys=$(printf '%s\n' "$manifest" | grep -o '"R[0-9][0-9]*" *:' | grep -c .)
@@ -99,10 +175,10 @@ rules=$(printf '%s\n' "$manifest" |
 [ "$(printf '%s\n' "$rules" | grep -c .)" = "$keys" ] ||
   fail "release.json rule entries must each be one line with a status and an owner"
 active=$(printf '%s\n' "$rules" | awk '$2 == "active" {print $1}' | sorted)
-catalog=$(blob "$c" bootstrap.md | sed -n 's/^### \(R[0-9][0-9]*\) — .*/\1/p' | sorted)
+catalog=$(blob "$c" "${d}bootstrap.md" | sed -n 's/^### \(R[0-9][0-9]*\) — .*/\1/p' | sorted)
 [ "$active" = "$catalog" ] ||
   fail "release.json active rules ($active) differ from bootstrap.md rule headings ($catalog)"
-heading_anchors=$(blob "$c" bootstrap.md | sed -n 's/^#\{1,6\} \(.*\)/\1/p' | anchors)
+heading_anchors=$(blob "$c" "${d}bootstrap.md" | sed -n 's/^#\{1,6\} \(.*\)/\1/p' | anchors)
 for owner in $(printf '%s\n' "$rules" | awk '$2 == "active" {print $3}'); do
   case $owner in
     bootstrap.md\#*)
@@ -117,19 +193,19 @@ if [ -z "$base" ]; then
   exit 0
 fi
 git rev-parse -q --verify "$base^{commit}" >/dev/null || fail "unknown base commit: $base"
-old=$(blob "$base" release.json | manifest_field release)
+bd=$(kit_dir "$base")
+old=$(release_of "$base")
 if [ -n "$old" ]; then
   valid_version "$old" || fail "the base's release \"$old\" is not an X.Y.Z version"
-  newest=$(printf '%s\n%s\n' "$old" "$rel" | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
-  [ "$newest" = "$rel" ] || fail "release $rel is older than the base's release $old"
+  version_lt "$rel" "$old" && fail "release $rel is older than the base's release $old"
   if [ "$old" = "$rel" ]; then
     same_content "$base" "$c" ||
       fail "release content changed without a new release (unreleased changes)"
   fi
 fi
-if has "$base" CHANGELOG.md; then
-  for v in $(blob "$base" CHANGELOG.md | sed -n 's/^## \([0-9][0-9.]*\) — .*/\1/p'); do
-    [ "$(blob "$c" CHANGELOG.md | entry "$v")" = "$(blob "$base" CHANGELOG.md | entry "$v")" ] ||
+if has "$base" "${bd}CHANGELOG.md"; then
+  for v in $(blob "$base" "${bd}CHANGELOG.md" | sed -n 's/^## \([0-9][0-9.]*\) — .*/\1/p'); do
+    [ "$(blob "$c" "${d}CHANGELOG.md" | entry "$v")" = "$(blob "$base" "${bd}CHANGELOG.md" | entry "$v")" ] ||
       fail "the CHANGELOG.md entry for released $v was changed or removed"
   done
 fi

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Usage: .githooks/write-release-files
+#
+# Writes the two generated release files into the skill folder, from the files
+# on disk and the release tags:
+# - rule-history.md: the full text of every earlier revision of each rule;
+# - CHECKSUMS: the SHA-256 of every file in the skill folder except CHECKSUMS
+#   and operating-system metadata, written last so that it covers
+#   rule-history.md.
+# Run it while preparing a release, after release.json, CHANGELOG.md and every
+# other skill-folder change are final, then commit the result.
+# check-release rebuilds both from the commit and fails on any difference. The
+# script prints the SHA-256 of CHECKSUMS, which the release's annotated tag
+# message records.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+. "$here/release-lib.sh"
+[ -n "$top" ] || fail "run this inside the repository"
+[ -n "$(kit_dir WORKTREE)" ] || fail "$skill_dir/release.json not found; releases from 2.0.0 keep the skill there"
+rel=$(release_of WORKTREE)
+valid_version "$rel" || fail "release \"$rel\" in release.json is not an X.Y.Z version"
+dir="$top/$skill_dir"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+rule_history_text WORKTREE > "$tmp"
+cat "$tmp" > "$dir/rule-history.md"
+checksums_text WORKTREE > "$tmp"
+cat "$tmp" > "$dir/CHECKSUMS"
+digest=$(sha256 < "$dir/CHECKSUMS")
+cat <<EOF
+Wrote $skill_dir/rule-history.md and $skill_dir/CHECKSUMS for release $rel.
+CHECKSUMS SHA-256: $digest
+
+After committing and merging, tag the release with:
+  git tag -a v$rel -m "Release $rel" -m "CHECKSUMS SHA-256: $digest"
+EOF

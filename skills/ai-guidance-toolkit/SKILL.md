@@ -3,7 +3,8 @@ name: ai-guidance-toolkit
 description: Sets up, updates or audits the development and AI coding-agent guidance of a Python repository by adapting AI Guidance Toolkit's rules to that repository's own conventions, with an optional read-only adherence assessment. Use only when the user explicitly asks to run AI Guidance Toolkit, or to set up, update or audit a repository's guidance with it. Not for ordinary coding tasks.
 argument-hint: "[MODE=audit|propose|apply] [REMEDIATION=off|audit|plan] [TARGET_ROOT=path]"
 disable-model-invocation: true
-compatibility: Needs read access to the target repository. Tracked setup and updates also need git to read this kit's release tags.
+license: MIT-0
+compatibility: Needs read access to the target repository. Verifying the kit's release needs a SHA-256 tool (shasum, sha256sum, PowerShell or Python) or git.
 ---
 
 # AI Guidance Toolkit
@@ -21,8 +22,9 @@ does not authorize application changes, installs, commits or publishing.
 - **Target:** `TARGET_ROOT` if the user gave one, otherwise the current workspace
   when it is unambiguous. If the workspace is this kit's own repository, or the
   target is unclear, ask before continuing.
-- **Maintainer files:** AGENTS.md, CLAUDE.md and .githooks/ in this folder are
-  for the kit's maintainers. Ignore them during a run.
+- **Maintainer files:** when this folder sits in a clone of the kit's repository,
+  the files outside it (AGENTS.md, CLAUDE.md, .githooks/) are for the kit's
+  maintainers. Ignore them during a run.
 
 ## Inputs
 
@@ -44,19 +46,42 @@ Read each file in full when its step applies. A link or a summary is not a read.
    (bootstrap Phase 6). If the user asks only for the adherence assessment of a
    repository that already has approved rules, follow remediation.md instead of
    the bootstrap.
+4. [rule-history.md](rule-history.md): its index for tracked setup, which gives
+   each rule text's digest for the lock file, and all of it during an update,
+   where its entries are the earlier rule texts the reconciliation compares
+   against. Its rules are not current.
 
 ## Release
 
-Before proposing changes, identify the kit release and report it with the kit
-folder you used. Run these read-only commands in the kit folder:
+Before proposing changes, verify the kit release and report it with the kit
+folder you used. Either method below verifies it. If neither succeeds or you
+cannot run them, the kit is unreleased or unverified: label the run a preview and
+do not record tracked adoption.
 
-- `git describe --tags --exact-match HEAD`: the release tag. It must be `v`
-  followed by the release declared in [release.json](release.json).
-- `git rev-parse HEAD`: the commit, recorded with the tag as the source reference.
+**Checksums, with or without git.** In the kit folder:
+
+1. Hash every file except CHECKSUMS with SHA-256, skipping operating-system
+   metadata (`.DS_Store`, `Thumbs.db`, `desktop.ini`).
+2. Every file listed in [CHECKSUMS](CHECKSUMS) must exist with its listed
+   SHA-256, and no unlisted file may exist. A missing, changed or unlisted file
+   fails.
+3. The release is the one [release.json](release.json) declares.
+
+Use any available tool: `shasum -a 256 -c CHECKSUMS` or `sha256sum -c CHECKSUMS`,
+PowerShell `Get-FileHash -Algorithm SHA256` (compare hex case-insensitively) or
+Python's `hashlib`. Checking the listed files is not enough: also list the
+folder's files to find unlisted ones.
+
+**Git clone.** When the kit folder is in a clone of the kit's repository, run
+these read-only commands there:
+
+- `git describe --tags --exact-match HEAD`: must print `v` followed by the
+  release in release.json.
+- `git rev-parse HEAD`: the release commit.
 - `git status --porcelain`: must print nothing.
 
-If a check fails, the folder is not a git clone, or you cannot run the commands,
-the kit is unreleased or unverified: label the run a preview and do not record
-tracked adoption. Read a previous release that the target's ledger refers to
-with `git show <tag>:<path>` in the kit folder. Do not fetch, check out or
-switch releases in the kit folder; that is the user's choice.
+Report the kit ID, the release, the SHA-256 of the CHECKSUMS file itself and,
+with the git method, the tag and commit. That digest identifies the release's
+exact files, and the release's annotated tag message records it. Read earlier
+rule texts from rule-history.md. Do not fetch, install, check out or switch
+releases; installing a release is the user's choice.

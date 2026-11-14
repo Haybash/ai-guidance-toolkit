@@ -51,8 +51,9 @@ ask only when an unresolved choice materially affects the result. Unfilled
    Identify conflicts and request a decision rather than inventing a universal
    cross-agent precedence rule or silently discarding an existing instruction.
 2. Limit edits to necessary contributor guidance, agent entry points, their
-   navigation and a concise adoption ledger at a suitable existing owner. No
-   runtime, packaging, lockfile, dependency, CI, hook, permissions,
+   navigation and, for tracked adoption, the kit's lock file and a concise
+   adoption ledger at a suitable existing owner. No runtime, packaging,
+   dependency lockfile, dependency, CI, hook, permissions,
    global settings, agent installation or enforcement changes merely to adopt
    these rules. Propose separately if genuinely needed. Preserve existing gates.
 3. Use file tools and safe read-only inspection. Do not execute repository code,
@@ -111,20 +112,24 @@ disclosure obligations. Pause affected work if authorization depends on it.
 ### Establish the release and local adoption baseline
 
 For tracked setup or an update, explicitly read the supplied
-[release manifest](release.json) and whole [versioning workflow](versioning.md).
-A link does not load either file. Request attachment/paste if inaccessible; do
-not claim a tracked release or perform a selective update without the necessary
-verified sources. Untracked guidance proposals can proceed independently.
+[release manifest](release.json), the whole [versioning workflow](versioning.md)
+and the [rule history](rule-history.md): its index for tracked setup, all of it
+for an update. A link does not load these files. Request attachment/paste if inaccessible; do not claim a tracked
+release or perform a selective update without the necessary verified sources.
+Untracked guidance proposals can proceed independently.
 
-Pin the requested kit identity, release, tag and commit as its preserved source
-reference, verified as the versioning workflow describes. Read
-the actual target guidance and any ledger, including local edits, decisions and
-summaries. The manifest owns source rule/component revisions; the target ledger
-records adoption decisions, not application adherence. Compare previous source,
-requested source and current local adaptation separately for each rule: a partial
-deployment may have different source releases per row. Missing history requires
-evidence-led baseline recovery or a clearly approved new starting point, never
-blind replacement or backfilling all rows with the newest release.
+Pin the requested kit identity, release and CHECKSUMS digest, with the tag and
+commit when the kit is a git clone, as its source reference, verified as the
+versioning workflow describes. Read the actual target guidance and any lock file
+and ledger, including local edits, decisions and summaries. The manifest owns
+source rule/component revisions; the target's lock file and ledger record
+adoption decisions, not application adherence. For an update, first report
+installed against available revisions per rule. Compare previous source,
+requested source and current local adaptation separately for each rule: a
+partial deployment may have a different source revision per rule. Missing
+history requires evidence-led baseline recovery or a clearly approved new
+starting point, never blind replacement or backfilling all rules with the newest
+release.
 
 Check rule, workflow/component and editorial changes separately. Preserve local
 requirements, stronger adaptations, exceptions, exclusions and deferred changes.
@@ -165,10 +170,11 @@ Propose the smallest useful structure:
 - Keep the evidence/applicability table and decisions in the response unless
   durable maintenance needs justify a file. Do not add a report, checklist file,
   policy copy, PR/MR template or archive just because the bootstrap produced it.
-- For verified tracked adoption, propose a compact ledger section at a suitable
-  existing detailed guidance owner, using the versioning workflow's fields.
-  Keep revision tables out of always-on agent context. A separate ledger file
-  needs a distinct maintenance purpose; do not copy the source kit into targets.
+- For verified tracked adoption, propose the lock file at the target root and a
+  compact ledger section at a suitable existing detailed guidance owner, as the
+  versioning workflow defines them. Keep both out of always-on agent context. A
+  separate ledger file needs a distinct maintenance purpose; do not copy the
+  source kit into targets.
 
 Present affected files, proposed owners, the layer plan for each intended client,
 policy/behavior boundaries, unresolved decisions and validation. In
@@ -663,8 +669,9 @@ After the relevant approval, or in unambiguous apply mode:
 8. For an update, edit only authorized affected owners and summaries, including
    related clauses identified by reconciliation. Preserve additional local rules;
    a retired/split source rule does not automatically retire a local obligation.
-   Record reconciled adoption decisions and reviewed local baselines in the
-   ledger only after applicable content/consistency checks succeed. Unapplied,
+   Record reconciled adoption decisions and reviewed local digests in the lock
+   file, and their reasons and approvals in the ledger, only after applicable
+   content/consistency checks succeed. Unapplied,
    blocked or deferred revisions remain distinct from adopted revisions.
 
 Rerunning this bootstrap is a reconciliation, not a regeneration: report no-op
@@ -685,8 +692,9 @@ not install a Markdown parser, agent plugin or framework just for validation.
   canonical ownership, concise inline essentials and noncontradictory adapters.
 - Reconcile every rule group's disposition with the implemented owners. Explain
   exclusions, unresolved decisions and legitimate stronger local requirements.
-- For tracked adoption, verify ledger rows against actual local owners, reviewed
-  content and exact per-rule source references. Report the checked release and
+- For tracked adoption, verify the lock entries against actual local owners,
+  their section digests and per-rule source revisions, and the ledger against
+  the decisions made. Report the checked release and
   adopted/deferred/pending outcomes separately; never call a partial deployment
   fully updated or infer application adherence from version equality.
 - Check examples for unresolved executable placeholders, invented commands,
@@ -720,8 +728,9 @@ Finish with:
 5. Remaining risks, conflicts, approvals, deferred improvements and the next
    human action. State whether files were edited and whether fresh-session
    verification was performed. Include only directly useful source links. For
-   tracked setup/updates, identify the verified source, ledger owner, reconciled
-   rules/components and unresolved revisions; otherwise state tracking limits.
+   tracked setup/updates, identify the verified source, lock file and ledger
+   owner, reconciled rules/components and unresolved revisions; otherwise state
+   tracking limits.
 
 ## Optional Phase 6 — Assess adherence and plan remediation
 

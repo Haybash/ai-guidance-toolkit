@@ -23,7 +23,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         say "the remote main ($base) is not available locally; fetch first"
         continue
       fi
-      rel=$(git cat-file blob "$local_sha:release.json" 2>/dev/null | manifest_field release)
+      rel=$(release_of "$local_sha")
       if ! git rev-parse -q --verify "refs/tags/v$rel" >/dev/null; then
         say "main declares release $rel, but tag v$rel does not exist; tag it first"
         continue
@@ -45,7 +45,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         continue
       fi
       commit=$(git rev-parse "$local_sha^{commit}")
-      rel=$(git cat-file blob "$commit:release.json" 2>/dev/null | manifest_field release)
+      rel=$(release_of "$commit")
       if [ "v$rel" != "$tag" ]; then
         say "$tag is on a commit that declares release $rel"
         continue

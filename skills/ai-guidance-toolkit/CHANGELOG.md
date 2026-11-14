@@ -14,6 +14,54 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.0.0 — 2026-11-14 — major release: package-style distribution
+
+- Moves the skill into `skills/ai-guidance-toolkit/`. The skill folder,
+  README.md and LICENSE are the release content; an installed copy is the skill
+  folder alone. `.gitattributes` keeps its files byte-identical (LF) on every
+  platform.
+- Installs like a package: `npx skills@1.7.4 add
+  Haybash/ai-guidance-toolkit#v2.0.0 -g`, or a git clone of the tag linked
+  into each agent's skills folder. Updating means installing a newer tag, then
+  running the skill in update mode in each target.
+- Proves a copy's release without git. CHECKSUMS lists the SHA-256 of every
+  file in the skill folder; a copy verifies only if every listed file matches
+  and no unlisted file exists. The SHA-256 of CHECKSUMS identifies the
+  release, and the annotated tag message records it. A git clone at the tag
+  still verifies; anything else is a labeled preview.
+- Adds rule-history.md: every distinct rule text released, with its revision,
+  SHA-256 and releases, and the full text of each one that is not current. An
+  update finds the text a target adopted by its digest, without git.
+- Replaces the ledger's machine-readable part with the target lock file
+  `ai-guidance.lock.json`: release, CHECKSUMS digest and, per rule, revision,
+  source text digest, disposition, layer, local owners with section digests
+  and the date last checked. The Markdown ledger keeps only reasons, approvals
+  and exceptions. An update first reports installed against available
+  revisions, and changes the lock only for rules it reconciled.
+- Licenses the kit under MIT No Attribution (MIT-0), in the skill folder and
+  at the repository root; SKILL.md declares `license: MIT-0`.
+- Component revision 4:
+  - bootstrap: Phase 1 reads the rule history and pins the release and
+    CHECKSUMS digest; Phases 2, 4 and 5 propose, write and verify the lock
+    file alongside the ledger.
+  - versioning: release identity and verification by CHECKSUMS, earlier rule
+    texts from rule-history.md, the lock file and ledger split, and the
+    outdated report; archive-style references are removed.
+  - remediation: reads the lock file and ledger; the assessment record and
+    the `Guidance-Kit` trailer name the release and CHECKSUMS digest.
+- Component revision 3: deployment guide (README, now `../../README.md` from
+  the manifest), for the `skills` command and git installs, updates, removal
+  and the lock file.
+- Component revision 2: skill (SKILL.md), for the two verification methods and
+  reading rule-history.md.
+- All rules keep their texts and revisions.
+- Compatibility: major, because the layout and the target's tracking format
+  change. A 1.x Markdown-only ledger is not read as lock entries; its
+  decisions are evidence for baseline recovery.
+- Target action: install 2.0.0, then run the skill in update mode to create
+  the lock file from the existing guidance and ledger, recording only what the
+  reconciliation actually checked.
+
 ## 1.2.0 — 2026-11-10 — minor release: skill packaging, release tags and layered delivery
 
 - Packages the kit as an agent skill. SKILL.md at the repository root is a thin

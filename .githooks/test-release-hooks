@@ -1,17 +1,19 @@
 #!/bin/sh
 # Usage: .githooks/test-release-hooks
 #
-# Regression tests for check-release, pre-push and post-merge. Runs this
-# working tree's scripts against the committed history (annotated tags v1.0.0,
-# v1.0.1 and v1.1.0 must exist) in a temporary clone whose origin is removed;
-# pushes go only to a temporary bare repository. This repository's refs,
-# settings and remotes are never touched. Needs git and perl.
+# Regression tests for check-release, write-release-files, pre-push and
+# post-merge. Runs this working tree's scripts against the committed history
+# (annotated tags v1.0.0, v1.0.1, v1.1.0 and v1.2.0 must exist) in a temporary
+# clone whose origin is removed; pushes go only to a temporary bare repository.
+# This repository's refs, settings and remotes are never touched. Needs git and
+# perl.
 set -u
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 repo=$(CDPATH= cd -- "$here/.." && pwd)
 . "$here/release-lib.sh"
 CR="$here/check-release"
 PP="$here/pre-push"
+WR="$here/write-release-files"
 command -v perl >/dev/null 2>&1 || fail "perl is required"
 work=$(mktemp -d) || exit 1
 trap 'cd / && rm -rf "$work"' EXIT
@@ -41,30 +43,44 @@ no_text() {
   case $out in *"$text"*) flunk "$desc: $out" ;; *) pass "$desc" ;; esac
 }
 g() { git -c user.name=release-test -c user.email=release-test@example.invalid -c core.hooksPath=/dev/null "$@"; }
-fresh() { g checkout -q -B "$1" "${2:-v1.1.0}"; }
-commit() {
+# fresh <branch> [<start>]: starts a scenario branch, by default from the
+# skill-folder layout on top of 1.2.0.
+fresh() { g checkout -q -B "$1" "${2:-layout}"; }
+# commit_raw <message>: commits the working tree as it is.
+commit_raw() {
   g add -A
   g diff --cached --quiet && flunk "$1: the test setup changed nothing"
   g commit -q --allow-empty -m "$1"
 }
-# Makes the working tree a complete tag-era release <version>, released
-# 2026-11-09: release.json, a CHANGELOG.md entry, SKILL.md and agents/openai.yaml.
-declare_release() {
-  perl -pi -e "s/\"release\": \"[^\"]*\"/\"release\": \"$1\"/; s/\"released_on\": \"[^\"]*\"/\"released_on\": \"2026-11-09\"/" release.json
-  [ -f CHANGELOG.md ] || printf '# Changelog\n\n' > CHANGELOG.md
-  perl -0pi -e "s/\A# Changelog\n\n/# Changelog\n\n## $1 — 2026-11-09 — test release\n\n- Test entry.\n\n/" CHANGELOG.md
-  [ -f SKILL.md ] || printf '%s\n' --- 'name: ai-guidance-toolkit' 'description: Test skill.' \
-    'disable-model-invocation: true' --- '' '# Test' > SKILL.md
-  mkdir -p agents
-  [ -f agents/openai.yaml ] ||
-    printf '%s\n' '# Codex skill settings.' 'policy:' '  allow_implicit_invocation: false' > agents/openai.yaml
+# commit <message>: as commit_raw, after rewriting CHECKSUMS and rule-history.md
+# in the skill-folder layout, as a release's preparation does.
+commit() {
+  if [ -n "$(kit_dir WORKTREE)" ]; then "$WR" >/dev/null || flunk "$1: write-release-files failed"; fi
+  commit_raw "$1"
 }
-# atag <name> [<commit>]: makes an annotated release tag.
-atag() { g tag -a -m "Release $1" "$1" "${2:-HEAD}"; }
+S="$skill_dir"
+# Makes the working tree a complete release <version>, released 2026-11-09:
+# release.json and a CHANGELOG.md entry, in whichever layout the tree has.
+declare_release() {
+  k=$(kit_dir WORKTREE)
+  perl -pi -e "s/\"release\": \"[^\"]*\"/\"release\": \"$1\"/; s/\"released_on\": \"[^\"]*\"/\"released_on\": \"2026-11-09\"/" "${k}release.json"
+  perl -0pi -e "s/^## /## $1 — 2026-11-09 — test release\n\n- Test entry.\n\n## /m" "${k}CHANGELOG.md"
+}
+# atag <name> [<commit>]: makes an annotated release tag; from 2.0.0's layout on,
+# its message records the SHA-256 of CHECKSUMS, as AGENTS.md's release steps do.
+atag() {
+  c=${2:-HEAD}
+  if git cat-file -e "$c:$S/CHECKSUMS" 2>/dev/null; then
+    g tag -a -m "Release $1" -m "CHECKSUMS SHA-256: $(git cat-file blob "$c:$S/CHECKSUMS" | sha256)" "$1" "$c"
+  else
+    g tag -a -m "Release $1" "$1" "$c"
+  fi
+}
 
 git clone -q --no-hardlinks "$repo" "$work/clone" || fail "cannot clone $repo"
 cd "$work/clone" || exit 1
-for t in v1.0.0 v1.0.1 v1.1.0; do
+top=$(git rev-parse --show-toplevel)
+for t in v1.0.0 v1.0.1 v1.1.0 v1.2.0; do
   [ "$(git cat-file -t "$t" 2>/dev/null)" = tag ] || fail "annotated tag $t is required"
 done
 
@@ -72,56 +88,165 @@ echo "== this repository's main"
 check ok - "main passes" "$CR" origin/main
 g checkout -q --detach
 git remote remove origin
-g branch -q -f main v1.1.0   # the scenarios below start from a fixed main
+g branch -q -f main v1.2.0   # the scenarios below start from a fixed main
 
-echo "== published releases"
-check ok "note: no base given" "v1.1.0 passes and notes the skipped base checks" "$CR" v1.1.0
+echo "== published releases (root layout)"
+check ok "note: no base given" "v1.2.0 passes and notes the skipped base checks" "$CR" v1.2.0
 check ok - "v1.0.0 passes" "$CR" v1.0.0
 check ok - "v1.0.1 passes" "$CR" v1.0.1
+check ok - "v1.1.0 passes" "$CR" v1.1.0
 check ok - "v1.1.0 follows 1.0.1 (base v1.0.1)" "$CR" v1.1.0 v1.0.1
+check ok - "v1.2.0 follows 1.1.0 (base v1.1.0)" "$CR" v1.2.0 v1.1.0
+check ok - "legacy releases pass without SKILL.md or agents/openai.yaml" "$CR" v1.1.0
+
+# The 2.0.0 layout on top of 1.2.0, before any release preparation.
+g checkout -q -B layout v1.2.0
+mkdir -p "$S"
+g mv SKILL.md bootstrap.md remediation.md versioning.md release.json CHANGELOG.md agents "$S/"
+printf '%s\n' "$S/** text eol=lf" > .gitattributes
+commit_raw layout
 
 echo "== release content and its tag"
-fresh t-unreleased; echo "unreleased edit" >> README.md; commit t-unreleased
-check fail "differs from tag v1.1.0 (unreleased changes)" "an unreleased edit is rejected" "$CR" t-unreleased
-fresh t-added; echo "new" > extra.md; commit t-added
+check fail "differs from tag v1.2.0 (unreleased changes)" "moving the files is an unreleased change" "$CR" layout
+fresh t-unreleased v1.2.0; echo "unreleased edit" >> README.md; commit_raw t-unreleased
+check fail "differs from tag v1.2.0 (unreleased changes)" "an unreleased edit is rejected" "$CR" t-unreleased
+fresh t-added v1.2.0; echo "new" > extra.md; commit_raw t-added
 check fail "unreleased changes" "an added file counts as release content" "$CR" t-added
-fresh t-repo-only; echo "maintainer note" >> AGENTS.md; echo "# note" > .githooks/note; commit t-repo-only
-check ok - "repository-only files are outside the release content" "$CR" t-repo-only
+fresh t-repo-only v1.2.0
+echo "maintainer note" >> AGENTS.md; echo "# note" > .githooks/note; echo "* text=auto" > .gitattributes
+commit_raw t-repo-only
+check ok - "repository-only files, including .gitattributes, are outside the release content" \
+  "$CR" t-repo-only
+fresh t-root-license v1.2.0; echo "License text" > LICENSE; commit_raw t-root-license
+check fail "unreleased changes" "the root LICENSE is release content" "$CR" t-root-license
 mkdir -p "$work/clone/docs"
 check fail "unreleased changes" "finds root-level changes when run from a subdirectory" \
   sh -c "cd docs && '$CR' t-unreleased"
-fresh t-version; perl -pi -e 's/"release": "1\.1\.0"/"release": "1.1"/' release.json; commit t-version
+fresh t-version v1.2.0; perl -pi -e 's/"release": "1\.2\.0"/"release": "1.2"/' release.json; commit_raw t-version
 check fail "is not an X.Y.Z version" "a malformed release number is rejected" "$CR" t-version
 
-echo "== a new release (9.9.9)"
+echo "== a new release (9.9.9) in the skill folder"
 fresh t-new; declare_release 9.9.9; commit t-new
 check ok "tag v9.9.9 does not exist yet" "a complete release passes before it is tagged, with a note" "$CR" t-new
-check ok - "a new release follows 1.1.0 (base main)" "$CR" t-new main
-fresh t-no-entry; declare_release 9.9.9; perl -pi -e 's/^## 9\.9\.9 — /## 9.9.8 — /' CHANGELOG.md; commit t-no-entry
+check ok - "a new release follows 1.2.0's root layout (base main)" "$CR" t-new main
+fresh t-no-entry; declare_release 9.9.9; perl -pi -e 's/^## 9\.9\.9 — /## 9.9.8 — /' "$S/CHANGELOG.md"
+commit t-no-entry
 check fail 'no entry headed "## 9.9.9 — 2026-11-09' "a missing changelog entry is rejected" "$CR" t-no-entry
-fresh t-entry-date; declare_release 9.9.9; perl -pi -e 's/^## 9\.9\.9 — 2026-11-09/## 9.9.9 — 2026-11-08/' CHANGELOG.md
-commit t-entry-date
+fresh t-entry-date; declare_release 9.9.9
+perl -pi -e 's/^## 9\.9\.9 — 2026-11-09/## 9.9.9 — 2026-11-08/' "$S/CHANGELOG.md"; commit t-entry-date
 check fail "no entry headed" "a changelog date other than released_on is rejected" "$CR" t-entry-date
-fresh t-no-skill; declare_release 9.9.9; rm SKILL.md; commit t-no-skill
+fresh t-no-skill; declare_release 9.9.9; rm "$S/SKILL.md"; commit t-no-skill
 check fail "SKILL.md is missing" "a release without SKILL.md is rejected" "$CR" t-no-skill
-fresh t-skill-name; declare_release 9.9.9; perl -pi -e 's/^name: .*/name: other-skill/' SKILL.md; commit t-skill-name
+fresh t-skill-name; declare_release 9.9.9; perl -pi -e 's/^name: .*/name: other-skill/' "$S/SKILL.md"
+commit t-skill-name
 check fail 'must contain "name: ai-guidance-toolkit"' "a skill name other than the kit_id is rejected" "$CR" t-skill-name
-fresh t-auto-start; declare_release 9.9.9; perl -ni -e 'print unless /^disable-model-invocation:/' SKILL.md
+fresh t-auto-start; declare_release 9.9.9; perl -ni -e 'print unless /^disable-model-invocation:/' "$S/SKILL.md"
 commit t-auto-start
 check fail '"disable-model-invocation: true"' "a skill agents could start on their own is rejected" "$CR" t-auto-start
-fresh t-no-codex; declare_release 9.9.9; rm agents/openai.yaml; commit t-no-codex
+fresh t-no-codex; declare_release 9.9.9; rm "$S/agents/openai.yaml"; commit t-no-codex
 check fail "agents/openai.yaml is missing" "a release without Codex's skill settings is rejected" "$CR" t-no-codex
-fresh t-codex-implicit; declare_release 9.9.9; perl -pi -e 's/false/true/' agents/openai.yaml; commit t-codex-implicit
+fresh t-codex-implicit; declare_release 9.9.9; perl -pi -e 's/false/true/' "$S/agents/openai.yaml"
+commit t-codex-implicit
 check fail "allow_implicit_invocation: false" "Codex implicit invocation left on is rejected" "$CR" t-codex-implicit
-check ok - "legacy releases pass without SKILL.md or agents/openai.yaml" "$CR" v1.1.0
-fresh t-no-archives; declare_release 9.9.9; g rm -rq releases; commit t-no-archives
-check ok - "a new release may drop releases/; the old tags keep it" "$CR" t-no-archives main
+
+echo "== layout"
+fresh t-root-new v1.2.0; declare_release 9.9.9; commit t-root-new
+check fail "release.json must be in $S/" "a new release at the repository root is rejected" "$CR" t-root-new
+fresh t-stray; declare_release 9.9.9; echo "notes" > notes.md; commit t-stray
+check fail "notes.md is at the repository root" "a release file left at the root is rejected" "$CR" t-stray
+fresh t-second-skill; declare_release 9.9.9; mkdir -p skills/other; echo "x" > skills/other/SKILL.md
+commit t-second-skill
+check fail "skills/other is not the skill folder" "a second folder under skills/ is rejected" "$CR" t-second-skill
+fresh t-no-history; declare_release 9.9.9; commit t-no-history
+g rm -q "$S/rule-history.md"; commit_raw t-no-history-2
+check fail "rule-history.md is missing" "a release without rule-history.md is rejected" "$CR" t-no-history
+fresh t-noise; declare_release 9.9.9; echo "x" > "$S/.DS_Store"; commit t-noise
+check ok - "write-release-files skips operating-system metadata on disk" "$CR" t-noise
+g add -f "$S/.DS_Store"; commit_raw t-noise-2
+check fail "operating-system metadata" "committed operating-system metadata is rejected" "$CR" t-noise
+rm -f "$S/.DS_Store"
+
+echo "== license"
+add_license_field() { perl -pi -e 's/^(disable-model-invocation: true)$/$1\nlicense: MIT/' "$S/SKILL.md"; }
+fresh t-license; declare_release 9.9.9; echo "License text" > LICENSE; cp LICENSE "$S/LICENSE"; add_license_field
+commit t-license
+check ok - "an identical LICENSE in the skill folder and at the root, with license: in SKILL.md, passes" \
+  "$CR" t-license
+check ok - "CHECKSUMS covers the skill folder's LICENSE" \
+  sh -c "git cat-file blob t-license:'$S/CHECKSUMS' | grep -q '  LICENSE\$'"
+fresh t-license-root; declare_release 9.9.9; echo "License text" > LICENSE; add_license_field; commit t-license-root
+check fail "LICENSE must also be in $S/" "a root-only LICENSE is rejected: installed copies would lack it" \
+  "$CR" t-license-root
+fresh t-license-skill; declare_release 9.9.9; echo "License text" > "$S/LICENSE"; add_license_field
+commit t-license-skill
+check fail "LICENSE must also be at the repository root" "a skill-folder-only LICENSE is rejected" \
+  "$CR" t-license-skill
+fresh t-license-differ; declare_release 9.9.9; echo "License text" > LICENSE; echo "Other text" > "$S/LICENSE"
+add_license_field; commit t-license-differ
+check fail "differ; keep them identical" "two different LICENSE files are rejected" "$CR" t-license-differ
+fresh t-license-field; declare_release 9.9.9; echo "License text" > LICENSE; cp LICENSE "$S/LICENSE"
+commit t-license-field
+check fail "needs a license: line" "a LICENSE without license: in SKILL.md is rejected" "$CR" t-license-field
+
+echo "== CHECKSUMS"
+fresh t-sums; declare_release 9.9.9; commit t-sums
+check ok - "CHECKSUMS lists exactly the skill folder's files" "$CR" t-sums
+check ok - "CHECKSUMS verifies with a standard checker" \
+  sh -c "cd '$S' && { command -v sha256sum >/dev/null && sha256sum -c --quiet CHECKSUMS || shasum -a 256 -c --quiet CHECKSUMS; }"
+no_text "CHECKSUMS" "CHECKSUMS does not list itself" sh -c "cut -c 67- '$S/CHECKSUMS'"
+fresh t-changed t-sums; echo "edit" >> "$S/bootstrap.md"; commit_raw t-changed
+check fail "wrong SHA-256 for bootstrap.md (changed file)" "a changed file is rejected" "$CR" t-changed
+fresh t-unlisted t-sums; echo "extra" > "$S/extra.md"; commit_raw t-unlisted
+check fail "does not list extra.md (unlisted file)" "an unlisted file is rejected" "$CR" t-unlisted
+fresh t-gone t-sums; echo "extra" > "$S/extra.md"; commit t-gone; g rm -q "$S/extra.md"; commit_raw t-gone
+check fail "lists extra.md, which is not in" "a listed file that is missing is rejected" "$CR" t-gone
+fresh t-order t-sums; LC_ALL=C sort -r "$S/CHECKSUMS" > "$work/sums"; cp "$work/sums" "$S/CHECKSUMS"
+commit_raw t-order
+check fail "not in the expected format" "a CHECKSUMS file not written by the script is rejected" "$CR" t-order
+
+echo "== rule-history.md"
+history() { git cat-file blob "$1:$S/rule-history.md"; }
+has_line() { history "$1" | grep -qxF -- "$2"; }
+has_prefix() { history "$1" | grep -q "^$2"; }
+count_prefix() { history "$1" | grep -c "^$2"; }
+check ok - "starts with the not-current-rules header" \
+  has_line t-sums "Earlier rule revisions for updates. Not current rules."
+check ok - "has R05 revision 1" has_prefix t-sums "## R05 revision 1, text "
+check ok - "notes the releases a text appeared in" has_prefix t-sums "Releases: 1.0.0, 1.0.1. Text SHA-256: "
+check ok - "keeps R05 revision 1 whole, with its logging clauses from before R19" \
+  sh -c "git cat-file blob t-sums:'$S/rule-history.md' | awk '/^## R05 revision 1/{p=1;next} /^## /{p=0} p' |
+    grep -qF 'Preserve existing logger/configuration ownership'"
+check ok - "has R16 revision 1" has_prefix t-sums "## R16 revision 1, text "
+check fail - "has no entry for a current text (R16 revision 2)" has_prefix t-sums "## R16 revision 2, text "
+check fail - "has no entry for a rule without an earlier text (R01)" has_prefix t-sums "## R01 revision 1, text "
+check ok - "indexes every current rule text" \
+  sh -c "[ \"\$(git cat-file blob t-sums:'$S/rule-history.md' | grep -c '| Current, in ')\" = 19 ]"
+check ok - "the index digest of a current text matches the rule's text" \
+  sh -c ". '$here/release-lib.sh'; git cat-file blob t-sums:'$S/rule-history.md' |
+    grep -qF \"| R16 | 2 | \\\`\$(rule_digest t-sums R16)\\\` |\""
+fresh t-bump; declare_release 9.9.9; perl -pi -e 's/("R01": \{"revision": )1/${1}2/' "$S/release.json"; commit t-bump
+check ok - "a raised revision adds the earlier one (R01 revision 1)" \
+  has_prefix t-bump "## R01 revision 1, text "
+fresh t-editorial; declare_release 9.9.9
+perl -pi -e 's/^(### R01 — .*)$/$1\n\nAn editorial sentence./' "$S/bootstrap.md"; commit t-editorial
+check ok - "an editorial change keeps the earlier wording of the same revision" \
+  has_prefix t-editorial "## R01 revision 1, text "
+check ok - "both wordings of R01 revision 1 are indexed" \
+  sh -c "[ \"\$(git cat-file blob t-editorial:'$S/rule-history.md' | grep -c '^| R01 | 1 | ')\" = 2 ]"
+check ok - "the new wording is current, released in 9.9.9 only" \
+  sh -c "git cat-file blob t-editorial:'$S/rule-history.md' | grep '^| R01 | 1 | ' | grep -q '| 9.9.9 | Current, in '"
+fresh t-history-edit t-sums; echo "edit" >> "$S/rule-history.md"; checksums_text WORKTREE > "$work/sums"
+cp "$work/sums" "$S/CHECKSUMS"; commit_raw t-history-edit
+check fail "rule-history.md differs from one rebuilt" "a hand-edited rule-history.md is rejected" "$CR" t-history-edit
 
 echo "== release tags"
 fresh t-light; declare_release 9.9.8; commit t-light; g tag v9.9.8
 check fail "is not annotated" "a lightweight release tag is rejected" "$CR" t-light
-fresh t-misplaced; declare_release 9.9.7; commit t-misplaced; atag v9.9.7 'v1.1.0^{commit}'
+fresh t-misplaced; declare_release 9.9.7; commit t-misplaced; atag v9.9.7 'v1.2.0^{commit}'
 check fail "does not declare release 9.9.7" "a tag on a commit declaring another release is rejected" "$CR" t-misplaced
+fresh t-no-digest; declare_release 9.9.6; commit t-no-digest; g tag -a -m "Release 9.9.6" v9.9.6
+check fail 'must record "CHECKSUMS SHA-256: ' "a tag message without the CHECKSUMS digest is rejected" \
+  "$CR" t-no-digest
 atag v9.9.9 t-new
 check ok - "a tagged new release passes (base main)" "$CR" t-new main
 no_text "does not exist yet" "a tagged release gets no missing-tag note" "$CR" t-new
@@ -129,56 +254,68 @@ fresh t-after-tag t-new; echo "unreleased edit" >> README.md; commit t-after-tag
 check fail "differs from tag v9.9.9" "an edit after tagging is rejected" "$CR" t-after-tag
 
 echo "== manifest and rule catalog"
-fresh t-catalog; declare_release 9.9.5; printf '\n### R20 — Test rule\n\nTest.\n' >> bootstrap.md; commit t-catalog
+fresh t-catalog; declare_release 9.9.5; printf '\n### R20 — Test rule\n\nTest.\n' >> "$S/bootstrap.md"; commit t-catalog
 check fail "differ from bootstrap.md rule headings" "a rule heading missing from release.json is rejected" "$CR" t-catalog
-fresh t-anchor; declare_release 9.9.5; perl -pi -e 's/(#r01--evidence-and-existing-conventions)/$1-typo/' release.json
-commit t-anchor
+fresh t-anchor; declare_release 9.9.5
+perl -pi -e 's/(#r01--evidence-and-existing-conventions)/$1-typo/' "$S/release.json"; commit t-anchor
 check fail "matches no bootstrap.md heading" "an owner anchor without a heading is rejected" "$CR" t-anchor
-fresh t-split; declare_release 9.9.5; perl -pi -e 's/("R01": \{"revision": 1,) /$1\n      /' release.json; commit t-split
+fresh t-split; declare_release 9.9.5; perl -pi -e 's/("R01": \{"revision": 1,) /$1\n      /' "$S/release.json"
+commit t-split
 check fail "must each be one line" "a rule entry split across lines is rejected" "$CR" t-split
 fresh t-retired; declare_release 9.9.5
-perl -pi -e 's/("R19": \{"revision": 1, "status": )"active"/$1"retired"/' release.json
-perl -ni -e 'print unless /^### R19 — /' bootstrap.md
+perl -pi -e 's/("R19": \{"revision": 1, "status": )"active"/$1"retired"/' "$S/release.json"
+perl -ni -e 'print unless /^### R19 — /' "$S/bootstrap.md"
 commit t-retired
 check ok - "a retired rule needs no heading" "$CR" t-retired
+check ok - "a retired rule keeps its last text in rule-history.md" \
+  has_prefix t-retired "## R19 revision 1, text "
 
 echo "== release order and released history"
-check fail "older than the base's release 1.1.0" "rolling main back to 1.0.0 is rejected" "$CR" v1.0.0 main
+check fail "older than the base's release 1.2.0" "rolling main back to 1.0.0 is rejected" "$CR" v1.0.0 main
 fresh t-same; declare_release 9.9.4; commit t-same
 fresh t-same-edit t-same; echo "unreleased edit" >> README.md; commit t-same-edit
 check fail "changed without a new release" "an untagged release cannot change without a new release" "$CR" t-same-edit t-same
 fresh t-next t-new; declare_release 9.9.10; commit t-next
 check ok - "a next release leaves released changelog entries alone (base 9.9.9)" "$CR" t-next t-new
-fresh t-old-entry t-new; declare_release 9.9.10
-perl -pi -e 's/test release$/edited release/ if /^## 9\.9\.9 — /' CHANGELOG.md; commit t-old-entry
+check ok - "rule-history.md also reads the skill-folder tag v9.9.9" "$CR" t-next
+atag v9.9.10 t-next
+check ok - "an older release still passes once newer tags exist" "$CR" t-new
+fresh t-old-entry t-new; declare_release 9.9.11
+perl -pi -e 's/test release$/edited release/ if /^## 9\.9\.9 — /' "$S/CHANGELOG.md"; commit t-old-entry
 check fail "entry for released 9.9.9 was changed" "an edited released changelog entry is rejected" "$CR" t-old-entry t-new
-fresh t-gone-entry t-new; declare_release 9.9.10; perl -ni -e 'print unless /^## 9\.9\.9 — /' CHANGELOG.md
+fresh t-gone-entry t-new; declare_release 9.9.11; perl -ni -e 'print unless /^## 9\.9\.9 — /' "$S/CHANGELOG.md"
 commit t-gone-entry
 check fail "entry for released 9.9.9 was changed or removed" "a removed released changelog entry is rejected" "$CR" t-gone-entry t-new
+fresh t-moved-entry; declare_release 9.9.3
+perl -pi -e 's/^(## 1\.2\.0 — 2026-11-10 — ).*/$1edited summary/' "$S/CHANGELOG.md"; commit t-moved-entry
+check fail "entry for released 1.2.0 was changed" "the moved CHANGELOG.md keeps 1.2.0's entry (base main)" \
+  "$CR" t-moved-entry main
 
 echo "== pre-push"
-v101=$(git rev-parse 'v1.0.1^{commit}')
 v110=$(git rev-parse 'v1.1.0^{commit}')
+v120=$(git rev-parse 'v1.2.0^{commit}')
 zero=0000000000000000000000000000000000000000
 pp() { printf 'refs/heads/%s %s refs/heads/%s %s\n' "$1" "$2" "$1" "$3" | "$PP" origin "$work/remote.git"; }
 ppt() { printf 'refs/tags/%s %s refs/tags/%s %s\n' "$1" "$2" "$1" "$3" | "$PP" origin "$work/remote.git"; }
-check ok - "allows main 1.0.1 -> 1.1.0" pp main "$v110" "$v101"
-check ok "note: no base given" "allows creating main at 1.1.0" pp main "$v110" "$zero"
-check ok - "allows main 1.1.0 -> a tagged new release" pp main "$(git rev-parse t-new)" "$v110"
-check fail "tag v9.9.4 does not exist" "blocks main whose release is not tagged" pp main "$(git rev-parse t-same)" "$v110"
-check fail "unreleased changes" "blocks unreleased work on main" pp main "$(git rev-parse t-unreleased)" "$v110"
-check fail "prepare the release" "the block message gives branch-first advice" pp main "$(git rev-parse t-unreleased)" "$v110"
-check fail "older than" "blocks a rollback" pp main "$v101" "$v110"
-check fail "not available locally" "blocks an unknown remote main" pp main "$v110" 1111111111111111111111111111111111111111
-check ok - "ignores other branches" pp feature "$(git rev-parse t-unreleased)" "$v110"
+check ok - "allows main 1.1.0 -> 1.2.0" pp main "$v120" "$v110"
+check ok "note: no base given" "allows creating main at 1.2.0" pp main "$v120" "$zero"
+check ok - "allows main 1.2.0 -> a tagged new release in the skill folder" pp main "$(git rev-parse t-new)" "$v120"
+check fail "tag v9.9.4 does not exist" "blocks main whose release is not tagged" pp main "$(git rev-parse t-same)" "$v120"
+check fail "unreleased changes" "blocks unreleased work on main" pp main "$(git rev-parse t-unreleased)" "$v120"
+check fail "prepare the release" "the block message gives branch-first advice" pp main "$(git rev-parse t-unreleased)" "$v120"
+check fail "older than" "blocks a rollback" pp main "$v110" "$v120"
+check fail "not available locally" "blocks an unknown remote main" pp main "$v120" 1111111111111111111111111111111111111111
+check ok - "ignores other branches" pp feature "$(git rev-parse t-unreleased)" "$v120"
 t999=$(git rev-parse v9.9.9)
 check ok - "allows pushing a new annotated release tag" ppt v9.9.9 "$t999" "$zero"
 check ok - "allows a release tag that is already on the remote" ppt v9.9.9 "$t999" "$t999"
-check fail "must never be deleted" "blocks deleting a release tag" ppt v1.1.0 "$zero" "$(git rev-parse v1.1.0)"
-check fail "release tags never move" "blocks moving a release tag" ppt v1.1.0 "$t999" "$(git rev-parse v1.1.0)"
+check fail "must never be deleted" "blocks deleting a release tag" ppt v1.2.0 "$zero" "$(git rev-parse v1.2.0)"
+check fail "release tags never move" "blocks moving a release tag" ppt v1.2.0 "$t999" "$(git rev-parse v1.2.0)"
 check fail "not an annotated tag" "blocks a lightweight release tag" ppt v9.9.8 "$(git rev-parse v9.9.8)" "$zero"
-check fail "declares release 1.1.0" "blocks a tag on a commit declaring another release" \
+check fail "declares release 1.2.0" "blocks a tag on a commit declaring another release" \
   ppt v9.9.7 "$(git rev-parse v9.9.7)" "$zero"
+check fail "CHECKSUMS SHA-256" "blocks a release tag without the CHECKSUMS digest" \
+  ppt v9.9.6 "$(git rev-parse v9.9.6)" "$zero"
 
 echo "== post-merge"
 g checkout -q main
@@ -193,7 +330,7 @@ no_text Warning "silent after merging a release that is tagged next" \
 echo "== real pushes"
 git init -q --bare "$work/remote.git"
 real() { g -c core.hooksPath="$here" push -q "$work/remote.git" "$@"; }
-check ok - "creating main at 1.1.0 succeeds" real "$v110:refs/heads/main"
+check ok - "creating main at 1.2.0 succeeds" real "$v120:refs/heads/main"
 check fail "Push blocked" "pushing unreleased work to main is rejected" real t-unreleased:refs/heads/main
 check ok - "pushing a tagged release with its tag succeeds" real t-new:refs/heads/main v9.9.9
 g tag -f -a -m "Moved" v9.9.9 t-next >/dev/null

@@ -60,13 +60,15 @@ pushes, publishing, deployments or remote-record edits without authorization.
 
 1. Confirm the root, current revision/change state where available, approved rule
    sources and target packages. Preserve and distinguish preexisting changes.
-   Where a deployment ledger exists, read its per-rule source/adoption decisions
-   and actual local owners, including pending updates and stronger variations.
+   Where a deployment lock file and ledger exist, read their per-rule
+   source/adoption decisions and actual local owners, including pending updates
+   and stronger variations.
    Assess the locally approved clauses, not a newer kit release automatically.
    A source-revision match does not establish adherence; stale/missing tracking
    is a maintenance limitation, not by itself an application-rule violation.
-   Note the kit release, tag and commit in use and this workflow's revision from
-   the kit's manifest. If an [assessment record](#assessment-record) exists,
+   Note the kit release and CHECKSUMS digest in use (with the tag and commit
+   when the kit is a git clone) and this workflow's revision from the kit's
+   manifest. If an [assessment record](#assessment-record) exists,
    read it and compare it with this run as the
    [rerun table](#handoff-and-repeat-assessment) describes.
 2. Identify which clauses are requirements, conditional advice, prospective rules
@@ -284,8 +286,8 @@ implementation batch is part of that batch when its plan names the update.
 
 **Location.** Next to the adoption ledger at its guidance owner, or another
 agreed owner when there is no ledger. Keep it out of always-on agent context,
-like the ledger. Rule adoption stays in the ledger; the record holds adherence
-evidence only.
+like the ledger. Rule adoption stays in the lock file and ledger; the record
+holds adherence evidence only.
 
 **Contents.** One row per assessment run, and one finding register that
 persists across runs:
@@ -293,10 +295,10 @@ persists across runs:
 | Run field | Value |
 | --- | --- |
 | Assessment | Stable ID and date, for example `A-003` and its date |
-| Kit | Release, tag and commit of the kit used, or "unverified" with the reason |
+| Kit | Release and CHECKSUMS digest of the kit used (with tag and commit for a git clone), or "unverified" with the reason |
 | Method | This workflow's revision from the kit's manifest, and the mode (audit or plan) |
 | Target | Assessed commit, noting any uncommitted changes that were included |
-| Rules | The approved rule sources assessed and their ledger baselines or content state |
+| Rules | The approved rule sources assessed and their lock-file revisions and section digests, or content state |
 | Scope | Inspected packages, paths and rules, and the areas left uninspected |
 
 | Finding field | Value |
@@ -316,7 +318,7 @@ kit, unless the repository's commit conventions say otherwise:
 ```text
 Remediation-Finding: F-003, F-007
 Remediation-Batch: B-02
-Guidance-Kit: ai-guidance-toolkit <release> (<kit commit>)
+Guidance-Kit: ai-guidance-toolkit <release> (CHECKSUMS <first 12 hex digits>)
 ```
 
 `git log --grep "Remediation-Finding: .*F-003"` then lists the commits for a
@@ -345,18 +347,18 @@ with this one before assessing:
 | Compared with the latest recorded run | Rerun response |
 | --- | --- |
 | No record | Assess as a first run and say that no earlier baseline was found |
-| Same kit commit, workflow revision, rule baselines and target commit, with no uncommitted changes | Report that run's ID and that nothing has changed since. Reassess only if the user asks, for example for an area its scope left out |
+| Same kit release and CHECKSUMS digest, workflow revision, rule baselines and target commit, with no uncommitted changes | Report that run's ID and that nothing has changed since. Reassess only if the user asks, for example for an area its scope left out |
 | Target changed | Reassess open, deferred and partial findings, and the rules covering content changed since the assessed commit (`git diff <assessed commit>`) |
 | Rule baselines changed | Reassess the changed rules across the agreed scope |
 | Workflow revision changed | Say the method changed and recommend a full reassessment; do not mix statuses from both methods without saying so |
 | Commits carry `Remediation-Finding` trailers | Check those findings against current evidence; mark them resolved only when the evidence supports it |
 
-When comparing the target, ignore changes confined to the assessment record and
-the ledger: saving the record moves the commit without changing what was
-assessed. Any other change still counts as "Target changed", including other
-sections of the same file and other files in the same commit. A different kit
-commit with the same workflow revision and rule baselines needs no reassessment
-by itself; record it. An earlier baseline that included
+When comparing the target, ignore changes confined to the assessment record,
+the ledger and the lock file: saving the record moves the commit without
+changing what was assessed. Any other change still counts as "Target changed",
+including other sections of the same file and other files in the same commit. A
+different kit release with the same workflow revision and rule baselines needs
+no reassessment by itself; record it. An earlier baseline that included
 uncommitted changes cannot be compared exactly: reassess the affected areas.
 Keep finding IDs stable across runs; do not duplicate the backlog or reclassify
 deferred items as resolved. Recheck only supported claims, report new

@@ -1,2 +1,4 @@
-# macOS Finder metadata (any folder)
+# Operating-system metadata (any folder); CHECKSUMS verification ignores these too
 .DS_Store
+Thumbs.db
+desktop.ini

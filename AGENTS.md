@@ -2,15 +2,16 @@
 
 Instructions for coding agents working **on this repository**. This file is
 repository-only, not release content, and does not apply to target
-repositories that use the toolkit. The repository root is also the toolkit's
-skill folder; agents running the skill do not load this file.
+repositories that use the toolkit. The toolkit's skill folder is
+`skills/ai-guidance-toolkit/`; agents running the skill do not load this file.
 
 ## Releases happen only when the maintainer asks
 
 - Make the content changes you are asked for. Never bump the version or prepare
   a release as a side effect of a change, however small.
 - Release preparation means any of: any change to `release.json`; adding a new
-  release's entry to `CHANGELOG.md`; or creating a git tag.
+  release's entry to `CHANGELOG.md`; or creating a git tag. The files in the
+  skill folder are named here without the `skills/ai-guidance-toolkit/` prefix.
 - Prepare a release only when the maintainer explicitly asks for it in the
   current conversation ("bump", "release", "cut 1.1.0"). Approving a change or
   saying it looks good is not a release request. If unsure, ask.
@@ -21,7 +22,8 @@ skill folder; agents running the skill do not load this file.
 
 - Work on a branch, never directly on `main`. All changes to release content on
   a branch go into one release. Release content is every tracked file except
-  the repository-only files listed below.
+  the repository-only files listed below: the skill folder, README.md and the
+  root copy of LICENSE.
 - If release preparation already exists on the branch but is not yet merged into
   `main`, update it to include later changes (manifest and changelog entry)
   instead of creating another version.
@@ -37,25 +39,31 @@ skill folder; agents running the skill do not load this file.
 1. Compare the branch with the last release tag (`git diff vX.Y.Z`), classify
    each change as meaning, workflow or editorial, and set the affected rule and
    component revisions following
-   [versioning.md](versioning.md#source-identity-and-revision-conventions). Keep
+   [versioning.md](skills/ai-guidance-toolkit/versioning.md#source-identity-and-revision-conventions). Keep
    stable IDs and anchors where possible.
 2. Finalize `release.json` (`release`, `released_on`, revisions) and add the
    release's entry at the top of `CHANGELOG.md`, headed
    `## X.Y.Z — <released_on> — <summary>`: changed IDs and components, the
    rationale, compatibility or retirement implications and the target action.
-3. Validate metadata, rules and anchors, relative links, placeholders and the
+3. Run `.githooks/write-release-files` last, once every other skill-folder
+   change is final. It writes `rule-history.md` and `CHECKSUMS` and prints the
+   CHECKSUMS digest for step 6. Rerun it after any later skill-folder change.
+4. Validate metadata, rules and anchors, relative links, placeholders and the
    mode/approval boundaries with existing safe facilities. Commit on the branch,
-   then run `.githooks/check-release HEAD main`. It reads committed content only
-   and notes that the release's tag does not exist yet.
-4. When asked to merge, merge locally (`git checkout main`, then
+   then run `.githooks/check-release HEAD main`. It reads committed content only,
+   rebuilds `CHECKSUMS` and `rule-history.md` to compare, and notes that the
+   release's tag does not exist yet.
+5. When asked to merge, merge locally (`git checkout main`, then
    `git merge --ff-only <branch>`) so the hooks run. Never merge with GitHub's
    merge button: no local hook runs there. If the fast-forward fails because
    `main` has moved, rebase the branch onto `main`; if `main`'s release changed,
    renumber this release and redo step 2. Then repeat from step 3.
-5. Tag `main`'s new HEAD with `git tag -a vX.Y.Z -m "Release X.Y.Z"`. Push `main`
-   and the tag together (`git push origin main vX.Y.Z`) only when asked; the
-   pre-push hook refuses a `main` whose release has no tag.
-6. Report static, client-loading and adherence evidence separately, with their
+6. Tag `main`'s new HEAD with the command step 3 printed:
+   `git tag -a vX.Y.Z -m "Release X.Y.Z" -m "CHECKSUMS SHA-256: <digest>"`. Push
+   `main` and the tag together (`git push origin main vX.Y.Z`) only when asked;
+   the pre-push hook refuses a `main` whose release has no tag and a tag whose
+   message lacks the digest.
+7. Report static, client-loading and adherence evidence separately, with their
    limits. The production label and static checks do not supply the others.
 
 ## Keep `main` consistent with its release
@@ -69,9 +77,15 @@ skill folder; agents running the skill do not load this file.
   `.githooks/post-merge` warns right after such a merge. Enable them once per
   clone with `git config core.hooksPath .githooks`.
 - After changing anything in `.githooks/`, run `.githooks/test-release-hooks`.
-- Repository-only files (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `.githooks/`)
-  are outside the release content and never need a release. The list lives in
-  `.githooks/release-lib.sh`; keep both in step.
+- Repository-only files (`AGENTS.md`, `CLAUDE.md`, `.gitignore`,
+  `.gitattributes`, `.githooks/`) are outside the release content and never need
+  a release. The list lives in `.githooks/release-lib.sh`; keep both in step.
+- The license is MIT-0: `LICENSE` in the skill folder, so installed copies
+  carry it, with an identical copy at the root, where GitHub detects it, and
+  `license: MIT-0` in SKILL.md's frontmatter. `check-release` enforces all
+  three.
+- `.gitattributes` treats every skill-folder file as text. Add a binary rule
+  before adding a binary file, such as an image, to the skill folder.
 
 ## Considered and not adopted
 
@@ -82,8 +96,6 @@ Recorded so they are not proposed again without new information.
   - Lazy `%s` logging arguments as a rule; projects that want them use linters.
   - One shared reference list; the bootstrap must stay self-contained.
   - Renaming one of the `audit` values.
-  - A LICENSE file: declined while the repository was private; reopened for
-    2.0.0 (To do, step 9).
   - A Phase 2 pointer to the ledger mapping; tracked setup reads all of
     versioning.md.
   - Trimming the overlap between R03, R07 and R11.
@@ -102,73 +114,158 @@ Recorded so they are not proposed again without new information.
   bot: if ever adopted, it only opens an issue and never edits the lock file,
   because changing the lock without a reconciliation would claim adoption that
   never happened.
-- **Set aside:** hardware, system and integration test-level rules (a new R20,
-  hardware wording in R12, Phase 1 test-level discovery).
+- **Set aside:** hardware and system test-level rules (hardware wording in R12,
+  Phase 1 test-level discovery). Browser end-to-end checks moved to To do
+  (R20).
 
 ## To do
 
 Accepted but not started. Each goes into the next release when the maintainer
 asks for it.
 
-- **Package-style distribution: major release 2.0.0, only when the maintainer
-  asks.** Anyone installs the kit with one command, with or without git; a copy
-  proves which release it is; updating a target works like updating a package.
-  The five functions stay as they are, including the three delivery layers. The
-  repository will become public. Nobody has deployed the kit, so no
-  compatibility with existing deployments or ledgers is needed. Do steps 1–8 in
-  this order:
-  1. **Layout.** Move the skill into `skills/ai-guidance-toolkit/`: SKILL.md,
-     agents/openai.yaml, bootstrap.md, remediation.md, versioning.md,
-     release.json, CHANGELOG.md, CHECKSUMS and rule-history.md. The root keeps
-     README.md, AGENTS.md, CLAUDE.md, `.githooks/`, `.gitignore`, a new
-     `.gitattributes` and, once chosen, LICENSE. Release content is the skill
-     folder plus README.md. Update links, hook paths and the repository-only
-     list in `release-lib.sh`. The hooks still accept the root layout of tags
-     up to v1.2.0.
-  2. **`.gitattributes`.** Skill-folder files stay byte-identical on every
-     platform (LF, no conversion), so checksums match on Windows.
-  3. **CHECKSUMS.** SHA-256 of every skill-folder file except CHECKSUMS, written
-     by a new release script in `.githooks/`. A copy verifies only if every
-     listed file matches and no unlisted file exists, ignoring operating-system
-     noise such as `.DS_Store` and `Thumbs.db`. A run reports the SHA-256 of
-     CHECKSUMS; the annotated tag message records it. CHANGELOG.md cannot,
-     because CHECKSUMS lists it.
-  4. **SKILL.md release check.** Verified means a clean clone at the release tag
-     (as now) or a CHECKSUMS match plus release.json, using any available
-     hasher: shasum, sha256sum, PowerShell `Get-FileHash` or Python. Anything
-     else is a labeled preview.
-  5. **rule-history.md.** Full text of every earlier revision of each rule,
-     keyed by rule ID, revision and the release that introduced it, generated
-     from the tags by the release script. R05 revision 1 stays whole, from
-     before R19 was split out. Header: "Earlier rule revisions for updates. Not
-     current rules." SKILL.md reads it only during an update; it lets
-     three-way reconciliation work without git.
-  6. **Target lock file** (name to be decided), replacing the ledger's
-     machine-readable part. Fields: schema_version, kit_id, release, CHECKSUMS
-     digest; per rule: revision, disposition, layer, local owners, a digest of
-     the reviewed local text (versioning.md's section-digest rule) and the date
-     last checked. The Markdown ledger keeps only reasons, approvals and
-     exceptions; no field lives in both, and both stay out of always-on
-     context. An update run reports installed versus available revisions, like
-     `npm outdated`, and changes the lock only for rules it reconciled. Remove
-     the Markdown-only ledger format and archive-style references; released
-     CHANGELOG entries stay as they are.
-  7. **Install docs (README.md).** Main:
-     `npx skills@<pinned version> add Haybash/ai-guidance-toolkit#vX.Y.Z -g`.
-     Equal alternative: a git clone of the tag, linked as now. Update: install
-     the new tag, then run the skill in update mode in each target. Check the
-     `skills` command's flags, ref pinning and copy-versus-link behavior against
-     its documentation. Remove the "cloning needs access" note. A Claude Code
-     plugin marketplace file is optional and can wait.
-  8. **Hooks and tests.** check-release validates the layout, CHECKSUMS in both
-     directions (changed and unlisted files), a rebuilt rule-history.md
-     matching the shipped one, and the SKILL.md and openai.yaml settings at
-     their new paths. Add a test for each, and one showing the root-layout tags
-     up to v1.2.0 still pass.
-  9. **Public readiness.** The maintainer chooses a license; the earlier decline
-     assumed a private repository. Check release content for private paths and
-     other personal details before the repository goes public.
-  10. **Revisions.** Release 2.0.0, major because the layout and ledger format
-      change. Raise bootstrap, versioning, skill and deployment-guide; raise
-      remediation only if its assessment record changes to refer to the lock
-      file. Rule revisions and delivery layers stay as they are.
+- **2.0.0 post-release checks: after the release is pushed.** Install it on a
+  clean machine with each method (`skills` command, git clone, source
+  archive), then do one real run in a target.
+
+- **Out-of-scope follow-ups in R02: minor release 2.1.0, after 2.0.0.** R02
+  says what a proposal for a broader change contains, but not when to raise it,
+  how to keep it from derailing the agreed task, or where an approved follow-up
+  is recorded. Append to R02 (`skills/ai-guidance-toolkit/bootstrap.md:200`),
+  after "If a broader change genuinely blocks completion, explain it and obtain
+  a scope decision.":
+
+  > If you find a broader change outside the agreed scope, do not start it:
+  > note it briefly and finish the agreed task, raising it immediately only if
+  > it blocks completion. In the handoff, propose it as a follow-up in a few
+  > lines, as above. With the user's approval, record it in the repository's
+  > existing backlog or issue tracker, linked to the originating task. Do not
+  > create a new to-do file or remote issue unless asked.
+
+  Keep it short: R02 is in the always-on core layer. R02 goes to revision 3;
+  R18 is unchanged. The CHANGELOG target action: reconcile R02.
+- **Cross-session gaps: low priority, no release planned.** Each run starts
+  cold and rebuilds its state from the target's files; these cases are not yet
+  covered:
+  1. **Propose, then apply in a later session.** A proposal lives only in the
+     conversation, so a new session must propose again. Consider an optional
+     saved proposal the apply run can verify against the current target.
+  2. **Interrupted apply.** The lock file is written only after checks pass, so
+     a run that stops partway leaves edited guidance without lock entries. The
+     next run falls back to baseline recovery; consider an explicit resume step.
+  3. **Concurrent runs on one target.** Nothing prevents two sessions or
+     branches from updating it at once; git conflicts in the lock file are the
+     only guard.
+  4. **Installed kit older than the lock file.** The outdated report assumes the
+     installed release is newer. Define the response when it is older, for
+     example stop and ask the user to install at least the locked release.
+- **Weak or missing structure in R04: minor release 2.1.0, with the R02 item.**
+  R04 covers established boundaries but not absent, inconsistent or harmful
+  ones, so "do not impose by taste" can read as "accept whatever is there".
+  1. Append to R04's first paragraph
+     (`skills/ai-guidance-toolkit/bootstrap.md:242`), after "Do not impose a
+     source-directory layout, service pattern, async design or framework by
+     taste.":
+
+     > Where boundaries are absent, inconsistent or cause problems, do not copy
+     > the weakest local pattern: give new or changed code a clear
+     > responsibility and boundary (R03), following the most consistent
+     > reasonable existing convention. Restructure only within agreed scope;
+     > note structural problems you find and propose them as follow-ups under
+     > R02, with evidence of their cost.
+
+  2. Phase 1 evidence table, Architecture row (`bootstrap.md:91`): add
+     "absent, inconsistent or problematic boundaries, with evidence", so setup
+     reports them and Phase 2 can offer a lightweight convention for new code
+     as a **needs decision** item instead of silently adopting or ignoring the
+     status quo.
+
+  R04 goes to revision 3 (meaning change); bootstrap's component revision is
+  raised once for the release anyway. R04 stays file-scoped (Python source).
+  CHANGELOG target action: reconcile R04.
+- **Browser end-to-end verification: minor release 2.1.0, with the R02 and R04
+  items.** Nothing covers checking a browser UI, the cost of starting an
+  environment for it, or cleaning up what a check started. The kit stays
+  Python-scoped: Python projects that serve a browser UI (such as Django, Flask
+  or FastAPI with templates, or Streamlit).
+  1. Add R20 to `skills/ai-guidance-toolkit/bootstrap.md`, after R19:
+
+     > ### R20 — Proportionate browser end-to-end verification
+     >
+     > Applies only where the project serves a browser UI and a local
+     > environment starts cheaply with what the repository already defines,
+     > such as a dev-server command, Compose file or dev container. When a
+     > change affects user-visible behavior, verify the affected flow in a
+     > headless browser with the project's existing UI testing tool. If it has
+     > none, propose one under R02 and R08; do not add a browser tool, container
+     > setup or CI job without approval.
+     >
+     > Keep it proportionate. Check only the flows the change affects, and
+     > reuse one running environment for all checks in a task. Prefer
+     > assertions on page state to reading screenshots. Capture screenshots of
+     > key states as evidence; record video only for a failure or when asked.
+     > Keep captures in a temporary or ignored directory, never committed.
+     > Report their paths rather than loading them into the conversation,
+     > unless a visual check needs it. If starting the environment would be
+     > slow, costly, or need external services or secrets, do not start it:
+     > report the check as not run (R11).
+     >
+     > Where the project keeps end-to-end tests, add or update a few for the
+     > critical user journeys the change affects, in addition to unit and
+     > integration tests, not instead of them. Follow R09: wait on conditions,
+     > not sleeps, and use seeded data without real external services. Keep
+     > them separate from the fast default suite where the project does. Do not
+     > add them to deployment pipelines without approval.
+     >
+     > Prefer structural snapshots (page structure or visible text) to pixel
+     > screenshots compared against a stored baseline. Add pixel baselines only
+     > where the project already uses them, or with approval under R02. Keep
+     > them few and create them in a pinned environment such as the project's
+     > container, with changing areas masked. Updating any stored snapshot
+     > follows R10.
+
+  2. Snapshots and golden files, for all tests, not only browser ones:
+     - Append to R10's second paragraph
+       (`skills/ai-guidance-toolkit/bootstrap.md:369`), after "never
+       regenerate or bulk-update them merely to make a run pass.":
+
+       > When a feature changes on purpose, update only the entries it should
+       > change, in the same change, and treat other failures as regressions.
+       > A new baseline is the reference only after someone reviews it. Delete
+       > the baselines of removed behavior on purpose. Never run a
+       > snapshot-update-all command without checking each resulting diff.
+
+     - Append to R09's first paragraph, after "introducing infrastructure
+       requires approval under R02.":
+
+       > If the project has no snapshot or golden-file convention, do not add
+       > snapshot tests on your own: propose one covering what to snapshot and
+       > of which kind, the tool, the baseline location, what to normalize or
+       > mask, the review rule for updates, and failing in CI when a baseline
+       > is missing rather than creating it. Once approved, record it in the
+       > project's test guidance.
+
+     - Phase 1 evidence table, Validation row: add "snapshot or golden-file
+       convention, if any". Phase 2: a missing convention that the project's
+       tests would need is a **needs decision** item.
+
+  3. Append to R12 (core layer, so cleanup covers every environment, not only
+     browser checks):
+
+     > Stop the processes you started and remove the containers, volumes,
+     > networks, browser profiles and temporary files you created for
+     > validation, then confirm none remain. Remove only what you created.
+
+  4. Bootstrap:
+     - Phase 1 evidence table, Validation row: add "browser UI testing tool
+       and how a local environment starts, with its startup cost".
+     - Phase 2: R20 is "not applicable" when the project has no browser UI.
+     - Layered delivery table: R20 is task-triggered ("Use when a change
+       affects the user-visible behavior of a browser UI"), and file-scoped
+       for end-to-end test files.
+  5. At release: in release.json, add R20 at revision 1, with owner
+     `bootstrap.md#r20--proportionate-browser-end-to-end-verification`, and
+     raise R09 and R10 to revision 3 and R12 to revision 2. Add an R20 row to
+     README.md's rule table and mention snapshot updates in its R09–R11 row.
+     The CHANGELOG target action: adopt R20 or record it as not applicable;
+     reconcile R09, R10 and R12. The release script regenerates
+     rule-history.md.

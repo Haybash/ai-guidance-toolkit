@@ -1,0 +1,4 @@
+# Keep the skill folder byte-identical on every platform, so its CHECKSUMS match
+# any checkout or installed copy, including on Windows: LF line endings, never
+# converted to CRLF.
+skills/ai-guidance-toolkit/** text eol=lf

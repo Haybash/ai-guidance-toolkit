@@ -12,18 +12,19 @@ maintaining those rules in a particular repository.
 
 ## What this toolkit does
 
-- **Define development guidance:** [rules](bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
+- **Define development guidance:** [rules](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
    for maintainable code, repository organization, documentation, testing and security.
-- **Adapt guidance to each repository:** [the bootstrap](bootstrap.md) respects
+- **Adapt guidance to each repository:** [the bootstrap](skills/ai-guidance-toolkit/bootstrap.md) respects
    existing conventions, tooling, contracts and approved policies.
 - **Make guidance usable by coding agents:** [agent-delivery guidance](#agent-selection-not-model-selection)
    helps select concise instructions through the intended client's supported mechanisms.
-- **Optionally assess adherence:** [the assessment workflow](remediation.md)
+- **Optionally assess adherence:** [the assessment workflow](skills/ai-guidance-toolkit/remediation.md)
    identifies gaps and proposes prioritized, bounded improvements; implementation
    requires separate approval.
-- **Maintain guidance over time:** [version tracking](versioning.md) and
-   [preserved sources](versioning.md#preserved-source-snapshots) support selective updates without
-   overwriting approved local decisions.
+- **Maintain guidance over time:** [version tracking](skills/ai-guidance-toolkit/versioning.md),
+   [verifiable releases](skills/ai-guidance-toolkit/versioning.md#release-identity-and-verification)
+   and a lock file in each target make updates work like package updates,
+   without overwriting approved local decisions.
 
 These resources provide guidance and workflows—not automated enforcement or
 automatic application changes. This list is an overview, not another rulebook.
@@ -42,20 +43,25 @@ make those clauses universal or add support for other languages automatically.
 
 This is a documentation-and-workflow toolkit, not an executable application,
 installable Python distribution, application scaffold or enforcement system.
-It is packaged as an on-demand agent skill: [SKILL.md](SKILL.md) starts the
-bootstrap. Each release is a git tag. Storing or cloning these documents
-installs nothing; see [install the skill](#install-the-skill).
+It is packaged as an on-demand agent skill in
+[skills/ai-guidance-toolkit/](skills/ai-guidance-toolkit/), where
+[SKILL.md](skills/ai-guidance-toolkit/SKILL.md) starts the bootstrap. Each
+release is a git tag, and its CHECKSUMS file lets any installed copy prove which
+release it is. Downloading or cloning these documents installs nothing; see
+[install the skill](#install-the-skill).
 
 ## Authorship and licensing
 
-The author attribution applies to this guidance kit, not to target repositories
-or their software. This notice does not select a license or change reuse
-permissions; license terms require a separate explicit decision.
+The kit is licensed under [MIT No Attribution (MIT-0)](LICENSE); the skill
+folder carries an identical copy, so installed copies include it. MIT-0 does not
+require keeping the copyright or license notice, so guidance adapted into a
+target repository needs no attribution. The author attribution applies to this
+guidance kit, not to target repositories or their software.
 
 ## Recommended approach
 
 Install the kit once as a personal agent skill and run it in each target
-repository. The skill only starts [the self-contained bootstrap](bootstrap.md),
+repository. The skill only starts [the self-contained bootstrap](skills/ai-guidance-toolkit/bootstrap.md),
 which stays the single workflow owner. The bootstrap audits the target, maps each
 portable rule group to existing owners, clarifies material unknowns, proposes
 minimal changes and applies only authorized guidance. Its content is
@@ -66,31 +72,51 @@ Keep this toolkit outside target repositories: install it as a personal skill,
 never as a project skill inside a target. The bootstrap needs no companion,
 network access, installed skill or script to express/adapt its rules. Verified
 release tracking and selective updates explicitly load the
-[manifest](release.json) and [versioning workflow](versioning.md); the optional
+[manifest](skills/ai-guidance-toolkit/release.json) and [versioning workflow](skills/ai-guidance-toolkit/versioning.md); the optional
 remediation phase explicitly loads its separate workflow.
 Verifying current client behavior may need official documentation or user-supplied
 facts. Do not install this full bootstrap as always-on project instructions.
 
 ## Install the skill
 
-The skill is this repository's root folder: [SKILL.md](SKILL.md) and the files it
-reads. Install it once per machine as a **personal** skill, from a release tag.
-Nothing is added to any target repository or to your agent settings.
+The skill is the folder [skills/ai-guidance-toolkit/](skills/ai-guidance-toolkit/):
+[SKILL.md](skills/ai-guidance-toolkit/SKILL.md) and the files it reads. Install
+it once per machine as a **personal** skill, from a release tag. Nothing is added
+to any target repository or to your agent settings. The two methods below are
+equal; each run verifies the installed copy's release itself, against its
+[CHECKSUMS](skills/ai-guidance-toolkit/CHECKSUMS) file or its git tag. Replace
+`vX.Y.Z` with a release from the [changelog](skills/ai-guidance-toolkit/CHANGELOG.md).
 
-1. Clone the repository outside any target repository, into a folder named
-   exactly `ai-guidance-toolkit` (a skill's name must match its folder name), and
-   check out a release tag. Cloning needs access to the repository.
+**With the `skills` command.** Needs Node.js 22.20 or later and git installed;
+the command runs git itself, so you type no git commands:
+
+```sh
+npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g
+```
+
+`-g` installs for your user instead of the current project. The command asks
+which clients to set up; name them instead with `-a`, for example
+`-a claude-code -a codex`, and add `-y` to skip its prompts. It keeps one copy
+and links each client's skills folder to it; add `--copy` to copy instead, for
+example where symlinks are unavailable. The version after `skills@` pins the
+installer itself; a newer one works too.
+
+**With git.**
+
+1. Clone the repository outside any target repository and check out a release
+   tag:
 
    ```sh
    git clone https://github.com/Haybash/ai-guidance-toolkit.git ~/src/ai-guidance-toolkit
    git -C ~/src/ai-guidance-toolkit checkout vX.Y.Z
    ```
 
-   Any location works; `~/src` is an example. Releases made before the skill
-   packaging have no SKILL.md: use the paste method with them. A branch or a
-   modified clone is unreleased and suits only labeled previews.
+   Any location works; `~/src` is an example. A branch or a modified clone is
+   unreleased and suits only labeled previews. Releases before 2.0.0 use a
+   different layout; follow the README of the release you install.
 
-2. Link the clone into the personal skills folder of each client you use:
+2. Link the clone's skill folder into the personal skills folder of each client
+   you use:
 
    | Client | Personal skills folder |
    | --- | --- |
@@ -100,20 +126,20 @@ Nothing is added to any target repository or to your agent settings.
 
    ```sh
    mkdir -p ~/.claude/skills ~/.agents/skills
-   ln -s ~/src/ai-guidance-toolkit ~/.claude/skills/ai-guidance-toolkit
-   ln -s ~/src/ai-guidance-toolkit ~/.agents/skills/ai-guidance-toolkit
+   ln -s ~/src/ai-guidance-toolkit/skills/ai-guidance-toolkit ~/.claude/skills/ai-guidance-toolkit
+   ln -s ~/src/ai-guidance-toolkit/skills/ai-guidance-toolkit ~/.agents/skills/ai-guidance-toolkit
    ```
 
    These two links cover all three clients. For another client, check its
    documentation for a personal skills folder; if it has none, use the paste
    method.
 
-3. Start a new session and confirm the skill is listed: type `/` in Claude Code or
-   VS Code, or use `/skills` in Codex.
+Then start a new session and confirm the skill is listed: type `/` in Claude
+Code or VS Code, or use `/skills` in Codex.
 
 The skill is meant to run only when you call it. Claude Code, VS Code and Cursor
 document honoring `disable-model-invocation` in SKILL.md, and Codex honors
-[agents/openai.yaml](agents/openai.yaml); there, an ordinary coding task does
+[agents/openai.yaml](skills/ai-guidance-toolkit/agents/openai.yaml); there, an ordinary coding task does
 not start a setup or audit run. Copilot CLI's documentation does not list that
 setting, so it may choose the skill from its description, and Gemini CLI, which
 also reads `~/.agents/skills/`, asks for confirmation before activating any
@@ -122,19 +148,30 @@ explicit requests, is the only guard: decline a start you did not ask for.
 
 Install notes:
 
-- Use a full clone. A shallow clone (`--depth`) lacks older release tags, which
-  updates need for reading previous releases.
-- A zip download has no git data, so every run is labeled a preview.
+- Without Node.js or git, download the release tag's source archive, then copy
+  its `skills/ai-guidance-toolkit` folder into each client's personal skills
+  folder. Runs verify that copy against CHECKSUMS too.
+- A shallow clone of the tag works: updates read earlier rule texts from the
+  release's [rule-history.md](skills/ai-guidance-toolkit/rule-history.md), not
+  from older tags.
 - On Windows, creating symlinks needs Developer Mode or administrator rights;
-  without them, clone straight into each client's skills folder instead.
-- Claude Code may ask permission for the git commands the skill runs in the kit
-  folder. If they cannot run, the run is labeled unverified.
+  without them, use `--copy` or copy the skill folder into each client's skills
+  folder.
+- The `skills` command sends anonymous usage telemetry unless
+  `DISABLE_TELEMETRY=1` is set.
+- Claude Code may ask permission for the hashing or git commands the skill runs
+  in the kit folder. If none can run, the run is labeled unverified.
 
-**Update:** run `git -C ~/src/ai-guidance-toolkit fetch --tags`, read the new
-release's [changelog](CHANGELOG.md) entry, then check out its tag.
-Updating the installed kit changes no target repository; run the skill in a
-target to [reconcile it](#version-tracking-and-selective-updates) with the new
-release. **Remove:** delete the links.
+**Update:** read the new release's
+[changelog](skills/ai-guidance-toolkit/CHANGELOG.md) entry and install its tag the
+same way: `npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g` again, or
+`git -C ~/src/ai-guidance-toolkit fetch --tags` and check out the new tag. Then
+run the skill in each target repository, as in the quick start. Where the target
+has a lock file, the run is an [update](#version-tracking-and-selective-updates):
+it first reports which rules have newer revisions, then reconciles only those.
+Installing a release changes no target repository by itself. **Remove:**
+uninstall with the same tool (`npx skills remove ai-guidance-toolkit`) or delete
+the links.
 
 ## Quick start
 
@@ -143,7 +180,7 @@ release. **Remove:** delete the links.
    against whichever workspace happens to be open accidentally.
 2. Run the skill with any inputs, for example `/ai-guidance-toolkit MODE=propose`
    (in Codex, `$ai-guidance-toolkit MODE=propose`). Without skill support, paste
-   the entire [bootstrap](bootstrap.md), or attach it and explicitly ask the
+   the entire [bootstrap](skills/ai-guidance-toolkit/bootstrap.md), or attach it and explicitly ask the
    agent to read the whole file and perform the workflow. A bare attachment/link
    is not assurance that the agent used it. For tracked deployment that way, use
    the [sample deployment prompt](#sample-deployment-prompt) below.
@@ -158,14 +195,14 @@ release. **Remove:** delete the links.
      \<GUIDE_LOCATION\>, \<APPROVED_POLICY_REFERENCE\> if known.
    - Work item (`WORK_ITEM`) and exceptions (`APPROVED_EXCEPTIONS`):
      \<OPTIONAL_REQUIREMENTS\>, \<APPROVED_EXCEPTIONS\>.
-   - Kit source: the installed skill's folder, or \<GUIDANCE_KIT_ROOT\> when
-     pasting; always separate from the target repository. Use a released
-     copy: a modified or development copy is unreleased and suits only clearly
-     labeled previews ([preserved sources](versioning.md#preserved-source-snapshots)).
-     For tracked adoption, resolve the release declared in its manifest to a
-     verified preserved reference (`SOURCE_RELEASE`), or supply an exact approved
-     release explicitly. Make required kit resources accessible or explicitly
-     attach them.
+   - Kit source: the installed skill's folder, or \<GUIDANCE_KIT_ROOT\> (the
+     skill folder) when pasting; always separate from the target repository. Use
+     a released copy: a modified or development copy is unreleased and suits
+     only clearly labeled previews
+     ([release verification](skills/ai-guidance-toolkit/versioning.md#release-identity-and-verification)).
+     For tracked adoption, the run verifies the release its manifest declares
+     (`SOURCE_RELEASE`), or supply an exact approved release explicitly. Make
+     required kit resources accessible or explicitly attach them.
 4. Review the evidence, applicability decisions, ownership and proposed files.
    Answer material questions, then approve the proposed guidance edits. One prompt
    can continue through these phases in the same conversation.
@@ -190,7 +227,8 @@ bootstrap itself deliberately contains placeholders.
 ### Sample deployment prompt
 
 For a client without skill support, give the agent access to both folders,
-replace the two location placeholders and paste this:
+replace the two location placeholders and paste this. The kit's source folder is
+the skill folder, `skills/ai-guidance-toolkit` in a clone or download:
 
 ```text
 Use AI Guidance Toolkit on a target repository.
@@ -206,8 +244,9 @@ as the kit folder and the deployment target as the target. Keep the two separate
 
 SKILL.md then directs the run exactly as the installed skill would: which kit
 files to read, how to resolve their links and how to verify the release. The
-prompt names no release on purpose: the kit folder's checked-out tag decides it,
-and the run reports and pins that tag and commit. These labels supply locations
+prompt names no release on purpose: the kit folder's verified release decides
+it, and the run reports and pins that release and its CHECKSUMS digest, with the
+tag and commit for a clone. These labels supply locations
 for this run only; they do not configure a client, register a command or grant
 file permissions.
 
@@ -221,8 +260,8 @@ target breaks its links to the other kit files.
 | Task | Files to attach |
 | --- | --- |
 | Untracked proposal | The bootstrap; no verified release or adoption claim |
-| Tracked setup | Bootstrap, manifest and versioning workflow, plus the release's tag and commit and a way to confirm the files match them, such as a readable clone |
-| Selective update | As tracked setup, plus the previous releases the target's ledger refers to |
+| Tracked setup | Bootstrap, manifest, versioning workflow and CHECKSUMS, plus the release's CHECKSUMS digest from a trusted source, such as its tag message, so the agent can check each attached file against them |
+| Selective update | As tracked setup, plus the rule history |
 | Adherence audit or plan | The remediation workflow and the target's approved rules |
 
 If the client cannot verify the release, report that limit; do not replace
@@ -246,13 +285,13 @@ every coding session to load the whole kit. That wastes context and can turn an
 ordinary feature request into an unintended setup/audit/update task.
 
 This does **not** mean omitting rules from everyday development. The generated
-guidance works in [three layers](bootstrap.md#deliver-rules-in-layers): an
+guidance works in [three layers](skills/ai-guidance-toolkit/bootstrap.md#deliver-rules-in-layers): an
 always-on core with the essential scope, test-integrity, safety,
 validation/reporting and documentation-ownership decisions; file-scoped rules
 that load when the agent works on matching files, such as Python, tests or docs;
 and optional task-triggered detail the agent pulls in for a matching task. Each
 task gets the rules that apply to it, without being asked and without every rule
-in context. Keep release ledgers and setup/remediation procedures outside
+in context. Keep the lock file, ledger and setup/remediation procedures outside
 routine automatic context. The target guidance remains in effect after
 deployment; the setup prompt need not run again for every code change.
 
@@ -262,34 +301,42 @@ The public name and folder name are **AI Guidance Toolkit**; the current source
 identifier is `ai-guidance-toolkit`. **1.0.0 was the first production release**:
 it began with eighteen rules, four components and the metadata schema, all at
 revision 1. Later changes follow the versioning process below;
-[release.json](release.json) records the current release and revisions, and the
-[changelog](CHANGELOG.md) records what changed in each release.
+[release.json](skills/ai-guidance-toolkit/release.json) records the current release and revisions, and the
+[changelog](skills/ai-guidance-toolkit/CHANGELOG.md) records what changed in each release.
 
 Production is the maintainer's release designation, not evidence of target
 adoption, client loading or application adherence; this repository does not
 record target deployments. Every deployment still requires repository-specific
 review, approved decisions and the applicable validation.
 
-The [release manifest](release.json) is the single owner of the kit release,
+The [release manifest](skills/ai-guidance-toolkit/release.json) is the single owner of the kit release,
 per-rule revisions and workflow/component revisions. The
-[versioning workflow](versioning.md) owns the revision conventions, the compact
-target ledger format and three-way reconciliation; the [changelog](CHANGELOG.md)
-owns the release history. Release tags preserve each release's exact files; they
-are historical comparison evidence, not competing live rulebooks.
+[versioning workflow](skills/ai-guidance-toolkit/versioning.md) owns the revision conventions, release
+verification, the target lock file and ledger, and three-way reconciliation; the
+[changelog](skills/ai-guidance-toolkit/CHANGELOG.md) owns the release history.
+Release tags preserve each release's exact files, and each release's CHECKSUMS
+lets an installed copy prove which release it is. Earlier rule texts ship in
+the release's [rule history](skills/ai-guidance-toolkit/rule-history.md) as
+comparison evidence, not competing live rulebooks.
 
-For the first deployment, use a verified preserved release, adapt applicable rules
-and record authorized decisions in a small ledger section at an existing owner.
-Do not mark rules adopted merely because the toolkit or target guidance exists.
+For the first deployment, use a verified release, adapt applicable rules and
+record authorized decisions in the target: a lock file
+(`ai-guidance.lock.json`) at its root for revisions, dispositions, owners and
+digests, and a small ledger section at an existing owner for reasons, approvals
+and exceptions. Do not mark rules adopted merely because the toolkit or target
+guidance exists.
 
-For a later update, invoke the same bootstrap with `SOURCE_RELEASE` pinned to the
-requested release and begin in propose mode. Explicitly load its manifest and
-versioning workflow, plus the previous releases used by the target ledger, read
-from their tags.
-The agent compares previous source, new source and actual local guidance, proposes
-only relevant owner/summary changes and preserves local variations. Approve the
-bounded guidance changes before apply; adoption metadata advances only for actual
-reconciled decisions. No updater, recurring automation or new application gate is
-installed. Existing metadata alone never supplies approval.
+For a later update, install the requested release and run the skill in the
+target, beginning in propose mode. Like a package manager's outdated check, the
+run first reports, per rule, the revision in the target's lock file against the
+one in the new release, and whether local guidance changed since its review. It
+reads each rule's earlier text from the release's rule history, so it needs
+no git or network access. The agent then compares previous source, new source
+and actual local guidance, proposes only relevant owner/summary changes and
+preserves local variations. Approve the bounded guidance changes before apply;
+the lock file advances only for rules actually reconciled. No updater, recurring
+automation or new application gate is installed. Existing metadata alone never
+supplies approval.
 
 Partial adoption is supported: "checked against release X" is different from
 "all applicable changes adopted." Missing baselines, changed local content,
@@ -302,7 +349,7 @@ do not present them as a verified deployment.
 ## Optional adherence audit and remediation planning
 
 After rules are approved, opt into the
-[adherence and remediation workflow](remediation.md). Its distinct purpose is to
+[adherence and remediation workflow](skills/ai-guidance-toolkit/remediation.md). Its distinct purpose is to
 assess existing code/process evidence and plan strategic improvements—not to
 define another rulebook or automatically modernize the application.
 
@@ -340,7 +387,7 @@ baseline recheck, existing checks, narrow batches, test integrity, stop conditio
 bounded rollback preserving local work and reassessment. No remediation has been
 performed merely by creating or loading this kit. Reports stay in the conversation
 unless an artifact is separately requested. A compact
-[assessment record](remediation.md#assessment-record), saved next to the ledger
+[assessment record](skills/ai-guidance-toolkit/remediation.md#assessment-record), saved next to the ledger
 only with your approval, lets a later run confirm what was assessed, with which
 kit release and rules, and what happened to each finding; that run then
 reassesses only what changed. Commits that fix approved findings can carry
@@ -350,8 +397,8 @@ These are agent instructions, not deterministic enforcement or a new tool/gate.
 ## Mode and remediation combinations
 
 A quick reference for choosing settings. It summarizes the
-[bootstrap inputs](bootstrap.md#optional-inputs) and the
-[remediation invocation](remediation.md#invocation-and-authority), which remain
+[bootstrap inputs](skills/ai-guidance-toolkit/bootstrap.md#optional-inputs) and the
+[remediation invocation](skills/ai-guidance-toolkit/remediation.md#invocation-and-authority), which remain
 the authoritative definitions. Two independent settings apply:
 
 | Setting | Options | Default | Controls |
@@ -375,7 +422,7 @@ findings say they rest on guidance not yet human-reviewed.
 | 4 | propose | off | Report and design guidance changes; no edits | Normal first step (both defaults) |
 | 5 | propose | audit | Propose changes; assess code against existing approved rules; proposals stay pending | Revise rules while seeing current adherence |
 | 6 | propose | plan | As 5, plus ranked remediation batches | As 5, with a plan |
-| 7 | apply | off | Write approved guidance only (and, for verified tracked adoption, the ledger) | Normal second step after approving 4 |
+| 7 | apply | off | Write approved guidance only (and, for verified tracked adoption, the lock file and ledger) | Normal second step after approving 4 |
 | 8 | apply | audit | Write guidance, then assess code against the newly approved rules | Setup and adherence check in one run |
 | 9 | apply | plan | As 8, plus ranked remediation batches | Most complete single run |
 
@@ -406,7 +453,7 @@ not replacements for the source-verification steps.
 | 10 | "Run the AI Guidance Toolkit remediation workflow on \<TARGET_REPOSITORY_ROOT\> using its approved rules." |
 | 11 | As 10, adding `REMEDIATION=plan` |
 
-The skill finds [remediation.md](remediation.md) in its own folder. Without the
+The skill finds [remediation.md](skills/ai-guidance-toolkit/remediation.md) in its own folder. Without the
 skill, make it accessible or attach it for 2, 3, 5, 6, 8, 9, 10 and 11; a link
 alone does not load it.
 
@@ -416,7 +463,7 @@ alone does not load it.
 - **New repository, one run:** 9.
 - **Existing approved rules, code check only:** 10 or 11.
 - **New toolkit release:** 4 with the requested `SOURCE_RELEASE` → approve → 7,
-  following the [versioning workflow](versioning.md#reconciliation-procedure);
+  following the [versioning workflow](skills/ai-guidance-toolkit/versioning.md#reconciliation-procedure);
   optionally 10 afterwards.
 
 ## Deployment options, ranked
@@ -426,14 +473,15 @@ existing Python projects. It is not a claim that one method fits every team.
 
 | Rank | Option | Advantages | Trade-offs / best fit |
 | --- | --- | --- | --- |
-| **1 — delivered** | Personal agent skill that starts the bootstrap | One command per run; the agent finds the kit's companion files itself; nothing loads until called; one SKILL.md format shared by many clients; inspects rather than imposing a layout | Skill support and invocation still differ by client and version; installing and updating is a git clone per machine; agent execution is nondeterministic; audit consumes context. Best default where the intended clients support skills. |
+| **1 — delivered** | Personal agent skill that starts the bootstrap | One command to install, or a source archive without Node.js or git; one command per run; the agent finds the kit's companion files itself; nothing loads until called; one SKILL.md format shared by many clients; inspects rather than imposing a layout | Skill support and invocation still differ by client and version; the `skills` command needs Node.js and git; agent execution is nondeterministic; audit consumes context. Best default where the intended clients support skills. |
 | **2 — delivered** | The same bootstrap, pasted or explicitly attached | Works with any capable approved coding agent; self-contained; no installation/dependencies | Each run needs the full prompt, and tracked runs need the kit's location and resources supplied by hand. Best for clients without skill support. |
-| **3** | Install helper: a plugin marketplace or cross-client skill installer pointing at a release tag | One-command install and update | Client- or tool-specific; adds a dependency, trust review and installation maintenance. Best when many people install the kit. |
+| **3** | A client's plugin marketplace, such as Claude Code's, pointing at a release tag | Install and update from inside the client | Client-specific; adds a manifest to maintain and its own trust review. Best when most users share one client. |
 | **4** | Versioned template repository or generator | Reviewable releases; consistent fleet distribution; deterministic structure checks are possible | Static scaffolds do not infer correct local policy; generated copies drift; a generator adds code, updates and tests. Best for an organization intentionally funding central maintenance. |
 | **5** | Manually copy a checklist/document skeleton | Easy to inspect; works offline without an agent; no integration required | Most manual work, omissions and stale copies; weak repository discovery unless the maintainer performs it. Best where automation or file-editing agents are unavailable. |
 
 Options 1 and 2 are delivered here, with passive release tracking through
-release tags. Storing or cloning the kit installs nothing: the skill is linked only
+release tags, CHECKSUMS and each target's lock file. Downloading or cloning the
+kit installs nothing: the skill is installed only
 when you follow [install the skill](#install-the-skill), and no hook, generator,
 repository entry point or editor/global setting is installed or changed. Options
 3–5 are deployment alternatives, not prerequisites or hidden next steps.
@@ -456,9 +504,9 @@ Usually the smallest useful result is:
 - A direct link from existing contributor/overview navigation.
 - File-scoped rules for Python, tests, packaging and documentation where the
   client supports them, and optional task-triggered skills or rules, following
-  the [layered delivery](bootstrap.md#deliver-rules-in-layers) plan.
-- For verified tracked adoption, a compact ledger section at an existing owner,
-  linking actual local rules and their source baselines—not another rulebook.
+  the [layered delivery](skills/ai-guidance-toolkit/bootstrap.md#deliver-rules-in-layers) plan.
+- For verified tracked adoption, the lock file at the repository root and a
+  compact ledger section at an existing owner—not another rulebook.
 
 These are responsibilities, **not fixed application-specific paths**. A small
 project may need only two existing files updated. Existing setup/validation
@@ -468,10 +516,10 @@ The discovery report and rule-coverage table normally stay in the conversation.
 ### Agent selection, not model selection
 
 Delivery depends on the client and how it is used, not on the model. The
-bootstrap's [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
+bootstrap's [Phase 3](skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
 owns the per-client choices for Claude Code, Codex, Copilot, Cursor and
 Antigravity: their native files, how each loads the
-[three layers](bootstrap.md#deliver-rules-in-layers), and their limits. In short,
+[three layers](skills/ai-guidance-toolkit/bootstrap.md#deliver-rules-in-layers), and their limits. In short,
 prefer one shared AGENTS.md for the core, with thin adapters only where a client
 verifiably needs them. An import loads content where the client supports it; a
 link alone does not, and neither should pull every document into context.
@@ -479,7 +527,7 @@ Repository setup does not change personal or managed settings.
 
 ### Verification and evidence limits
 
-The bootstrap's [Phase 5](bootstrap.md#phase-5--validate-and-hand-off) owns
+The bootstrap's [Phase 5](skills/ai-guidance-toolkit/bootstrap.md#phase-5--validate-and-hand-off) owns
 validation. It reports three kinds of evidence separately: the files' static
 correctness, whether each intended client actually loads them (including the
 file-scoped layer), and behavior in a fresh session on a safe read-only task.
@@ -489,19 +537,19 @@ existing CI. Unavailable checks are reported, not assumed.
 
 ## Rule coverage and adaptation
 
-The [bootstrap's rule catalog](bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
+The [bootstrap's rule catalog](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
 is the single portable rule inventory. This table is navigation, not a second
 policy definition. Each execution must explain every rule group's disposition.
 
 | Groups | Coverage |
 | --- | --- |
-| [R01](bootstrap.md#r01--evidence-and-existing-conventions)–[R04](bootstrap.md#r04--architecture-ownership-and-public-contracts) | Evidence, proactive reuse, proportionate task-supporting refactoring within scope, approval before scope expansion, purposeful design, ownership, contracts, deliberate contract changes and contract docstrings |
-| [R05](bootstrap.md#r05--explicit-error-handling)–[R08](bootstrap.md#r08--compatibility-packaging-and-dependencies) | Python errors and single-boundary failure reporting, boundary validation, resources and trust-boundary security, verified typing, compatibility, packaging, dependencies and new-dependency vetting |
-| [R09](bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, deterministic and isolated tests, contract-relevant negative checks, proportionate unit-level or suitable alternative coverage, characterization tests before refactoring untested behavior, failing-test and stored-output integrity, no unjustified check suppressions, evidence-based failure attribution and actual validation evidence |
-| [R12](bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, read-only reference research versus separately approved package acquisition/workflow activation, external-content trust and provenance |
-| [R14](bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and layered, client-aware delivery |
-| [R17](bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, diff review including leftover debugging code, local work and honest handoff |
-| [R19](bootstrap.md#r19--diagnostic-logging) | Diagnostic logging: useful safe context, standard severity levels, no noise or secrets, existing logger ownership and Python logger defaults |
+| [R01](skills/ai-guidance-toolkit/bootstrap.md#r01--evidence-and-existing-conventions)–[R04](skills/ai-guidance-toolkit/bootstrap.md#r04--architecture-ownership-and-public-contracts) | Evidence, proactive reuse, proportionate task-supporting refactoring within scope, approval before scope expansion, purposeful design, ownership, contracts, deliberate contract changes and contract docstrings |
+| [R05](skills/ai-guidance-toolkit/bootstrap.md#r05--explicit-error-handling)–[R08](skills/ai-guidance-toolkit/bootstrap.md#r08--compatibility-packaging-and-dependencies) | Python errors and single-boundary failure reporting, boundary validation, resources and trust-boundary security, verified typing, compatibility, packaging, dependencies and new-dependency vetting |
+| [R09](skills/ai-guidance-toolkit/bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](skills/ai-guidance-toolkit/bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, deterministic and isolated tests, contract-relevant negative checks, proportionate unit-level or suitable alternative coverage, characterization tests before refactoring untested behavior, failing-test and stored-output integrity, no unjustified check suppressions, evidence-based failure attribution and actual validation evidence |
+| [R12](skills/ai-guidance-toolkit/bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](skills/ai-guidance-toolkit/bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, read-only reference research versus separately approved package acquisition/workflow activation, external-content trust and provenance |
+| [R14](skills/ai-guidance-toolkit/bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](skills/ai-guidance-toolkit/bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and layered, client-aware delivery |
+| [R17](skills/ai-guidance-toolkit/bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](skills/ai-guidance-toolkit/bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, diff review including leftover debugging code, local work and honest handoff |
+| [R19](skills/ai-guidance-toolkit/bootstrap.md#r19--diagnostic-logging) | Diagnostic logging: useful safe context, standard severity levels, no noise or secrets, existing logger ownership and Python logger defaults |
 
 Adaptation distinguishes safeguards from discovered repository facts and
 conditional organization/client rules. It does not impose someone else's package
@@ -543,3 +591,8 @@ sources on 2026-11-10:
 - [Copilot agent skills: project and personal locations](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
 - [Copilot CLI skills: frontmatter fields](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-skills)
 - [Cursor skills: locations and `disable-model-invocation`](https://cursor.com/docs/context/skills)
+
+The `skills` command's sources, tag pinning (`owner/repo#ref`), flags and
+copy-versus-link behavior were checked against its version 1.7.4 on 2026-11-13:
+
+- [`skills` command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md)
