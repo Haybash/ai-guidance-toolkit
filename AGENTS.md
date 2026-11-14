@@ -40,7 +40,10 @@ repositories that use the toolkit. The toolkit's skill folder is
    each change as meaning, workflow or editorial, and set the affected rule and
    component revisions following
    [versioning.md](skills/ai-guidance-toolkit/versioning.md#source-identity-and-revision-conventions). Keep
-   stable IDs and anchors where possible.
+   stable IDs and anchors where possible. Re-check the per-client notes in the
+   bootstrap's Phase 3 and the README's install section against their official
+   sources, and update their checked-on dates; a correction is a skill-folder
+   change like any other.
 2. Finalize `release.json` (`release`, `released_on`, revisions) and add the
    release's entry at the top of `CHANGELOG.md`, headed
    `## X.Y.Z — <released_on> — <summary>`: changed IDs and components, the
@@ -121,18 +124,37 @@ Recorded so they are not proposed again without new information.
 ## To do
 
 Accepted but not started. Each goes into the next release when the maintainer
-asks for it.
+asks for it. Each item quotes the sentence its change follows; find it by that
+text, not by line number.
 
-- **2.0.0 post-release checks: after the release is pushed.** Install it on a
-  clean machine with each method (`skills` command, git clone, source
-  archive), then do one real run in a target.
+- **Findings from the 2.0.0 post-release check: minor release 2.1.0.** On
+  2026-11-14, `npx skills@1.7.4 add ...#v2.0.0 -g` installed a complete copy
+  that matched CHECKSUMS, and a headless Claude Code `MODE=propose` run
+  verified the release and wrote nothing. Two problems:
+  1. **Task-triggered layer per client.** The run proposed
+     `.claude/rules/deps.md` with only a `description` as task-triggered, but a
+     Claude Code rule without `paths` loads at launch, so it is always-on. The
+     clients differ here: a description-only rule is task-triggered in Cursor,
+     and `model_decision` is in Antigravity. Under "Deliver rules in layers" in
+     the bootstrap, add one line naming each client's task-triggered
+     mechanism: Claude Code, a project skill in `.claude/skills/<name>/`;
+     Codex and Copilot, a skill in `.agents/skills/<name>/`; Cursor, a
+     description-only `.mdc` rule; Antigravity, a `model_decision` rule. In the
+     Phase 3 Claude Code row, add that a `.claude/rules/` file without `paths`
+     belongs to the core layer. A bootstrap clarification; no R16 revision.
+  2. **Unlisted files in subfolders.** The run listed the kit folder with
+     `ls -1`, which misses files inside `agents/`. In SKILL.md's checksum
+     method, change "also list the folder's files" to "also list every file in
+     the folder, including subfolders". The skill component goes to revision 3.
 
-- **Out-of-scope follow-ups in R02: minor release 2.1.0, after 2.0.0.** R02
-  says what a proposal for a broader change contains, but not when to raise it,
-  how to keep it from derailing the agreed task, or where an approved follow-up
-  is recorded. Append to R02 (`skills/ai-guidance-toolkit/bootstrap.md:200`),
-  after "If a broader change genuinely blocks completion, explain it and obtain
-  a scope decision.":
+  This was one run on one model with a small repository: a likely improvement,
+  not proof of a common failure.
+
+- **Out-of-scope follow-ups in R02: minor release 2.1.0.** R02 says what a
+  proposal for a broader change contains, but not when to raise it, how to keep
+  it from derailing the agreed task, or where an approved follow-up is
+  recorded. Append to R02, after "If a broader change genuinely blocks
+  completion, explain it and obtain a scope decision.":
 
   > If you find a broader change outside the agreed scope, do not start it:
   > note it briefly and finish the agreed task, raising it immediately only if
@@ -142,130 +164,100 @@ asks for it.
   > create a new to-do file or remote issue unless asked.
 
   Keep it short: R02 is in the always-on core layer. R02 goes to revision 3;
-  R18 is unchanged. The CHANGELOG target action: reconcile R02.
-- **Cross-session gaps: low priority, no release planned.** Each run starts
-  cold and rebuilds its state from the target's files; these cases are not yet
-  covered:
-  1. **Propose, then apply in a later session.** A proposal lives only in the
-     conversation, so a new session must propose again. Consider an optional
-     saved proposal the apply run can verify against the current target.
-  2. **Interrupted apply.** The lock file is written only after checks pass, so
-     a run that stops partway leaves edited guidance without lock entries. The
-     next run falls back to baseline recovery; consider an explicit resume step.
-  3. **Concurrent runs on one target.** Nothing prevents two sessions or
-     branches from updating it at once; git conflicts in the lock file are the
-     only guard.
-  4. **Installed kit older than the lock file.** The outdated report assumes the
-     installed release is newer. Define the response when it is older, for
-     example stop and ask the user to install at least the locked release.
-- **Weak or missing structure in R04: minor release 2.1.0, with the R02 item.**
-  R04 covers established boundaries but not absent, inconsistent or harmful
-  ones, so "do not impose by taste" can read as "accept whatever is there".
-  1. Append to R04's first paragraph
-     (`skills/ai-guidance-toolkit/bootstrap.md:242`), after "Do not impose a
-     source-directory layout, service pattern, async design or framework by
-     taste.":
+  R18 is unchanged. CHANGELOG target action: reconcile R02. The R04, test and
+  R20 items rely on "propose under R02", so this ships with or before them.
 
-     > Where boundaries are absent, inconsistent or cause problems, do not copy
-     > the weakest local pattern: give new or changed code a clear
-     > responsibility and boundary (R03), following the most consistent
-     > reasonable existing convention. Restructure only within agreed scope;
-     > note structural problems you find and propose them as follow-ups under
-     > R02, with evidence of their cost.
+- **Absent or harmful structure in R04: minor release 2.1.0.** R04 covers
+  established boundaries but not absent or harmful ones, so "do not impose by
+  taste" can read as "accept whatever is there". The trigger is tied to
+  evidence so that it does not reopen restructuring by taste.
+  1. Append to R04's first paragraph, after "Do not impose a source-directory
+     layout, service pattern, async design or framework by taste.":
 
-  2. Phase 1 evidence table, Architecture row (`bootstrap.md:91`): add
-     "absent, inconsistent or problematic boundaries, with evidence", so setup
-     reports them and Phase 2 can offer a lightweight convention for new code
-     as a **needs decision** item instead of silently adopting or ignoring the
-     status quo.
+     > Where boundaries are absent, or an existing pattern demonstrably causes
+     > defects or blocks the task, do not extend it: give new or changed code a
+     > clear responsibility and boundary (R03), following the closest
+     > consistent existing convention. Restructure only within agreed scope;
+     > propose larger structural fixes as follow-ups under R02, with evidence
+     > of their cost.
 
-  R04 goes to revision 3 (meaning change); bootstrap's component revision is
-  raised once for the release anyway. R04 stays file-scoped (Python source).
-  CHANGELOG target action: reconcile R04.
-- **Browser end-to-end verification: minor release 2.1.0, with the R02 and R04
-  items.** Nothing covers checking a browser UI, the cost of starting an
-  environment for it, or cleaning up what a check started. The kit stays
-  Python-scoped: Python projects that serve a browser UI (such as Django, Flask
-  or FastAPI with templates, or Streamlit).
-  1. Add R20 to `skills/ai-guidance-toolkit/bootstrap.md`, after R19:
+  2. Phase 1 evidence table, Architecture row: add "absent boundaries, or
+     patterns with evidence of defects", so setup reports them and Phase 2 can
+     offer a lightweight convention for new code as a **needs decision** item.
 
-     > ### R20 — Proportionate browser end-to-end verification
-     >
-     > Applies only where the project serves a browser UI and a local
-     > environment starts cheaply with what the repository already defines,
-     > such as a dev-server command, Compose file or dev container. When a
-     > change affects user-visible behavior, verify the affected flow in a
-     > headless browser with the project's existing UI testing tool. If it has
-     > none, propose one under R02 and R08; do not add a browser tool, container
-     > setup or CI job without approval.
-     >
-     > Keep it proportionate. Check only the flows the change affects, and
-     > reuse one running environment for all checks in a task. Prefer
-     > assertions on page state to reading screenshots. Capture screenshots of
-     > key states as evidence; record video only for a failure or when asked.
-     > Keep captures in a temporary or ignored directory, never committed.
-     > Report their paths rather than loading them into the conversation,
-     > unless a visual check needs it. If starting the environment would be
-     > slow, costly, or need external services or secrets, do not start it:
-     > report the check as not run (R11).
-     >
-     > Where the project keeps end-to-end tests, add or update a few for the
-     > critical user journeys the change affects, in addition to unit and
-     > integration tests, not instead of them. Follow R09: wait on conditions,
-     > not sleeps, and use seeded data without real external services. Keep
-     > them separate from the fast default suite where the project does. Do not
-     > add them to deployment pipelines without approval.
-     >
-     > Prefer structural snapshots (page structure or visible text) to pixel
-     > screenshots compared against a stored baseline. Add pixel baselines only
-     > where the project already uses them, or with approval under R02. Keep
-     > them few and create them in a pinned environment such as the project's
-     > container, with changing areas masked. Updating any stored snapshot
-     > follows R10.
+  R04 goes to revision 3 (meaning change) and stays file-scoped (Python
+  source). CHANGELOG target action: reconcile R04.
 
-  2. Snapshots and golden files, for all tests, not only browser ones:
-     - Append to R10's second paragraph
-       (`skills/ai-guidance-toolkit/bootstrap.md:369`), after "never
-       regenerate or bulk-update them merely to make a run pass.":
+- **Snapshot discipline and validation cleanup: minor release 2.1.0.** General
+  test and safety rules, for every project, not only browser ones.
+  1. Append to R10's second paragraph, after "never regenerate or bulk-update
+     them merely to make a run pass.":
 
-       > When a feature changes on purpose, update only the entries it should
-       > change, in the same change, and treat other failures as regressions.
-       > A new baseline is the reference only after someone reviews it. Delete
-       > the baselines of removed behavior on purpose. Never run a
-       > snapshot-update-all command without checking each resulting diff.
+     > When a feature changes on purpose, update only the entries it should
+     > change, in the same change, and treat other failures as regressions.
+     > A new baseline is the reference only after someone reviews it. Delete
+     > the baselines of removed behavior on purpose. Never run a
+     > snapshot-update-all command without checking each resulting diff.
 
-     - Append to R09's first paragraph, after "introducing infrastructure
-       requires approval under R02.":
+  2. Append to R09's first paragraph, after "introducing infrastructure
+     requires approval under R02.":
 
-       > If the project has no snapshot or golden-file convention, do not add
-       > snapshot tests on your own: propose one covering what to snapshot and
-       > of which kind, the tool, the baseline location, what to normalize or
-       > mask, the review rule for updates, and failing in CI when a baseline
-       > is missing rather than creating it. Once approved, record it in the
-       > project's test guidance.
+     > If the project has no snapshot or golden-file convention, propose one
+     > under R02 before adding snapshot tests.
 
-     - Phase 1 evidence table, Validation row: add "snapshot or golden-file
-       convention, if any". Phase 2: a missing convention that the project's
-       tests would need is a **needs decision** item.
-
-  3. Append to R12 (core layer, so cleanup covers every environment, not only
-     browser checks):
+     Keep it to that sentence: R09 is already the longest rule. Phase 1
+     evidence table, Validation row: add "snapshot or golden-file convention,
+     if any".
+  3. Append to R12 (core layer, so cleanup covers every environment):
 
      > Stop the processes you started and remove the containers, volumes,
      > networks, browser profiles and temporary files you created for
      > validation, then confirm none remain. Remove only what you created.
 
-  4. Bootstrap:
-     - Phase 1 evidence table, Validation row: add "browser UI testing tool
-       and how a local environment starts, with its startup cost".
-     - Phase 2: R20 is "not applicable" when the project has no browser UI.
-     - Layered delivery table: R20 is task-triggered ("Use when a change
-       affects the user-visible behavior of a browser UI"), and file-scoped
-       for end-to-end test files.
-  5. At release: in release.json, add R20 at revision 1, with owner
-     `bootstrap.md#r20--proportionate-browser-end-to-end-verification`, and
-     raise R09 and R10 to revision 3 and R12 to revision 2. Add an R20 row to
-     README.md's rule table and mention snapshot updates in its R09–R11 row.
-     The CHANGELOG target action: adopt R20 or record it as not applicable;
-     reconcile R09, R10 and R12. The release script regenerates
-     rule-history.md.
+  R09 and R10 go to revision 3, R12 to revision 2. Mention snapshot updates in
+  README.md's R09–R11 row. CHANGELOG target action: reconcile R09, R10 and
+  R12.
+
+- **2.1.0 post-release check.** As for 2.0.0: install with the `skills`
+  command and do one Claude Code `MODE=propose` run. If Codex is available,
+  also do one `$ai-guidance-toolkit MODE=propose` run there, confirming that
+  Codex does not start the skill on its own (agents/openai.yaml has never been
+  exercised).
+
+- **Browser end-to-end verification (R20): minor release 2.2.0, after 2.1.0.**
+  Nothing covers checking a browser UI, the cost of starting an environment
+  for it, or cleaning up what a check started (cleanup ships in 2.1.0 under
+  R12). The kit stays Python-scoped: Python projects that serve a browser UI
+  (such as Django, Flask or FastAPI with templates, or Streamlit). It ships
+  alone so that targets reconcile it separately.
+  1. Add R20 after R19, about half the length of the earlier draft:
+
+     > ### R20 — Proportionate browser end-to-end verification
+     >
+     > Applies only where the project serves a browser UI, a local environment
+     > starts cheaply with what the repository already defines (such as a
+     > dev-server command, Compose file or dev container), and the agent has a
+     > permitted browser tool. When a change affects user-visible behavior,
+     > check the affected flows in a headless browser with the project's
+     > existing UI testing tool; if it has none, propose one under R02 and R08.
+     > Reuse one running environment per task, and prefer assertions on page
+     > state to screenshots; take screenshots only when a visual check needs
+     > them, and keep them out of commits. If the environment would be slow,
+     > costly, or need external services or secrets, do not start it: report
+     > the check as not run (R11).
+     >
+     > Where the project keeps end-to-end tests, add or update a few for the
+     > critical journeys the change affects, alongside unit and integration
+     > tests, following R09. Prefer structural snapshots to pixel baselines;
+     > add pixel baselines only where the project already uses them or with
+     > approval. Stored snapshots follow R10, and cleanup follows R12.
+
+  2. Bootstrap: Phase 1 Validation row, add "browser UI testing tool and how a
+     local environment starts, with its startup cost"; Phase 2, R20 is "not
+     applicable" without a browser UI; layered delivery, R20 is task-triggered
+     ("Use when a change affects the user-visible behavior of a browser UI")
+     and file-scoped for end-to-end test files.
+  3. At release: add R20 to release.json at revision 1, with owner
+     `bootstrap.md#r20--proportionate-browser-end-to-end-verification`, and an
+     R20 row to README.md's rule table. CHANGELOG target action: adopt R20 or
+     record it as not applicable.
