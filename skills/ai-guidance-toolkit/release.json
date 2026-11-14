@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kit_id": "ai-guidance-toolkit",
   "name": "AI Guidance Toolkit",
-  "release": "2.1.0",
+  "release": "2.1.1",
   "maturity": "production",
   "released_on": "2026-11-14",
   "author": "Aneez Bashorun",
@@ -10,8 +10,8 @@
     "bootstrap": {"revision": 5, "owner": "bootstrap.md"},
     "remediation": {"revision": 4, "owner": "remediation.md"},
     "versioning": {"revision": 4, "owner": "versioning.md"},
-    "deployment-guide": {"revision": 4, "owner": "../../README.md"},
-    "skill": {"revision": 3, "owner": "SKILL.md"}
+    "deployment-guide": {"revision": 5, "owner": "../../README.md"},
+    "skill": {"revision": 4, "owner": "SKILL.md"}
   },
   "rules": {
     "R01": {"revision": 1, "status": "active", "owner": "bootstrap.md#r01--evidence-and-existing-conventions"},

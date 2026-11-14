@@ -127,11 +127,15 @@ Accepted but not started. Each goes into the next release when the maintainer
 asks for it. Each item quotes the sentence its change follows; find it by that
 text, not by line number.
 
-- **2.1.0 post-release check.** As for 2.0.0: install with the `skills`
-  command and do one Claude Code `MODE=propose` run. If Codex is available,
-  also do one `$ai-guidance-toolkit MODE=propose` run there, confirming that
-  Codex does not start the skill on its own (agents/openai.yaml has never been
-  exercised).
+- **2.1.1 post-release check.** Install with the `skills` command
+  (`-g -a claude-code -a github-copilot`) into a temporary home, and confirm
+  the `~/.agents` copy verifies against CHECKSUMS. Add the README's VS Code link
+  and confirm it resolves. Do one headless Claude Code `MODE=propose` run with
+  the real login and `--add-dir <temp home>`; confirm it lists the kit's files
+  through the symlink and does not report "verified" if the listing fails. If
+  Codex is available, also do one `$ai-guidance-toolkit MODE=propose` run
+  there, confirming that Codex does not start the skill on its own
+  (agents/openai.yaml has never been exercised).
 
 - **Browser end-to-end verification (R20): minor release 2.2.0, after 2.1.0.**
   Nothing covers checking a browser UI, the cost of starting an environment

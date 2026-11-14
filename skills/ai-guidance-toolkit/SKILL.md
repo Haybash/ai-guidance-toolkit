@@ -70,7 +70,10 @@ do not record tracked adoption.
 Use any available tool: `shasum -a 256 -c CHECKSUMS` or `sha256sum -c CHECKSUMS`,
 PowerShell `Get-FileHash -Algorithm SHA256` (compare hex case-insensitively) or
 Python's `hashlib`. Checking the listed files is not enough: also list every
-file in the folder, including subfolders, to find unlisted ones.
+file in the folder, including subfolders, to find unlisted ones. The kit folder
+may be a symlink: follow it, for example with `find -L <folder> -type f`. A
+listing that fails or returns nothing means the check did not run, so the kit
+is unverified.
 
 **Git clone.** When the kit folder is in a clone of the kit's repository, run
 these read-only commands there:

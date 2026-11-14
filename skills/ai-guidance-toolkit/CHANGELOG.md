@@ -14,6 +14,32 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.1.1 — 2026-11-14 — patch release: VS Code link for `skills` installs and symlinked kit folders
+
+- Corrects the deployment guide's install advice. A global install with
+  `npx skills@1.7.4` puts the kit in `~/.agents/skills/` for every client the
+  command treats as universal, GitHub Copilot included, and links Claude
+  Code's `~/.claude/skills/` to it; it never writes `~/.copilot/skills/`.
+  2.1.0 said that `-a github-copilot` installs to `~/.copilot/skills/` and
+  advised VS Code users to rerun the command with it; neither holds. VS Code's
+  Copilot agent reads only `~/.copilot/skills/`, so the README now has VS Code
+  users link that folder to the installed copy, or copy it where symlinks are
+  unavailable, and its removal step mentions that link.
+- Component revision 5: deployment guide (README), for the install steps above.
+- Component revision 4: skill (SKILL.md). The check for unlisted files now
+  follows a symlinked kit folder when listing files, as in a Claude Code
+  install made by the `skills` command, and treats an empty or failed listing
+  as unverified. In the 2.1.0 post-release check, a listing of the symlink
+  returned nothing and the run still reported the release as verified.
+- All rules and other components keep their texts and revisions.
+  Compatibility: patch.
+- Install action: reinstall at v2.1.1 with the `skills` command, or check out
+  v2.1.1 in a git install. VS Code users who installed with the `skills`
+  command also run
+  `mkdir -p ~/.copilot/skills && ln -s ~/.agents/skills/ai-guidance-toolkit ~/.copilot/skills/ai-guidance-toolkit`.
+  Git installs that followed the 2.1.0 README already have this link.
+- Target action: none.
+
 ## 2.1.0 — 2026-11-14 — minor release: follow-ups, weak structure, snapshots and cleanup
 
 - Rule revision 3:

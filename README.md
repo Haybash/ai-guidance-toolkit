@@ -97,8 +97,16 @@ npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g
 `-g` installs for your user instead of the current project. The command asks
 which clients to set up; name them instead with `-a`, for example
 `-a claude-code -a codex -a github-copilot`, and add `-y` to skip its prompts.
-It keeps one copy and links each client's skills folder to it; add `--copy` to
-copy instead, for example where symlinks are unavailable. The version after
+A global install puts the kit in `~/.agents/skills/`, which Codex and Copilot
+CLI read, and links Claude Code's `~/.claude/skills/` to it; add `--copy` to
+copy instead, for example where symlinks are unavailable. VS Code's Copilot
+agent reads only `~/.copilot/skills/`, so VS Code users also run:
+
+```sh
+mkdir -p ~/.copilot/skills && ln -s ~/.agents/skills/ai-guidance-toolkit ~/.copilot/skills/ai-guidance-toolkit
+```
+
+or copy the folder there where symlinks are unavailable. The version after
 `skills@` pins the installer itself; a newer one works too.
 
 **With git.**
@@ -172,8 +180,8 @@ run the skill in each target repository, as in the quick start. Where the target
 has a lock file, the run is an [update](#version-tracking-and-selective-updates):
 it first reports which rules have newer revisions, then reconciles only those.
 Installing a release changes no target repository by itself. **Remove:**
-uninstall with the same tool (`npx skills remove ai-guidance-toolkit`) or delete
-the links.
+uninstall with the same tool (`npx skills remove ai-guidance-toolkit`) and
+delete any VS Code link you added, or delete the links.
 
 ## Quick start
 
