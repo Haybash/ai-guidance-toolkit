@@ -235,7 +235,9 @@ adoption.
    exact requested source, provenance and permission boundaries. No "latest"
    inference.
 2. **Verify sources and report what is outdated.** Verify the requested release.
-   For each rule, take the previous source by the text digest its lock entry
+   If the lock file names a newer release than the installed kit, stop before
+   changing anything and ask the user to install at least that release; never
+   rewrite lock entries to an older release. For each rule, take the previous source by the text digest its lock entry
    records: the bootstrap when that text is current, otherwise the rule history
    entry with that digest. Do not assume every entry came from the lock's
    `release`. A recorded digest found in neither means the previous source is

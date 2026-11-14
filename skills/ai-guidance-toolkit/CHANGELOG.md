@@ -46,7 +46,8 @@ so a ledger reference that names a digest can be matched to its tag.
     file alongside the ledger.
   - versioning: release identity and verification by CHECKSUMS, earlier rule
     texts from rule-history.md, the lock file and ledger split, and the
-    outdated report; archive-style references are removed.
+    outdated report, which stops when the lock file names a newer release
+    than the installed kit; archive-style references are removed.
   - remediation: reads the lock file and ledger; the assessment record and
     the `Guidance-Kit` trailer name the release and CHECKSUMS digest.
 - Component revision 3: deployment guide (README, now `../../README.md` from
