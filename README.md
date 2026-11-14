@@ -96,10 +96,10 @@ npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g
 
 `-g` installs for your user instead of the current project. The command asks
 which clients to set up; name them instead with `-a`, for example
-`-a claude-code -a codex`, and add `-y` to skip its prompts. It keeps one copy
-and links each client's skills folder to it; add `--copy` to copy instead, for
-example where symlinks are unavailable. The version after `skills@` pins the
-installer itself; a newer one works too.
+`-a claude-code -a codex -a github-copilot`, and add `-y` to skip its prompts.
+It keeps one copy and links each client's skills folder to it; add `--copy` to
+copy instead, for example where symlinks are unavailable. The version after
+`skills@` pins the installer itself; a newer one works too.
 
 **With git.**
 
@@ -122,17 +122,19 @@ installer itself; a newer one works too.
    | --- | --- |
    | Claude Code | `~/.claude/skills/` |
    | Codex | `~/.agents/skills/` |
-   | Copilot CLI and VS Code | `~/.agents/skills/` or `~/.copilot/skills/`; VS Code also reads `~/.claude/skills/` |
+   | Copilot CLI | `~/.copilot/skills/` or `~/.agents/skills/` |
+   | VS Code | `~/.copilot/skills/` |
 
    ```sh
-   mkdir -p ~/.claude/skills ~/.agents/skills
+   mkdir -p ~/.claude/skills ~/.agents/skills ~/.copilot/skills
    ln -s ~/src/ai-guidance-toolkit/skills/ai-guidance-toolkit ~/.claude/skills/ai-guidance-toolkit
    ln -s ~/src/ai-guidance-toolkit/skills/ai-guidance-toolkit ~/.agents/skills/ai-guidance-toolkit
+   ln -s ~/src/ai-guidance-toolkit/skills/ai-guidance-toolkit ~/.copilot/skills/ai-guidance-toolkit
    ```
 
-   These two links cover all three clients. For another client, check its
-   documentation for a personal skills folder; if it has none, use the paste
-   method.
+   These three links cover Claude Code, Codex, Copilot CLI and VS Code. For
+   another client, check its documentation for a personal skills folder; if it
+   has none, use the paste method.
 
 Then start a new session and confirm the skill is listed: type `/` in Claude
 Code or VS Code, or use `/skills` in Codex.
@@ -141,10 +143,10 @@ The skill is meant to run only when you call it. Claude Code, VS Code and Cursor
 document honoring `disable-model-invocation` in SKILL.md, and Codex honors
 [agents/openai.yaml](skills/ai-guidance-toolkit/agents/openai.yaml); there, an ordinary coding task does
 not start a setup or audit run. Copilot CLI's documentation does not list that
-setting, so it may choose the skill from its description, and Gemini CLI, which
-also reads `~/.agents/skills/`, asks for confirmation before activating any
-skill. In those clients the skill's narrow description, which limits it to
-explicit requests, is the only guard: decline a start you did not ask for.
+setting, so it may choose the skill from its description, and other clients
+that read `~/.agents/skills/` may do the same. In those clients the skill's
+narrow description, which limits it to explicit requests, is the only guard:
+decline a start you did not ask for.
 
 Install notes:
 
@@ -543,10 +545,10 @@ policy definition. Each execution must explain every rule group's disposition.
 
 | Groups | Coverage |
 | --- | --- |
-| [R01](skills/ai-guidance-toolkit/bootstrap.md#r01--evidence-and-existing-conventions)–[R04](skills/ai-guidance-toolkit/bootstrap.md#r04--architecture-ownership-and-public-contracts) | Evidence, proactive reuse, proportionate task-supporting refactoring within scope, approval before scope expansion, purposeful design, ownership, contracts, deliberate contract changes and contract docstrings |
+| [R01](skills/ai-guidance-toolkit/bootstrap.md#r01--evidence-and-existing-conventions)–[R04](skills/ai-guidance-toolkit/bootstrap.md#r04--architecture-ownership-and-public-contracts) | Evidence, proactive reuse, proportionate task-supporting refactoring within scope, approval before scope expansion, out-of-scope follow-ups, evidence-based handling of absent or harmful structure, purposeful design, ownership, contracts, deliberate contract changes and contract docstrings |
 | [R05](skills/ai-guidance-toolkit/bootstrap.md#r05--explicit-error-handling)–[R08](skills/ai-guidance-toolkit/bootstrap.md#r08--compatibility-packaging-and-dependencies) | Python errors and single-boundary failure reporting, boundary validation, resources and trust-boundary security, verified typing, compatibility, packaging, dependencies and new-dependency vetting |
-| [R09](skills/ai-guidance-toolkit/bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](skills/ai-guidance-toolkit/bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, deterministic and isolated tests, contract-relevant negative checks, proportionate unit-level or suitable alternative coverage, characterization tests before refactoring untested behavior, failing-test and stored-output integrity, no unjustified check suppressions, evidence-based failure attribution and actual validation evidence |
-| [R12](skills/ai-guidance-toolkit/bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](skills/ai-guidance-toolkit/bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, read-only reference research versus separately approved package acquisition/workflow activation, external-content trust and provenance |
+| [R09](skills/ai-guidance-toolkit/bootstrap.md#r09--meaningful-tests-of-behavior)–[R11](skills/ai-guidance-toolkit/bootstrap.md#r11--existing-validation-and-honest-evidence) | Observable outcomes, deterministic and isolated tests, contract-relevant negative checks, proportionate unit-level or suitable alternative coverage, characterization tests before refactoring untested behavior, failing-test and stored-output integrity, reviewed and targeted snapshot updates, no unjustified check suppressions, evidence-based failure attribution and actual validation evidence |
+| [R12](skills/ai-guidance-toolkit/bootstrap.md#r12--secrets-artifacts-and-execution-safety)–[R13](skills/ai-guidance-toolkit/bootstrap.md#r13--external-references-and-supply-chain-boundaries) | Secrets, local files/artifacts, side effects, cleanup of what validation started, read-only reference research versus separately approved package acquisition/workflow activation, external-content trust and provenance |
 | [R14](skills/ai-guidance-toolkit/bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](skills/ai-guidance-toolkit/bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and layered, client-aware delivery |
 | [R17](skills/ai-guidance-toolkit/bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](skills/ai-guidance-toolkit/bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, diff review including leftover debugging code, local work and honest handoff |
 | [R19](skills/ai-guidance-toolkit/bootstrap.md#r19--diagnostic-logging) | Diagnostic logging: useful safe context, standard severity levels, no noise or secrets, existing logger ownership and Python logger defaults |
@@ -570,7 +572,7 @@ change; no new recurring automation is implied.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-11-06. Recheck the target's actual version/settings at deployment; current
+2026-11-14. Recheck the target's actual version/settings at deployment; current
 web documentation may describe features unavailable in an installed client.
 
 - [VS Code instruction formats, harnesses and inclusion](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
@@ -578,11 +580,11 @@ web documentation may describe features unavailable in an installed client.
 - [Copilot CLI discovery, imports and session refresh](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
 - [Claude Code memory, native imports and AGENTS.md conditions](https://code.claude.com/docs/en/memory)
 - [Codex instruction discovery and working-directory chain](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- [Cursor rule types and AGENTS.md](https://cursor.com/docs/context/rules) (checked 2026-11-10)
-- [Antigravity rule locations and triggers](https://antigravity.google/docs/rules) (checked 2026-11-10)
+- [Cursor rule types and AGENTS.md](https://cursor.com/docs/context/rules)
+- [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-11-10:
+sources on 2026-11-14:
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)

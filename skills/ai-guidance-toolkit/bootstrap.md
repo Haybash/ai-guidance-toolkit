@@ -88,10 +88,10 @@ Build a compact evidence table covering:
 | Area | Facts to establish, with source locations |
 | --- | --- |
 | Product and scope | Library, application, CLI, service or mixed project; packages covered; intended public surfaces and users |
-| Architecture | Existing module/package responsibilities, extension points, shared helpers, imports, naming, configuration/lifecycle owners and representative examples |
+| Architecture | Existing module/package responsibilities, extension points, shared helpers, imports, naming, configuration/lifecycle owners and representative examples; absent boundaries, or patterns with evidence of defects |
 | Python support | Declared minimum and tested versions, platforms, runtime constraints and any metadata/CI disagreement |
 | Packaging | Build backend, dependency/lock management, development environment, entry points, package data and distribution checks |
-| Validation | Existing tests, fixtures, lint/format/type/security/build checks; exact definitions, working directory, prerequisites and side effects; no assumed tool stack |
+| Validation | Existing tests, fixtures, lint/format/type/security/build checks; snapshot or golden-file convention, if any; exact definitions, working directory, prerequisites and side effects; no assumed tool stack |
 | Documentation | Existing overview/index, contributor workflows, detailed rules, references and topic owners; gaps, duplicates and intentional summaries |
 | Agents | Intended clients/harnesses and usage modes; native guidance files already present; settings/version/discovery constraints and scope |
 | Policy and safety | Approved tools/data use, AI disclosure/source notices if applicable, licensing, sensitive inputs, local artifacts and controlled execution environments |
@@ -210,6 +210,12 @@ proposal and explicit approval unless already requested. Explain benefit,
 current-change versus follow-up rationale, affected behavior/files, risks and
 validation. Approval of the original task is not approval of extras. If a broader
 change genuinely blocks completion, explain it and obtain a scope decision.
+If you find a broader change outside the agreed scope, do not start it: note it
+briefly and finish the agreed task, raising it immediately only if it blocks
+completion. In the handoff, propose it as a follow-up in a few lines, as above.
+With the user's approval, record it in the repository's existing backlog or
+issue tracker, linked to the originating task. Do not create a new to-do file or
+remote issue unless asked.
 Introducing testing infrastructure or replacing a test framework is not silently
 authorized by a request for a feature or these guidelines.
 
@@ -240,6 +246,11 @@ and package behavior unless the task requires a deliberate change. For such a
 change, follow the project's existing deprecation, changelog and versioning
 conventions and state the compatibility impact in the handoff. Do not impose a
 source-directory layout, service pattern, async design or framework by taste.
+Where boundaries are absent, or an existing pattern demonstrably causes defects
+or blocks the task, do not extend it: give new or changed code a clear
+responsibility and boundary (R03), following the closest consistent existing
+convention. Restructure only within agreed scope; propose larger structural
+fixes as follow-ups under R02, with evidence of their cost.
 
 For new or changed public functions, methods and classes, provide accurate
 docstrings describing the contract in the project's existing convention. Document
@@ -305,15 +316,16 @@ migration, dependency upgrades, a higher Python minimum or new mandatory tooling
 
 Use the existing test organization, fixtures and lifecycle conventions. If no
 suitable test setup exists, disclose the gap and propose a scoped approach;
-introducing infrastructure requires approval under R02. Assert observable
-outcomes, not merely that an action ran or a mock was called when that does not
-establish the contract. Add or update relevant coverage for changed behavior in
-the existing setup, including important failure behavior when applicable. Keep
-tests deterministic and isolated: unless the existing setup deliberately
-controls them, do not depend on real network access, wall-clock time, timezone
-or locale, unseeded randomness, sleeps, test order, machine-specific environment
-variables or paths, or shared mutable state, and create files only in temporary
-directories.
+introducing infrastructure requires approval under R02. If the project has no
+snapshot or golden-file convention, propose one under R02 before adding snapshot
+tests. Assert observable outcomes, not merely that an action ran or a mock was
+called when that does not establish the contract. Add or update relevant
+coverage for changed behavior in the existing setup, including important failure
+behavior when applicable. Keep tests deterministic and isolated: unless the
+existing setup deliberately controls them, do not depend on real network access,
+wall-clock time, timezone or locale, unseeded randomness, sleeps, test order,
+machine-specific environment variables or paths, or shared mutable state, and
+create files only in temporary directories.
 
 Include negative checks where they meaningfully verify the affected contract:
 relevant invalid/boundary inputs, rejected operations and failure outcomes.
@@ -369,7 +381,11 @@ change and actual validation results or limitations.
 Stored expected outputs such as golden files and test snapshots are assertions
 too: updating them needs the same evidence as any other failing-test edit.
 Review and explain the resulting diff, limit updates to the affected entries,
-and never regenerate or bulk-update them merely to make a run pass.
+and never regenerate or bulk-update them merely to make a run pass. When a
+feature changes on purpose, make those updates in the same change and treat
+other failures as regressions. A new baseline is the reference only after
+someone reviews it. Delete the baselines of removed behavior on purpose. Never
+run a snapshot-update-all command without checking each resulting diff.
 
 ### R11 — Existing validation and honest evidence
 
@@ -403,7 +419,10 @@ changes unless intentionally required. Ignored/untracked files are not permissio
 to delete or commit them. Verify command effects and suitable environment before
 running code. Deployments, publishing, destructive operations, migrations, paid
 services, external systems and other controlled side effects require the relevant
-authorization and safeguards; never trigger them just to validate prose.
+authorization and safeguards; never trigger them just to validate prose. Stop
+the processes you started and remove the containers, volumes, networks, browser
+profiles and temporary files you created for validation, then confirm none
+remain. Remove only what you created.
 
 ### R13 — External references and supply-chain boundaries
 
@@ -564,16 +583,15 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Target | Candidate delivery and important limits |
 | --- | --- |
 | Multiple compatible agents | Prefer one root AGENTS.md with concise shared essentials and references to existing topic owners. Create only necessary adapters. It is not universally supported; verify every intended client. |
-| Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Use .github/instructions/\<topic\>.instructions.md for useful file-scoped guidance, with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns). Do not assume IDE, CLI, cloud agent and code review have identical support, budgets or import behavior. Path-specific files are unsupported on some surfaces, such as GitHub.com chat and IDE code review; keep critical Python essentials in the primary entry point when those surfaces matter. Project skills live in .github/skills/, .claude/skills/ or .agents/skills/. |
-| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch. Project skills live in .claude/skills/, not .agents/skills/. |
+| Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Use .github/instructions/\<topic\>.instructions.md for useful file-scoped guidance, with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns). Do not assume IDE, CLI, cloud agent and code review have identical support, budgets or import behavior. Path-specific files are unsupported on some surfaces, such as GitHub.com chat and code review in VS Code and Visual Studio; keep critical Python essentials in the primary entry point when those surfaces matter. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI; Copilot CLI also reads .claude/skills/ and .agents/skills/. |
+| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch, so it belongs to the core layer. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain. There is no file-pattern scoping, so keep a compact Python and tests section there too. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Cursor | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence) or .cursor/rules/\<topic\>.mdc; plain `.md` files in .cursor/rules/ are ignored. Rule frontmatter sets the layer: `alwaysApply: true` for core, `globs` for file-scoped, only a `description` for agent-selected detail. Keep each rule under 500 lines. Project skills live in .agents/skills/, .cursor/skills/ or .claude/skills/. |
 | Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated, and all rules share a 20,000-token budget. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
 The client notes above were checked against the official references listed below
-on 2026-11-06, and the layer, skill, Cursor and Antigravity details on
-2026-11-10. Confirm current behavior there before relying on them.
+on 2026-11-14. Confirm current behavior there before relying on them.
 
 Avoid conflicting simultaneous entry points or full policy copies. Keep existing
 valid client-specific instructions unless an approved consolidation replaces
@@ -623,15 +641,19 @@ requires.
   triggering relies on the model's judgment: keep anything safety- or
   integrity-critical in the core or file-scoped layer, and use task-triggered
   files only for added detail.
+- The task-triggered mechanism differs by client: Claude Code, a project skill
+  in `.claude/skills/<name>/`; Codex, a skill in `.agents/skills/<name>/`;
+  Copilot, a skill in `.github/skills/<name>/`; Cursor, a description-only
+  `.mdc` rule; Antigravity, a `model_decision` rule.
 - Where a client cannot scope by file, put a compact Python and tests section in
   its core entry point. Where it has no task-triggered mechanism, keep that
   detail at its canonical owner and link it from the core.
 - Keep each layer's full text at its canonical owner and client files short but
   actionable. Prefer locations several intended clients read: a root AGENTS.md
-  for the core, and .agents/skills/ for task-triggered skills (Codex, Copilot,
-  Cursor). Claude Code needs .claude/skills/; a symlink avoids a second copy
-  where the team's platforms support symlinks. Include every client copy in
-  consistency checks.
+  for the core, and .agents/skills/ for task-triggered skills (Codex, Cursor
+  and Copilot CLI; VS Code's Copilot agent needs .github/skills/). Claude Code
+  needs .claude/skills/; a symlink avoids a second copy where the team's
+  platforms support symlinks. Include every client copy in consistency checks.
 - A task-triggered skill must stay model-invocable (no `disable-model-invocation`)
   and needs a description naming its task, for example "Use when adding,
   removing or upgrading a dependency". It holds adapted repository guidance, no

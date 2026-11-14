@@ -19,38 +19,43 @@ it.
 
 | Rule | Revision | Text SHA-256 | Releases | Text |
 | --- | --- | --- | --- | --- |
-| R01 | 1 | `4a5e14a26fec0e1d38e0e0989cba253b6c6f460994602c8a54affcd22486a501` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R01 | 1 | `4a5e14a26fec0e1d38e0e0989cba253b6c6f460994602c8a54affcd22486a501` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R02 | 1 | `99c3dfc4bb4eee1eeed592574bc7239cf8b94188099290f3dd16c003fa5c28aa` | 1.0.0, 1.0.1 | [Below](#r02-revision-1-text-99c3dfc4bb4e) |
-| R02 | 2 | `bd502c7dfbbfad86e76790738b138fdbffb6fc096dc18343220ee449ca33efe5` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R02 | 2 | `bd502c7dfbbfad86e76790738b138fdbffb6fc096dc18343220ee449ca33efe5` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r02-revision-2-text-bd502c7dfbbf) |
+| R02 | 3 | `990e539665045e88c22812a76a29453c16781c5b42305db4b69036524c8cbc5e` | 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R03 | 1 | `6382c60cb93c40453ce1627e7a563231021d93442ea95abfffeffc99d2358583` | 1.0.0, 1.0.1 | [Below](#r03-revision-1-text-6382c60cb93c) |
-| R03 | 2 | `dd6ff14dfb4bd79467fabe1d2979e824e0bbafa04c04ff978fc3ca0a85f8c0b3` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R03 | 2 | `dd6ff14dfb4bd79467fabe1d2979e824e0bbafa04c04ff978fc3ca0a85f8c0b3` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R04 | 1 | `1991fb30eaf9f580561aad5d68f4176fe0ab68e2e174c92a5095e9824c5169b3` | 1.0.0, 1.0.1 | [Below](#r04-revision-1-text-1991fb30eaf9) |
-| R04 | 2 | `6b6cbd4fd65e04fad1fcdfcef616a9b4834c6ee24fbe877b46e6fb9c6a461a2d` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R04 | 2 | `6b6cbd4fd65e04fad1fcdfcef616a9b4834c6ee24fbe877b46e6fb9c6a461a2d` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r04-revision-2-text-6b6cbd4fd65e) |
+| R04 | 3 | `647de71680c9f801d7adf5a8ad329063dd78f7479033e374b9c068f927a7a7bb` | 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R05 | 1 | `d12ecd22df5f7aae25408e82df9871c4904c9c1119f3617b076b65f51f6107ca` | 1.0.0, 1.0.1 | [Below](#r05-revision-1-text-d12ecd22df5f) |
-| R05 | 2 | `96790b1d40ac2c2c3d42dbe3c1af61d48a2cfb325c1aa01aca358b5cbe2fb94d` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R05 | 2 | `96790b1d40ac2c2c3d42dbe3c1af61d48a2cfb325c1aa01aca358b5cbe2fb94d` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R06 | 1 | `6ec24d5e7adda1f40b6748cf82d467caeeb0ce29649f90b6ff719ab89d03e4e4` | 1.0.0, 1.0.1 | [Below](#r06-revision-1-text-6ec24d5e7add) |
-| R06 | 2 | `405fc7213c1f8d079fdd9f512c888f2cbd1cc4122668aeddc919a64de99b1052` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R07 | 1 | `7efe2da8dcb67217650c32f0ceb69882949f139f5e8ce0615c4c7841e3695810` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R06 | 2 | `405fc7213c1f8d079fdd9f512c888f2cbd1cc4122668aeddc919a64de99b1052` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R07 | 1 | `7efe2da8dcb67217650c32f0ceb69882949f139f5e8ce0615c4c7841e3695810` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R08 | 1 | `e4375933b6709af1192eed8bef1b5217637e154eb1abce07d8b4c46440c48e3a` | 1.0.0, 1.0.1 | [Below](#r08-revision-1-text-e4375933b670) |
-| R08 | 2 | `2d84ca5466032afff2e8fd40a0d372b55a2b0953180e6b7cdd3eeb20e831a158` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R08 | 2 | `2d84ca5466032afff2e8fd40a0d372b55a2b0953180e6b7cdd3eeb20e831a158` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R09 | 1 | `c9f49a91abc95effbbc0b0a2d25e832be75d4a371ebb5975d35c7208ed6a1c84` | 1.0.0, 1.0.1 | [Below](#r09-revision-1-text-c9f49a91abc9) |
-| R09 | 2 | `f150090b636141aae8802fc4489e6ee52677a1f1697b4034f5218a015c816601` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R09 | 2 | `f150090b636141aae8802fc4489e6ee52677a1f1697b4034f5218a015c816601` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r09-revision-2-text-f150090b6361) |
+| R09 | 3 | `157d5efda1f93718736ea8bd56ea82ebee2d8e96546d11284b8cc24753916883` | 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R10 | 1 | `3f426f2d63b37009444c68a7b328415d9f7f0519f00f8d16cc8e84c19eea7075` | 1.0.0, 1.0.1 | [Below](#r10-revision-1-text-3f426f2d63b3) |
-| R10 | 2 | `4cbcf17de57191f6485d151a166161d60e2d169a00db8700d3b6e06c4748121c` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R10 | 2 | `4cbcf17de57191f6485d151a166161d60e2d169a00db8700d3b6e06c4748121c` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r10-revision-2-text-4cbcf17de571) |
+| R10 | 3 | `85b48d2fbc5f20cf455399c3f21042016d2dbc36e5ba9294021d3ba5a482dea4` | 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R11 | 1 | `9b40119c5ca788bd6f178783b3a00604fa6584f3739622ab605cced40abe5e99` | 1.0.0, 1.0.1 | [Below](#r11-revision-1-text-9b40119c5ca7) |
-| R11 | 2 | `d2ebe115d34c32a9f6c76cc22312d3679aa063f5446845c977f9d457944f7af2` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R12 | 1 | `90c090cc7d6f19b81d7441c3358e5c9ca10df2f5d45d39f40a396f4d7ed9dc20` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R11 | 2 | `d2ebe115d34c32a9f6c76cc22312d3679aa063f5446845c977f9d457944f7af2` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R12 | 1 | `90c090cc7d6f19b81d7441c3358e5c9ca10df2f5d45d39f40a396f4d7ed9dc20` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | [Below](#r12-revision-1-text-90c090cc7d6f) |
+| R12 | 2 | `2504c968f7a013849521f6bdf6993877c70ef17677c068b5dcdca791cb5293bb` | 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R13 | 1 | `62883605df66028ebc34917950eaa5dcb43ceb33c806989f9cf3a76493482097` | 1.0.0, 1.0.1 | [Below](#r13-revision-1-text-62883605df66) |
-| R13 | 2 | `6b69f715b9e4bdf76d0babbc1c517ef1d45160cf492fde2a7a24178bf0eb2e74` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R14 | 1 | `cee53e090aaa12f31410ecd713daef61e89690d773d899a229fda3c0c07788b4` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R15 | 1 | `ab34203b22623f0d75b71023454ec085b8214db0adcc44a44d87e5f2430509f7` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R13 | 2 | `6b69f715b9e4bdf76d0babbc1c517ef1d45160cf492fde2a7a24178bf0eb2e74` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R14 | 1 | `cee53e090aaa12f31410ecd713daef61e89690d773d899a229fda3c0c07788b4` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R15 | 1 | `ab34203b22623f0d75b71023454ec085b8214db0adcc44a44d87e5f2430509f7` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R16 | 1 | `0ac0ddddd6ba53b68a618fba70cc8c8e162afa19a3e05c1cedd86e485f60d4cf` | 1.0.0, 1.0.1, 1.1.0 | [Below](#r16-revision-1-text-0ac0ddddd6ba) |
-| R16 | 2 | `0dad8fc3753bbe1ec7460c9405fdefb1d9e3d6bc32d31d3925ed3c3b0aa82d2e` | 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R16 | 2 | `0dad8fc3753bbe1ec7460c9405fdefb1d9e3d6bc32d31d3925ed3c3b0aa82d2e` | 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R17 | 1 | `b92094b57cbc3037f50b98b7f536b19344185489d90902f2e5716bb432ca23f2` | 1.0.0, 1.0.1 | [Below](#r17-revision-1-text-b92094b57cbc) |
-| R17 | 2 | `b14661960daad678cbaffab75dac7cc71632186ba914af6d090b2f1489848994` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R17 | 2 | `b14661960daad678cbaffab75dac7cc71632186ba914af6d090b2f1489848994` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R18 | 1 | `4ef847716c72c73a1a3d2e67fa949b20bcb3122525df1ca71d7393fd7211638e` | 1.0.0, 1.0.1 | [Below](#r18-revision-1-text-4ef847716c72) |
-| R18 | 2 | `5e82d81ba7a4bd0ff17f2b19936c13eeb050a2f29a6db83907c349a76f421e08` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R19 | 1 | `6aedb6be6a471d4e80bf41b5c0857b45b028427ed335dc57c4a5982bc8be7d99` | 1.1.0, 1.2.0, 2.0.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R18 | 2 | `5e82d81ba7a4bd0ff17f2b19936c13eeb050a2f29a6db83907c349a76f421e08` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R19 | 1 | `6aedb6be6a471d4e80bf41b5c0857b45b028427ed335dc57c4a5982bc8be7d99` | 1.1.0, 1.2.0, 2.0.0, 2.1.0 | Current, in [bootstrap.md](bootstrap.md) |
 
 ## R02 revision 1, text 99c3dfc4bb4e
 
@@ -63,6 +68,26 @@ directly affected documentation and relevant tests in the existing setup are
 normal scope, even if every test was not enumerated. Optional cleanup, related
 refactors, renaming/reorganization, unrelated fixes or new infrastructure require
 a proposal and explicit approval unless already requested. Explain benefit,
+current-change versus follow-up rationale, affected behavior/files, risks and
+validation. Approval of the original task is not approval of extras. If a broader
+change genuinely blocks completion, explain it and obtain a scope decision.
+Introducing testing infrastructure or replacing a test framework is not silently
+authorized by a request for a feature or these guidelines.
+
+## R02 revision 2, text bd502c7dfbbf
+
+Releases: 1.1.0, 1.2.0, 2.0.0. Text SHA-256: `bd502c7dfbbfad86e76790738b138fdbffb6fc096dc18343220ee449ca33efe5`.
+
+### R02 — Scope and approval
+
+Work toward agreed objectives and acceptance criteria. Necessary implementation,
+proportionate refactoring directly supporting the agreed task, directly affected
+documentation and relevant tests in the existing setup are normal scope. Such
+refactoring and tests do not need separate approval merely because each edit or
+test was not individually listed in the request. Optional standalone refactoring
+or cleanup, broader consolidation (including related code), renaming/reorganization,
+unrelated fixes or new infrastructure that expand the agreed task require a
+proposal and explicit approval unless already requested. Explain benefit,
 current-change versus follow-up rationale, affected behavior/files, risks and
 validation. Approval of the original task is not approval of extras. If a broader
 change genuinely blocks completion, explain it and obtain a scope decision.
@@ -95,6 +120,34 @@ validation; follow existing extension procedures rather than inventing a layout.
 Preserve public APIs, CLI entry points, configuration formats, observable ordering
 and package behavior unless the task requires a deliberate change. Do not impose
 a source-directory layout, service pattern, async design or framework by taste.
+
+## R04 revision 2, text 6b6cbd4fd65e
+
+Releases: 1.1.0, 1.2.0, 2.0.0. Text SHA-256: `6b6cbd4fd65e04fad1fcdfcef616a9b4834c6ee24fbe877b46e6fb9c6a461a2d`.
+
+### R04 — Architecture, ownership and public contracts
+
+Respect established package/layer boundaries, imports, naming and lifecycle or
+configuration ownership. Keep implementation details out of orchestration or
+public interfaces when the architecture already separates those concerns. New
+top-level subsystems/extensions need the applicable coordinated wiring, docs and
+validation; follow existing extension procedures rather than inventing a layout.
+Preserve public APIs, CLI entry points, configuration formats, observable ordering
+and package behavior unless the task requires a deliberate change. For such a
+change, follow the project's existing deprecation, changelog and versioning
+conventions and state the compatibility impact in the handoff. Do not impose a
+source-directory layout, service pattern, async design or framework by taste.
+
+For new or changed public functions, methods and classes, provide accurate
+docstrings describing the contract in the project's existing convention. Document
+internal behavior too when its purpose or constraints are not obvious. Include
+purpose, parameters, return values, meaningful exceptions, side effects and
+important constraints where relevant; do not invent behavior or repeat type
+annotations mechanically. Use module-level docstrings when a file's responsibility
+or usage needs explanation, not a boilerplate header in every file. Keep these
+docstrings consistent with behavior changes and explain contracts or reasoning
+rather than restating implementation. Do not introduce a docstring tool/style
+migration or a repository-wide documentation sweep without separate approval.
 
 ## R05 revision 1, text d12ecd22df5f
 
@@ -188,6 +241,64 @@ applicable. Do not mandate a test for every function/script, a blanket new class
 of tests, a coverage percentage or a framework migration without requirements.
 If no suitable test setup exists, disclose the gap and propose a scoped approach.
 
+## R09 revision 2, text f150090b6361
+
+Releases: 1.1.0, 1.2.0, 2.0.0. Text SHA-256: `f150090b636141aae8802fc4489e6ee52677a1f1697b4034f5218a015c816601`.
+
+### R09 — Meaningful tests of behavior
+
+Use the existing test organization, fixtures and lifecycle conventions. If no
+suitable test setup exists, disclose the gap and propose a scoped approach;
+introducing infrastructure requires approval under R02. Assert observable
+outcomes, not merely that an action ran or a mock was called when that does not
+establish the contract. Add or update relevant coverage for changed behavior in
+the existing setup, including important failure behavior when applicable. Keep
+tests deterministic and isolated: unless the existing setup deliberately
+controls them, do not depend on real network access, wall-clock time, timezone
+or locale, unseeded randomness, sleeps, test order, machine-specific environment
+variables or paths, or shared mutable state, and create files only in temporary
+directories.
+
+Include negative checks where they meaningfully verify the affected contract:
+relevant invalid/boundary inputs, rejected operations and failure outcomes.
+Assert the intended rejection, error or state/resource effects, not merely that
+any exception occurred. Derive expectations from approved requirements and
+contract evidence. If missing context materially affects the expected behavior
+or feasibility of relevant negative coverage, ask the requirement owner rather
+than inventing outcomes; do not ask about every omitted case.
+
+For new or changed reusable helpers, scripts, plugins and libraries, add or update
+appropriate unit-level coverage of input/output contracts, relevant side effects
+and failure behavior in the existing setup, unless existing tests already
+establish that contract (name them). Use integration or other suitable coverage
+where isolation would not meaningfully establish correctness; explain the choice
+and material gaps. Unit tests alone do not prove integration or end-to-end
+validity.
+
+Before refactoring code in the agreed scope whose current behavior is not
+meaningfully tested, capture that behavior with focused characterization tests
+where feasible. They record existing behavior, not correctness: flag behavior
+that looks wrong rather than canonizing it as intended. After the refactor, keep
+those that verify meaningful contract behavior as regression tests and drop those
+that pin only incidental details. A characterization test that fails after the
+refactor signals a behavior change: handle it under R10 rather than dropping it.
+Use existing golden-file or snapshot-test conventions where present, keep stored
+outputs small and contract-relevant, and normalize nondeterministic values such
+as timestamps and generated identifiers. If current behavior cannot be captured,
+keep the refactor minimal or obtain a scope decision under R02.
+
+Do not mandate a separate test for every function, script or trivial wrapper, a
+blanket new class of tests, a coverage percentage or a framework migration without
+requirements. Judge adequacy by meaningful contract and risk coverage, which
+existing higher-level tests may already provide; this is not an exemption from
+testing meaningful behavior.
+
+Apply these expectations to requested new or changed behavior. Do not retrofit
+the entire repository merely because guidance was adopted. Legacy gaps outside
+that scope are follow-up candidates, not automatic work; broader remediation
+needs separate bounded approval under R02. Preserve applicable stronger approved
+local requirements.
+
 ## R10 revision 1, text 3f426f2d63b3
 
 Releases: 1.0.0, 1.0.1. Text SHA-256: `3f426f2d63b37009444c68a7b328415d9f7f0519f00f8d16cc8e84c19eea7075`.
@@ -203,6 +314,26 @@ passing run is not justification. Preserve meaningful coverage, rerun affected
 checks where feasible, and report the original failure, evidence/justification,
 change and actual validation results or limitations.
 
+## R10 revision 2, text 4cbcf17de571
+
+Releases: 1.1.0, 1.2.0, 2.0.0. Text SHA-256: `4cbcf17de57191f6485d151a166161d60e2d169a00db8700d3b6e06c4748121c`.
+
+### R10 — Test integrity
+
+Never change tests merely to make implementation changes pass. Investigate
+requirements and fix implementation regressions rather than weakening assertions,
+altering expected values, skipping coverage or manipulating mocks to conceal
+them. Legitimate edits to failing tests need evidence of an approved behavior
+change or an incorrect/outdated test. Ask if intended behavior is unclear; a
+passing run is not justification. Preserve meaningful coverage, rerun affected
+checks where feasible, and report the original failure, evidence/justification,
+change and actual validation results or limitations.
+
+Stored expected outputs such as golden files and test snapshots are assertions
+too: updating them needs the same evidence as any other failing-test edit.
+Review and explain the resulting diff, limit updates to the affected entries,
+and never regenerate or bulk-update them merely to make a run pass.
+
 ## R11 revision 1, text 9b40119c5ca7
 
 Releases: 1.0.0, 1.0.1. Text SHA-256: `9b40119c5ca788bd6f178783b3a00604fa6584f3739622ab605cced40abe5e99`.
@@ -217,6 +348,21 @@ checks, outcomes, relevant preexisting failures and checks not run with reasons.
 Static checks do not prove runtime/integration behavior, and passing one targeted
 check is not a full-suite pass. Choose validation proportional to the change;
 documentation-only edits do not automatically require application execution.
+
+## R12 revision 1, text 90c090cc7d6f
+
+Releases: 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0. Text SHA-256: `90c090cc7d6f19b81d7441c3358e5c9ca10df2f5d45d39f40a396f4d7ed9dc20`.
+
+### R12 — Secrets, artifacts and execution safety
+
+Do not expose secrets or confidential data in prompts, logs, examples, reports or
+committed files. Use visibly non-secret placeholders in examples. Keep generated
+outputs, local environments, downloaded binaries and temporary files out of
+changes unless intentionally required. Ignored/untracked files are not permission
+to delete or commit them. Verify command effects and suitable environment before
+running code. Deployments, publishing, destructive operations, migrations, paid
+services, external systems and other controlled side effects require the relevant
+authorization and safeguards; never trigger them just to validate prose.
 
 ## R13 revision 1, text 62883605df66
 

@@ -69,8 +69,8 @@ do not record tracked adoption.
 
 Use any available tool: `shasum -a 256 -c CHECKSUMS` or `sha256sum -c CHECKSUMS`,
 PowerShell `Get-FileHash -Algorithm SHA256` (compare hex case-insensitively) or
-Python's `hashlib`. Checking the listed files is not enough: also list the
-folder's files to find unlisted ones.
+Python's `hashlib`. Checking the listed files is not enough: also list every
+file in the folder, including subfolders, to find unlisted ones.
 
 **Git clone.** When the kit folder is in a clone of the kit's repository, run
 these read-only commands there:

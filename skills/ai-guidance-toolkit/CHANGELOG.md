@@ -14,6 +14,64 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.1.0 — 2026-11-14 — minor release: follow-ups, weak structure, snapshots and cleanup
+
+- Rule revision 3:
+  - R02: a broader change found outside the agreed scope is noted, not
+    started. The agreed task finishes first, and the change is raised at once
+    only if it blocks completion. The handoff proposes it as a short follow-up;
+    with approval it goes into the repository's existing backlog or issue
+    tracker, linked to the task. No new to-do file or remote issue unless asked.
+  - R04: where boundaries are absent, or an existing pattern demonstrably
+    causes defects or blocks the task, new or changed code does not extend it:
+    it gets a clear responsibility and boundary, following the closest
+    consistent existing convention. Restructuring stays within agreed scope;
+    larger structural fixes are proposed as R02 follow-ups with evidence of
+    their cost. Imposing a layout by taste is still excluded.
+  - R09: a project without a snapshot or golden-file convention gets one
+    proposed under R02 before snapshot tests are added.
+  - R10: an intentional feature change updates its stored outputs in the same
+    change, and other failures are regressions. A new baseline is the
+    reference only after review, baselines of removed behavior are deleted on
+    purpose, and no update-all command runs without checking each diff.
+- Rule revision 2:
+  - R12: stop the processes and remove the containers, volumes, networks,
+    browser profiles and temporary files you started or created for
+    validation, confirm none remain, and remove only what you created.
+- Component revision 5: bootstrap.
+  - Phase 1's evidence table records absent boundaries or patterns with
+    evidence of defects (Architecture) and any snapshot or golden-file
+    convention (Validation).
+  - Layered delivery names each client's task-triggered mechanism: Claude
+    Code, a project skill in `.claude/skills/`; Codex, a skill in
+    `.agents/skills/`; Copilot, a skill in `.github/skills/`; Cursor, a
+    description-only `.mdc` rule; Antigravity, a `model_decision` rule. The
+    Phase 3 Claude Code row adds that a `.claude/rules/` file without `paths`
+    loads at launch, so it belongs to the core layer.
+  - The Copilot row: `.github/skills/` works in VS Code's Copilot agent and
+    Copilot CLI, and Copilot CLI also reads `.claude/skills/` and
+    `.agents/skills/`. Path-specific instructions are unsupported in
+    GitHub.com chat and in VS Code and Visual Studio code review.
+  - The client notes were rechecked against their official references on
+    2026-11-14.
+- Component revision 3: skill (SKILL.md). The checksum method lists every file
+  in the kit folder, including subfolders, to find unlisted ones; a top-level
+  listing missed files in `agents/`.
+- Component revision 4: deployment guide (README). VS Code's Copilot agent
+  reads personal skills only from `~/.copilot/skills/`, so the git install adds
+  a third link there, the client table separates Copilot CLI from VS Code, and
+  the `skills` command example adds `-a github-copilot`, which installs to that
+  folder. The rule table covers the changes above, and the agent-delivery and
+  skill-packaging sources were rechecked on 2026-11-14.
+- All other rules and components keep their revisions; R16 is unchanged.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: reconcile R02, R04, R09, R10 and R12 through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure),
+  recording only what the reconciliation actually checked.
+- Install action: VS Code users who installed with git add the
+  `~/.copilot/skills` link; users of the `skills` command rerun it with
+  `-a github-copilot`.
+
 ## 2.0.0 — 2026-11-14 — major release: package-style distribution
 
 - Moves the skill into `skills/ai-guidance-toolkit/`. The skill folder,
