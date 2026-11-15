@@ -193,3 +193,37 @@ text, not by line number.
      absent or harmful structure", add ", searchable placement and naming, a
      deliberate layout for repositories without an established one". CHANGELOG
      target action: reconcile R04 and add the orientation to the core layer.
+
+- **Remediation after rule updates: with 2.3.0.** An update already accounts
+  for changed, added and retired rules, and a remediation rerun reassesses
+  changed rule baselines and changed target content. Two small gaps: the rerun
+  table says "changed rules" without saying how added or retired ones are
+  treated, or whether a resolved finding that regresses is reopened; and an
+  update does not tell the user that an existing assessment record no longer
+  covers the rules it changed. Ship with 2.3.0, which changes remediation.md
+  anyway; not worth a release of its own.
+  1. remediation.md rerun table: replace the "Rule baselines changed" response
+     "Reassess the changed rules across the agreed scope" with:
+
+     > Reassess the changed rules across the agreed scope. Assess a rule
+     > adopted since that run as new; mark findings under a rule since excluded
+     > or retired as superseded, with the reason.
+
+     In the paragraph below the table, after "do not duplicate the backlog or
+     reclassify deferred items as resolved.", add:
+
+     > Reopen a resolved finding that changed content has broken again, under
+     > its original ID, rather than recording a new one.
+
+  2. bootstrap.md Phase 5: after "never call a partial deployment fully updated
+     or infer application adherence from version equality.", add a bullet:
+
+     > If an assessment record exists, report which of its assessed rules the
+     > update changed, added or excluded, and recommend a targeted remediation
+     > rerun for them; do not start it.
+
+  3. At release: item 1 clarifies existing behavior, so on its own it would
+     keep remediation's revision; item 2 is a bootstrap workflow change. A
+     remediation revision makes reruns recommend a full reassessment ("Workflow
+     revision changed"), so decide then whether 2.3.0's Stage C sentence really
+     needs one. CHANGELOG target action: none beyond 2.3.0's.
