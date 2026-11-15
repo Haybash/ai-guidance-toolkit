@@ -168,3 +168,70 @@ text, not by line number.
      `bootstrap.md#r20--proportionate-browser-end-to-end-verification`, and an
      R20 row to README.md's rule table. CHANGELOG target action: adopt R20 or
      record it as not applicable.
+
+- **Repository organization: minor release 2.3.0, after 2.2.0.** The kit
+  protects an existing layout (R03, R04) but does not say where new code goes,
+  how to keep it traceable, or how agents learn the layout. A young repository
+  should get a deliberate layout, and a badly disorganized one may need a
+  staged reorganization. "Young" means the layout is not yet established, not
+  that the repository is empty: it may already have files, some structure and
+  history. What decides the path is how costly moves are:
+
+  | Layout state | Path |
+  | --- | --- |
+  | Absent or early | Bootstrap proposes a layout and the moves (cheap) |
+  | Established and consistent | R04 as today: keep it |
+  | Established but disorganized | Remediation Stage C: staged reorganization |
+
+  A repository with a published release counts as established for its public
+  import paths. A bootstrap run only proposes; moving files is a separate,
+  approved task.
+  1. Phase 1 Architecture row: after "absent boundaries, or patterns with
+     evidence of defects", add "; how established the layout is: number and
+     consistency of modules, length of git history and number of contributors,
+     releases or published packages, and code outside the repository that
+     imports from it". Report the classification (established, early or
+     absent) with its evidence for the user to confirm.
+  2. R04: after "propose larger structural fixes as follow-ups under R02, with
+     evidence of their cost.", add:
+
+     > Place new code with the code it relates to, under specific names that a
+     > text search finds; do not add catch-all modules such as `utils.py` or
+     > `common.py` where the project has none. Prefer explicit imports and
+     > direct references to names built at runtime, wildcard imports or long
+     > re-export chains, unless the project's design relies on them, such as a
+     > plugin registry. Where the layout is not yet established (the
+     > repository may already have files, some structure and history, but its
+     > conventions are few, inconsistent or undocumented, and nothing outside
+     > it depends on its import paths), propose a deliberate layout before more
+     > code accumulates: package and module boundaries by responsibility, where
+     > tests, configuration and documentation live, and the packaging layout
+     > R08 implies, with the reason for each choice. Keep existing parts that
+     > are consistent and deliberate; include moving the rest, using the
+     > project's version control so history follows the files. Once approved,
+     > record the layout in the owning guide; from then on it is the
+     > established convention.
+
+  3. Phase 2: after "Do not create a new universal documentation map when a
+     maintained index already fits.", add a bullet: "Give agents a short
+     orientation in the core layer: a few lines naming the main packages,
+     entry points and where tests and configuration live, or a link to an
+     existing architecture document. List only what rarely changes, and update
+     it when the layout changes (R14)." In the layered delivery Core row, after
+     "and update the owning document (R14)", add "and keep the codebase
+     orientation current (R04)".
+  4. remediation.md Stage C: before "Reorganization is an option, not the
+     goal.", add:
+
+     > When findings show disorganization across much of the repository
+     > (responsibilities scattered across modules, tangled or circular
+     > imports, catch-all modules, code that cannot be found by its name), a
+     > staged reorganization is a legitimate candidate. Rank it like any
+     > other, and deliver it in reversible, behavior-preserving batches,
+     > keeping compatibility re-exports where public import paths move.
+
+  5. At release: R04 to revision 4; bootstrap and remediation component
+     revisions up. README R01–R04 row: after "evidence-based handling of
+     absent or harmful structure", add ", searchable placement and naming, a
+     deliberate layout for repositories without an established one". CHANGELOG
+     target action: reconcile R04 and add the orientation to the core layer.
