@@ -178,7 +178,15 @@ Do not hide a serious problem because it is expensive, or execute easy cosmetic
 changes before needed investigation. Identify prerequisites and rank their
 enabling value. Treat uncertain high-impact items as investigation/decision work,
 not "quick wins". Explain ties qualitatively instead of collapsing everything
-into an unjustified numeric score. Reorganization is an option, not the goal.
+into an unjustified numeric score.
+
+When findings show disorganization across much of the repository
+(responsibilities scattered across modules, tangled or circular imports,
+catch-all modules, code that cannot be found by its name), a staged
+reorganization is a legitimate candidate. Rank it like any other, and deliver it
+in reversible, behavior-preserving batches, keeping compatibility re-exports
+where public import paths move and following the project's deprecation
+convention (R04). Reorganization is an option, not the goal.
 
 ## Stage D — Build bounded implementation plans
 
@@ -349,20 +357,21 @@ with this one before assessing:
 | No record | Assess as a first run and say that no earlier baseline was found |
 | Same kit release and CHECKSUMS digest, workflow revision, rule baselines and target commit, with no uncommitted changes | Report that run's ID and that nothing has changed since. Reassess only if the user asks, for example for an area its scope left out |
 | Target changed | Reassess open, deferred and partial findings, and the rules covering content changed since the assessed commit (`git diff <assessed commit>`) |
-| Rule baselines changed | Reassess the changed rules across the agreed scope |
+| Rule baselines changed | Reassess the changed rules across the agreed scope. Assess a rule adopted since that run as new; mark findings under a rule since excluded or retired as superseded, with the reason |
 | Workflow revision changed | Say the method changed and recommend a full reassessment; do not mix statuses from both methods without saying so |
 | Commits carry `Remediation-Finding` trailers | Check those findings against current evidence; mark them resolved only when the evidence supports it |
 
-When comparing the target, ignore changes confined to the assessment record,
-the ledger and the lock file: saving the record moves the commit without
-changing what was assessed. Any other change still counts as "Target changed",
-including other sections of the same file and other files in the same commit. A
-different kit release with the same workflow revision and rule baselines needs
-no reassessment by itself; record it. An earlier baseline that included
-uncommitted changes cannot be compared exactly: reassess the affected areas.
-Keep finding IDs stable across runs; do not duplicate the backlog or reclassify
-deferred items as resolved. Recheck only supported claims, report new
-uncertainty and preserve useful stable references. Persist anything beyond the
-record, such as a full report or backlog, only when an agreed maintenance purpose
-and approval justify it; reuse its owner rather than creating parallel
-policy/report files.
+When comparing the target, ignore changes confined to the assessment record, the
+ledger and the lock file: saving the record moves the commit without changing
+what was assessed. Any other change still counts as "Target changed", including
+other sections of the same file and other files in the same commit. A different
+kit release with the same workflow revision and rule baselines needs no
+reassessment by itself; record it. An earlier baseline that included uncommitted
+changes cannot be compared exactly: reassess the affected areas. Keep finding
+IDs stable across runs; do not duplicate the backlog or reclassify deferred
+items as resolved. Reopen a resolved finding that changed content has broken
+again, under its original ID, rather than recording a new one. Recheck only
+supported claims, report new uncertainty and preserve useful stable references.
+Persist anything beyond the record, such as a full report or backlog, only when
+an agreed maintenance purpose and approval justify it; reuse its owner rather
+than creating parallel policy/report files.

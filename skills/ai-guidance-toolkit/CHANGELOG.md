@@ -14,6 +14,60 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.3.0 — 2026-11-15 — minor release: repository organization and remediation after updates
+
+- Rule revision 4:
+  - R04: a new paragraph on organizing code. New code goes with the code it
+    relates to, under specific names that a text search finds, and no
+    catch-all modules such as `utils.py` are added where the project has none.
+    Explicit imports and direct references are preferred over names built at
+    runtime, wildcard imports or long re-export chains, unless the project's
+    design relies on them. Where the layout is not yet established (the
+    repository may already have files, structure and history, but its
+    conventions are few, inconsistent or undocumented, and nothing outside it
+    depends on its import paths), a deliberate layout is proposed before more
+    code accumulates, with the reason for each choice. It is an R02 follow-up
+    unless the task is to set up the layout. Consistent, deliberate parts are
+    kept; moves are proposed in commits that change no file content, so
+    version control can follow their history. Once approved, the layout is
+    recorded in the owning guide and becomes the established convention.
+    Imposing a layout by taste on an established repository is still excluded.
+- Component revision 7: bootstrap.
+  - Phase 1's Architecture row records how established the layout is and
+    classes it as established and consistent, established but disorganized,
+    early or absent, for the user to confirm. Unknown outside users count as
+    established for public import paths.
+  - Phase 2 proposes a short codebase orientation in the core layer: the main
+    packages, entry points and where tests and configuration live, or a link
+    to an existing architecture document, listing only what rarely changes.
+    The layered delivery Core row adds keeping it current (R14).
+  - Phase 5: when an update runs where an assessment record exists, the
+    handoff names the assessed rules the update changed, added or excluded and
+    recommends a targeted remediation rerun, without starting it.
+- The remediation workflow keeps revision 4. Its three changes make explicit
+  what the workflow already allowed, so assessment records stay comparable and
+  reruns do not recommend a full reassessment:
+  - Stage C: when disorganization spans much of the repository, a staged
+    reorganization is a legitimate candidate, ranked like any other and
+    delivered in reversible, behavior-preserving batches with compatibility
+    re-exports and the project's deprecation convention (R04).
+  - Rerun table: a rule adopted since the last run is assessed as new, and
+    findings under a rule since excluded or retired are marked superseded,
+    with the reason.
+  - A resolved finding that changed content breaks again is reopened under its
+    original ID.
+- The deployment guide (README) keeps revision 5; its rule table adds the R04
+  coverage above. The client notes were rechecked on 2026-11-15 for 2.2.0 and
+  this release does not change them.
+- All other rules and components keep their texts and revisions.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: reconcile R04 through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure), and add
+  the codebase orientation to the core layer where it helps, recording only
+  what the reconciliation actually checked.
+- Install action: reinstall at v2.3.0 with the `skills` command, or check out
+  v2.3.0 in a git install.
+
 ## 2.2.0 — 2026-11-15 — minor release: proportionate browser end-to-end verification
 
 - New rule R20, revision 1: proportionate browser end-to-end verification.
