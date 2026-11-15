@@ -560,6 +560,7 @@ policy definition. Each execution must explain every rule group's disposition.
 | [R14](skills/ai-guidance-toolkit/bootstrap.md#r14--one-authoritative-documentation-owner-per-topic)–[R16](skills/ai-guidance-toolkit/bootstrap.md#r16--effective-agent-aware-instruction-delivery) | Documentation ownership/purpose/lifecycle/prose, inline essentials and layered, client-aware delivery |
 | [R17](skills/ai-guidance-toolkit/bootstrap.md#r17--organization-policy-and-human-accountability)–[R18](skills/ai-guidance-toolkit/bootstrap.md#r18--review-local-work-preservation-and-handoff) | Actual organizational policy, human responsibility, diff review including leftover debugging code, local work and honest handoff |
 | [R19](skills/ai-guidance-toolkit/bootstrap.md#r19--diagnostic-logging) | Diagnostic logging: useful safe context, standard severity levels, no noise or secrets, existing logger ownership and Python logger defaults |
+| [R20](skills/ai-guidance-toolkit/bootstrap.md#r20--proportionate-browser-end-to-end-verification) | Browser end-to-end verification where a browser UI starts cheaply: headless checks of affected flows with the existing UI testing tool, one environment per task, screenshots only when needed, a few end-to-end tests for critical journeys, structural rather than pixel snapshots, and costly checks reported as not run |
 
 Adaptation distinguishes safeguards from discovered repository facts and
 conditional organization/client rules. It does not impose someone else's package
@@ -580,7 +581,7 @@ change; no new recurring automation is implied.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-11-14. Recheck the target's actual version/settings at deployment; current
+2026-11-15. Recheck the target's actual version/settings at deployment; current
 web documentation may describe features unavailable in an installed client.
 
 - [VS Code instruction formats, harnesses and inclusion](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
@@ -592,7 +593,7 @@ web documentation may describe features unavailable in an installed client.
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-11-14:
+sources on 2026-11-15:
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)

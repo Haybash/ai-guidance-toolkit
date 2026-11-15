@@ -118,52 +118,14 @@ Recorded so they are not proposed again without new information.
   because changing the lock without a reconciliation would claim adoption that
   never happened.
 - **Set aside:** hardware and system test-level rules (hardware wording in R12,
-  Phase 1 test-level discovery). Browser end-to-end checks moved to To do
-  (R20).
+  Phase 1 test-level discovery). Browser end-to-end checks shipped as R20
+  in 2.2.0.
 
 ## To do
 
 Accepted but not started. Each goes into the next release when the maintainer
 asks for it. Each item quotes the sentence its change follows; find it by that
 text, not by line number.
-
-- **Browser end-to-end verification (R20): minor release 2.2.0, after 2.1.0.**
-  Nothing covers checking a browser UI, the cost of starting an environment
-  for it, or cleaning up what a check started (cleanup ships in 2.1.0 under
-  R12). The kit stays Python-scoped: Python projects that serve a browser UI
-  (such as Django, Flask or FastAPI with templates, or Streamlit). It ships
-  alone so that targets reconcile it separately.
-  1. Add R20 after R19, about half the length of the earlier draft:
-
-     > ### R20 — Proportionate browser end-to-end verification
-     >
-     > Applies only where the project serves a browser UI, a local environment
-     > starts cheaply with what the repository already defines (such as a
-     > dev-server command, Compose file or dev container), and the agent has a
-     > permitted browser tool. When a change affects user-visible behavior,
-     > check the affected flows in a headless browser with the project's
-     > existing UI testing tool; if it has none, propose one under R02 and R08.
-     > Reuse one running environment per task, and prefer assertions on page
-     > state to screenshots; take screenshots only when a visual check needs
-     > them, and keep them out of commits. If the environment would be slow,
-     > costly, or need external services or secrets, do not start it: report
-     > the check as not run (R11).
-     >
-     > Where the project keeps end-to-end tests, add or update a few for the
-     > critical journeys the change affects, alongside unit and integration
-     > tests, following R09. Prefer structural snapshots to pixel baselines;
-     > add pixel baselines only where the project already uses them or with
-     > approval. Stored snapshots follow R10, and cleanup follows R12.
-
-  2. Bootstrap: Phase 1 Validation row, add "browser UI testing tool and how a
-     local environment starts, with its startup cost"; Phase 2, R20 is "not
-     applicable" without a browser UI; layered delivery, R20 is task-triggered
-     ("Use when a change affects the user-visible behavior of a browser UI")
-     and file-scoped for end-to-end test files.
-  3. At release: add R20 to release.json at revision 1, with owner
-     `bootstrap.md#r20--proportionate-browser-end-to-end-verification`, and an
-     R20 row to README.md's rule table. CHANGELOG target action: adopt R20 or
-     record it as not applicable.
 
 - **Repository organization: minor release 2.3.0, after 2.2.0.** The kit
   protects an existing layout (R03, R04) but does not say where new code goes,

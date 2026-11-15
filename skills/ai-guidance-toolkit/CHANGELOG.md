@@ -14,6 +14,49 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.2.0 — 2026-11-15 — minor release: proportionate browser end-to-end verification
+
+- New rule R20, revision 1: proportionate browser end-to-end verification.
+  - It applies only where the project serves a browser UI, a local
+    environment starts cheaply with what the repository already defines (such
+    as a dev-server command, Compose file or dev container), and the agent has
+    a permitted browser tool. The kit stays Python-scoped: Python projects
+    that serve a browser UI, such as Django, Flask or FastAPI with templates,
+    or Streamlit.
+  - A change that affects user-visible behavior is checked in a headless
+    browser with the project's existing UI testing tool; a project without one
+    gets one proposed under R02 and R08. One running environment serves the
+    task, assertions on page state are preferred to screenshots, and
+    screenshots are taken only when a visual check needs them and kept out of
+    commits. An environment that would be slow, costly, or need external
+    services or secrets is not started, and the check is reported as not run
+    (R11).
+  - Projects that keep end-to-end tests add or update a few for the critical
+    journeys the change affects, alongside unit and integration tests (R09).
+    Structural snapshots are preferred to pixel baselines, which are added
+    only where the project already uses them or with approval. Stored
+    snapshots follow R10, and cleanup follows R12.
+- Component revision 6: bootstrap.
+  - Phase 1's Validation row records the browser UI testing tool and how a
+    local environment starts, with its startup cost.
+  - Phase 2 records R20 as not applicable where the project serves no browser
+    UI.
+  - Layered delivery: R20 is file-scoped for end-to-end test files and
+    task-triggered for changes to the user-visible behavior of a browser UI.
+  - The client notes were rechecked against their official references on
+    2026-11-15, with no corrections.
+- The deployment guide (README) keeps revision 5: its rule table adds an R20
+  row, and the agent-delivery and skill-packaging sources were rechecked on
+  2026-11-15, with no corrections.
+- All other rules and components keep their texts and revisions.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: adopt R20, or record it as not applicable where the project
+  serves no browser UI, through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure),
+  recording only what the reconciliation actually checked.
+- Install action: reinstall at v2.2.0 with the `skills` command, or check out
+  v2.2.0 in a git install.
+
 ## 2.1.1 — 2026-11-14 — patch release: VS Code link for `skills` installs and symlinked kit folders
 
 - Corrects the deployment guide's install advice. A global install with
