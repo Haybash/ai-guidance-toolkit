@@ -14,6 +14,36 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.5.0 — 2026-11-15 — minor release: guidance follows the run's own evidence
+
+- Component revision 9: bootstrap. Two Phase 2 changes:
+  - Where Phase 1 classed the layout as early or absent, the run writes the
+    layout proposal (R04) itself in its output, as a follow-up, not only a
+    note that one is needed: the target modules and their responsibilities,
+    where tests, configuration and documentation live, and which files would
+    move, naming catch-all modules and misplaced code.
+  - Proposed guidance keeps what the evidence found. A command the repository
+    does not declare appears only marked as inferred or as a question for the
+    user (R11), and a module the layout proposal would split or move is not
+    described as an owner to reuse.
+- Rationale: in the 2.4.0 post-release check on a young repository, both
+  Claude Code and Codex flagged the catch-all `utils.py`, but neither wrote a
+  concrete layout; each only noted that one was needed. Claude Code's proposed
+  CLAUDE.md also said "run with `pytest` from the root" and "reuse `utils.py`
+  helpers", while its own evidence table marked pytest as inferred and its
+  follow-up flagged `utils.py`.
+- Release level: a changed workflow is a minor release under the
+  [revision conventions](versioning.md#source-identity-and-revision-conventions),
+  though the change is small.
+- All rules keep their texts and revisions; R04 and R11 mean what they did.
+  The remediation workflow keeps revision 4 and the deployment guide (README)
+  revision 5. The client notes were rechecked against their official sources
+  on 2026-11-15 and none changed.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: none required; the next run applies it.
+- Install action: reinstall at v2.5.0 with the `skills` command, or check out
+  v2.5.0 in a git install.
+
 ## 2.4.0 — 2026-11-15 — minor release: layout proposal in the bootstrap run
 
 - Rule revision 5:

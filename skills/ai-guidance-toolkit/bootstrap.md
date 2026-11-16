@@ -172,12 +172,17 @@ Propose the smallest useful structure:
   packages, entry points and where tests and configuration live, or a link to an
   existing architecture document. List only what rarely changes, and update it
   when the layout changes (R14).
-- If Phase 1 classed the layout as early or absent, include a layout proposal
-  (R04) among the run's follow-ups: the boundaries, where tests, configuration
-  and documentation live, and which files would move, naming catch-all modules
-  and misplaced code. If it classed the layout as established but disorganized,
-  recommend a remediation run with `REMEDIATION=plan` instead. Moving files
-  stays a separate, approved task.
+- If Phase 1 classed the layout as early or absent, write the layout proposal
+  (R04) itself in the run's output, as a follow-up, not only a note that one is
+  needed: the target modules and their responsibilities, where tests,
+  configuration and documentation live, and which files would move, naming
+  catch-all modules and misplaced code. If it classed the layout as established
+  but disorganized, recommend a remediation run with `REMEDIATION=plan` instead.
+  Moving files stays a separate, approved task.
+- Proposed guidance keeps what the evidence found: a command the repository does
+  not declare appears only marked as inferred or as a question for the user
+  (R11), and a module the layout proposal would split or move is not described
+  as an owner to reuse.
 - Keep the evidence/applicability table and decisions in the response unless
   durable maintenance needs justify a file. Do not add a report, checklist file,
   policy copy, PR/MR template or archive just because the bootstrap produced it.
