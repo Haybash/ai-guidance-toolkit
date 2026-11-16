@@ -14,6 +14,32 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.6.0 — 2026-11-15 — minor release: final check of guidance against evidence
+
+- Component revision 10: bootstrap. Phase 5 adds a line-by-line check of the
+  proposed or applied guidance text against the Phase 1 evidence, in propose
+  mode too, before the run reports. Each command the guidance tells agents to
+  run must be declared by the repository, or else be marked as inferred or
+  turned into a question; the check gives example wording for an inferred
+  `pytest`. A module the layout proposal would split or move must not be named
+  as an owner to reuse. The text is corrected before the run reports that no
+  commands were invented.
+- Rationale: in the 2.5.0 post-release check, Claude Code wrote the concrete
+  layout proposal 2.5.0 asked for, but its proposed CLAUDE.md still said "Run
+  `pytest` from the repository root" and "Reuse existing helpers in
+  `utils.py`", although its own R11 row marked pytest as inferred and its
+  layout proposal removed `utils.py`. Its validation step then reported no
+  invented commands. The 2.5.0 instruction sits in Phase 2, before the
+  guidance is written; this check runs on the written text.
+- All rules keep their texts and revisions. The remediation workflow keeps
+  revision 4 and the deployment guide (README) revision 5. The client notes
+  were rechecked against their official sources on 2026-11-15 for 2.5.0 and
+  this release does not change them.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: none required; the next run applies it.
+- Install action: reinstall at v2.6.0 with the `skills` command, or check out
+  v2.6.0 in a git install.
+
 ## 2.5.0 — 2026-11-15 — minor release: guidance follows the run's own evidence
 
 - Component revision 9: bootstrap. Two Phase 2 changes:

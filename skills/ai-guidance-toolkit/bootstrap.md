@@ -777,6 +777,14 @@ not install a Markdown parser, agent plugin or framework just for validation.
 - Check examples for unresolved executable placeholders, invented commands,
   foreign repository names/paths/constants, credentials and copied policy text.
   Standard agent discovery filenames are not foreign project identifiers.
+- Before reporting, check the proposed or applied guidance text line by line
+  against the Phase 1 evidence, in propose mode too. For each command it tells
+  agents to run, confirm the repository declares it; if not, mark it as
+  inferred or turn it into a question, for example "No test command is
+  declared; `pytest` is inferred, so confirm it before relying on it." For each
+  module it names as an owner to reuse, confirm the layout proposal does not
+  split or move it; if it does, remove the reuse instruction. Correct the text
+  before reporting that no commands were invented.
 - If feasible, use a fresh session in each intended client and scope with a safe
   representative read-only task, without restating the rules. Check actual
   instruction/context diagnostics, supporting-file reads and resulting behavior.
