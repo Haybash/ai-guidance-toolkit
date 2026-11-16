@@ -172,6 +172,12 @@ Propose the smallest useful structure:
   packages, entry points and where tests and configuration live, or a link to an
   existing architecture document. List only what rarely changes, and update it
   when the layout changes (R14).
+- If Phase 1 classed the layout as early or absent, include a layout proposal
+  (R04) among the run's follow-ups: the boundaries, where tests, configuration
+  and documentation live, and which files would move, naming catch-all modules
+  and misplaced code. If it classed the layout as established but disorganized,
+  recommend a remediation run with `REMEDIATION=plan` instead. Moving files
+  stays a separate, approved task.
 - Keep the evidence/applicability table and decisions in the response unless
   durable maintenance needs justify a file. Do not add a report, checklist file,
   policy copy, PR/MR template or archive just because the bootstrap produced it.
@@ -269,10 +275,10 @@ more code accumulates, as a follow-up under R02 rather than within the current
 task unless the task is to set up the layout: package and module boundaries by
 responsibility, where tests, configuration and documentation live, and the
 packaging layout R08 implies, with the reason for each choice. Keep existing
-parts that are consistent and deliberate, and propose moving the rest in
-commits that move files without changing them, so version control can follow
-their history. Once approved, record the layout in the owning guide; from then
-on it is the established convention.
+parts that are consistent and deliberate, but not catch-all modules, and
+propose moving the rest in commits that move files without changing them, so
+version control can follow their history. Once approved, record the layout in
+the owning guide; from then on it is the established convention.
 
 For new or changed public functions, methods and classes, provide accurate
 docstrings describing the contract in the project's existing convention. Document
@@ -625,7 +631,7 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | --- | --- |
 | Multiple compatible agents | Prefer one root AGENTS.md with concise shared essentials and references to existing topic owners. Create only necessary adapters. It is not universally supported; verify every intended client. |
 | Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Use .github/instructions/\<topic\>.instructions.md for useful file-scoped guidance, with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns). Do not assume IDE, CLI, cloud agent and code review have identical support, budgets or import behavior. Path-specific files are unsupported on some surfaces, such as GitHub.com chat and code review in VS Code and Visual Studio; keep critical Python essentials in the primary entry point when those surfaces matter. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI; Copilot CLI also reads .claude/skills/ and .agents/skills/. |
-| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch, so it belongs to the core layer. Project skills live in .claude/skills/, not .agents/skills/. |
+| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; `paths` is the only field it reads, so add no others, such as `description`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch, so it belongs to the core layer. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain. There is no file-pattern scoping, so keep a compact Python and tests section there too. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Cursor | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence) or .cursor/rules/\<topic\>.mdc; plain `.md` files in .cursor/rules/ are ignored. Rule frontmatter sets the layer: `alwaysApply: true` for core, `globs` for file-scoped, only a `description` for agent-selected detail. Keep each rule under 500 lines. Project skills live in .agents/skills/, .cursor/skills/ or .claude/skills/. |
 | Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated, and all rules share a 20,000-token budget. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |

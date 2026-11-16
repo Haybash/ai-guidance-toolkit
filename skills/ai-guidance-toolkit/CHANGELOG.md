@@ -14,6 +14,40 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.4.0 — 2026-11-15 — minor release: layout proposal in the bootstrap run
+
+- Rule revision 5:
+  - R04: a catch-all module no longer counts as a consistent, deliberate part
+    of a young layout. The layout proposal keeps consistent, deliberate parts
+    "but not catch-all modules", so an existing `utils.py` or `common.py` is
+    named among the files to move rather than preserved as an owner.
+- Component revision 8: bootstrap.
+  - Phase 2: if Phase 1 classed the layout as early or absent, the run
+    includes a layout proposal (R04) among its follow-ups: the boundaries,
+    where tests, configuration and documentation live, and which files would
+    move, naming catch-all modules and misplaced code. If it classed the layout
+    as established but disorganized, the run recommends a remediation run with
+    `REMEDIATION=plan` instead. Moving files stays a separate, approved task.
+  - Phase 3 Claude Code row: `paths` is the only frontmatter field Claude Code
+    reads from a `.claude/rules` file, so generated rules add no others, such
+    as `description`.
+- Rationale: in the 2.3.0 post-release check on a young repository, Claude
+  Code and Codex both classed the layout as early, but neither proposed a
+  layout in the run's output nor flagged its existing catch-all `utils.py`;
+  Claude Code called it the data-helper owner. Claude Code's generated rules
+  also carried a `description` field that Claude Code ignores.
+- The remediation workflow keeps revision 4, and the deployment guide (README)
+  keeps revision 5. The client notes were rechecked against their official
+  sources on 2026-11-15; apart from the Claude Code clarification above, none
+  changed.
+- All other rules and components keep their texts and revisions.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: reconcile R04 through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure). Targets
+  whose layout is early or absent get a layout proposal on their next run.
+- Install action: reinstall at v2.4.0 with the `skills` command, or check out
+  v2.4.0 in a git install.
+
 ## 2.3.0 — 2026-11-15 — minor release: repository organization and remediation after updates
 
 - Rule revision 4:
