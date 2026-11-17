@@ -239,9 +239,13 @@ authorized by a request for a feature or these guidelines.
 
 Prefer focused functions/modules and existing helpers over duplicated logic or
 speculative abstractions. Add abstractions or wrappers for demonstrated reuse,
-responsibility separation or meaningful readability, not by default. Keep truly
-local behavior local; share genuinely reusable behavior with the right owner.
-Do not refactor unrelated code merely because a reusable pattern was noticed.
+responsibility separation or meaningful readability, not by default. In code
+you write or change, prefer plain, linear control flow over deep nesting, dense
+one-liners or indirection a reader must trace. Choose new names that state what
+the code does, within the project's naming conventions (R01, R04), and avoid
+side effects a caller would not expect from the name. Keep truly local behavior
+local; share genuinely reusable behavior with the right owner. Do not refactor
+unrelated code merely because a reusable pattern was noticed.
 
 Proactively identify suitable existing shared scripts, libraries and helpers
 before duplicating task logic; verify their contracts and ownership rather than
@@ -639,11 +643,11 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; `paths` is the only field it reads, so add no others, such as `description`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch, so it belongs to the core layer. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain. There is no file-pattern scoping, so keep a compact Python and tests section there too. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Cursor | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence) or .cursor/rules/\<topic\>.mdc; plain `.md` files in .cursor/rules/ are ignored. Rule frontmatter sets the layer: `alwaysApply: true` for core, `globs` for file-scoped, only a `description` for agent-selected detail. Keep each rule under 500 lines. Project skills live in .agents/skills/, .cursor/skills/ or .claude/skills/. |
-| Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated, and all rules share a 20,000-token budget. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
+| Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated. Active global and `always_on` rules share a 20,000-token budget; beyond it, the largest files are demoted to pointers the agent reads on demand. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
 The client notes above were checked against the official references listed below
-on 2026-11-15. Confirm current behavior there before relying on them.
+on 2026-11-16. Confirm current behavior there before relying on them.
 
 Avoid conflicting simultaneous entry points or full policy copies. Keep existing
 valid client-specific instructions unless an approved consolidation replaces

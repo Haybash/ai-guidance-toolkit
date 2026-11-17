@@ -14,6 +14,39 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.7.0 — 2026-11-16 — minor release: readable code in R03
+
+- Rule revision 3:
+  - R03: in code a task writes or changes, prefer plain, linear control flow
+    over deep nesting, dense one-liners or indirection a reader must trace;
+    choose new names that state what the code does, within the project's
+    naming conventions (R01, R04); and avoid side effects a caller would not
+    expect from the name. Existing code is not renamed or restructured for
+    this; that stays a follow-up under R02.
+- Component revision 11: bootstrap. Phase 3 Antigravity row: only active
+  global and `always_on` rules share the 20,000-token budget, and beyond it
+  the largest files are demoted to pointers the agent reads on demand. The
+  note previously said all rules share the budget.
+- Rationale: R03 and R04 covered simplicity of design (no speculative
+  abstractions, cautious reuse, focused responsibilities, no runtime-built
+  names or re-export chains) but not readability inside a function or names
+  that say what code does. The Antigravity correction came from this
+  release's recheck of the client notes.
+- The remediation workflow keeps revision 4 and the deployment guide (README)
+  revision 5; its rule table adds "readable control flow and names" to the
+  R01–R04 row. The client notes and skill-packaging details were rechecked
+  against their official sources on 2026-11-16; apart from the Antigravity
+  correction above, none changed. The `skills` command notes stay pinned to
+  its version 1.7.4.
+- All other rules and components keep their texts and revisions.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: reconcile R03 through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure). Targets
+  that deliver Antigravity rules get the corrected budget note on their next
+  run.
+- Install action: reinstall at v2.7.0 with the `skills` command, or check out
+  v2.7.0 in a git install.
+
 ## 2.6.0 — 2026-11-15 — minor release: final check of guidance against evidence
 
 - Component revision 10: bootstrap. Phase 5 adds a line-by-line check of the
