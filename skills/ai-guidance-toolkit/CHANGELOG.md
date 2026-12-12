@@ -14,6 +14,55 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.8.0 — 2026-12-11 — minor release: comments, docstrings and lean documents
+
+- Rule revision 6:
+  - R04: private functions get a docstring only when the purpose or
+    constraints are not obvious from the name and signature; public ones
+    still always get one. Whenever behavior, a signature or a contract
+    changes, its docstring and every document describing it are updated in
+    the same change; a stale docstring is a defect. A new paragraph bans
+    comments that narrate what code does: an inline comment is kept only for
+    a reason neither the code nor a docstring can show, such as a cited
+    workaround, and narrating comments are removed from code the task
+    changes. Tool directives such as `# noqa` are not prose comments.
+- Rule revision 2:
+  - R14: documents describe current behavior. A fix, improvement, refactor or
+    cleanup adds no "previously" or "before X" notes, completion notes or new
+    references to finished plans; history belongs in the changelog or history
+    document, otherwise in version control. Supported setups and their limits,
+    and migration, deprecation or recovery steps, stay.
+  - R15: no documents nobody asked for, such as task summaries,
+    implementation notes or change reports; the handoff goes in the reply
+    (R18). Documents stay on their purpose and use plain language, keeping
+    technical terms but explaining them on first use; setup and beginner
+    documents give ordered steps that say what each does and how to tell it
+    worked.
+- Rule revision 3:
+  - R18: the diff review's documentation-drift check names docstrings and
+    documents describing changed code.
+- Component revision 12: bootstrap. The core layer adds a one-line reminder
+  to update docstrings and documents in the same change as the code they
+  describe (R04, R14), so it is always loaded.
+- Rationale: agents were observed adding narrating comment blocks, leaving
+  docstrings stale, writing change history into current documentation and
+  creating unrequested summary files. R04, R14, R15 and R18 already pointed
+  the right way, but too softly to stop these habits.
+- The remediation workflow keeps revision 4 and the deployment guide (README)
+  revision 5; its rule table adds the new coverage to the R01–R04, R14–R16
+  and R17–R18 rows. The client notes and skill-packaging details were
+  rechecked against their official sources on 2026-12-11 and none changed,
+  except Cursor's: its documentation URLs now redirect to another domain,
+  which was not followed, so the Cursor notes keep their 2026-11-16 check
+  date. The `skills` command notes stay pinned to its version 1.7.4.
+- All other rules and components keep their texts and revisions.
+  Compatibility: minor; the layout, lock file and ledger formats are unchanged.
+- Target action: reconcile R04, R14, R15 and R18 through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure); targets
+  get the new core-layer reminder on their next run.
+- Install action: reinstall at v2.8.0 with the `skills` command, or check out
+  v2.8.0 in a git install.
+
 ## 2.7.0 — 2026-11-16 — minor release: readable code in R03
 
 - Rule revision 3:
