@@ -41,9 +41,9 @@ repositories that use the toolkit. The toolkit's skill folder is
    component revisions following
    [versioning.md](skills/ai-guidance-toolkit/versioning.md#source-identity-and-revision-conventions). Keep
    stable IDs and anchors where possible. Re-check the per-client notes in the
-   bootstrap's Phase 3 and the README's install section against their official
-   sources, and update their checked-on dates; a correction is a skill-folder
-   change like any other.
+   bootstrap's Phase 3 and the deployment guide's install section and references
+   against their official sources, and update their checked-on dates; a
+   correction is a skill-folder change like any other.
 2. Finalize `release.json` (`release`, `released_on`, revisions) and add the
    release's entry at the top of `CHANGELOG.md`, headed
    `## X.Y.Z — <released_on> — <summary>`: changed IDs and components, the

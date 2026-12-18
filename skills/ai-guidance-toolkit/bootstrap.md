@@ -564,6 +564,17 @@ rather than replacing them. In setup and beginner documents, favor
 understanding: give numbered steps in order, say what each step does and how to
 tell it worked, and keep the context a newcomer needs to follow them.
 
+Treat the README as the repository's entrance, not its manual. It holds what a
+first-time reader needs to decide whether the repository is for them and to run
+it once: what it is, who it is for, a quick start, and links to where each kind
+of detail lives. Detail needed only after that first run, or only on one path (a
+platform, an option, publishing, edge cases), belongs in its owning document,
+and the README links to it. Outside the quick start, a README summary must name
+and link its owner (R14). When the README is the repository's only document, it
+is the owner; split a topic out only when it gains a distinct reader or a second
+document needs to link to it, not because the README grew. A fact stated in both
+the README and another document is the signal to check.
+
 ### R16 — Effective, agent-aware instruction delivery
 
 Keep essential decisions actionable inline in each applicable client's always-on
