@@ -14,6 +14,47 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.9.0 — 2026-12-18 — minor release: the README as entrance
+
+- Rule revision 3:
+  - R15: the README is the repository's entrance, not its manual. It holds
+    what a first-time reader needs to decide whether the repository is for
+    them and to run it once, and links to the owning document for every
+    other detail. Outside the quick start, a README summary names and links
+    its owner (R14). A README that is the only document stays the owner; a
+    topic is split out only when it gains a distinct reader or a second
+    document needs to link to it. A fact stated in both the README and
+    another document is the signal to check.
+- Component revision 6: deployment guide. It moves from the repository's
+  README to [deployment-guide.md](deployment-guide.md) in the skill folder,
+  so installed copies now carry it. It owns installing, running without skill
+  support, the setting combinations, what a run generates, the ranked
+  deployment options and the checked client sources. Its summaries of
+  versioning.md, remediation.md and the bootstrap are shorter and link those
+  owners. The README keeps what the kit is, who it is for, a quick start, a
+  map of where things live, the rule list and the license.
+- SKILL.md notes that the deployment guide is for people, not for runs; the
+  skill launcher keeps revision 4. The bootstrap keeps revision 12: only
+  R15's text changed in it.
+- Rationale: READMEs grow by piling up component setup, flags, edge cases and
+  publishing steps until they read like manuals that restate facts with a
+  proper home elsewhere. R14 and R15 pointed the right way but gave no test
+  for what the README itself should hold. The kit's own README (609 lines)
+  failed the new test and was split accordingly.
+- The client notes and skill-packaging details were rechecked against their
+  official sources on 2026-12-18 and none changed, except Cursor's: its
+  documentation URLs still redirect to another domain, which was not followed,
+  so the Cursor notes keep their 2026-11-16 check date. The `skills` command
+  notes stay pinned to its version 1.7.4.
+- All other rules and components keep their texts and revisions.
+  Compatibility: minor; the layout, lock file and ledger formats are
+  unchanged. The new file is listed in CHECKSUMS.
+- Target action: reconcile R15 through the
+  [reconciliation procedure](versioning.md#reconciliation-procedure); no other
+  action is needed.
+- Install action: reinstall at v2.9.0 with the `skills` command, or check out
+  v2.9.0 in a git install.
+
 ## 2.8.0 — 2026-12-11 — minor release: comments, docstrings and lean documents
 
 - Rule revision 6:

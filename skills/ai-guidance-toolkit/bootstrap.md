@@ -685,7 +685,7 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
 The client notes above were checked against the official references listed below
-on 2026-12-11, except the Cursor row, last checked on 2026-11-16. Confirm
+on 2026-12-18, except the Cursor row, last checked on 2026-11-16. Confirm
 current behavior there before relying on them.
 
 Avoid conflicting simultaneous entry points or full policy copies. Keep existing

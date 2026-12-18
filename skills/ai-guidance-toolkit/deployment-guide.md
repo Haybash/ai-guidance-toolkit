@@ -360,7 +360,7 @@ private absolute path or global policy into a shared install.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-12-11, except Cursor's, last checked on 2026-11-16. Recheck the target's
+2026-12-18, except Cursor's, last checked on 2026-11-16. Recheck the target's
 actual version/settings at deployment; current web documentation may describe
 features unavailable in an installed client.
 
@@ -373,7 +373,7 @@ features unavailable in an installed client.
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-12-11, except Cursor's, last checked on 2026-11-16:
+sources on 2026-12-18, except Cursor's, last checked on 2026-11-16:
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
