@@ -683,14 +683,12 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Copilot CLI discovers AGENTS.md at the Git root and working directory and merges instructions from several locations. It can also scope .claude/rules/\<topic\>.md by `paths`, as described in the [shared option](#shared-repository-rules). Use .github/instructions/\<topic\>.instructions.md with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns) where needed. Verify each surface's discovery, scope and import behavior. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
 | Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; `paths` is the only field it reads, so add no others, such as `description`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch, so it belongs to the core layer. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain and give explicit read-before-work instructions for scoped detail. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
-| Cursor | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence) or .cursor/rules/\<topic\>.mdc; plain `.md` files in .cursor/rules/ are ignored. Rule frontmatter sets the layer: `alwaysApply: true` for core, `globs` for file-scoped, only a `description` for agent-selected detail. Keep each rule under 500 lines. Project skills live in .agents/skills/, .cursor/skills/ or .claude/skills/. |
+| Grok Build Agents Window (formerly Cursor) | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence). Uses .cursor/rules/\<topic\>.mdc with `alwaysApply: true` for core, `globs` for file-scoped rules, or a `description` for agent-selected detail. Keep each rule under 500 lines. Use .agents/skills/ or .cursor/skills/ for project skills. The Terminal UI has different rule and skill discovery; verify its own locations and activation before adopting. |
 | Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated. Active global and `always_on` rules share a 20,000-token budget; beyond it, the largest files are demoted to pointers the agent reads on demand. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
-The shared repository discovery and scoping notes for Claude Code, Codex and
-Copilot CLI were checked on 2026-12-22. The other notes were checked on
-2026-12-18, except the Cursor row, last checked on 2026-11-16. Confirm current
-behavior against the official references before relying on them.
+The client notes above were checked against the official sources on
+2026-12-22. Confirm current behavior before relying on them.
 
 Avoid conflicting simultaneous entry points or full policy copies. Keep existing
 valid client-specific instructions unless an approved consolidation replaces
@@ -716,9 +714,10 @@ to install tools or change settings):
 - https://code.claude.com/docs/en/skills
 - https://learn.chatgpt.com/docs/agent-configuration/agents-md
 - https://learn.chatgpt.com/docs/build-skills
-- https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
-- https://cursor.com/docs/context/rules
-- https://cursor.com/docs/context/skills
+- https://docs.github.com/en/copilot/concepts/customizations/agent-skills
+- https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+- https://docs.grok.com/build/agents-window/rules
+- https://docs.grok.com/build/agents-window/skills
 - https://antigravity.google/docs/rules
 
 ### Deliver rules in layers
@@ -743,16 +742,17 @@ requires.
   files only for added detail.
 - The task-triggered mechanism differs by client: Claude Code, a project skill
   in `.claude/skills/<name>/`; Codex, a skill in `.agents/skills/<name>/`;
-  Copilot, a skill in `.github/skills/<name>/`; Cursor, a description-only
-  `.mdc` rule; Antigravity, a `model_decision` rule.
+  Copilot, a skill in `.github/skills/<name>/`; Grok Build Agents Window, a
+  description-only `.mdc` rule; Antigravity, a `model_decision` rule.
 - Where a client cannot scope by file, keep critical Python and test decisions
   in the core and require reading the relevant canonical detail before work.
   Use the same approach for task detail where a client has no task-triggered
   mechanism.
 - Keep each layer's full text at its canonical owner and client files short but
   actionable. Prefer locations several intended clients read: a root AGENTS.md
-  for the core, and .agents/skills/ for task-triggered skills (Codex, Cursor
-  and Copilot CLI; VS Code's Copilot agent needs .github/skills/). Claude Code
+  for the core, and .agents/skills/ for task-triggered skills (Codex, Grok Build
+  Agents Window and Copilot CLI). Use .github/skills/ for the Copilot harness in
+  VS Code. Claude Code
   needs .claude/skills/; a symlink avoids a second copy where the team's
   platforms support symlinks. Include every client copy in consistency checks.
 - A task-triggered skill must stay model-invocable (no `disable-model-invocation`)

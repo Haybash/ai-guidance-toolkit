@@ -14,6 +14,24 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.10.0 — 2026-12-22 — shared repository rules across harnesses
+
+- R16 revision 3 keeps critical decisions inline and requires an explicit read
+  of the canonical detail before work when automatic scoping is absent or
+  unverified.
+- Bootstrap revision 13 offers a shared `AGENTS.md` for Claude Code, Codex and
+  Copilot CLI, with optional shared path matching and a sync procedure for
+  client-specific copies. Migration preserves local variations and effective
+  scope. Fresh-session checks verify replacement delivery in a disposable
+  checkout before obsolete copies are removed.
+- Deployment guide revision 7 links to the shared option, adds OpenCode and
+  Gemini CLI discovery examples, and refreshes the client references, including
+  the Grok Build Agents Window and the Copilot harness in VS Code.
+- Target action: use propose mode to assess the shared option and reconcile
+  existing guidance. The lock format and current approvals still apply. The
+  disposable `utility-skills` pilot passed in Codex and Copilot CLI. The Claude
+  Code behavioral check is pending in TASK-33.
+
 ## 2.9.0 — 2026-12-18 — minor release: the README as entrance
 
 - Rule revision 3:

@@ -31,8 +31,8 @@ which clients to set up; name them instead with `-a`, for example
 `-a claude-code -a codex -a github-copilot`, and add `-y` to skip its prompts.
 A global install puts the kit in `~/.agents/skills/`, which Codex and Copilot
 CLI read, and links Claude Code's `~/.claude/skills/` to it; add `--copy` to
-copy instead, for example where symlinks are unavailable. VS Code's Copilot
-agent reads only `~/.copilot/skills/`, so VS Code users also run:
+copy instead, for example where symlinks are unavailable. To use the Copilot
+harness in VS Code, also link the kit into its documented personal skills folder:
 
 ```sh
 mkdir -p ~/.copilot/skills && ln -s ~/.agents/skills/ai-guidance-toolkit ~/.copilot/skills/ai-guidance-toolkit
@@ -63,7 +63,7 @@ or copy the folder there where symlinks are unavailable. The version after
    | Claude Code | `~/.claude/skills/` |
    | Codex | `~/.agents/skills/` |
    | Copilot CLI | `~/.copilot/skills/` or `~/.agents/skills/` |
-   | VS Code | `~/.copilot/skills/` |
+   | VS Code (Copilot harness) | `~/.copilot/skills/` |
 
    ```sh
    mkdir -p ~/.claude/skills ~/.agents/skills ~/.copilot/skills
@@ -72,15 +72,15 @@ or copy the folder there where symlinks are unavailable. The version after
    ln -s ~/src/ai-guidance-toolkit/skills/ai-guidance-toolkit ~/.copilot/skills/ai-guidance-toolkit
    ```
 
-   These three links cover Claude Code, Codex, Copilot CLI and VS Code. For
-   another client, check its documentation for a personal skills folder; if it
+   These three links cover Claude Code, Codex, Copilot CLI and the Copilot harness
+   in VS Code. For another client, check its documentation for a personal skills folder; if it
    has none, use the [paste method](#run-without-skill-support).
 
 Then start a new session and confirm the skill is listed: type `/` in Claude
 Code or VS Code, or use `/skills` in Codex.
 
-The skill is meant to run only when you call it. Claude Code, VS Code and Cursor
-document honoring `disable-model-invocation` in SKILL.md, and Codex honors
+The skill is meant to run only when you call it. Claude Code, the Copilot harness
+in VS Code and Grok Build document `disable-model-invocation` in SKILL.md. Codex honors
 [agents/openai.yaml](agents/openai.yaml); there, an ordinary coding task does
 not start a setup or audit run. Copilot CLI's documentation does not list that
 setting, so it may choose the skill from its description, and other clients
@@ -327,7 +327,7 @@ setup/remediation procedures outside routine automatic context.
 
 Delivery depends on the client and how it is used, not on the model. The
 bootstrap's [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
-owns the per-client choices for Claude Code, Codex, Copilot, Cursor and
+owns the per-client choices for Claude Code, Codex, Copilot, Grok Build and
 Antigravity. In short, prefer one shared AGENTS.md for the core, with thin
 adapters only where a client verifiably needs them. Repository setup does not
 change personal or managed settings.
@@ -372,30 +372,31 @@ private absolute path or global policy into a shared install.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-12-18, except Cursor's, last checked on 2026-11-16. Recheck the target's
+2026-12-22. Recheck the target's
 actual version/settings at deployment; current web documentation may describe
 features unavailable in an installed client.
 
 - [VS Code instruction formats, harnesses and inclusion](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
 - [GitHub feature-by-feature instruction support](https://docs.github.com/en/copilot/reference/custom-instructions-support)
 - [Copilot CLI discovery, imports and session refresh](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
+- [Copilot CLI instruction locations and path matching](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#custom-instructions-locations)
 - [Claude Code memory, native imports and AGENTS.md conditions](https://code.claude.com/docs/en/memory)
 - [Codex instruction discovery and working-directory chain](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- [Cursor rule types and AGENTS.md](https://cursor.com/docs/context/rules)
+- [Grok Build rule types and AGENTS.md](https://docs.grok.com/build/agents-window/rules)
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-12-18, except Cursor's, last checked on 2026-11-16:
+sources on 2026-12-22:
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
 - [Codex skills: locations, symlinks and implicit invocation](https://learn.chatgpt.com/docs/build-skills)
-- [VS Code agent skills: locations and manual invocation](https://code.visualstudio.com/docs/agent-customization/agent-skills)
-- [Copilot agent skills: project and personal locations](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
-- [Copilot CLI skills: frontmatter fields](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-skills)
-- [Cursor skills: locations and `disable-model-invocation`](https://cursor.com/docs/context/skills)
+- [VS Code agent skills: locations and manual invocation](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+- [Copilot agent skills: project and personal locations](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
+- [Copilot CLI skills: frontmatter fields](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+- [Grok Build skills: locations and `disable-model-invocation`](https://docs.grok.com/build/agents-window/skills)
 
 The `skills` command's sources, tag pinning (`owner/repo#ref`), flags and
-copy-versus-link behavior were checked against its version 1.7.4 on 2026-11-13:
+copy-versus-link behavior were checked against its version 1.7.4 on 2026-12-22:
 
 - [`skills` command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md)
