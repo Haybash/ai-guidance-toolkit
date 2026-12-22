@@ -332,11 +332,23 @@ Antigravity. In short, prefer one shared AGENTS.md for the core, with thin
 adapters only where a client verifiably needs them. Repository setup does not
 change personal or managed settings.
 
+For a checkout used with Claude Code, Codex and Copilot CLI, choose the
+[shared repository option](bootstrap.md#shared-repository-rules). It gives
+agents explicit instructions for reading one maintained copy of each detailed
+rule and lets Claude Code and Copilot CLI share path matching where verified.
+The migration steps cover existing copies, local exceptions and tracked owners.
+
 The bootstrap's [Phase 5](bootstrap.md#phase-5--validate-and-hand-off) owns
 validation. It reports static correctness, client loading and behavior in a
 fresh session separately. None proves universal compliance, an agent saying it
 loaded a file is not independent proof, and guidance does not replace human
 review, permissions or existing CI.
+
+Other clients vary. OpenCode discovers `AGENTS.md` automatically along its
+workspace path. [OpenCode instruction discovery](https://opencode.ai/docs/instructions/#scope)
+
+Existing Gemini CLI installs can include `AGENTS.md` by setting
+`context.fileName`. [Gemini CLI context filename](https://geminicli.com/docs/cli/gemini-md/#customize-the-context-file-name)
 
 ## Deployment options, ranked
 
