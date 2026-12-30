@@ -39,6 +39,12 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
 >>> check({root: core.replace(python, "<!-- owner --> " + python)})
 []
+>>> check({root: core.replace(python, "    <!-- example -->" + python)})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace(python, python.replace("must read", "must <!-- note -->read"))})
+[]
+>>> check({root: core.replace("## File", "## <!-- note -->File")})
+[]
 >>> check({root: core.replace(python, python.rstrip() + " <!-- owner -->\n")})
 []
 >>> check({root: core.replace(python, "<!-- notes\n--> " + python)})
@@ -65,8 +71,44 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing read: api/AGENTS.md']
 >>> check({root: core.replace(heading, "## Reference\n")})
 ['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace("## File", "##<!-- x -->File")})
+['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace("File-specific", "File-<!-- x -->specific")})
+['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace(python, python.replace("must read", "must<!-- x -->read"))})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace(python, python.replace("must", "mu<!-- x -->st"))})
+['missing read: .agent-rules/python.md']
+>>> def check_path(path, written):
+...     rule = ".agent-rules/" + path
+...     instruction = "You must read `.agent-rules/" + written + "`.\n"
+...     return check({root: core.replace(python, python + instruction), rule: "Notes."})
+>>> check_path("release notes.md", "release notes.md")
+[]
+>>> check_path("release notes.md", "release<!-- x -->notes.md")
+['missing read: .agent-rules/release notes.md']
+>>> check_path("releasenotes.md", "release<!-- x -->notes.md")
+['missing read: .agent-rules/releasenotes.md']
+>>> check_path("release notes.md", "release <!-- x -->notes.md")
+['missing read: .agent-rules/release notes.md']
+>>> check_path("notes.md", "notes.md<!-- x -->")
+['missing read: .agent-rules/notes.md']
+>>> check({root: core.replace("python.md", "py<!-- x -->thon.md")})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace("](", "](<!-- x -->")})
+['missing read: .agent-rules/python.md']
 >>> check({"CLAUDE.md": "See @AGENTS.md"})
 ['broken import: CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md<!-- comment -->"})
+['broken import: CLAUDE.md']
+>>> check({"api/CLAUDE.md": "@AGENTS.md <!-- comment -->"})
+['broken import: api/CLAUDE.md']
+>>> check({"CLAUDE.md": "<!-- before -->@AGENTS.md"})
+['broken import: CLAUDE.md']
+>>> check({"api/CLAUDE.md": "<!-- first\n-->@AGENTS.md"})
+['broken import: api/CLAUDE.md']
+>>> check({"api/CLAUDE.md": "<!-- first -->\n@AGENTS.md\n"})
+[]
 >>> check({"api/CLAUDE.md": "@../AGENTS.md"})
 ['broken import: api/CLAUDE.md']
 >>> check({"api/CLAUDE.md": hidden("@AGENTS.md\n")})
@@ -106,6 +148,11 @@ A nonempty result fails the check. The examples use synthetic inputs.
 >>> files[topic] = block + "# Other <!-- owner -->\n"
 >>> tracked(sha256=sha256(block.encode()).hexdigest())
 []
+>>> files[topic] = block + "#<!-- x -->Next\nChanged\n"
+>>> tracked(sha256=sha256(block.encode()).hexdigest())
+['owner drift: .agent-rules/python.md']
+>>> tracked(sha256=sha256(files[topic].encode()).hexdigest())
+[]
 >>> files[topic] = hidden("# Python\n")
 >>> tracked()
 ['missing or ambiguous heading: .agent-rules/python.md (Python)']
@@ -140,8 +187,10 @@ CLIENT_DIRS = (".claude/rules", ".github/instructions", ".cursor/rules", ".agent
 
 
 def _outside_comments(line, in_comment):
-    """Keep visible spans separate so a comment cannot splice a path or import."""
+    """Keep visible text and the offsets where a comment interrupted it."""
     parts = []
+    cuts = set()
+    length = 0
     start = 0
     while True:
         marker = "-->" if in_comment else "<!--"
@@ -149,43 +198,60 @@ def _outside_comments(line, in_comment):
         if not in_comment:
             span = line[start:] if end == -1 else line[start:end]
             if span:
-                if parts and not parts[-1][-1].isspace() and not span[0].isspace():
-                    parts.append(" ")
+                if parts:
+                    cuts.add(length)
                 parts.append(span)
+                length += len(span)
         if end == -1:
-            return "".join(parts), in_comment
+            return "".join(parts), cuts, in_comment
         start = end + len(marker)
         in_comment = not in_comment
 
 
 def _active_lines(text):
-    """Yield line numbers and text outside fenced examples and HTML comments."""
+    """Keep original lines for imports and visible text for Markdown checks."""
     fence = None
     comment = False
-    for index, line in enumerate(text.split("\n")):
+    for index, original in enumerate(text.split("\n")):
         if fence:
-            if re.fullmatch(r" {0,3}" + fence + r"\s*", line):
+            if re.fullmatch(r" {0,3}" + fence + r"\s*", original):
                 fence = None
             continue
-        if comment or "<!--" in line:
-            line, comment = _outside_comments(line, comment)
-        opening = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        line, cuts, comment = _outside_comments(original, comment)
+        if not line or line.startswith(("    ", "\t")):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        line = line[indent:]
+        cuts = {i - indent for i in cuts if i > indent}
+        opening = re.match(r"`{3,}|~{3,}", line[:min(cuts, default=len(line))])
         if opening:
-            fence = opening[1] + opening[1][0] + "*"
+            fence = opening[0] + opening[0][0] + "*"
             comment = False  # Comment markers in the fence's info string are literal.
-        elif line and not line.startswith(("    ", "\t")):
-            yield index, line.lstrip(" ")
+        else:
+            yield index, original, line, cuts
+
+
+def _heading(line, cuts):
+    """A split title still ends a section, but cannot identify an owner."""
+    match = re.fullmatch(r"(#{1,6})[ \t]+(.+)", line)
+    if not match or any(i < match.end(1) for i in cuts):
+        return None
+    split = any(not line[i - 1].isspace() and not line[i].isspace() for i in cuts)
+    return len(match[1]), None if split else match[2].rstrip()
 
 
 def _read_targets(core):
     in_section = False
-    for _, line in _active_lines(core):
-        if re.match(r"^#{1,2}\s", line):
-            in_section = line.rstrip() == "## File-specific guidance"
+    for _, _, line, cuts in _active_lines(core):
+        heading = _heading(line, cuts)
+        if heading and heading[0] <= 2:
+            in_section = heading[1] is not None and line.rstrip() == "## File-specific guidance"
         if in_section:
-            match = re.search(r"\bmust read\s+(?:`([^`]+)`|\[[^\]]*\]\(([^)]*)\))", line, re.I)
-            if match:
-                yield (match[1] or match[2]).partition("#")[0]
+            # Each word and the entire path must occupy an uninterrupted source span.
+            match = re.search(r"\b(must) (read)\s+(?:(`[^`]+`)|\[[^\]]*\](\([^)]*\)))", line, re.I)
+            if match and not any(start < i < end for start, end in match.regs[1:] for i in cuts):
+                target = (match[3] or match[4])[1:-1]  # Drop backticks or parentheses.
+                yield target.partition("#")[0]
 
 
 def _owner_problem(files, owner):
@@ -196,10 +262,10 @@ def _owner_problem(files, owner):
     section = owner["section"]
     if section is not None:
         headings = []
-        for index, line in _active_lines(text):
-            match = re.fullmatch(r"(#{1,6})[ \t]+(.+)", line)
-            if match:
-                headings.append((index, len(match[1]), match[2].rstrip()))
+        for index, _, line, cuts in _active_lines(text):
+            heading = _heading(line, cuts)
+            if heading:
+                headings.append((index, *heading))
         matches = [(i, level) for i, level, title in headings if title == section]
         if len(matches) != 1:
             return f"missing or ambiguous heading: {path} ({section})"
@@ -238,7 +304,7 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
         pointers = {path for path in files if path.endswith("/CLAUDE.md")}
         for pointer in required | pointers:
             lines = _active_lines(files.get(pointer) or "")
-            imports = sum(line.strip() == "@AGENTS.md" for _, line in lines)
+            imports = sum(original.strip() == "@AGENTS.md" for _, original, _, _ in lines)
             if imports != (1 if pointer in required else 0):
                 problems.append("broken import: " + pointer)
 
