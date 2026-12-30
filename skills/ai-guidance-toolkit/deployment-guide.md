@@ -371,10 +371,24 @@ catch broken instructions and stale records. The optional
 [Python example](scripts/layout.py) takes an inventory of guidance text,
 including client rules and tracked owners. Its examples run from the kit
 folder with `python3 -I -B -m doctest scripts/layout.py`. Review it first.
-This command tests synthetic examples only. To check your own inventory,
-call `layout_problems` as shown in the example, using relative paths as keys,
-text as values and `None` for links. Set `claude` and `tracked` from the
-approved plan. Treat any returned problem or error as a failed check.
+This command tests synthetic examples only. For a real check, use a reviewed
+JSON object with repository-relative paths as keys, text as values and
+`null` for links. Include every `CLAUDE.md` so imports left behind after
+a move are checked. From the kit folder, substitute your inventory path
+and set `claude` and `tracked` from the approved plan. Keep `-B`. A normal
+import can write unlisted bytecode files and invalidate kit verification.
+
+```sh
+python3 -I -B -c '
+import json, runpy, sys
+check = runpy.run_path("scripts/layout.py")["layout_problems"]
+problems = check(json.load(sys.stdin), claude=True, tracked=False)
+if problems:
+    sys.exit("\n".join(problems))
+' < /path/to/inventory.json
+```
+
+Treat any returned problem or error as a failed check.
 It reads no target files and checks only what you supply. Check trigger
 meaning, renamed or partial copies, client-specific formats and link anchors
 by inspection too. Adoption installs no test or tool.

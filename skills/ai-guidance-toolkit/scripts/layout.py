@@ -1,6 +1,8 @@
 r"""Check a reviewed inventory without opening files or following links.
 
 From the kit folder run python3 -I -B -m doctest scripts/layout.py.
+For real inventories use python3 -I -B as in the deployment guide to
+avoid writing unlisted bytecode files into the kit.
 Supply repository-relative POSIX paths and UTF-8 text, using None for
 symlinks (including linked rule directories). Include every guidance file,
 client rule, tracked record and owner. Keep any unrelated files out.
@@ -47,6 +49,10 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['broken import: CLAUDE.md']
 >>> check({"api/CLAUDE.md": "@../AGENTS.md"})
 ['broken import: api/CLAUDE.md']
+>>> check({"old/CLAUDE.md": "@AGENTS.md", "sub/api/CLAUDE.md": "Client only.\n@AGENTS.md"})
+['broken import: old/CLAUDE.md', 'broken import: sub/api/CLAUDE.md']
+>>> check({"old/CLAUDE.md": "Client only.", "sub/api/CLAUDE.md": "```\n@AGENTS.md\n```"})
+[]
 >>> check({"CLAUDE.md": "```\n@AGENTS.md\n```"})
 ['broken import: CLAUDE.md']
 >>> check({".github/instructions/other.instructions.md": files[topic]})
@@ -170,10 +176,12 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
         if not (files.get(path) or "").strip():
             problems.append("missing guidance: " + path)
     if claude:
-        for path in entries:
-            pointer = path[:-len(root)] + "CLAUDE.md"
+        required = {path[:-len(root)] + "CLAUDE.md" for path in entries}
+        pointers = {path for path in files if path.endswith("/CLAUDE.md")}
+        for pointer in required | pointers:
             lines = _active_lines(files.get(pointer) or "")
-            if sum(line.strip() == "@AGENTS.md" for _, line in lines) != 1:
+            imports = sum(line.strip() == "@AGENTS.md" for _, line in lines)
+            if imports != (1 if pointer in required else 0):
                 problems.append("broken import: " + pointer)
 
     expected = (entries | rules) - {root}
