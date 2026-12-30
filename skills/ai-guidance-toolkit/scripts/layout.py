@@ -29,6 +29,26 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing read: .agent-rules/python.md']
 >>> check({root: core.replace(maintenance, "<!-- " + maintenance + "-->\n")})
 ['missing read: .agent-rules/ai-guidance/maintenance.md']
+>>> def hidden(line):
+...     return "<!-- first --> <!--\n" + line + "-->\n"
+>>> check({root: core.replace(python, hidden(python))})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace(python, "## Notes <!-- owner -->\n" + python)})
+['missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace(python, "<!-- owner --> <!-- label --> ## Notes\n" + python)})
+['missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace(python, "<!-- owner --> " + python)})
+[]
+>>> check({root: core.replace(python, python.rstrip() + " <!-- owner -->\n")})
+[]
+>>> check({root: core.replace(python, "<!-- notes\n--> " + python)})
+[]
+>>> check({root: core.replace(python, "```md\n<!--\n```\n" + python)})
+[]
+>>> check({root: core.replace(python, "<!-- notes\n-->~~~\n" + python + "~~~\n")})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace(python, "~~~md <!--\n" + python + "~~~\n")})
+['missing read: .agent-rules/python.md']
 >>> check({root: core + api})
 ['duplicate read: api/AGENTS.md']
 >>> check({root: core + "You must read `missing/AGENTS.md`.\n"})
@@ -48,6 +68,12 @@ A nonempty result fails the check. The examples use synthetic inputs.
 >>> check({"CLAUDE.md": "See @AGENTS.md"})
 ['broken import: CLAUDE.md']
 >>> check({"api/CLAUDE.md": "@../AGENTS.md"})
+['broken import: api/CLAUDE.md']
+>>> check({"api/CLAUDE.md": hidden("@AGENTS.md\n")})
+['broken import: api/CLAUDE.md']
+>>> check({"api/CLAUDE.md": "@AGE<!-- split -->NTS.md"})
+['broken import: api/CLAUDE.md']
+>>> check({"api/CLAUDE.md": "See <!-- note --> @AGENTS.md"})
 ['broken import: api/CLAUDE.md']
 >>> check({"old/CLAUDE.md": "@AGENTS.md", "sub/api/CLAUDE.md": "Client only.\n@AGENTS.md"})
 ['broken import: old/CLAUDE.md', 'broken import: sub/api/CLAUDE.md']
@@ -77,6 +103,19 @@ A nonempty result fails the check. The examples use synthetic inputs.
 >>> files[topic] = block.replace("\n", "\r\n") + "# Other\n"
 >>> tracked(sha256=sha256(block.encode()).hexdigest())
 []
+>>> files[topic] = block + "# Other <!-- owner -->\n"
+>>> tracked(sha256=sha256(block.encode()).hexdigest())
+[]
+>>> files[topic] = hidden("# Python\n")
+>>> tracked()
+['missing or ambiguous heading: .agent-rules/python.md (Python)']
+>>> tracked(sha256=sha256(b"# Python\n-->\n").hexdigest())
+['missing or ambiguous heading: .agent-rules/python.md (Python)']
+>>> files[topic] = "# Python <!-- owner -->\nBody <!-- keep in digest -->\n"
+>>> tracked(sha256=sha256(files[topic].encode()).hexdigest())
+[]
+>>> tracked(sha256=sha256(b"# Python\nBody\n").hexdigest())
+['owner drift: .agent-rules/python.md']
 >>> files[topic] = "# Python\n# Python\n"
 >>> tracked()
 ['missing or ambiguous heading: .agent-rules/python.md (Python)']
@@ -100,6 +139,25 @@ LEDGER = RECORDS + "ledger.md"
 CLIENT_DIRS = (".claude/rules", ".github/instructions", ".cursor/rules", ".agents/rules")
 
 
+def _outside_comments(line, in_comment):
+    """Keep visible spans separate so a comment cannot splice a path or import."""
+    parts = []
+    start = 0
+    while True:
+        marker = "-->" if in_comment else "<!--"
+        end = line.find(marker, start)
+        if not in_comment:
+            span = line[start:] if end == -1 else line[start:end]
+            if span:
+                if parts and not parts[-1][-1].isspace() and not span[0].isspace():
+                    parts.append(" ")
+                parts.append(span)
+        if end == -1:
+            return "".join(parts), in_comment
+        start = end + len(marker)
+        in_comment = not in_comment
+
+
 def _active_lines(text):
     """Yield line numbers and text outside fenced examples and HTML comments."""
     fence = None
@@ -110,13 +168,13 @@ def _active_lines(text):
                 fence = None
             continue
         if comment or "<!--" in line:
-            comment = "-->" not in line
-            continue
+            line, comment = _outside_comments(line, comment)
         opening = re.match(r" {0,3}(`{3,}|~{3,})", line)
         if opening:
             fence = opening[1] + opening[1][0] + "*"
-        elif not line.startswith(("    ", "\t")):
-            yield index, line
+            comment = False  # Comment markers in the fence's info string are literal.
+        elif line and not line.startswith(("    ", "\t")):
+            yield index, line.lstrip(" ")
 
 
 def _read_targets(core):
