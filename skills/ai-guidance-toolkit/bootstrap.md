@@ -678,8 +678,9 @@ R10, and cleanup follows R12.
 
 Use the [shared layout](#shared-repository-rules) for every client. Check how
 each selected client and mode reaches the root and follows read instructions.
-Use the native locations below only for necessary pointers, client-specific
-instructions or optional task triggers. Never place adopted rules there.
+Root and nested `AGENTS.md` files are shared rule owners. Use client-specific
+files and directories only for necessary pointers, client-only instructions
+or optional task triggers. Never copy or symlink adopted rules into them.
 
 Verify current official native documentation and available non-secret client
 facts before claiming support. If verification is unavailable, state uncertainty;
