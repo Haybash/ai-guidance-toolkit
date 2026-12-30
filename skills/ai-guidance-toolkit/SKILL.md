@@ -27,6 +27,9 @@ does not authorize application changes, installs, commits or publishing.
   maintainers. Ignore them during a run.
 - **People's guide:** [deployment-guide.md](deployment-guide.md) is for the
   person who installs and runs the kit. A run does not need it.
+- **Static review:** Phase 5 includes the shared layout checks. The optional
+  [Python example](scripts/layout.py) checks a supplied inventory in memory.
+  No run requires executing it or copying it into the target.
 
 ## Inputs
 

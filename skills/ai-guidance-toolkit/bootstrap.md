@@ -711,6 +711,9 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated. Active global and `always_on` rules share a 20,000-token budget; beyond it, the largest files are demoted to pointers the agent reads on demand. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
+Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
+clients for this layout. No other client has been tested, even if it reads
+`AGENTS.md`. The other entries describe discovery options only.
 The client notes above were checked against the official sources on
 2026-12-22. Confirm current behavior before relying on them.
 
@@ -875,6 +878,34 @@ and do not create suffixed copies, duplicated rulebooks or repeat navigation.
 
 Use existing available checks and read-only review appropriate to the change. Do
 not install a Markdown parser, agent plugin or framework just for validation.
+
+**Shared layout check.** Check the proposed result in memory or the actual
+files as applicable. Report each failure with its path. A missing input leaves
+the affected check unverified. Follow Phase 4 on failed or unverified moves.
+
+1. Compare the core with the approved must-never-break rules and local
+   variations. Fail if any requirement is missing or only linked.
+2. List every shared rule file and nested `AGENTS.md` independently of the
+   root instructions. Include maintenance and exclude records. Match each
+   to its own instruction under `## File-specific guidance` as defined in
+   [step 3](#shared-repository-rules). Check both directions. Fail on a
+   missing line, vague trigger, bare mention, wrong destination, missing file
+   or broken anchor. Check the actual link target, even for a path in the label.
+3. Verify each selected client's pointers, including an active standalone
+   `@AGENTS.md` import beside every shared entry point for Claude Code.
+   Fail on a broken pointer, a shared copy or link in a client rules folder,
+   or competing owners. Compare sections as well as filenames, including
+   renamed copies and rules mixed with client-only text.
+4. For tracked guidance, fail on a missing record, stale owner path,
+   missing or ambiguous section or mismatched reviewed digest. Check the
+   proposed records before writing them. Distinguish local drift from a
+   source change. Never refresh a digest merely to clear a failure.
+
+The optional [Python example](scripts/layout.py) covers structural cases.
+Review scope, meaning, client formats and other links separately. With only
+this bootstrap, perform the same checks by inspection.
+
+**Other checks**
 
 - Check the diff/change inventory, file purpose, scope and preservation of local
   work; guidance-only setup must not silently change behavior or enforcement.

@@ -172,8 +172,8 @@ definitions. Two independent settings apply:
 
 | Setting | Options | Default | Controls |
 | --- | --- | --- | --- |
-| `MODE` | audit, propose, apply | propose | Guidance files. Only apply writes, and only guidance/documentation; the one exception is an assessment record you approve saving |
-| `REMEDIATION` | off, audit, plan | off from the bootstrap; audit when remediation is run directly | Assessment of existing code against **approved** rules. Read-only, apart from an assessment record you approve saving |
+| `MODE` | audit, propose, apply | propose | Only apply writes authorized guidance, navigation and records. Audit and propose never write files |
+| `REMEDIATION` | off, audit, plan | off from the bootstrap; audit when remediation is run directly | Read-only assessment against **approved** rules. Only apply or a standalone assessment permits a separately approved record save |
 
 Remediation assesses only approved rules. With `MODE=audit` or `propose`, nothing
 new is approved in that run, so on a repository without approved rules Phase 6
@@ -181,8 +181,8 @@ returns the required decisions instead of findings. With `MODE=apply`, guidance
 applied and validated in that run counts as approved for the assessment, and the
 findings say they rest on guidance not yet human-reviewed. `MODE=apply` may make
 unambiguous guidance-only edits after discovery but still asks about policy
-conflicts or material unknowns; it does not authorize new tools, application
-refactoring, CI changes or publishing.
+conflicts or material unknowns and waits for approval of each move. It does
+not authorize new tools, application refactoring, CI changes or publishing.
 
 ### Bootstrap combinations
 
@@ -190,7 +190,7 @@ refactoring, CI changes or publishing.
 | --- | --- | --- | --- | --- |
 | 1 | audit | off | Report current guidance state | What guidance exists? |
 | 2 | audit | audit | Report guidance; assess code against existing approved rules | Health check of an already-governed repository |
-| 3 | audit | plan | As 2, plus ranked remediation batches | Full review of an already-governed repository, read-only apart from an approved assessment record |
+| 3 | audit | plan | As 2, plus ranked remediation batches | Read-only review of an already-governed repository |
 | 4 | propose | off | Report and design guidance changes; no edits | Normal first step (both defaults) |
 | 5 | propose | audit | Propose changes; assess code against existing approved rules; proposals stay pending | Revise rules while seeing current adherence |
 | 6 | propose | plan | As 5, plus ranked remediation batches | As 5, with a plan |
@@ -248,10 +248,18 @@ production release.** Production is the maintainer's release designation, not
 evidence of target adoption, client loading or application adherence; this
 repository does not record target deployments.
 
-On a first tracked deployment, the run records authorized decisions in the
-target: a lock file (`ai-guidance.lock.json`) at its root and a small ledger
-section at an existing owner. Rules are not marked adopted merely because the
-toolkit or target guidance exists.
+Tracked deployments keep `ai-guidance.lock.json` and `ledger.md` together in
+`.agent-rules/ai-guidance/`. The lock lists reviewed owners and revisions.
+The ledger explains approvals and exceptions. Neither needs a read line.
+
+For an existing adoption, check the proposed moves from the root lock,
+embedded ledger and any older rule locations. Review each source, destination,
+scope and what stays behind. Approve each move explicitly, even in apply
+mode. Keep local wording, exceptions, unrelated sections, assessment history
+and source revisions. A declined move, disputed owner or failed or unavailable
+required check leaves the affected source and prior adoption intact. Check
+the new layout in a disposable checkout before retiring old delivery paths.
+After moving, use a release that understands the new locations.
 
 For a later update, install the requested release and run the skill in the
 target, beginning in propose mode. Like a package manager's outdated check, the
@@ -273,40 +281,33 @@ modernize the application automatically.
 | Selection | Result | Authority |
 | --- | --- | --- |
 | `REMEDIATION=off` | Existing guidance-setup behavior; default | No adherence audit or application remediation |
-| `REMEDIATION=audit` | Per-rule/clause assessment, inspection scope, evidence, gaps/unknowns and candidate responses | Read-only; no project-code/test execution or file edits, apart from an assessment record you approve saving |
+| `REMEDIATION=audit` | Per-rule/clause assessment, inspection scope, evidence, gaps/unknowns and candidate responses | Read-only, with the record exception below. No project-code or test execution |
 | `REMEDIATION=plan` | Audit plus prioritized candidates, separate risk/value analysis, rule-impact summary and bounded implementation batches | Read-only; a plan does not authorize implementation |
 | Later explicit batch approval | Smallest approved implementation and validation under the separate execution contract | Only the named reviewed plan; no automatic next batch or broad cleanup |
 
 For an already-governed repository, invoke the workflow directly with approved
 rule sources and target scope; there is no need to regenerate guidance. If only
 draft rules exist, obtain approval first. Reports stay in the conversation
-unless you approve saving a compact
-[assessment record](remediation.md#assessment-record) next to the ledger, which
-lets a later run reassess only what changed. The workflow owns how evidence is
+in bootstrap audit and propose modes. During apply or a standalone assessment
+you can separately approve saving a compact
+[assessment record](remediation.md#assessment-record). Reuse its existing
+owner or, for a new record, use a separate section in `ledger.md` where
+available. The workflow owns how evidence is
 weighed, how plans are ranked and the safeguards for a later approved execution.
 
 ## What a run generates in a target
 
-Usually the smallest useful result is:
+Every adoption uses the [shared layout](bootstrap.md#shared-repository-rules).
+Contributor procedures stay with their owners, linked from existing navigation.
+The report and coverage table normally stay in the conversation.
 
-- An existing contributor guide or appropriately justified section/file owning
-  detailed authoring rules.
-- A short native instruction entry point, or one shared entry point with only
-  necessary client adapters.
-- A direct link from existing contributor/overview navigation.
-- File-scoped rules for Python, tests, packaging and documentation where the
-  client supports them, and optional task-triggered skills or rules, following
-  the [layered delivery](bootstrap.md#deliver-rules-in-layers) plan.
-- For verified tracked adoption, the lock file at the repository root and a
-  compact ledger section at an existing owner, not another rulebook.
-
-These are responsibilities, **not fixed application-specific paths**. A small
-project may need only two existing files updated. The discovery report and
-rule-coverage table normally stay in the conversation. Adaptation does not
-impose someone else's names, paths, Python minimum, test framework, package
-manager or layout, and it adds no new tool, enforcement gate or repository-wide
-retrofit merely from adoption. Rerun the skill to reconcile changed facts, rules
-or supported agents; the target guidance stays in effect between runs.
+| Location | What belongs there |
+| --- | --- |
+| Root `AGENTS.md` | Selected clients and modes, always-on rules, critical local requirements in full and instructions to read scoped detail |
+| `.agent-rules/<topic>.md` | One copy of each topic that spans folders, such as Python or tests |
+| `<folder>/AGENTS.md` | Rules for that folder only, where needed |
+| `.agent-rules/ai-guidance/maintenance.md` | How to change guidance. Only this file in the [records directory](#updates-and-version-tracking) gets a read line |
+| Client files | Client-only instructions and necessary pointers. No copies or symlinks to shared rules in client rules folders |
 
 ### Always-on and on-demand
 
@@ -319,36 +320,71 @@ request into an unintended setup, audit or update task.
 
 This does **not** mean omitting rules from everyday development. The generated
 guidance works in [three layers](bootstrap.md#deliver-rules-in-layers): an
-always-on core, file-scoped rules that load when the agent works on matching
+always-on core, file-scoped rules the agent is asked to read before working on matching
 files, and optional task-triggered detail. Keep the lock file, ledger and
 setup/remediation procedures outside routine automatic context.
 
 ### Agent selection and evidence
 
-Delivery depends on the client and how it is used, not on the model. The
-bootstrap's [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
-owns the per-client choices for Claude Code, Codex, Copilot, Grok Build and
-Antigravity. In short, prefer one shared AGENTS.md for the core, with thin
-adapters only where a client verifiably needs them. Repository setup does not
-change personal or managed settings.
+Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
+clients. No other client has been tested, whether or not it reads `AGENTS.md`.
+In the manually migrated utility-skills pilot, each opened the Python rules
+before a Python edit and left them alone on a README edit. One run per case
+does not establish reliability, automatic loading, adherence, nested discovery
+or migration by the toolkit.
 
-For a checkout used with Claude Code, Codex and Copilot CLI, choose the
-[shared repository option](bootstrap.md#shared-repository-rules). It gives
-agents explicit instructions for reading one maintained copy of each detailed
-rule and lets Claude Code and Copilot CLI share path matching where verified.
-The migration steps cover existing copies, local exceptions and tracked owners.
+**To add a client**, rerun in propose mode with the updated `TARGET_AGENTS`.
+Check the version, mode, launch folder and discovery settings against
+[Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents).
+Review the root list and any needed pointers before applying. Claude Code
+needs a `CLAUDE.md` containing `@AGENTS.md` on its own line beside the root
+and every nested `AGENTS.md`. Avoid a Copilot stub solely for the root.
+For a client without native discovery, add a verified pointer where supported.
+Otherwise explicitly attach or request the files and report the limitation.
+Leave personal and managed settings alone.
 
-The bootstrap's [Phase 5](bootstrap.md#phase-5--validate-and-hand-off) owns
-validation. It reports static correctness, client loading and behavior in a
-fresh session separately. None proves universal compliance, an agent saying it
-loaded a file is not independent proof, and guidance does not replace human
-review, permissions or existing CI.
+Start fresh sessions for matching, unrelated and nested work. Check tool logs
+for reads before work and client diagnostics for automatic inclusion. Record
+each separately from what the agent actually did. A reply alone proves none
+of these. Leave unavailable checks unverified.
 
 Other clients vary. OpenCode discovers `AGENTS.md` automatically along its
 workspace path. [OpenCode instruction discovery](https://opencode.ai/docs/instructions/#scope)
 
 Existing Gemini CLI installs can include `AGENTS.md` by setting
 `context.fileName`. [Gemini CLI context filename](https://geminicli.com/docs/cli/gemini-md/#customize-the-context-file-name)
+
+### Getting rules read and followed
+
+Under `## File-specific guidance` in root `AGENTS.md`, give every topic,
+maintenance file and nested `AGENTS.md` its own line. For example,
+
+> Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
+
+Name the action, affected files and exact path. Avoid “when relevant” or
+“unless already loaded”. All matching instructions apply. Moving rules out
+of client folders gives up automatic path matching there. Reserve “must” for
+required reads and critical rules. Emphasis alone offers no guarantee.
+
+Use the [Phase 5 checks](bootstrap.md#phase-5--validate-and-hand-off) to
+catch broken instructions and stale records. The optional
+[Python example](scripts/layout.py) takes an inventory of guidance text,
+including client rules and tracked owners. Its examples run from the kit
+folder with `python3 -I -B -m doctest scripts/layout.py`. Review it first.
+This command tests synthetic examples only. To check your own inventory,
+call `layout_problems` as shown in the example, using relative paths as keys,
+text as values and `None` for links. Set `claude` and `tracked` from the
+approved plan. Treat any returned problem or error as a failed check.
+It reads no target files and checks only what you supply. Check trigger
+meaning, renamed or partial copies, client-specific formats and link anchors
+by inspection too. Adoption installs no test or tool.
+
+Write must-never-break rules in full in the root. Where a machine can check
+one, propose a test or lint rule in the existing setup. It enforces the rule
+only when it runs automatically and blocks failures. Consider hooks only
+after observing skipped reads. Each client needs separate setup and testing.
+An edit hook may miss shell changes, and loading a file cannot ensure
+compliance. Any enforcement change needs separate approval.
 
 ## Deployment options, ranked
 

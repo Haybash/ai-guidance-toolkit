@@ -17,7 +17,8 @@ maintaining those rules in a particular repository.
 - **Adapt guidance to each repository:** [the bootstrap](skills/ai-guidance-toolkit/bootstrap.md) respects
    existing conventions, tooling, contracts and approved policies.
 - **Make guidance usable by coding agents:** [agent delivery](skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
-   selects concise instructions through the intended client's supported mechanisms.
+   puts critical rules in root `AGENTS.md` and tells each client when to read
+   shared detail in `.agent-rules/` or a folder's own `AGENTS.md`.
 - **Optionally assess adherence:** [the assessment workflow](skills/ai-guidance-toolkit/remediation.md)
    identifies gaps and proposes prioritized, bounded improvements; implementation
    requires separate approval.
@@ -31,10 +32,11 @@ automatic application changes.
 
 ## Who it is for and what it is not
 
-For maintainers who use AI coding agents (Claude Code, Codex, Copilot, Cursor and
-others) and want those agents to follow their repository's conventions. The
-toolkit adapts to existing contracts and conventions rather than imposing a fixed
-layout, framework, coding agent or compulsory reorganization.
+For maintainers who want coding agents to follow their repository's conventions.
+The [shared layout](skills/ai-guidance-toolkit/deployment-guide.md#agent-selection-and-evidence)
+supports and has been tested with Claude Code, Codex and Copilot. No other client
+has been tested, even if it reads `AGENTS.md`. The layout standardizes where
+guidance lives and leaves application structure and tooling to each project.
 
 The general principles cover design and reuse, architecture, test integrity,
 security, documentation, approval and human accountability. The
@@ -71,9 +73,9 @@ or cloning these documents installs nothing.
    nothing is written. The [bootstrap inputs](skills/ai-guidance-toolkit/bootstrap.md#optional-inputs)
    list every option. Without skill support, use the
    [sample deployment prompt](skills/ai-guidance-toolkit/deployment-guide.md#run-without-skill-support).
-3. Review the evidence, applicability decisions, ownership and proposed files.
-   Answer material questions, then approve the proposal in the same
-   conversation; the agent applies only the approved guidance edits.
+3. Confirm the clients and modes you use. Review the evidence, applicability
+   decisions, ownership and proposed files. Approve the changes you want in
+   the same conversation, including each move of existing guidance or records.
 4. Review the resulting diff and reported checks. In a fresh session, verify that
    each intended client loads the guidance with a safe read-only task. Commit
    through the repository's normal human review process.
