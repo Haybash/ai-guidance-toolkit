@@ -27,9 +27,9 @@ ask only when an unresolved choice materially affects the result. Unfilled
   guidance/documentation changes described below, subject to existing policy and
   unresolved decisions. After a proposal, the user can approve it without pasting
   this prompt again.
-- `TARGET_AGENTS`: \<client/harness names, versions and IDE/CLI/cloud/review modes;
-  discover supported clients, not just the selected language model\>. For Claude
-  Code, Codex and Copilot CLI, offer the [shared repository option](#shared-repository-rules).
+- `TARGET_AGENTS`: \<clients the repository uses, including versions and modes
+  such as CLI, IDE, cloud or review where known\>. Ask which clients and modes
+  to cover unless the user already specified them.
 - `POLICY_SOURCES`: \<approved organizational, security, contribution or licensing
   policy references, if any\>.
 - `WORK_ITEM`: \<optional requirements/ticket reference; do not require a tracker\>.
@@ -53,7 +53,7 @@ ask only when an unresolved choice materially affects the result. Unfilled
    cross-agent precedence rule or silently discarding an existing instruction.
 2. Limit edits to necessary contributor guidance, agent entry points, their
    navigation and, for tracked adoption, the kit's lock file and a concise
-   adoption ledger at a suitable existing owner. No runtime, packaging,
+   adoption ledger in `.agent-rules/ai-guidance/`. No runtime, packaging,
    dependency lockfile, dependency, CI, hook, permissions,
    global settings, agent installation or enforcement changes merely to adopt
    these rules. Propose separately if genuinely needed. Preserve existing gates.
@@ -105,9 +105,14 @@ code show what happens, not necessarily what ought to happen. Flag disagreements
 instead of changing behavior to match stale prose or rewriting requirements to
 excuse a regression.
 
-Existing files establish current deployment, not necessarily which agents the
-team wants. Ask for the intended clients if unclear. If no approved policy is
-available, report that gap; do not invent vendor approvals, notice text or
+Use the user's client selection, including a confirmed empty list. On a rerun,
+ask whether the recorded list still applies unless the user supplied an update.
+Distinguish Copilot CLI from Copilot in VS Code. Existing files and model names
+alone cannot establish intent. Record the answer in the report and propose a
+short client list in root `AGENTS.md` for future runs. If the answer is pending,
+leave client decisions open.
+
+If no approved policy is available, report that gap. Do not invent vendor approvals, notice text or
 disclosure obligations. Pause affected work if authorization depends on it.
 
 ### Establish the release and local adoption baseline
@@ -162,11 +167,9 @@ Propose the smallest useful structure:
 - Keep setup, execution and validation procedures with their established owner.
   Keep behavioral values in their actual configuration; link rather than making
   competing tables or duplicated executable command blocks.
-- Maintain one short native instruction entry point holding the core layer, or a
-  shared entry point with minimal client adapters, selected using Phase 3. Plan
-  file-scoped and task-triggered layers with Phase 3's
-  [layered delivery](#deliver-rules-in-layers); add them only where useful and
-  supported, not one file per possible topic by default.
+- Use the [shared layout](#shared-repository-rules) in every repository.
+  Plan [delivery layers](#deliver-rules-in-layers) around the rules that apply.
+  Keep contributor procedures at their owners and give each agent rule one home.
 - Link useful guidance from the existing overview/contributor navigation. Do not
   create a new universal documentation map when a maintained index already fits.
 - Give agents a short orientation in the core layer: a few lines naming the main
@@ -187,11 +190,9 @@ Propose the smallest useful structure:
 - Keep the evidence/applicability table and decisions in the response unless
   durable maintenance needs justify a file. Do not add a report, checklist file,
   policy copy, PR/MR template or archive just because the bootstrap produced it.
-- For verified tracked adoption, propose the lock file at the target root and a
-  compact ledger section at a suitable existing detailed guidance owner, as the
-  versioning workflow defines them. Keep both out of always-on agent context. A
-  separate ledger file needs a distinct maintenance purpose; do not copy the
-  source kit into targets.
+- For verified tracked adoption, propose `ai-guidance.lock.json` and `ledger.md`
+  in `.agent-rules/ai-guidance/`. Keep both out of routine reading. Never copy
+  the source kit into targets.
 
 Present affected files, proposed owners, the layer plan for each intended client,
 policy/behavior boundaries, unresolved decisions and validation. In
@@ -578,18 +579,26 @@ the README and another document is the signal to check.
 
 ### R16 — Effective, agent-aware instruction delivery
 
-Keep essential decisions actionable inline in each applicable client's always-on
-instructions: scope, test integrity, existing validation/reporting, safety and
-documentation ownership. Deliver rules that apply only to particular files, such
-as Python, test, packaging or documentation rules, through file-scoped
-instructions where the client supports them. Where automatic scoping is absent
-or unverified, keep applicable critical decisions inline and require reading
-the canonical detail before working on the named files or tasks.
-Task-triggered instructions may add detail for recognizable tasks but must not
-be the only place a critical rule appears. Link to canonical detail and
-explicitly require reading task-relevant supporting sources. Do not
-reduce critical rules to link-only stubs, or copy a whole human guide into every
-client's entry point.
+Write always-on and must-never-break rules directly in root `AGENTS.md`,
+including critical local variations. Keep scope, test integrity, validation,
+reporting, safety and documentation ownership actionable there. Point to
+supporting sources and require agents to read the ones their task needs.
+
+Keep one owner for each shared detail. Use `.agent-rules/<topic>.md` across
+folders and a nested `AGENTS.md` for rules limited to one folder. Keep this
+maintenance rule in `.agent-rules/ai-guidance/maintenance.md`. Keep adoption
+records separate. Under **File-specific guidance** in root `AGENTS.md`, give
+each rule file in `.agent-rules/` and each nested `AGENTS.md` its own “must read”
+line naming the action, affected files and exact repository-relative path
+in backticks or as a link destination. Require all matching reads before
+work, even for a one-line change.
+
+Maintain pointers only for the clients recorded in root `AGENTS.md`. For
+Claude Code, keep `@AGENTS.md` in `CLAUDE.md` beside each `AGENTS.md`.
+Keep client-only instructions in their own files. Never copy or symlink shared
+rules into client folders. Optional task instructions can point to shared
+detail. Keep critical rules in the root even when a task has its own trigger.
+
 Use supported native imports only where verified. Discovery, inclusion and
 compliance are different: links, filenames and valid frontmatter do not prove
 loading or adherence. Test actual clients/scopes when feasible and report limits.
@@ -667,10 +676,10 @@ R10, and cleanup follows R12.
 
 ## Phase 3 — Select delivery for the actual agents
 
-Use the client/harness and usage mode, not the model name, to choose discovery
-mechanisms. Standard native filenames below are intentional interoperability
-identifiers, not paths copied from a particular application. All other locations
-must be discovered or represented as placeholders until resolved.
+Use the [shared layout](#shared-repository-rules) for every client. Check how
+each selected client and mode reaches the root and follows read instructions.
+Use the native locations below only for necessary pointers, client-specific
+instructions or optional task triggers. Never place adopted rules there.
 
 Verify current official native documentation and available non-secret client
 facts before claiming support. If verification is unavailable, state uncertainty;
@@ -679,9 +688,8 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 
 | Target | Candidate delivery and important limits |
 | --- | --- |
-| Multiple compatible agents | Prefer one root AGENTS.md with concise shared essentials and references to existing topic owners. Create only necessary adapters. It is not universally supported; verify every intended client. |
-| Copilot | Select AGENTS.md **or** .github/copilot-instructions.md as the primary repository entry point where the intended feature supports it. Copilot CLI discovers AGENTS.md at the Git root and working directory and merges instructions from several locations. It can also scope .claude/rules/\<topic\>.md by `paths`, as described in the [shared option](#shared-repository-rules). Use .github/instructions/\<topic\>.instructions.md with a meaningful description and quoted `applyTo: "**/*.py"` (or narrower verified patterns) where needed. Verify each surface's discovery, scope and import behavior. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
-| Claude Code | Use a supported shared AGENTS.md or native CLAUDE.md / .claude/CLAUDE.md. Current native AGENTS.md support is version/settings dependent and can be suppressed by project/ancestor CLAUDE files, including local ones. For older or incompatible configurations, a CLAUDE.md containing a verified native `@AGENTS.md` import can adapt a shared entry point without copying its body. Optional .claude/rules/\<topic\>.md uses `paths` YAML rather than Copilot's `applyTo`; `paths` is the only field it reads, so add no others, such as `description`; a rule with `paths` loads when Claude reads or edits a matching file, and one without loads at launch, so it belongs to the core layer. Project skills live in .claude/skills/, not .agents/skills/. |
+| Copilot | Use root AGENTS.md. Do not create .github/copilot-instructions.md just to point to it. Verify discovery separately for each selected surface. Copilot CLI can merge several sources, including guidance in the working directory. Check for duplicate delivery. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
+| Claude Code | Use a CLAUDE.md import beside each AGENTS.md. Check version, settings, ancestor and local CLAUDE files for interference or duplicate delivery. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain and give explicit read-before-work instructions for scoped detail. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Grok Build Agents Window (formerly Cursor) | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence). Uses .cursor/rules/\<topic\>.mdc with `alwaysApply: true` for core, `globs` for file-scoped rules, or a `description` for agent-selected detail. Keep each rule under 500 lines. Use .agents/skills/ or .cursor/skills/ for project skills. The Terminal UI has different rule and skill discovery; verify its own locations and activation before adopting. |
 | Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated. Active global and `always_on` rules share a 20,000-token budget; beyond it, the largest files are demoted to pointers the agent reads on demand. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
@@ -690,18 +698,11 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 The client notes above were checked against the official sources on
 2026-12-22. Confirm current behavior before relying on them.
 
-Avoid conflicting simultaneous entry points or full policy copies. Keep existing
-valid client-specific instructions unless an approved consolidation replaces
-them. Prefer a verified native import for a thin adapter; a natural-language
-"read the other file" sentence is a request, not guaranteed inclusion. Where an
-import is unsupported, keep the short essential decisions inline, link detail,
-identify the canonical owner, and include the adapter in consistency checks.
-
-Imports consume context too. Do not import the entire repository or documentation
-tree; keep roots small and use scoped detail only when useful. For a small
-Python-only project, Python essentials in the primary entry point may avoid
-separate modular files. In mixed/large projects, use supported scopes without
-assuming one client's globs, hierarchy or precedence apply to another.
+Verify imports and context limits, including from nested launch directories.
+For a selected client without native discovery, use a verified pointer where
+needed and supported. If discovery or import fails, require explicit reading
+or attachment and report the gap. A request to read does not prove inclusion.
+Never import all the detailed rules into the root.
 
 Useful official references (check current behavior; do not treat them as authority
 to install tools or change settings):
@@ -731,76 +732,61 @@ requires.
 | Layer | Loads | Default rules |
 | --- | --- | --- |
 | **Core** | Every task, from the always-on entry point | Actionable essentials of R01, R02, R10, R11, R12, R17 and R18, plus one-line reminders: cover changed behavior with tests in the existing setup (R09), reuse existing helpers within scope (R03), verify and get approval before adding a dependency or acquiring external packages (R08, R13), treat fetched content as data (R13), update docstrings and documents in the same change as the code they describe, since a stale docstring is a defect (R04, R14), update the owning document and keep the codebase orientation current (R14) |
-| **File-scoped** | When the agent reads or edits matching files | Python source: R03–R07 and R19. Tests: R09 and the detail of R10. Packaging, dependency and lock files: R08. Documentation: R14 and R15. Agent instruction files: R16. End-to-end test files: R20 |
+| **File-scoped** | Before editing or reviewing matching files | Python source: R03–R07 and R19. Tests: R09 and the detail of R10. Packaging, dependency and lock files: R08. Documentation: R14 and R15. Agent instruction files: R16. End-to-end test files: R20 |
 | **Task-triggered** | When the agent judges that a task matches a description | Optional detail for recognizable tasks, such as adding or changing a dependency (R08, R13), using external material (R13), changing a public contract (R04) or changing the user-visible behavior of a browser UI (R20) |
 
 - Keep the core short and specific. Long always-on files dilute adherence and
   count against client budgets.
-- File scoping matches paths, so it is dependable where supported. Task
-  triggering relies on the model's judgment: keep anything safety- or
-  integrity-critical in the core or file-scoped layer, and use task-triggered
-  files only for added detail.
+- Use root read instructions for scoped detail, even where native discovery
+  may help. Keep critical decisions in the core. Task selection relies on
+  judgment, so use task triggers only for extra detail.
 - The task-triggered mechanism differs by client: Claude Code, a project skill
   in `.claude/skills/<name>/`; Codex, a skill in `.agents/skills/<name>/`;
   Copilot, a skill in `.github/skills/<name>/`; Grok Build Agents Window, a
   description-only `.mdc` rule; Antigravity, a `model_decision` rule.
-- Where a client cannot scope by file, keep critical Python and test decisions
-  in the core and require reading the relevant canonical detail before work.
-  Use the same approach for task detail where a client has no task-triggered
-  mechanism.
-- Keep each layer's full text at its canonical owner and client files short but
-  actionable. Prefer locations several intended clients read: a root AGENTS.md
-  for the core, and .agents/skills/ for task-triggered skills (Codex, Grok Build
-  Agents Window and Copilot CLI). Use .github/skills/ for the Copilot harness in
-  VS Code. Claude Code
-  needs .claude/skills/; a symlink avoids a second copy where the team's
-  platforms support symlinks. Include every client copy in consistency checks.
-- A task-triggered skill must stay model-invocable (no `disable-model-invocation`)
-  and needs a description naming its task, for example "Use when adding,
-  removing or upgrading a dependency". It holds adapted repository guidance, no
-  scripts, so it is repository guidance rather than an external skill under R13.
+- For optional task detail, name the task and shared owner in a root read
+  instruction. Where supported, a client skill or rule can also point there.
+  Keep a task-triggered skill model-invocable (no `disable-model-invocation`),
+  with a description naming its task, such as "Use when adding, removing or
+  upgrading a dependency". Use only a pointer, without scripts or a copy of
+  the guidance. This is repository guidance under R13.
 - Layers deliver guidance; they do not enforce it. A rule the project must
   enforce belongs in its existing checks, through a separately approved change.
 
 ### Shared repository rules
 
-Offer this option when the same checkout is used from Claude Code, Codex and
-Copilot CLI. In Phase 2, show the core, the owner and trigger for each detail,
-and any proposed client adapters. Preserve the existing mode and approval
-boundaries.
+In Phase 2, show the following layout, client list, triggers and pointers.
+Create missing files and directories only in authorized apply mode. Resolve
+paths from the target repository root, even when starting in a subfolder.
 
-1. **Share the core.** Put rules needed on every task and critical local
-   variations directly in a concise root `AGENTS.md`. Codex and Copilot CLI
-   discover it directly. For Claude Code, verify its native discovery or use
-   a root `CLAUDE.md` with the native `@AGENTS.md` import. Preserve genuine
-   Claude-specific instructions and check whether Copilot CLI also receives them
-   or imports the shared core a second time. Verify the effects of existing
-   instructions, settings, nested launch directories and context limits.
-2. **Name the triggers.** Keep each detailed rule in one maintained source.
-   In `AGENTS.md`, name the exact repo-relative file and require agents to read
-   it before working on the named paths or task if the rule has not already loaded.
-   For example, “Before reviewing or changing Python scripts or their tests,
-   read `.claude/rules/python.md`.” A maintainer can choose a contributor guide
-   as the source when explicit reads suffice. Keep the maintenance ledger and
-   unrelated topics out of routine automatic context.
-3. **Opt into automatic matching where verified.** A single
-   `.claude/rules/<topic>.md` with `paths` can be the canonical file for both
-   Claude Code and Copilot CLI. Use a quoted glob or a quoted comma-separated
-   list in `paths`, such as `paths: "src/**/*.py,tests/**/*.py"`, and verify
-   matching and nonmatching paths in both clients. Codex uses the explicit
-   read instruction. Keep that instruction for other workflows too, since
-   automatic matching can depend on the tool used to access a file.
-4. **Sync any necessary derivatives.** If a supported surface still needs its
-   own format, identify the canonical file in a comment in the derived body
-   and record the source, derivative and scope translation at the repo's
-   guidance owner. In root `AGENTS.md`, require reading those maintenance
-   instructions before editing either file in a synchronized pair. For example,
-   translate `paths` to `applyTo` for a required
-   `.github/instructions/<topic>.instructions.md`. After editing the source,
-   copy its body into the derivative in the same change. Review the diff
-   for body equality (apart from the source comment) and compare matching and
-   nonmatching paths under both clients' glob rules. Check for double delivery
-   when a client scans both locations. Use existing sync tooling if it fits.
+1. **Core.** Every adoption gets root `AGENTS.md` and `.agent-rules/`,
+   including small repositories and those with no previous instructions.
+   Write always-on rules, critical local variations and every rule that must
+   never be broken in full in the root. State any limits on where they apply.
+2. **Detail.** For each remaining shared rule, choose one owner by scope.
+   Put guidance maintenance (R16) in `.agent-rules/ai-guidance/maintenance.md`
+   on every adoption. The tracked lock and ledger beside it are records only.
+   Put rules specific to one folder in that folder's `AGENTS.md`. Create no
+   nested files where there is no such rule. Put cross-folder detail such as
+   Python or test rules in `.agent-rules/<topic>.md`. Never copy or symlink
+   adopted rules into client directories such as `.claude/rules/` or
+   `.github/instructions/`.
+3. **Read instructions.** Under `## File-specific guidance` in root `AGENTS.md`,
+   write one line per rule file under `.agent-rules/` and per nested `AGENTS.md`.
+   Include the action, matching files or task, the words “must read” and the
+   exact repository-relative path in backticks or as a Markdown link destination.
+   Require every matching read, even for small changes or when a client
+   supports automatic loading. Adapt these examples to actual paths and scopes,
+   keeping each instruction on one line:
+
+   - Before editing or reviewing any agent guidance, including nested instructions, client pointers and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
+   - Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
+   - Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
+4. **Pointers.** Add only those needed for selected clients. For Claude Code,
+   put `@AGENTS.md` on its own line in `CLAUDE.md` beside the root and each
+   nested `AGENTS.md`. Each import targets its sibling. Preserve client-only
+   instructions in their own files. Check existing settings and imports for
+   interference and duplicate delivery, including in Copilot CLI.
 5. **Migrate by reconciliation.** Inventory core files, imports, scoped rules,
    copies, local variations and any lock and ledger. Compare existing bodies
    and effective scopes before consolidating. Carry forward the requirements,
@@ -815,13 +801,6 @@ boundaries.
    Keep each rule's source revision unless adoption of a different verified
    revision is also in scope.
 
-For example, a small skills repo such as utility-skills can retain its
-`AGENTS.md` core and `CLAUDE.md` import, name the Python and guidance-maintenance
-rules in the core with their respective triggers, and use the scoped Python rule
-as the one source. Retain a synchronized Copilot-specific derivative if a
-supported surface such as the IDE needs it. Use the [fresh-session checks](#phase-5--validate-and-hand-off)
-for the actual clients and scopes before calling the migration verified.
-
 ## Phase 4 — Apply the authorized adaptation
 
 After the relevant approval, or in unambiguous apply mode:
@@ -831,15 +810,14 @@ After the relevant approval, or in unambiguous apply mode:
 2. Replace placeholders with confirmed target facts. Leave nonblocking unknowns
    visibly labeled in the proposal/report, not invented as executable commands or
    claimed policy. Block only work that actually depends on a missing decision.
-3. Use established Markdown, relative-link and instruction conventions. Write
-   file-scoped frontmatter using that client's actual schema and verify examples
-   of matching and nonmatching files. Give each task-triggered file a
-   description that names its task.
+3. Use established Markdown and relative links. Check read instructions against
+   matching and nonmatching files. For optional task pointers, use the client's
+   verified format and a description naming the task.
 4. Keep full procedures and exact command examples at their established owners.
-   Put short authoring decisions and links in native entry points. Do not hide
-   critical rules exclusively in comments or append long bootstrap instructions
-   to always-on context. Generated guidance must remain usable without fetching
-   external advice on every task.
+   Record the selected clients and modes in root `AGENTS.md` with the core and
+   read instructions. Never hide critical rules in comments or append long
+   bootstrap instructions. Generated guidance must remain usable without
+   fetching external advice on every task.
 5. Preserve useful existing guidance and stable anchors/references; update
    consumers of any approved changes. Do not delete files or unrelated sections
    simply to reach a preferred layout.
@@ -901,18 +879,13 @@ not install a Markdown parser, agent plugin or framework just for validation.
   request/tool evidence. Include nested/monorepo launch contexts when relevant.
   Do not launch an external service or send project data to an unapproved client
   to perform this test.
-- For layered delivery, confirm in such a session that a file-scoped rule loads
-  when the agent reads a matching file and not for a nonmatching one, and that a
-  task-triggered file is chosen for a matching task. Prefer the client's own
-  evidence, such as a loaded-instructions listing or log, over the model's report.
-- For the shared repository option, test Claude Code, Codex and Copilot CLI in
-  fresh sessions. Check the core without asking the agent to open it first.
-  Give a safe matching task and observe the scoped rule loading or the
-  canonical file read and whether the result follows the rule. Use a separate
-  nonmatching task to check for unintended delivery. If a required manual read
-  makes automatic matching ambiguous, isolate the automatic check in a
-  disposable copy. Record client versions, launch paths, probes and observed
-  results. Keep unavailable checks open.
+- In fresh sessions for each selected client and mode, check the core without
+  prompting, then look for the required reads before work on matching files,
+  including nested scopes. Check optional task triggers on a matching task.
+  Use a separate nonmatching task to check for unintended delivery. Distinguish
+  automatic inclusion from explicit reads and observed behavior. If ambiguous,
+  isolate automatic discovery in a disposable copy. Record client versions,
+  launch paths, probes and results. Keep unavailable checks open.
 - Report static validation separately from discovery/inclusion and behavioral
   verification. A fresh-session pass is useful evidence, not proof of universal
   compliance. Record when sessions/clients were unavailable. Do not claim runtime
@@ -921,7 +894,8 @@ not install a Markdown parser, agent plugin or framework just for validation.
 Finish with:
 
 1. Repository facts and material decisions, with evidence and unknowns.
-2. Applied/proposed file ownership and the agent delivery choice, with rationale.
+2. Selected clients and modes, proposed or applied owners and pointers, with
+   rationale.
 3. A compact applicability/coverage table covering every rule group, linking
    actual owners or stating why a group is excluded or pending. Do not create a
    new report file by default.
