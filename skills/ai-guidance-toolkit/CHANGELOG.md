@@ -14,6 +14,36 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.11.0 — 2026-12-30 — one shared layout for repository guidance
+
+- R16 revision 4 puts critical rules in root `AGENTS.md`. Each shared detail
+  has one owner in `.agent-rules/` or a folder's own `AGENTS.md`. The root
+  tells agents exactly when to read each file. This makes guidance visible
+  across clients without keeping copies in client rules folders.
+- Bootstrap revision 14 confirms the clients and modes, plans the layout for
+  every adoption and requires approval for each move. Claude Code gets a
+  sibling `CLAUDE.md` import at each level. Phase 5 checks read instructions,
+  pointers, copies and tracked owners. An optional Python example checks a
+  supplied inventory. The launcher links to it and stays at revision 4.
+- Versioning revision 5 places the tracked lock and ledger beside
+  `maintenance.md` in `.agent-rules/ai-guidance/`. Only maintenance gets a
+  read instruction. Remediation revision 5 checks old and new record locations
+  and preserves assessment history. Bootstrap audit and propose never write
+  files. Saving an assessment record requires separate approval during apply
+  or a standalone assessment.
+- Deployment guide revision 8 covers migration, adding clients, testing
+  delivery and the limits of the [client trials](deployment-guide.md#agent-selection-and-evidence).
+  It updates Copilot CLI invocation and global removal instructions. The
+  README summarizes the layout and approval steps.
+- The lock schema and rule IDs stay unchanged. Moving a rule alone preserves
+  its reviewed source revision. Older releases may miss relocated records.
+  Moving detail out of client folders gives up their automatic path matching.
+- Start with `MODE=propose` to reconcile R16 and review each move, including
+  local exceptions and scope. Before retiring old delivery paths, verify the
+  replacement in fresh sessions in a disposable checkout. Keep the original
+  source and prior adoption for declined, disputed or unverified moves. Use
+  a release that understands the new paths for subsequent updates.
+
 ## 2.10.0 — 2026-12-22 — shared repository rules across harnesses
 
 - R16 revision 3 keeps critical decisions inline and requires an explicit read

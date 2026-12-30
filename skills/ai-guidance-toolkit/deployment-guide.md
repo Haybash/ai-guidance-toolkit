@@ -39,7 +39,7 @@ mkdir -p ~/.copilot/skills && ln -s ~/.agents/skills/ai-guidance-toolkit ~/.copi
 ```
 
 or copy the folder there where symlinks are unavailable. The version after
-`skills@` pins the installer itself; a newer one works too.
+`skills@` pins the installer itself.
 
 **With git.**
 
@@ -79,14 +79,12 @@ or copy the folder there where symlinks are unavailable. The version after
 Then start a new session and confirm the skill is listed: type `/` in Claude
 Code or VS Code, or use `/skills` in Codex.
 
-The skill is meant to run only when you call it. Claude Code, the Copilot harness
-in VS Code and Grok Build document `disable-model-invocation` in SKILL.md. Codex honors
-[agents/openai.yaml](agents/openai.yaml); there, an ordinary coding task does
-not start a setup or audit run. Copilot CLI's documentation does not list that
-setting, so it may choose the skill from its description, and other clients
-that read `~/.agents/skills/` may do the same. In those clients the skill's
-narrow description, which limits it to explicit requests, is the only guard:
-decline a start you did not ask for.
+The skill is meant to run only when you call it. Claude Code, Copilot CLI,
+the Copilot harness in VS Code and Grok Build Agents Window document
+`disable-model-invocation` in SKILL.md. Codex uses
+[agents/openai.yaml](agents/openai.yaml) to disable implicit invocation.
+Other clients that read `~/.agents/skills/` may choose the skill based on its
+description. Check your client version and decline any start you did not request.
 
 Install notes:
 
@@ -109,8 +107,8 @@ again, or `git -C ~/src/ai-guidance-toolkit fetch --tags` and check out the new
 tag. Then run the skill in each target repository. Where the target has a lock
 file, the run is an [update](#updates-and-version-tracking). Installing a
 release changes no target repository by itself. **Remove:** uninstall with the
-same tool (`npx skills remove ai-guidance-toolkit`) and delete any VS Code link
-you added, or delete the links.
+same tool (`npx skills@1.7.4 remove ai-guidance-toolkit -g`) and remove any
+VS Code link you added. For a linked git clone, remove the links you created.
 
 ## Run without skill support
 
@@ -333,6 +331,19 @@ before a Python edit and left them alone on a README edit. One run per case
 does not establish reliability, automatic loading, adherence, nested discovery
 or migration by the toolkit.
 
+Separate checks on 2026-12-30 used fresh sessions at the roots of synthetic
+repositories. Claude Code 2.1.358, Codex CLI 0.180.0, Copilot CLI 1.0.129
+and Copilot in VS Code 1.143.0 (Edit mode with the integrated Copilot CLI
+provider and the target attached) each completed three edits. Each read the
+Python rule before editing Python and `api/AGENTS.md` before editing a file
+under `api/`. Both edits included the marker required by the matching rule.
+No scoped rule read appeared in the README-only trials.
+
+The root instructions appeared before the first tool call in Claude Code
+and both Copilot clients. Automatic root inclusion in Codex and automatic
+inclusion of scoped rule text in any client remain unverified. These checks
+did not isolate the effect of the read lines or test launches inside `api/`.
+
 **To add a client**, rerun in propose mode with the updated `TARGET_AGENTS`.
 Check the version, mode, launch folder and discovery settings against
 [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents).
@@ -422,9 +433,9 @@ private absolute path or global policy into a shared install.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-12-22. Recheck the target's
-actual version/settings at deployment; current web documentation may describe
-features unavailable in an installed client.
+2026-12-30. Recheck the target's actual version and settings at deployment.
+Current web documentation may describe features unavailable in an installed
+client.
 
 - [VS Code instruction formats, harnesses and inclusion](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)
 - [GitHub feature-by-feature instruction support](https://docs.github.com/en/copilot/reference/custom-instructions-support)
@@ -436,17 +447,21 @@ features unavailable in an installed client.
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-12-22:
+sources on 2026-12-30.
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
 - [Codex skills: locations, symlinks and implicit invocation](https://learn.chatgpt.com/docs/build-skills)
 - [VS Code agent skills: locations and manual invocation](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
 - [Copilot agent skills: project and personal locations](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
-- [Copilot CLI skills: frontmatter fields](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+- [Adding skills to Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+- [Copilot CLI skill frontmatter fields](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skill-frontmatter-fields)
 - [Grok Build skills: locations and `disable-model-invocation`](https://docs.grok.com/build/agents-window/skills)
 
 The `skills` command's sources, tag pinning (`owner/repo#ref`), flags and
-copy-versus-link behavior were checked against its version 1.7.4 on 2026-12-22:
+copy-versus-link behavior were checked against its version 1.7.4 on 2026-12-30.
 
 - [`skills` command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md)
+- [Requirements and telemetry](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/README.md)
+- [Source and tag parsing](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/src/source-parser.ts)
+- [Client directories](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/src/agents.ts) and [installation paths](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/src/installer.ts)

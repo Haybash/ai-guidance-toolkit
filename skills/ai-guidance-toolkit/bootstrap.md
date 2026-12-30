@@ -708,14 +708,14 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 | Claude Code | Use a CLAUDE.md import beside each AGENTS.md. Check version, settings, ancestor and local CLAUDE files for interference or duplicate delivery. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain and give explicit read-before-work instructions for scoped detail. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Grok Build Agents Window (formerly Cursor) | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence). Uses .cursor/rules/\<topic\>.mdc with `alwaysApply: true` for core, `globs` for file-scoped rules, or a `description` for agent-selected detail. Keep each rule under 500 lines. Use .agents/skills/ or .cursor/skills/ for project skills. The Terminal UI has different rule and skill discovery; verify its own locations and activation before adopting. |
-| Antigravity (its CLI replaced Gemini CLI on 2026-06-18) | Reads AGENTS.md or GEMINI.md, always on, in the workspace folder and its parents, not in subfolders. .agents/rules/\<topic\>.md sets the layer with `trigger`: `always_on`, `glob` with `globs`, or `model_decision` with a `description`; the CLI cannot use `manual` rules. A rule file over 24,000 bytes is truncated. Active global and `always_on` rules share a 20,000-token budget; beyond it, the largest files are demoted to pointers the agent reads on demand. Older Gemini CLI installs read GEMINI.md or the names in `context.fileName`, with no file-pattern scoping. |
+| Antigravity | Reads AGENTS.md or GEMINI.md from the workspace folder up to the repository root. It skips subfolders below the workspace. In .agents/rules/\<topic\>.md use `trigger` with `always_on`, `glob` with `globs`, or `model_decision` with a `description`. The CLI cannot invoke `manual` rules by mention. A rule file over 24,000 bytes after includes is truncated. Active global and `always_on` rules share a 20,000-token budget. Beyond it, the largest files become pointers the agent reads on demand. Legacy Gemini CLI installs read GEMINI.md or the names in `context.fileName`. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
 
 Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
 clients for this layout. No other client has been tested, even if it reads
 `AGENTS.md`. The other entries describe discovery options only.
 The client notes above were checked against the official sources on
-2026-12-22. Confirm current behavior before relying on them.
+2026-12-30. Confirm current behavior before relying on them.
 
 Verify imports and context limits, including from nested launch directories.
 For a selected client without native discovery, use a verified pointer where
@@ -739,6 +739,7 @@ to install tools or change settings):
 - https://docs.grok.com/build/agents-window/rules
 - https://docs.grok.com/build/agents-window/skills
 - https://antigravity.google/docs/rules
+- https://geminicli.com/docs/cli/gemini-md/#customize-the-context-file-name
 
 ### Deliver rules in layers
 
