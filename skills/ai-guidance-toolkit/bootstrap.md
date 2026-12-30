@@ -41,8 +41,8 @@ ask only when an unresolved choice materially affects the result. Unfilled
   Initial deployment and updates track per-rule decisions where verified source
   resources are available. Missing resources are reported, not invented.
 - `REMEDIATION`: \<off | audit | plan\>; default **off**. Optional Phase 6 assesses
-  approved target rules; audit and plan do not write files or execute project code,
-  apart from an assessment record the user approves saving.
+  approved target rules. Audit and plan do not execute project code. Only
+  `MODE=apply` allows a separately approved assessment record save in Phase 6.
   It does not expand `MODE=apply`, which remains guidance-only.
 
 ## Operating boundaries
@@ -114,6 +114,13 @@ leave client decisions open.
 
 If no approved policy is available, report that gap. Do not invent vendor approvals, notice text or
 disclosure obligations. Pause affected work if authorization depends on it.
+
+On every run, inventory shared and client-only rules, imports, copies and
+links, including local rules outside the catalog. Check both the old locations
+(root `ai-guidance.lock.json`, ledger and assessment sections in guidance)
+and `.agent-rules/ai-guidance/`, plus any separately agreed record owner.
+Read all candidates before deciding what is missing. Flag competing records
+or unclear ownership for a decision. Never pick a winner by path or date.
 
 ### Establish the release and local adoption baseline
 
@@ -193,6 +200,14 @@ Propose the smallest useful structure:
 - For verified tracked adoption, propose `ai-guidance.lock.json` and `ledger.md`
   in `.agent-rules/ai-guidance/`. Keep both out of routine reading. Never copy
   the source kit into targets.
+
+Compare each existing section with the [shared layout](#shared-repository-rules).
+List each proposed move separately, including splits, records and removal of
+copies or links. Show source and destination paths and sections, effective
+scope before and after, affected pointers and what remains at the source.
+Report already correct items as unchanged. If nothing needs moving, say so.
+Even in apply mode, wait for explicit approval covering each listed move.
+Leave declined or unanswered items and their dependent changes untouched.
 
 Present affected files, proposed owners, the layer plan for each intended client,
 policy/behavior boundaries, unresolved decisions and validation. In
@@ -788,23 +803,36 @@ paths from the target repository root, even when starting in a subfolder.
    nested `AGENTS.md`. Each import targets its sibling. Preserve client-only
    instructions in their own files. Check existing settings and imports for
    interference and duplicate delivery, including in Copilot CLI.
-5. **Migrate by reconciliation.** Inventory core files, imports, scoped rules,
-   copies, local variations and any lock and ledger. Compare existing bodies
-   and effective scopes before consolidating. Carry forward the requirements,
-   exceptions, stronger local rules and file/task boundaries. Surface conflicts
-   and resolve them before replacing an affected owner. Before removing an
-   obsolete copy from the real checkout, run the
-   [fresh-session checks](#phase-5--validate-and-hand-off) in a disposable
-   checkout with the intended post-migration layout and the obsolete copy
-   absent. Preserve any adapter another surface still needs. In a tracked
-   apply run, update moved owners and verified
-   section digests for affected rules and record the decision in the ledger.
-   Keep each rule's source revision unless adoption of a different verified
-   revision is also in scope.
+5. **Migrate by reconciliation.** Classify each rule by what it covers.
+   Keep core rules in root `AGENTS.md` and bring shared always-on sections
+   there from client files. Leave client-only instructions where they are.
+   Route both local and adopted detail by step 2. Preserve wording, stronger
+   requirements, exceptions and unrelated text. Carry every path filter,
+   exclusion and task condition into the new instructions before retiring
+   old selectors. Keep any needed adapter. If scopes or bodies disagree or
+   the new layout cannot express a boundary, leave that move unresolved.
+   Separate maintenance instructions from embedded records. For tracked
+   adoption, move the ledger to `ledger.md` and the root lock to
+   `ai-guidance.lock.json` beside
+   `maintenance.md`. Keep assessment history in a distinct record section
+   with the ledger if moving it is approved. Preserve all runs and findings.
+   Never give records a rule read line.
 
 ## Phase 4 — Apply the authorized adaptation
 
-After the relevant approval, or in unambiguous apply mode:
+Work only in apply mode and within the approved scope.
+
+For each approved move, first check the intended result without the old
+delivery path. Before retiring any rule or copy at its source, run the
+[fresh-session checks](#phase-5--validate-and-hand-off) in an authorized
+disposable checkout with that layout. Compare record contents and confirm
+that unrelated sections survive any split. Treat dependent edits as one
+change, including navigation and tracking. If ownership is disputed, a
+required check is unavailable or validation fails, leave the move unresolved.
+Keep the original source and prior adoption record intact. Undo only your
+own affected edits if necessary. Retire only approved source sections and
+links. Remove a whole file only if its removal was approved and nothing
+else depends on it or remains in it. Report what stays in its old location.
 
 1. Update existing owners first. Generate only applicable repository-specific
    rules, essential entry summaries/adapters and necessary navigation.
@@ -835,6 +863,9 @@ After the relevant approval, or in unambiguous apply mode:
    file, and their reasons and approvals in the ledger, only after applicable
    content/consistency checks succeed. Unapplied,
    blocked or deferred revisions remain distinct from adopted revisions.
+   For a tracked move alone, update affected owner paths, sections and verified
+   digests and append the approval and outcome to the ledger. Preserve
+   per-rule source revisions, source digests, dispositions and review dates.
 
 Rerunning this bootstrap is a reconciliation, not a regeneration: report no-op
 areas, preserve approved local variations, merge applicable changes into owners,
@@ -930,8 +961,9 @@ The companion owns per-rule/clause evidence and inspection coverage, stable
 findings, candidate risk/value ranking, rule-impact summaries and bounded plans.
 Both optional modes are read-only; no application changes, formatting, installs,
 report files or project-code/test execution. The one exception is the
-companion's assessment record, saved only with the user's approval so that a
-later run can confirm what was assessed. A plan is not implementation approval.
+companion's assessment record. In bootstrap audit or propose mode, return it
+in the response only. In apply mode, obtain separate approval to save it.
+A plan is not implementation approval.
 Guidance `MODE=apply` and optional remediation selection are independent choices:
 approved guidance edits can finish without authorizing any remediation work.
 

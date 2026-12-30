@@ -127,16 +127,27 @@ format.
 
 ## Target lock file and ledger
 
-A tracked deployment records its adoption in two places, with no field in both:
+A tracked deployment keeps two records in `.agent-rules/ai-guidance/`
+without duplicating adoption fields:
 
-- the **lock file**, `ai-guidance.lock.json` at the target repository's root,
-  holds every machine-readable value;
-- the **ledger**, a section at the existing detailed guidance owner, holds the
-  reasons, approvals and exceptions.
+- `ai-guidance.lock.json` holds the machine-readable adoption values.
+- `ledger.md` holds the reasons, approvals and exceptions.
 
-Keep both out of always-on agent context: entry points link actual rules, not
-revision records. Do not copy source catalogs, rule text or kit files into
-targets for tracking.
+Only `maintenance.md` in that directory is a rule with a root read instruction.
+Keep records out of routine reading. Do not copy source catalogs, rule text
+or kit files into targets for tracking.
+
+### Existing deployments
+
+Check both locations for each record independently. Look for a root
+`ai-guidance.lock.json`, ledger sections in existing guidance and assessment
+history there or at an agreed owner, even if some files have already moved.
+Read the actual sections and follow the bootstrap's
+[move proposal and approval steps](bootstrap.md#phase-2--decide-applicability-and-propose-ownership).
+Split mixed files by section. Carry forward the complete ledger and any
+approved assessment history, including exceptions and unresolved decisions.
+Preserve historical references as evidence. Never merge conflicting records
+by guesswork or start a fresh baseline over an unresolved record.
 
 ### Lock file
 
@@ -214,8 +225,8 @@ exception, and the reason for an exclusion, deferral or pending decision;
 unresolved history and provenance limits; and additional local rules and
 decisions, without invented source IDs. Keep revisions, dispositions, owners,
 digests and dates in the lock file only. An approved adherence assessment goes in
-the separate [assessment record](remediation.md#assessment-record) next to the
-ledger.
+the separate [assessment record](remediation.md#assessment-record), which
+can occupy its own section of `ledger.md`.
 
 ### Accounting for rules
 
@@ -262,14 +273,21 @@ adoption.
    no-op areas and workflow-only outcomes. Do not weaken local requirements or
    infer approval from metadata. New/retired/split rules need applicability and
    successor mapping; source retirement is not authority to delete local rules.
-6. **Apply only authorized guidance.** Use the existing owners. Resolve material
+6. **Apply only authorized guidance.** Keep existing owners except for explicitly
+   approved [moves](bootstrap.md#phase-4--apply-the-authorized-adaptation).
+   Leave declined moves and dependent edits untouched. Resolve material
    conflicts before editing affected clauses. Do not regenerate every rule,
    overwrite local adaptations or refactor the application to satisfy new prose.
    Partial adoption is valid; keep deferred revisions explicit.
 7. **Validate content and decisions.** Check scope/diff, actual clauses, affected
    summaries, links/anchors, applicable client formats, preserved local work and
    honest check limits. Keep static, client-inclusion and adherence evidence
-   separate. No new tooling or project execution just for a policy update.
+   separate. For moves, verify the new sections against the originals and
+   check all affected lock references, including summaries in shared files.
+   Recompute their digests from the final reviewed text using the section
+   digest definition above. If ownership conflicts or a required check fails
+   or cannot run, preserve the original guidance and records for that move.
+   No new tooling or project execution just for a policy update.
 8. **Record actual reconciliation.** In authorized apply mode, after successful
    applicable checks, update the lock entries of the rules actually reconciled
    (revision, source text digest, disposition, layer, owners and digests, date),
@@ -280,6 +298,13 @@ adoption.
    outcomes and scope, not an unqualified "current" label. Do not advance dates
    without the corresponding review. Propose/audit returns the intended lock and
    ledger changes in the response without writing them.
+
+   A move alone changes only the affected owner paths, section names and
+   section digests within rule entries. Preserve source revisions and digests,
+   dispositions, layers and review dates, including null values. Record the
+   verified release used for a lock write and append the approved move and
+   outcome to the ledger. If nothing changed and no review took place, leave
+   both records alone.
 
 ### Missing metadata or previous source
 

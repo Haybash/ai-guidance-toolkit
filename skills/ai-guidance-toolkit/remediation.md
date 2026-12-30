@@ -44,7 +44,8 @@ new tool permissions, approval from another person, or authority to change polic
 install tools, execute project code, import project modules, invoke build/setup
 hooks or run tests.** The one exception is the
 [assessment record](#assessment-record), written only after the user approves
-saving it. Inspect definitions and existing evidence instead. A command called
+saving it and never during bootstrap audit or propose. Inspect definitions
+and existing evidence instead. A command called
 "check" or "dry-run" may have side effects; executing validation belongs
 to a separately authorized step, not discovery. Use existing safe read-only
 inspection without downloading analyzers or inspecting secrets/private payloads.
@@ -60,7 +61,11 @@ pushes, publishing, deployments or remote-record edits without authorization.
 
 1. Confirm the root, current revision/change state where available, approved rule
    sources and target packages. Preserve and distinguish preexisting changes.
-   Where a deployment lock file and ledger exist, read their per-rule
+   Look in `.agent-rules/ai-guidance/` for `ai-guidance.lock.json` and
+   `ledger.md`. Also check the old root lock, embedded ledger and assessment
+   sections and agreed record locations, including on partially moved targets.
+   Report conflicts and leave affected conclusions open. Do not move records
+   during assessment. Where a lock file and ledger exist, read their per-rule
    source/adoption decisions and actual local owners, including pending updates
    and stronger variations.
    Assess the locally approved clauses, not a newer kit release automatically.
@@ -288,14 +293,17 @@ kit release and rules, and what happened to each finding. Full reports stay in
 the conversation; the record holds only what a rerun needs.
 
 **Approval.** Audit and plan stay read-only. Each returns the proposed record
-text in the response; write it only when the user approves saving it. That
+text in the response. Bootstrap audit and propose never write it. Otherwise
+write it only when the user approves saving it. That
 approval covers the record alone. Updating the record after an approved
 implementation batch is part of that batch when its plan names the update.
 
-**Location.** Next to the adoption ledger at its guidance owner, or another
-agreed owner when there is no ledger. Keep it out of always-on agent context,
-like the ledger. Rule adoption stays in the lock file and ledger; the record
-holds adherence evidence only.
+**Location.** Reuse the existing assessment record. For a new one, use a
+separate section of `.agent-rules/ai-guidance/ledger.md` when present, or an
+agreed owner otherwise. Only an explicitly approved guidance migration may
+relocate it. Preserve every run, finding ID, status, exception and resolution
+reference. Keep this evidence out of routine reading and separate from
+adoption decisions. A move does not establish adherence.
 
 **Contents.** One row per assessment run, and one finding register that
 persists across runs:
