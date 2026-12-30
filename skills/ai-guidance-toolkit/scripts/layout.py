@@ -45,6 +45,14 @@ A nonempty result fails the check. The examples use synthetic inputs.
 []
 >>> check({root: core.replace("## File", "## <!-- note -->File")})
 []
+>>> check({root: core.replace("## File", "##\t<!-- note --> File")})
+[]
+>>> check({root: core.replace(python, "## <!-- note -->\n" + python)})
+['missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace(python, "##\n" + python)})
+['missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace(python, "##<!-- note -->\n" + python)})
+[]
 >>> check({root: core.replace(python, python.rstrip() + " <!-- owner -->\n")})
 []
 >>> check({root: core.replace(python, "<!-- notes\n--> " + python)})
@@ -73,6 +81,8 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
 >>> check({root: core.replace("## File", "##<!-- x -->File")})
 ['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
+>>> check({root: core.replace("## File", "##<!-- x --> File")})
+['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
 >>> check({root: core.replace("File-specific", "File-<!-- x -->specific")})
 ['missing read: .agent-rules/ai-guidance/maintenance.md', 'missing read: .agent-rules/python.md', 'missing read: api/AGENTS.md']
 >>> check({root: core.replace(python, python.replace("must read", "must<!-- x -->read"))})
@@ -97,6 +107,12 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing read: .agent-rules/python.md']
 >>> check({root: core.replace("](", "](<!-- x -->")})
 ['missing read: .agent-rules/python.md']
+>>> check({root: core.replace("](", "]<!-- x -->(")})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace("](", "]<!-- x --><!-- y -->(")})
+['missing read: .agent-rules/python.md']
+>>> check({root: core.replace("](", "<!-- label -->](")})
+[]
 >>> check({"CLAUDE.md": "See @AGENTS.md"})
 ['broken import: CLAUDE.md']
 >>> check({"CLAUDE.md": "@AGENTS.md<!-- comment -->"})
@@ -153,6 +169,12 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['owner drift: .agent-rules/python.md']
 >>> tracked(sha256=sha256(files[topic].encode()).hexdigest())
 []
+>>> files[topic] = block + "#<!-- x --> Next\nChanged\n"
+>>> tracked(sha256=sha256(block.encode()).hexdigest())
+['owner drift: .agent-rules/python.md']
+>>> files[topic] = block + "# <!-- note -->\nChanged\n"
+>>> tracked(sha256=sha256(block.encode()).hexdigest())
+[]
 >>> files[topic] = hidden("# Python\n")
 >>> tracked()
 ['missing or ambiguous heading: .agent-rules/python.md (Python)']
@@ -198,10 +220,10 @@ def _outside_comments(line, in_comment):
         if not in_comment:
             span = line[start:] if end == -1 else line[start:end]
             if span:
-                if parts:
-                    cuts.add(length)
                 parts.append(span)
                 length += len(span)
+            if end != -1:
+                cuts.add(length)  # Even a trailing comment can touch a heading marker.
         if end == -1:
             return "".join(parts), cuts, in_comment
         start = end + len(marker)
@@ -232,12 +254,13 @@ def _active_lines(text):
 
 
 def _heading(line, cuts):
-    """A split title still ends a section, but cannot identify an owner."""
-    match = re.fullmatch(r"(#{1,6})[ \t]+(.+)", line)
-    if not match or any(i < match.end(1) for i in cuts):
+    """An empty or split title still ends a section, but cannot identify an owner."""
+    marker = re.match(r"#{1,6}(?=[ \t]|$)", line)
+    if not marker or any(i <= marker.end() for i in cuts):
         return None
-    split = any(not line[i - 1].isspace() and not line[i].isspace() for i in cuts)
-    return len(match[1]), None if split else match[2].rstrip()
+    title = line[marker.end():].strip(" \t")
+    split = any(not line[i - 1].isspace() and not line[i].isspace() for i in cuts if i < len(line))
+    return marker.end(), title if title and not split else None
 
 
 def _read_targets(core):
@@ -245,12 +268,12 @@ def _read_targets(core):
     for _, _, line, cuts in _active_lines(core):
         heading = _heading(line, cuts)
         if heading and heading[0] <= 2:
-            in_section = heading[1] is not None and line.rstrip() == "## File-specific guidance"
+            in_section = heading == (2, "File-specific guidance")
         if in_section:
-            # Each word and the entire path must occupy an uninterrupted source span.
-            match = re.search(r"\b(must) (read)\s+(?:(`[^`]+`)|\[[^\]]*\](\([^)]*\)))", line, re.I)
+            # Keep each word and the path including its delimiters (even "](") intact.
+            match = re.search(r"\b(must) (read)\s+(?:(`[^`]+`)|\[[^\]]*(\]\([^)]*\)))", line, re.I)
             if match and not any(start < i < end for start, end in match.regs[1:] for i in cuts):
-                target = (match[3] or match[4])[1:-1]  # Drop backticks or parentheses.
+                target = match[3][1:-1] if match[3] else match[4][2:-1]
                 yield target.partition("#")[0]
 
 
