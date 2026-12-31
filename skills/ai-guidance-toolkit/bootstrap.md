@@ -127,8 +127,12 @@ or unclear ownership for a decision. Never pick a winner by path or date.
 For tracked setup or an update, explicitly read the supplied
 [release manifest](release.json), the whole [versioning workflow](versioning.md)
 and the [rule history](rule-history.md): its index for tracked setup, all of it
-for an update. A link does not load these files. Request attachment/paste if inaccessible; do not claim a tracked
-release or perform a selective update without the necessary verified sources.
+for an update. A link does not load these files. If the kit is inaccessible,
+request the complete released skill folder with relative paths intact,
+including CHECKSUMS, and its CHECKSUMS digest from a trusted source.
+With only selected files, offer an unverified preview and leave adoption
+records unchanged. Do not claim a tracked release or perform a selective
+update without the necessary verified sources.
 Untracked guidance proposals can proceed independently.
 
 Pin the requested kit identity, release and CHECKSUMS digest, with the tag and

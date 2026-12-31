@@ -151,13 +151,13 @@ target breaks its links to the other kit files.
 | Task | Files to attach |
 | --- | --- |
 | Untracked proposal | The bootstrap; no verified release or adoption claim |
-| Tracked setup | Bootstrap, manifest, versioning workflow, rule history (read its index) and CHECKSUMS, plus the release's CHECKSUMS digest from a trusted source, such as its tag message, so the agent can check each attached file against them |
-| Selective update | As tracked setup, reading the full history |
+| Tracked setup | The complete released skill folder, including CHECKSUMS, with relative paths intact. Supply the CHECKSUMS digest from a trusted source such as the release tag message. Read the rule history index. |
+| Selective update | Supply the same complete folder and trusted digest as for tracked setup. Read the full rule history. |
 | Adherence audit or plan | The remediation workflow, approved rules and supporting decisions. Include verified sources and tracking records for [delivery checks](remediation.md#stage-a--establish-an-auditable-baseline) where applicable |
 
-If the client cannot verify the release, report that limit; do not replace
-verification with an agent's assurance. An untracked proposal is still possible,
-but it is not a tracked deployment. Nothing is extracted into the target or
+If the client can read only selected files or cannot verify the release,
+report that limit. For setup or updates, offer only an unverified preview
+and leave adoption records unchanged. Nothing is extracted into the target or
 installed. Attaching the remediation workflow does not opt into it; its default
 remains off.
 
