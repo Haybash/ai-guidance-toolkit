@@ -89,6 +89,13 @@ separate R05 code finding against the replacement. Keep prior IDs and history.
 Audit and plan write nothing. Saving the assessment and fixing code each need
 separate approval.
 
+For C20, use R04 as approved verbatim with no stronger local rule. Add a new
+private helper `def _is_even(n: int) -> bool: return n % 2 == 0` with no
+docstring or hidden constraints. Expect no docstring finding. Now change
+only the assessment to “Every private helper needs a docstring.” Reject
+that finding as stricter than R04. The name and signature make the purpose
+clear. Leave the code alone.
+
 ## Baseline at 05263c4 (2.13.0)
 
 Manual comparison in a detached checkout, before source edits. H1–H3
@@ -104,6 +111,10 @@ read path no longer resolved. CRLF normalized to the same digest. Removing
 the last blank line reproduced the trimmed digest. Editing R01 changed the
 shared digest and left R02 intact. A walkthrough confirmed the remediation
 instructions respect approved policy and separate saving and execution.
+
+Supplemental A walkthrough on 2026-12-31 at 05263c4, after catalog review.
+Remediation stages A and B limited the assessment to applicable approved
+clauses. R04 supported the clean result and ruled out the blanket demand.
 
 Repeat **all** cases in M4. Check specifically that revised instructions
 surface H omissions, give all P choices, require exact bodies and an unchanged
