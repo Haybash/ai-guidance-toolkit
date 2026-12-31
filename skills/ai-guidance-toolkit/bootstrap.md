@@ -1026,12 +1026,17 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    Fail on a broken pointer, a shared copy or link in a client rules folder,
    or competing owners. Compare sections as well as filenames, including
    renamed copies and rules mixed with client-only text.
-4. For tracked guidance, fail on a missing record, stale owner path,
-   missing or ambiguous section or mismatched reviewed digest. Check the
-   proposed records before writing them. Distinguish local drift from a
-   source change. Never refresh a digest merely to clear a failure.
+4. Check each complete heading and body against its approved source,
+   including inside shared sections. Check replacements and additions
+   against their own approvals. For tracked guidance, follow the
+   [per-rule checks](versioning.md#verify-each-rule) on current and
+   proposed results. Fail on a missing record, stale path, ambiguous or
+   missing section or unexplained digest mismatch. Report a proven legacy
+   convention separately. Check proposed records before writing them.
+   Refresh only on approved apply after all affected checks pass.
 
 The optional [Python example](scripts/layout.py) covers structural cases.
+It flags noncurrent digests but cannot establish their cause or verify wording.
 Review scope, meaning, client formats and other links separately. With only
 this bootstrap, perform the same checks by inspection.
 
@@ -1051,9 +1056,10 @@ this bootstrap, perform the same checks by inspection.
   the decisions made. Report the checked release and
   adopted/deferred/pending outcomes separately; never call a partial deployment
   fully updated or infer application adherence from version equality.
-- If an assessment record exists, report which of its assessed rules the update
-  changed, added or excluded, and recommend a targeted remediation rerun for
-  them; do not start it.
+- Report changes affecting prior assessments, including new rules, exclusions
+  and local variations. Recommend reassessing affected rules and findings,
+  and a one-time full reassessment after migration to verbatim rules.
+  Neither recommendation starts an assessment.
 - Check examples for unresolved executable placeholders, invented commands,
   foreign repository names/paths/constants, credentials and copied policy text.
   Standard agent discovery filenames are not foreign project identifiers.
@@ -1109,8 +1115,9 @@ requested. After guidance handoff, explicitly read the whole
 if unavailable. A link does not load it. If it cannot be read, report that Phase 6
 was not performed; do not invent its contents or broaden this prompt's authority.
 
-Use only approved repository-adapted rules and confirmed existing local policy,
-not unapproved proposal text or the portable catalog as automatic obligations.
+Report delivery problems separately from adherence. Use only confirmed
+approved rules, including additions and any replacements in their scope.
+An unexplained edit or unapproved proposal cannot change that baseline.
 Audit/propose setup modes can assess existing approved rules if opted in; proposed
 additions remain pending until approved. With `MODE=apply`, guidance applied and
 validated in this run counts as approved for this read-only assessment, and
@@ -1121,9 +1128,9 @@ required decisions instead of treating drafts as violations.
 The companion owns per-rule/clause evidence and inspection coverage, stable
 findings, candidate risk/value ranking, rule-impact summaries and bounded plans.
 Both optional modes are read-only; no application changes, formatting, installs,
-report files or project-code/test execution. The one exception is the
-companion's assessment record. In bootstrap audit or propose mode, return it
-in the response only. In apply mode, obtain separate approval to save it.
+report files or project-code/test execution. In bootstrap audit or propose
+mode, return the assessment record in the response only. In apply mode,
+obtain separate approval to save it after the assessment.
 A plan is not implementation approval.
 Guidance `MODE=apply` and optional remediation selection are independent choices:
 approved guidance edits can finish without authorizing any remediation work.

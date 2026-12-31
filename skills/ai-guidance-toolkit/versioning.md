@@ -172,19 +172,19 @@ Each `rules` entry:
 | `owners` | Every local section carrying the rule, including summaries and reminders: `path`, `section` (the heading text, or `null` for a file that holds only this rule) and `sha256`, the section digest of its reviewed text |
 | `checked_on` | Date of the rule's last reconciliation, `YYYY-MM-DD` |
 
-**Section digest:** the SHA-256 of the section's UTF-8 bytes with LF line endings,
-from its heading line up to the next heading of the same or a higher level, or
-the end of the file; with `section` `null`, the whole file. It covers the
-reviewed content, including uncommitted content when that was reviewed. Do not
-invent a digest, or use a whole-file digest for a file that holds other content.
-Read actual current guidance on each reconciliation even when its digest
-matches. A digest that no longer matches is local drift: review it without
-pretending the source revision changed or automatically discarding it.
+**Section digest.** Hash the actual reviewed UTF-8 bytes with SHA-256,
+including reviewed uncommitted work. Convert CRLF to LF, then lone CR to
+LF. Start at the unique heading line and stop before the next heading of
+the same or a higher level, or at end of file. Count only real Markdown
+headings, ignoring examples in fences and headings hidden in comments.
+Include all intervening bytes, even comments and trailing blank lines.
+Keep the presence or absence of a final LF. For a null section take the
+whole file, only if it holds just this rule. Never invent a digest.
 
 | Disposition | Meaning |
 | --- | --- |
-| adopted | Applicable source meaning approved and reflected in actual local guidance; not application adherence |
-| adapted | Source reviewed and locally tailored, with the approved variation in the ledger; not a verbatim-copy requirement |
+| adopted | The approved source rule is delivered verbatim |
+| adapted | Verbatim rule with a separate approved addition, an approved local replacement, or both in distinct scopes. Explain each variation in the ledger |
 | excluded | Source revision reviewed and not applicable or explicitly excluded, with the authorized reason in the ledger; no adoption is implied |
 | deferred | Requested change considered but not applied; keep the previous `revision` and `source_sha256` (or `null`) and record the reason in the ledger |
 | pending | Evidence or decision is missing; do not claim adoption |
@@ -210,11 +210,10 @@ Illustrative entry only; placeholders are deliberately **not an adoption record*
 }
 ```
 
-Generate actual entries from evidence in apply mode; do not mark a rule adopted
-or set a revision merely because a file was created. A reviewed exclusion or
-deferral can be recorded after approval without changing an adopted revision. If
-validation of applied guidance fails, keep the prior entry and report the
-unapplied or unverified outcome rather than declaring success.
+Use these meanings for new decisions. Preserve older entries as evidence of
+their original decisions. No label proves exact delivery or approval of
+a particular omission. For a replacement, the source fields still identify
+the toolkit text reviewed. Track the actual local instruction in `owners`.
 
 ### Ledger
 
@@ -223,7 +222,11 @@ approval reference, its scope and outcome (a date alone is not proof of
 approval); per rule, the local variation, stronger requirement or approved
 exception, and the reason for an exclusion, deferral or pending decision;
 unresolved history and provenance limits; and additional local rules and
-decisions, without invented source IDs. Keep revisions, dispositions, owners,
+decisions, without invented source IDs. Distinguish additions from replacements
+by ID and effective scope. Identify the affected obligation, reason, decision
+authority, review conditions and a reference that recovers the approved
+wording, such as the reviewed diff. Preserve past decisions and show which
+ones a new decision supersedes. Keep revisions, dispositions, owners,
 digests and dates in the lock file only. An approved adherence assessment goes in
 the separate [assessment record](remediation.md#assessment-record), which
 can occupy its own section of `ledger.md`.
@@ -238,6 +241,43 @@ once approved and applied; not applicable → excluded once approved; needs
 decision → pending. Deferred records an update that was considered but not
 applied. A proposal's "retain"/"adapt" is not itself evidence of applied
 adoption.
+
+### Verify each rule
+
+1. For each delivered scope, establish the last approved decision, including
+   any rule still in force during a deferral. Resolve its source by kit ID,
+   rule ID, revision and full `source_sha256` in the verified history index.
+   Recompute the [source text digest](#earlier-rule-texts) on that text.
+   A missing or inconsistent match leaves source verification open. Never
+   substitute the latest wording, even at the same revision. Check a proposed
+   or applied update separately against the exact selected source.
+2. Wherever the source applies verbatim, find the complete rule by stable ID
+   and exact `###` heading inside its owner, even when every digest matches.
+   Compare the heading and body
+   through the line before the next level 1–3 heading or end of file.
+   Use the same heading and line-ending rules as for section digests.
+   For the source text comparison only, follow the history convention on
+   both sides. Drop final empty lines and end the last content line with
+   one LF. Compare UTF-8 bytes exactly. Keep spaces, tabs, interior empty
+   lines and wrapping. A line containing spaces is not empty. Report any
+   difference confined to final line termination or empty separators as
+   formatting, even though it can change a section digest.
+3. Check additions and replacements against their own approved wording and
+   scope. Expect only the replacement where it applies. Check summaries,
+   read paths and remaining local text against their approvals too. Report
+   missing, ambiguous, duplicate, conflicting or edited instructions by
+   ID and location. For legacy prose without identifiable boundaries,
+   compare the actual clauses and report what cannot be verified. Never
+   infer a replacement from a paraphrase or a matching digest.
+4. Check each recorded section independently. A change to R01 in a shared
+   section can invalidate both owner digests while R02 still matches exactly.
+   Separate wording differences, delivery failures and record issues.
+   For a mismatch, test a known legacy convention on the same section,
+   removing only final empty lines and ending with one LF. Accept that
+   explanation only if it reproduces the stored digest and evidence
+   confirms the reviewed content, including separators. If a change in
+   actual blank lines could explain it just as well, report the uncertainty.
+   Never excuse content drift or an unknown digest as formatting.
 
 ## Reconciliation procedure
 
@@ -264,29 +304,38 @@ adoption.
    when content differs. Trace implications for related clauses and summaries;
    changed IDs narrow investigation, not a guarantee of isolated effects.
 4. **Perform three-way review.** For each affected rule compare **previous source**,
-   **requested source** and **current local adaptation**. Explain source changes,
+   **requested source** and **current local guidance**. Explain source changes,
    local-only edits, conflicts, applicability and approved stronger requirements.
-   Use the owners' digests to distinguish new drift from reviewed local
-   tailoring. Preserve local additions, exclusions, deferrals and exceptions.
+   [Verify each rule](#verify-each-rule) before reusing a decision. Reopen
+   only affected choices when source text, local guidance, scope, conditions
+   or applicability change. Recheck the reason even for an exclusion or
+   replacement. Preserve valid decisions. An unexplained difference requires
+   explicit resolution in the [proposal](bootstrap.md#one-proposal-and-approval).
+   Never restore text or accept the edit automatically.
 5. **Propose a bounded update.** Show changed IDs/clauses, previous/requested
    revisions, affected owners/summaries, local decision and validation. Present
    no-op areas and workflow-only outcomes. Do not weaken local requirements or
    infer approval from metadata. New/retired/split rules need applicability and
    successor mapping; source retirement is not authority to delete local rules.
+   Include any legacy digest refresh and all entries sharing affected
+   sections. If nothing changed, propose no edits, date updates or log entries.
 6. **Apply only authorized guidance.** Keep existing owners except for explicitly
    approved [moves](bootstrap.md#phase-4--apply-the-authorized-adaptation).
    Leave declined moves and dependent edits untouched. Resolve material
    conflicts before editing affected clauses. Do not regenerate every rule,
-   overwrite local adaptations or refactor the application to satisfy new prose.
+   overwrite unapproved portions or refactor the application to satisfy new prose.
    Partial adoption is valid; keep deferred revisions explicit.
 7. **Validate content and decisions.** Check scope/diff, actual clauses, affected
    summaries, links/anchors, applicable client formats, preserved local work and
    honest check limits. Keep static, client-inclusion and adherence evidence
    separate. For moves, verify the new sections against the originals and
    check all affected lock references, including summaries in shared files.
-   Recompute their digests from the final reviewed text using the section
-   digest definition above. If ownership conflicts or a required check fails
-   or cannot run, preserve the original guidance and records for that move.
+   Repeat per-rule verification on the final text. Recompute all affected
+   section digests together. Treat shared edits and their record updates
+   as one change. If any part lacks approval, ownership is disputed or a
+   required check fails or cannot run, keep all dependent records intact.
+   Preserve original guidance for failed moves. Never use a refresh to
+   absorb an unresolved edit, even to a neighboring rule.
    No new tooling or project execution just for a policy update.
 8. **Record actual reconciliation.** In authorized apply mode, after successful
    applicable checks, update the lock entries of the rules actually reconciled
@@ -303,8 +352,11 @@ adoption.
    section digests within rule entries. Preserve source revisions and digests,
    dispositions, layers and review dates, including null values. Record the
    verified release used for a lock write and append the approved move and
-   outcome to the ledger. If nothing changed and no review took place, leave
-   both records alone.
+   outcome to the ledger. For approved digest maintenance alone (including
+   a proven legacy convention or unchanged neighbors), follow the same
+   limits and change only the affected owner digests within entries.
+   Leave deferred work intact unless recording the deferral itself was
+   approved. An unchanged rerun writes nothing, even after rechecking.
 
 ### Missing metadata or previous source
 

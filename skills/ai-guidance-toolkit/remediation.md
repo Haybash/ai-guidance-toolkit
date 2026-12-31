@@ -3,7 +3,7 @@
 **Author:** Aneez Bashorun.
 
 For maintainers and approved coding agents assessing an existing Python repository
-against its **approved, repository-adapted development rules**. Identify evidenced
+against its **approved development rules**. Identify evidenced
 gaps, evaluate their consequences and propose the least invasive useful response.
 This is not an instruction to make every legacy file resemble a new template.
 
@@ -42,9 +42,9 @@ new tool permissions, approval from another person, or authority to change polic
 
 **Audit/plan must not edit files, format code, create reports in the repository,
 install tools, execute project code, import project modules, invoke build/setup
-hooks or run tests.** The one exception is the
-[assessment record](#assessment-record), written only after the user approves
-saving it and never during bootstrap audit or propose. Inspect definitions
+hooks or run tests.** Saving the [assessment record](#assessment-record)
+is a separate action after the user approves it and is unavailable during
+bootstrap audit or propose. Inspect definitions
 and existing evidence instead. A command called
 "check" or "dry-run" may have side effects; executing validation belongs
 to a separately authorized step, not discovery. Use existing safe read-only
@@ -68,7 +68,24 @@ pushes, publishing, deployments or remote-record edits without authorization.
    during assessment. Where a lock file and ledger exist, read their per-rule
    source/adoption decisions and actual local owners, including pending updates
    and stronger variations.
-   Assess the locally approved clauses, not a newer kit release automatically.
+
+   **Report deployment integrity separately.** For tracked rules, read and
+   apply the [per-rule checks](versioning.md#verify-each-rule) read-only,
+   using the verified manifest, history and relevant source texts. Check
+   actual delivery against the approved baseline on every run. Report
+   missing evidence as unverified, including when running independently
+   without the kit. Flag unexplained edits, omissions and broken delivery
+   as guidance issues. Never adopt them as policy or refresh tracking.
+
+   **Establish adherence criteria.** Use independently confirmed approved
+   wording even if delivery has drifted. Include applicable source rules,
+   compatible additions, stronger local rules and exceptions. In a
+   replacement's scope assess only the approved replacement and applicable
+   additions. Respect exclusions and prior policy still in force during
+   deferral. For a legacy adoption, establish what was actually approved
+   before treating an omitted source clause as binding. If unclear, leave
+   that conclusion unknown and continue with confirmed rules. Neither a
+   newer source nor an earlier finding can impose an extra requirement.
    A source-revision match does not establish adherence; stale/missing tracking
    is a maintenance limitation, not by itself an application-rule violation.
    Note the kit release and CHECKSUMS digest in use (with the tag and commit
@@ -314,7 +331,7 @@ persists across runs:
 | Kit | Release and CHECKSUMS digest of the kit used (with tag and commit for a git clone), or "unverified" with the reason |
 | Method | This workflow's revision from the kit's manifest, and the mode (audit or plan) |
 | Target | Assessed commit, noting any uncommitted changes that were included |
-| Rules | The approved rule sources assessed and their lock-file revisions and section digests, or content state |
+| Rules | The approved rule sources assessed and their lock-file revisions and section digests, or content state. Identify applicable additions, replacements and exceptions. Note delivery issues separately |
 | Scope | Inspected packages, paths and rules, and the areas left uninspected |
 
 | Finding field | Value |
@@ -345,7 +362,7 @@ own commits.
 
 Return:
 
-1. Baseline/rule authority, scope, inspected/uninspected areas and limitations.
+1. Deployment integrity by rule, approved baseline, scope, inspected/uninspected areas and limitations.
 2. Per-rule/clause adherence matrix and stable evidence-linked finding register.
 3. In plan mode, ranked candidates, rule-impact summary and bounded batch plans;
    clearly distinguish recommendations from approvals.
@@ -354,24 +371,27 @@ Return:
    review, valid instructions or targeted test pass as full repository compliance.
 5. Deferred debt, exceptions requiring approval, remaining risks and next human
    decisions. State explicitly whether anything was changed or executed.
-6. The proposed assessment-record update (a new run row and finding-register
+6. Any proposed assessment-record update (a new run row and finding-register
    changes) and whether it was saved.
 
-On rerun, read the assessment record if one exists, and compare its latest run
-with this one before assessing:
+On rerun compare with the latest assessment covering each rule and area.
+Keep earlier runs and finding history. Apply all relevant rows. After
+migration to verbatim rules, recommend a one-time full reassessment because
+earlier reviews may have missed obligations. Respect the requested scope.
+Report outstanding coverage until reassessed.
 
-| Compared with the latest recorded run | Rerun response |
+| Compared with the last relevant run | Rerun response |
 | --- | --- |
 | No record | Assess as a first run and say that no earlier baseline was found |
-| Same kit release and CHECKSUMS digest, workflow revision, rule baselines and target commit, with no uncommitted changes | Report that run's ID and that nothing has changed since. Reassess only if the user asks, for example for an area its scope left out |
+| Same kit release and CHECKSUMS digest, workflow revision, verified baselines, applicability, delivery, scope and target commit, with no uncommitted changes | Report that run's ID. Unless reassessment was requested, skip it and propose no record rewrite |
 | Target changed | Reassess open, deferred and partial findings, and the rules covering content changed since the assessed commit (`git diff <assessed commit>`) |
-| Rule baselines changed | Reassess the changed rules across the agreed scope. Assess a rule adopted since that run as new; mark findings under a rule since excluded or retired as superseded, with the reason |
+| Rule wording, applicability, local decisions or delivery changed | Reassess affected rules and findings across the agreed scope, including additions and replacements. Assess new rules. Mark findings superseded with reasons only where the obligation no longer applies. Leave uncertain findings open |
 | Workflow revision changed | Say the method changed and recommend a full reassessment; do not mix statuses from both methods without saying so |
 | Commits carry `Remediation-Finding` trailers | Check those findings against current evidence; mark them resolved only when the evidence supports it |
 
-When comparing the target, ignore changes confined to the assessment record, the
-ledger and the lock file: saving the record moves the commit without changing
-what was assessed. Any other change still counts as "Target changed", including
+When comparing target code, ignore changes confined to the assessment record,
+ledger and lock file. Still check those records for changes to approved rules,
+decisions or integrity. Any other change counts as "Target changed", including
 other sections of the same file and other files in the same commit. A different
 kit release with the same workflow revision and rule baselines needs no
 reassessment by itself; record it. An earlier baseline that included uncommitted
