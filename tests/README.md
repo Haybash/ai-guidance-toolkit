@@ -1,12 +1,13 @@
 # Guidance regression cases
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
-network or model calls are needed. Work through H, P, M, A, L, N, G and R in order.
-Read the checkout's bootstrap phases 2–5, versioning reconciliation and
+network or model calls are needed. Work through H, P, M, A, L, N, G, R and C in
+order. Read the checkout's bootstrap phases 2–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
-files where a case needs files. These examples test instructions and byte comparisons, not agent
-adherence or installation. Never use the checkout as a deployment source.
+files where a case needs files. These examples test instructions and byte
+comparisons, not agent adherence or installation. Never use the checkout as a
+deployment source.
 
 ## H · Historical comparisons
 
@@ -215,6 +216,38 @@ At 850557a, before this guidance, the workflow had no separate outcomes for a
 missing, unlinked, stale or broken index. Guidance findings did not have to state
 an owner or a recheck, and no example showed an approved repair. The general
 execution contract already required a named batch and approval.
+
+## C · Client delivery
+
+Treat R14 and R16 as approved verbatim. Read
+[Phase 3](../skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
+and the guide's [client files](../skills/ai-guidance-toolkit/deployment-guide.md#when-a-client-file-is-needed)
+and [migration](../skills/ai-guidance-toolkit/deployment-guide.md#migrate-from-client-specific-files)
+sections. Take “verified” as given where a case says so. No client runs here.
+
+| Input | Expect |
+| --- | --- |
+| C1 · Root and nested `AGENTS.md`, no client file. Native Claude Code verified in each workflow. | No client file proposed. The layout check passes with `"native"`. Both nested and scoped “must read” lines are still required. |
+| C2 · The same project with a selected Claude Code version that needs imports. | One import beside each `AGENTS.md` and a recorded client, mode, workflow, reason and verification. The check passes with `True`. |
+| C3 · From C2, delete an import, then change one to “See @AGENTS.md”, then repeat one. | `missing import`, `broken import` and `duplicate import`, each with its path. Switching to `"native"` reports the remaining files instead of passing. |
+| C4 · C2 with imports and native loading unverified. | Every import stays and the check stays `True`. The gap is reported. |
+| C5 · Native delivery verified, then someone adds a client-only `CLAUDE.md`. | `blocks native discovery`. Either move the text to `.claude/rules/` with approval, or add imports beside every `AGENTS.md`. The text survives both. |
+| C6 · The guide's migration. Audit, propose, then approve all but the test rules. | Audit and proposal write nothing. Every line in the source table survives with its scope, exclusion, trigger and exemption. Plan mode stays with Claude Code. Both test rules stay in their files. |
+| C7 · C6 when no new session can run. Then when neither discovery nor imports work. | Nothing leaves the client files. The report names the missing check and asks for explicit reading or attachment. |
+| C8 · C6 with `web/AGENTS.override.md` saying “Keep prices as decimals”. | The conflict is reported. The web rule stays in its old file. |
+| C9 · `.claude/CLAUDE.md` imports `../AGENTS.md` beside a root import. | `duplicate import`. Nothing is removed before approval. |
+| C10 · Approved guidance with an import-only `CLAUDE.md`, native loading now verified. | Propose retiring it. Remove it only after a new session works without it and the user approves. |
+| C11 · Copilot Chat on GitHub.com is selected and has `.github/copilot-instructions.md`. | The file stays, with a recorded exception. No stub is added for Copilot CLI. |
+
+Build C6 in scratch. For each source line, look for its full text in the result.
+Then lose one thing at a time in a fresh copy, such as the exemption, the
+`src/generated/` exclusion, the plan mode line or a test rule, and expect the
+comparison to fail. The doctests in `skills/ai-guidance-toolkit/scripts/layout.py`
+cover the import and blocking checks. They cannot show what a client loads.
+
+At 62dc125, before this guidance, selecting Claude Code always required an import
+beside every `AGENTS.md`. The layout check gave missing, broken and repeated
+imports one message and had no native setting.
 
 ## Baseline at 05263c4 (2.13.0)
 

@@ -140,6 +140,48 @@ A nonempty result fails the check. The examples use synthetic inputs.
 []
 >>> check({"CLAUDE.md": "```\n@AGENTS.md\n```"})
 ['broken import: CLAUDE.md']
+>>> check({"CLAUDE.md": "Client only."})
+['broken import: CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md\n\nClient only."})
+[]
+>>> check({"CLAUDE.md": None})
+['broken import: CLAUDE.md']
+>>> check({"CLAUDE.md": "\n"})
+['missing import: CLAUDE.md']
+>>> check({"web/AGENTS.md": "Rules.", root: core + "You must read `web/AGENTS.md`.\n"})
+['missing import: web/CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md\n@AGENTS.md\n"})
+['duplicate import: CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md\nAlso see @./AGENTS.md.\n"})
+['duplicate import: CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md\n@api/AGENTS.md\n"})
+['duplicate import: CLAUDE.md']
+>>> check({"api/CLAUDE.md": "@AGENTS.md\n@../AGENTS.md\n"})
+['duplicate import: api/CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md\nThe line `@AGENTS.md` loads it. See @docs/usage.md.\n"})
+[]
+>>> check({".claude/CLAUDE.md": "@../AGENTS.md", "CLAUDE.local.md": "@AGENTS.md"})
+['duplicate import: .claude/CLAUDE.md', 'duplicate import: CLAUDE.local.md']
+>>> shared = {path: text for path, text in files.items() if not path.endswith("CLAUDE.md")}
+>>> layout_problems(shared, claude="native")
+[]
+>>> layout_problems(shared, claude=True)
+['missing import: CLAUDE.md', 'missing import: api/CLAUDE.md']
+>>> layout_problems(files, claude="native")
+['blocks native discovery: CLAUDE.md', 'blocks native discovery: api/CLAUDE.md']
+>>> def native(changes):
+...     return layout_problems({**shared, **changes}, claude="native")
+>>> native({".claude/CLAUDE.md": "Client only.", "web/CLAUDE.local.md": "Mine."})
+['blocks native discovery: .claude/CLAUDE.md', 'blocks native discovery: web/CLAUDE.local.md']
+>>> native({".claude/rules/plans.md": "Client only."})
+[]
+>>> native({root: core.replace(api, "")})
+['missing read: api/AGENTS.md']
+>>> native({".claude/rules/python.md": files[topic]})
+['shared copy: .claude/rules/python.md']
+>>> layout_problems(shared, claude="Native")
+Traceback (most recent call last):
+ValueError: claude must be True, False or 'native', not 'Native'
 >>> check({".github/instructions/other.instructions.md": files[topic]})
 ['shared copy: .github/instructions/other.instructions.md']
 >>> check({".claude/rules": None})
@@ -226,13 +268,14 @@ A nonempty result fails the check. The examples use synthetic inputs.
 import json
 import re
 from hashlib import sha256
-from posixpath import join, normpath
+from posixpath import basename, dirname, join, normpath
 
 RECORDS = ".agent-rules/ai-guidance/"
 MAINTENANCE = RECORDS + "maintenance.md"
 LOCK = RECORDS + "ai-guidance.lock.json"
 LEDGER = RECORDS + "ledger.md"
 CLIENT_DIRS = (".claude/rules", ".github/instructions", ".cursor/rules", ".agents/rules")
+CLAUDE_FILES = ("CLAUDE.md", "CLAUDE.local.md")
 
 
 def _outside_comments(line, in_comment):
@@ -304,6 +347,32 @@ def _read_targets(core):
                 yield target.partition("#")[0]
 
 
+def _import_problems(files, entries):
+    """Check that each shared entry point has one import, in the CLAUDE.md beside it."""
+    required = {join(dirname(entry), "CLAUDE.md") for entry in entries}
+    for path in required | {path for path in files if basename(path) in CLAUDE_FILES}:
+        text = files.get(path, "")
+        standalone = 0
+        reached = []
+        for _, original, line, _ in _active_lines(text or ""):
+            standalone += original.strip() == "@AGENTS.md"
+            for target in re.findall(r"(?<!\S)@(\S+)", re.sub(r"`[^`]*`", "", line)):
+                target = normpath(join(dirname(path), target.rstrip(".,;:)")))
+                if target in entries:
+                    reached.append(target)
+        if path not in required:
+            if reached:
+                yield "duplicate import: " + path
+            elif standalone:
+                yield "broken import: " + path
+        elif text is not None and not text.strip():
+            yield "missing import: " + path
+        elif not standalone:
+            yield "broken import: " + path
+        elif len(reached) > 1:
+            yield "duplicate import: " + path
+
+
 def _owner_problem(files, owner):
     path = owner["path"]
     text = files.get(path)
@@ -332,15 +401,28 @@ def _owner_problem(files, owner):
 def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS, skill_dirs=()):
     """Return structural failures for the supplied guidance inventory.
 
-    Set claude for Claude Code and tracked for tracked adoption. Pass all
-    client rule directories if extending the defaults. List confirmed skill
-    folders in skill_dirs to check that each has its own nonempty SKILL.md.
-    Nothing else in a skill folder is checked. Handles simple
-    Markdown headings starting with #, standalone imports and one path after
-    'must read'. Review other Markdown, scopes, anchors, partial copies and
-    critical clauses separately. Malformed lock data can raise ValueError,
-    KeyError or TypeError and must stop verification.
+    Set claude to the delivery the approved plan records for Claude Code:
+
+    - True requires one standalone @AGENTS.md import in the CLAUDE.md beside
+      every AGENTS.md. Use it while any workflow needs the import or native
+      loading is unverified.
+    - "native" expects no import and reports each project CLAUDE.md or
+      CLAUDE.local.md, because by default one stops Claude Code reading
+      AGENTS.md itself. A pass does not show that a session loaded anything.
+    - False skips both checks. Use it only if Claude Code is not selected.
+
+    Any other value raises ValueError. Every other check is the same for all
+    three. Set tracked for tracked adoption. Pass all client rule directories
+    if extending the defaults. List confirmed skill folders in skill_dirs to
+    check that each has its own nonempty SKILL.md. That option checks nothing
+    else about a skill's layout or content. Handles simple Markdown headings
+    starting with #, standalone imports and one path after 'must read'.
+    Review other Markdown, scopes, anchors, partial copies, imports that pass
+    through another file and critical clauses separately. Malformed lock data
+    can raise ValueError, KeyError or TypeError and must stop verification.
     """
+    if claude not in (True, False, "native"):
+        raise ValueError(f"claude must be True, False or 'native', not {claude!r}")
     files = {path: text.replace("\r\n", "\n").replace("\r", "\n") if text is not None else None
              for path, text in inventory.items()}
     problems = []
@@ -355,14 +437,11 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
         entry = normpath(join(folder, "SKILL.md"))
         if not (files.get(entry) or "").strip():
             problems.append("missing skill entry: " + entry)
-    if claude:
-        required = {path[:-len(root)] + "CLAUDE.md" for path in entries}
-        pointers = {path for path in files if path.endswith("/CLAUDE.md")}
-        for pointer in required | pointers:
-            lines = _active_lines(files.get(pointer) or "")
-            imports = sum(original.strip() == "@AGENTS.md" for _, original, _, _ in lines)
-            if imports != (1 if pointer in required else 0):
-                problems.append("broken import: " + pointer)
+    if claude == "native":
+        problems.extend("blocks native discovery: " + path for path in files
+                        if basename(path) in CLAUDE_FILES)
+    elif claude:
+        problems.extend(_import_problems(files, entries))
 
     expected = (entries | rules) - {root}
     seen = set()

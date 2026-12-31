@@ -399,7 +399,7 @@ The same project has four more findings. Each needs its own approval.
 | Finding | Evidence to show | Proposed repair |
 | --- | --- | --- |
 | Duplicate: `README.md` repeats the full setup steps from `docs/contributing.md` | Both texts side by side, with anything only one of them says | Keep the owner's steps. Replace the copy with a short summary and link. Bring any extra requirement to the owner first |
-| Misplaced: root `AGENTS.md` says “In `packages/web/`, keep basket totals in integer cents.” | The rule covers one folder and is not needed on every task | Move the whole rule to `packages/web/AGENTS.md` and add its “must read” line to the root |
+| Misplaced: root `AGENTS.md` says “In `packages/web/`, keep basket totals in integer cents.” | The rule covers one folder and is not needed on every task | Move the whole rule to `packages/web/AGENTS.md` (new) and add its “must read” line to the root. If the project uses Claude Code [imports](#when-a-client-file-is-needed), also create `packages/web/CLAUDE.md` |
 | Obsolete: a contributing section describes how to help finish the XML exporter | The exporter shipped, and nothing links to the section. It also says “Run the schema check before changing an exporter.” | Remove the finished steps. Keep the schema check in the contributing guide, because it still applies |
 | Broken reference: `docs/ARCHITECTURE.md` links to `docs/setup.md` | That file is gone. Its text is now under Setup in `docs/contributing.md` | Point the link there. If no replacement existed, report it and ask instead of creating an empty guide |
 
@@ -456,7 +456,7 @@ The report and coverage table normally stay in the conversation.
 | `.agent-rules/<topic>.md` | One copy of each topic that spans folders, such as Python or tests |
 | `<folder>/AGENTS.md` | Rules for that folder only, where needed |
 | `.agent-rules/ai-guidance/maintenance.md` | How to change guidance. Only this file in the [records directory](#updates-and-version-tracking) gets a read line |
-| Client files | Client-only instructions and necessary pointers. No copies or symlinks to shared rules in client rules folders |
+| Client files | None by default. Client-only instructions and [imports a client needs](#when-a-client-file-is-needed), each with a recorded reason. No copies or symlinks to shared rules in client rules folders |
 
 The bootstrap lists the [root sections and topic owners](bootstrap.md#root-sections-and-topic-owners).
 See [worked cleanups](#clean-up-root-agentsmd) of two real files.
@@ -501,16 +501,15 @@ The root instructions appeared before the first tool call in Claude Code
 and both Copilot clients. Automatic root inclusion in Codex and automatic
 inclusion of scoped rule text in any client remain unverified. These checks
 did not isolate the effect of the read lines or test launches inside `api/`.
+They do not show whether Claude Code loads `AGENTS.md` without a `CLAUDE.md`.
+Its documentation describes that. No run recorded here confirms it.
 
 **To add a client**, rerun in propose mode with the updated `TARGET_AGENTS`.
 Check the version, mode, launch folder and discovery settings against
 [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents).
-Review the root list and any needed pointers before applying. Claude Code
-needs a `CLAUDE.md` containing `@AGENTS.md` on its own line beside the root
-and every nested `AGENTS.md`. Avoid a Copilot stub solely for the root.
-For a client without native discovery, add a verified pointer where supported.
-Otherwise explicitly attach or request the files and report the limitation.
-Leave personal and managed settings alone.
+Review the root list and any [client file it needs](#when-a-client-file-is-needed)
+before applying. Avoid a Copilot stub solely for the root. Leave personal and
+managed settings alone.
 
 Start fresh sessions for matching, unrelated and nested work. Check tool logs
 for reads before work and client diagnostics for automatic inclusion. Record
@@ -522,6 +521,118 @@ workspace path. [OpenCode instruction discovery](https://opencode.ai/docs/instru
 
 Existing Gemini CLI installs can include `AGENTS.md` by setting
 `context.fileName`. [Gemini CLI context filename](https://geminicli.com/docs/cli/gemini-md/#customize-the-context-file-name)
+
+### When a client file is needed
+
+Root `AGENTS.md` is the only shared entry point by default. Selecting a client
+does not call for a file of its own. [Phase 3](bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
+owns the choice and the
+[conditions for Claude Code](bootstrap.md#native-discovery-or-an-import-for-claude-code).
+
+| Situation | Client files | `claude` in the [layout check](#getting-rules-read-and-followed) |
+| --- | --- | --- |
+| Claude Code finds `AGENTS.md` itself in every selected workflow, checked in new sessions | None. Client-only rules can stay in `.claude/rules/` | `"native"` |
+| A workflow uses a version or setting that cannot find it, or the project keeps its own `CLAUDE.md` | One `@AGENTS.md` import beside the root and every nested `AGENTS.md` | `True` |
+| Imports exist and native loading is unverified | Keep them all | `True` |
+| Neither route works | Keep what delivers the rules today. Ask for the files to be read or attached | `True` where imports exist. Otherwise check by reading and report the gap |
+| Claude Code is not selected | None for Claude Code | `False` |
+
+Record each exception on one line beside the client list in root `AGENTS.md`.
+Name the client and mode, the affected workflow, the reason and how it was
+verified. For example:
+
+```markdown
+## Project overview
+
+Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
+
+- Claude Code CLI 2.1.270 on the build server needs `CLAUDE.md` imports, because native discovery starts at 2.1.277. Affects release checks. Verified with `/context all` on 2026-12-31. Remove after the upgrade.
+```
+
+That record is made up for this example.
+
+### Migrate from client-specific files
+
+This made-up project selects Claude Code CLI, Codex CLI and Copilot CLI. It has
+no `AGENTS.md`, so Codex gets no project guidance at all.
+
+| Source | Loads for | Text |
+| --- | --- | --- |
+| `CLAUDE.md` | Every Claude task | “Never commit customer data.” |
+| `CLAUDE.md` | Every Claude task | “Before changing a file in `db/migrations/`, get approval from the data team. Comment-only edits are exempt.” |
+| `CLAUDE.md` | Every Claude task | “Use plan mode for changes under `src/billing/`.” |
+| `.claude/rules/python.md` | `paths: src/**/*.py` | “Keep public functions typed. Leave `src/generated/` alone.” |
+| `.claude/rules/tests.md` | `paths: tests/**` | “Mock the database in tests.” |
+| `.github/copilot-instructions.md` | Every Copilot task | “Never commit customer data.” |
+| `.github/instructions/web.instructions.md` | `applyTo: web/**` | “Keep prices in integer cents.” |
+| `.github/instructions/tests.instructions.md` | `applyTo: tests/**` | “Use a real SQLite database in tests.” |
+
+The proposal gives each line one outcome and writes nothing.
+
+| Text | Proposed outcome |
+| --- | --- |
+| Customer data, in two files | A duplicate. One copy in root `AGENTS.md`, because it must never be broken |
+| Migrations | Root `AGENTS.md`, word for word, with its trigger, approval and exemption |
+| Plan mode | Client-only. It stays with Claude Code |
+| Python | `.agent-rules/python.md`, with the exclusion. The “must read” line covers Python files under `src/` only |
+| Web prices | `web/AGENTS.md`, with a “must read” line for `web/` |
+| The two test rules | A conflict. Both stay where they are until someone decides |
+
+Copilot and Codex now get rules that only Claude had, and the reverse. The
+proposal says so, because the user may have meant a rule for one client only.
+
+After approval, root `AGENTS.md` holds:
+
+```markdown
+## Project overview
+
+Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
+
+- Claude Code CLI keeps `.claude/rules/billing.md`, because plan mode is specific to it. Affects work under `src/billing/`. Loading verified with `/context all` on 2026-12-31.
+- Claude Code CLI keeps `.claude/rules/tests.md` and Copilot CLI keeps `.github/instructions/tests.instructions.md`, because the two disagree. Affects test changes. Each verified in a new session on 2026-12-31. Remove once the maintainers choose one rule.
+
+## Working rules
+
+- Never commit customer data.
+
+## Approval boundaries
+
+- Before changing a file in `db/migrations/`, get approval from the data team. Comment-only edits are exempt.
+
+## File-specific guidance
+
+- Before editing or reviewing any agent guidance, you must read `.agent-rules/ai-guidance/maintenance.md`.
+- Before editing or reviewing any Python file under `src/`, you must read `.agent-rules/python.md`, even for a one-line change.
+- Before editing or reviewing any file under `web/`, you must read `web/AGENTS.md`.
+```
+
+What happens to `CLAUDE.md` depends on what the checks show.
+
+- **Native discovery is verified.** The plan mode line moves word for word to
+  `.claude/rules/billing.md`. It has no `paths`, so it still loads for every
+  task. The user approves removing `CLAUDE.md`, and the layout check uses
+  `claude="native"`.
+- **An import is needed.** `CLAUDE.md` becomes `@AGENTS.md` followed by the plan
+  mode line, and `web/CLAUDE.md` holds only `@AGENTS.md`. The client list
+  records why. The check uses `claude=True`.
+- **The checks cannot run, or neither route works.** Nothing leaves the client
+  files. The proposal stays open and names the missing check. Until then, attach
+  the rules to any session that does not load them, and say so in the report.
+
+The old Python, web and Copilot files go only after a new session in each client
+gets the same rules without them, and the user approves each removal. The two
+test files stay.
+
+Other starting points need the same care.
+
+| You find | Do this |
+| --- | --- |
+| `web/AGENTS.override.md` says “Keep prices as decimals” | Codex reads it instead of `web/AGENTS.md`, so the two conflict. Leave the web rule in its old file and ask |
+| The same rule covers `src/**` for one client and every Python file for another | Show both scopes. Do not widen or narrow either one without a decision |
+| `.claude/CLAUDE.md` and `CLAUDE.md` both import `AGENTS.md` | Duplicate delivery. Propose keeping the one beside `AGENTS.md` |
+| Copilot CLI is selected with Claude Code imports | GitHub lists both `AGENTS.md` and `CLAUDE.md` for Copilot CLI. Check whether the text arrives twice and record the result |
+| Copilot Chat on GitHub.com is selected | GitHub does not list `AGENTS.md` for it. Keep `.github/copilot-instructions.md` and record the exception |
+| A path filter that a “must read” line cannot express | Keep the client rule and leave that move unresolved |
 
 ### Getting rules read and followed
 
@@ -542,10 +653,11 @@ including client rules and tracked owners. Its examples run from the kit
 folder with `python3 -I -B -m doctest scripts/layout.py`. Review it first.
 This command tests synthetic examples only. For a real check, use a reviewed
 JSON object with repository-relative paths as keys, text as values and
-`null` for links. Include every `CLAUDE.md` so imports left behind after
-a move are checked. From the kit folder, substitute your inventory path
-and set `claude` and `tracked` from the approved plan. Keep `-B`. A normal
-import can write unlisted bytecode files and invalidate kit verification.
+`null` for links. Include every `CLAUDE.md`, `.claude/CLAUDE.md` and
+`CLAUDE.local.md` in the project so that leftover or duplicate imports are
+found. From the kit folder, substitute your inventory path and set `claude` and
+`tracked` from the approved plan. Keep `-B`. A normal import can write unlisted
+bytecode files and invalidate kit verification.
 
 ```sh
 python3 -I -B -c '
@@ -557,11 +669,24 @@ if problems:
 ' < /path/to/inventory.json
 ```
 
+`claude` takes one of three values.
+
+- `True` checks for one `@AGENTS.md` import beside every `AGENTS.md`. It reports
+  a missing, broken or duplicate import.
+- `"native"` expects no import. It reports each `CLAUDE.md` or `CLAUDE.local.md`
+  that would stop Claude Code finding `AGENTS.md`.
+- `False` checks neither. Use it only when Claude Code is not selected.
+
+Change `True` to `"native"` only after new sessions confirm native loading and
+the imports are approved for removal. Never change it to clear a failure. A pass
+with either value does not show that Claude Code loaded anything. All other
+checks, including required reads, are the same for each value.
+
 For a project with agent skills, include each `SKILL.md` in the inventory and
 pass the skill folders you have confirmed to `check`, for example
 `skill_dirs=["skills/export"]`.
 The check reports a missing, empty or linked `SKILL.md`. Inspect a linked one
-yourself. It ignores everything else in the folder.
+yourself. This option checks nothing else about the folder.
 
 Treat any returned problem or error as a failed check.
 It reads no target files and checks only what you supply. Check trigger

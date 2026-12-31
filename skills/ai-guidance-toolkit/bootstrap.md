@@ -115,7 +115,12 @@ leave client decisions open.
 If no approved policy is available, report that gap. Do not invent vendor approvals, notice text or
 disclosure obligations. Pause affected work if authorization depends on it.
 
-On every run, inventory shared and client-only rules, imports, copies and
+For each selected client, record the version, mode, launch folders and settings
+that affect discovery. Ask for facts you cannot read. A file's presence does not
+show that a client loads it.
+
+On every run, inventory shared and client-only rules at the root and in
+subfolders, with their imports, overrides, path filters, copies and
 links, including local rules outside the catalog and any memory files the
 repository maintains for agents. Leave personal, user-global and
 provider-managed memory alone. Check both the old locations
@@ -266,7 +271,8 @@ Audit reports the comparison only. For propose or apply, present conflicts
 first, then group straightforward decisions by outcome with their IDs and
 evidence. Give one recommendation per decision with its reason, practical
 effect and tradeoffs. Include affected files, moves, the Phase 3 plan for
-each client, policy limits, unresolved decisions and validation.
+each client, policy limits, unresolved decisions and validation. List each
+client file to add, keep or retire with its reason and evidence.
 
 Offer to accept all recommendations, review only conflicts or any individual
 rule, override choices, defer items or cancel. Review selects nothing. Show
@@ -821,14 +827,25 @@ and approvals. Show the evidence and get approval before removing an entry, and
 check that required reads survive. Keep it if its authority or use is uncertain.
 Do not set length targets or remove entries automatically.
 
-Maintain pointers only for the clients recorded in root `AGENTS.md`. For
-Claude Code, keep `@AGENTS.md` in `CLAUDE.md` beside each `AGENTS.md`.
+Root `AGENTS.md` is the one shared entry point for every client by default. Add
+or keep a client file only where a client recorded in the root needs it, for
+example because it cannot discover `AGENTS.md` or has instructions of its own.
+Selecting a client is not a reason. Record each exception beside the client list
+with the client and mode, the affected workflow, the reason and how it was
+verified. Where a client needs an import, keep one minimal import beside each
+`AGENTS.md`, such as `@AGENTS.md` on its own line in `CLAUDE.md`. If neither
+discovery nor imports work, require explicit reading or attachment and state the
+limit. Native discovery never replaces a required read.
+
 Keep client-only instructions in their own files. Never copy or symlink shared
 rules into client folders. Optional task instructions can point to shared
 detail. Keep critical rules in the root even when a task has its own trigger.
+When moving shared text out of client files, keep its wording, scope,
+exclusions and triggers. Leave the source in place while scopes conflict or the
+new delivery is unverified. Removing it needs approval.
 
-Use supported native imports only where verified. Discovery, inclusion and
-compliance are different: links, filenames and valid frontmatter do not prove
+Rely on native discovery and imports only where verified. Discovery, inclusion
+and compliance are different: links, filenames and valid frontmatter do not prove
 loading or adherence. Test actual clients/scopes when feasible and report limits.
 Instructions guide behavior; they are not deterministic enforcement, universal
 autocomplete settings or substitutes for review, permissions and existing gates.
@@ -906,9 +923,10 @@ R10, and cleanup follows R12.
 
 Use the [shared layout](#shared-repository-rules) for every client. Check how
 each selected client and mode reaches the root and follows read instructions.
-Root and nested `AGENTS.md` files are shared rule owners. Use client-specific
-files and directories only for necessary pointers, client-only instructions
-or optional task triggers. Never copy or symlink adopted rules into them.
+Root `AGENTS.md` is the only shared entry point by default. Nested `AGENTS.md`
+files own folder rules. Use client-specific files and directories only for
+necessary imports, client-only instructions or optional task triggers. Never
+copy or symlink adopted rules into them.
 
 Verify current official native documentation and available non-secret client
 facts before claiming support. If verification is unavailable, state uncertainty;
@@ -917,9 +935,9 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 
 | Target | Candidate delivery and important limits |
 | --- | --- |
-| Copilot | Use root AGENTS.md. Do not create .github/copilot-instructions.md just to point to it. Verify discovery separately for each selected surface. Copilot CLI can merge several sources, including guidance in the working directory. Check for duplicate delivery. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
-| Claude Code | Use a CLAUDE.md import beside each AGENTS.md. Check version, settings, ancestor and local CLAUDE files for interference or duplicate delivery. Project skills live in .claude/skills/, not .agents/skills/. |
-| Codex | Root AGENTS.md is native. Instructions are assembled toward the session working directory, not automatically for every file merely because it is edited. Check existing AGENTS.override.md files, fallback settings and size budget; do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain and give explicit read-before-work instructions for scoped detail. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
+| Copilot | Use root AGENTS.md. Do not create .github/copilot-instructions.md just to point to it. Verify discovery separately for each selected surface. GitHub lists `AGENTS.md` support for Copilot CLI, the cloud agent, Copilot Chat in VS Code and code review on GitHub.com. It lists none for Copilot Chat on GitHub.com or in Visual Studio, JetBrains, Eclipse or Xcode, nor for code review inside an IDE. For those, keep any existing .github/copilot-instructions.md and record the exception. Copilot CLI also lists CLAUDE.md and can merge several sources, including guidance in the working directory. Check for duplicate delivery. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
+| Claude Code | Prefer native AGENTS.md discovery where the [conditions below](#native-discovery-or-an-import-for-claude-code) hold. Otherwise use a CLAUDE.md import beside each AGENTS.md. Check version, settings, ancestor and local CLAUDE files for interference or duplicate delivery. Project skills live in .claude/skills/, not .agents/skills/. |
+| Codex | Root AGENTS.md is native. Instructions are assembled from the project root down to the session working directory, not automatically for every file merely because it is edited. An AGENTS.override.md replaces the AGENTS.md beside it. Check existing override files, fallback settings and size budget (32 KiB by default); do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain and give explicit read-before-work instructions for scoped detail. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Grok Build Agents Window (formerly Cursor) | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence). Uses .cursor/rules/\<topic\>.mdc with `alwaysApply: true` for core, `globs` for file-scoped rules, or a `description` for agent-selected detail. Keep each rule under 500 lines. Use .agents/skills/ or .cursor/skills/ for project skills. The Terminal UI has different rule and skill discovery; verify its own locations and activation before adopting. |
 | Antigravity | Reads AGENTS.md or GEMINI.md from the workspace folder up to the repository root. It skips subfolders below the workspace. In .agents/rules/\<topic\>.md use `trigger` with `always_on`, `glob` with `globs`, or `model_decision` with a `description`. The CLI cannot invoke `manual` rules by mention. A rule file over 24,000 bytes after includes is truncated. Active global and `always_on` rules share a 20,000-token budget. Beyond it, the largest files become pointers the agent reads on demand. Legacy Gemini CLI installs read GEMINI.md or the names in `context.fileName`. |
 | Other clients / restricted sessions | Check their own official instruction-discovery and context rules. Add only a needed verified adapter. If no native mechanism is established, explicitly attach/read the shared guidance and disclose manual activation; do not invent a native filename or claim automatic loading. |
@@ -930,11 +948,23 @@ clients for this layout. No other client has been tested, even if it reads
 The client notes above were checked against the official sources on
 2026-12-31. Confirm current behavior before relying on them.
 
-Verify imports and context limits, including from nested launch directories.
-For a selected client without native discovery, use a verified pointer where
-needed and supported. If discovery or import fails, require explicit reading
-or attachment and report the gap. A request to read does not prove inclusion.
+Verify discovery, imports and context limits, including from nested launch
+directories. Then choose delivery for each selected client and mode.
+
+| What the evidence shows | Delivery |
+| --- | --- |
+| Native discovery works in every selected workflow | `AGENTS.md` alone. Add no client file. Propose retiring an import-only file that is no longer needed |
+| A workflow cannot discover `AGENTS.md`, or a client file it needs stops discovery | One verified import beside each `AGENTS.md`, recorded as an exception |
+| Neither discovery nor imports work | Keep any existing delivery. Require explicit reading or attachment and report the limit |
+| Support is unknown, or the evidence conflicts | Keep existing delivery and record the gap. With none, ask for the missing facts and leave the choice open. Do not add a file just in case |
+
+A request or link to read a file does not prove inclusion.
 Never import all the detailed rules into the root.
+
+Record each exception on one line beside the client list in root `AGENTS.md`,
+for example:
+
+> Claude Code CLI 2.1.270 on the build server: needs `CLAUDE.md` imports because native discovery starts at 2.1.277. Affects release checks. Verified with `/context all` on \<date\>. Remove after the upgrade.
 
 Useful official references (check current behavior; do not treat them as authority
 to install tools or change settings):
@@ -953,6 +983,37 @@ to install tools or change settings):
 - https://docs.grok.com/build/agents-window/skills
 - https://antigravity.google/docs/rules
 - https://geminicli.com/docs/cli/gemini-md/#customize-the-context-file-name
+
+### Native discovery or an import for Claude Code
+
+By default, Claude Code reads `AGENTS.md` itself only when all of these hold:
+
+- The version is 2.1.277 or later. Before 2.1.281, some sessions, such as those
+  on Amazon Bedrock or with telemetry disabled, could not.
+- The built-in plugin that reads `AGENTS.md` is on, and **Project instructions**
+  is not set to `claude-md` or `managed-only`.
+- No `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the launch
+  folder or above it, including above the repository. The user's
+  `~/.claude/CLAUDE.md`, a managed `CLAUDE.md` and `.claude/rules/` files do not
+  count.
+
+A nested `AGENTS.md` below the launch folder loads later, when Claude opens a
+file there with its Read tool, and only if that folder has no such file of its
+own. Required reads still apply.
+
+So one project `CLAUDE.md` puts the whole layout on imports. If the root file
+holds client-only instructions, every `AGENTS.md` needs an import beside it. To
+use native discovery instead, propose moving those instructions to a file in
+`.claude/rules/` with the same scope. A setting that loads both kinds of file
+exists, but project settings cannot turn it on. Do not rely on it for a shared
+repository or change anyone's settings.
+
+Check each launch folder with `/context all` or `/memory` in a new session, on
+2.1.280 or later. For a nested `AGENTS.md`, first have Claude read a file in
+that folder. If the file's path does not appear, or nobody ran the check, call
+native loading unverified. These conditions come from the
+[Claude Code memory page](https://code.claude.com/docs/en/memory#agents-md),
+checked on 2026-12-31.
 
 ### Deliver rules in layers
 
@@ -1020,12 +1081,15 @@ paths from the target repository root, even when starting in a subfolder.
    - Before editing or reviewing any agent guidance, including nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
    - Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
    - Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
-4. **Pointers.** Add only those needed for selected clients. For Claude Code,
-   put `@AGENTS.md` on its own line in `CLAUDE.md` beside the root and each
-   nested `AGENTS.md`. Each import targets its sibling. Preserve client-only
-   instructions in their own files. Check existing settings and imports for
-   interference and duplicate delivery, including in Copilot CLI.
-5. **Migrate by reconciliation.** Classify each rule by what it covers.
+4. **Client files.** Add none by default. Where
+   [Phase 3](#phase-3--select-delivery-for-the-actual-agents) shows that Claude
+   Code needs imports, put `@AGENTS.md` on its own line in `CLAUDE.md` beside
+   the root and each nested `AGENTS.md`. Each import targets its sibling.
+   Preserve client-only instructions in their own files. Check existing
+   settings and imports for interference and duplicate delivery, including in
+   Copilot CLI.
+5. **Migrate by reconciliation.** Classify each rule by what it covers. This
+   includes projects that start with client files and no `AGENTS.md`.
    Keep core rules in root `AGENTS.md` and bring shared always-on sections
    there from client files. Leave client-only instructions where they are.
    Route both local and adopted detail by step 2. Preserve wording, stronger
@@ -1105,7 +1169,8 @@ or client copy would still give conflicting directions, block the affected
 change until all paths can agree.
 
 For each approved move, first check the intended result without the old
-delivery path. Before retiring any rule or copy at its source, run the
+delivery path. An import-only client file is a delivery path too. Before
+retiring any rule or copy at its source, run the
 [fresh-session checks](#phase-5--validate-and-hand-off) in an authorized
 disposable checkout with that layout. Compare record contents and confirm
 that unrelated sections survive any split. Treat dependent edits as one
@@ -1173,9 +1238,14 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    [step 3](#shared-repository-rules). Check both directions. Fail on a
    missing line, vague trigger, bare mention, wrong destination, missing file
    or broken anchor. Check the actual link target, even for a path in the label.
-3. Verify each selected client's pointers, including an active standalone
-   `@AGENTS.md` import beside every shared entry point for Claude Code.
-   Fail on a broken pointer, a shared copy or link in a client rules folder,
+3. Check each selected client against its Phase 3 delivery. Where Claude Code
+   needs imports, require one active standalone `@AGENTS.md` beside every
+   shared entry point. Fail on a missing, broken or duplicate import. Where
+   native discovery is recorded as verified, require no import and fail on a
+   project `CLAUDE.md` or `CLAUDE.local.md` that would stop it. While it is
+   unverified, keep checking the existing imports. Never drop that check just
+   to pass. Fail on a client file without a recorded reason, a client-only
+   instruction that was lost, a shared copy or link in a client rules folder,
    or competing owners. Compare sections as well as filenames, including
    renamed copies and rules mixed with client-only text.
 4. Check each complete heading and body against its approved source,
@@ -1195,6 +1265,7 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
 
 The optional [Python example](scripts/layout.py) covers structural cases.
 It flags noncurrent digests but cannot establish their cause or verify wording.
+It cannot show that a client loaded a file, natively or through an import.
 Review scope, meaning, client formats and other links separately. With only
 this bootstrap, perform the same checks by inspection.
 
