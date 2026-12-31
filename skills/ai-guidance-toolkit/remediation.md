@@ -202,8 +202,22 @@ Where approved rules cover navigation (R21 with R14 and R15), start from root
 - **Leave optional maps optional.** A missing visual map is no gap. An existing
   one does not show that the index covers the directories.
 
+Give each case its own outcome, even when one file has several.
+
+| What you find | Outcome |
+| --- | --- |
+| No index at any path | **Missing.** Propose the default path, its rows and a link from each entry point |
+| An equivalent index that root `README.md` or root `AGENTS.md` does not link to | **Unlinked.** Propose the missing link. Never propose a second index |
+| A row for a directory that was moved, renamed, removed or given another purpose, or a relevant area with no row | **Stale.** Propose correcting that row in place |
+| A link or anchor that fails, in the index or from an entry point, although its real target exists | **Broken link.** Propose correcting the target only |
+| Two indexes, or an index and other guidance that disagree, with no stated owner | **Conflict.** Quote both, ask which one governs and propose no edit until that is decided |
+| Navigation text that also holds a rule | **Mixed passage.** Propose the index for the locations. Quote the rule in full and say where it stays |
+| An accurate index with working links from both entry points | No finding and no change |
+
 Creating, repairing or consolidating content needs separate approval. The
-deployment guide has a [worked example](deployment-guide.md#clean-up-a-mixed-readme-section).
+deployment guide has worked examples of a
+[README cleanup](deployment-guide.md#clean-up-a-mixed-readme-section) and
+[index repairs](deployment-guide.md#worked-guidance-repairs).
 
 ### Assess guidance ownership and project memory
 
@@ -226,9 +240,22 @@ missing memory file is no gap.
   completed work, and duplicate or superseded entries in routine context. Keep
   essential reminders, warnings, supported migrations, active exceptions,
   adoption history and approvals. Report uncertain entries as unknown.
+- **Check memory against current policy.** Compare each entry with the rule that
+  owns its topic, the current code and any condition that ends it. Call a
+  workaround expired only with evidence that its condition is met. Age alone is
+  not evidence.
+- **Trace broken references.** Find where the target went and propose the new
+  path. If it has no replacement, report that and ask. Never propose a
+  placeholder file. A required read with a missing target can hide a rule, so
+  report it as a delivery problem too.
+- **Prove a section is obsolete.** Show that its work is finished or its rule
+  superseded, and that nothing current depends on it. Quote any obligation it
+  holds and say where it stays.
 
 Length alone is no gap. Moving, merging or removing text needs separate approval.
-The deployment guide has [worked examples](deployment-guide.md#clean-up-root-agentsmd).
+The deployment guide has worked examples of
+[cleaning up `AGENTS.md`](deployment-guide.md#clean-up-root-agentsmd) and
+[repairing guidance and memory](deployment-guide.md#worked-guidance-repairs).
 
 ### Assess agent skill folders
 
@@ -252,6 +279,13 @@ files sit.
   own request.
 
 ### Finish the audit
+
+For each layout, index, ownership or memory finding, also state:
+
+- the affected paths and the proposed owner, or that the owner is undecided
+- what could be lost or broken by the repair, and by leaving it alone
+- the approval it needs, naming each file to create, edit, move or remove
+- how to recheck it afterwards
 
 Sensitive findings must describe evidence without reproducing secret values.
 Flag an urgent security/correctness concern and its approved escalation path;
@@ -393,6 +427,32 @@ For an approved implementation only:
    Review the next batch's readiness before execution; this approval
    does not extend to all other findings. Follow normal review/disclosure policy;
    do not stage, commit, push, publish or modify remote records without authority.
+
+### Approved guidance repairs
+
+These rules add to the contract above for a batch that repairs an index,
+instructions or project memory. Adopting a rule makes its gaps assessable. It
+approves no repair.
+
+- **Edit only what the approval names.** Leave declined, deferred and undecided
+  findings as they are, with everything that depends on them.
+- **Create a missing index from the actual tree.** Look again for an equivalent
+  first. Link the new index from root `README.md` and root `AGENTS.md`. If either
+  file is absent, report it instead of creating it for the link.
+- **Repair an existing index in place.** Keep its path, headings, local notes and
+  every row the approval does not name.
+- **Keep every obligation.** Replace a directory list only after the index covers
+  each location in it. Compare the old text with the new, including triggers,
+  conditions, exceptions, approval gates and required reads. Restore the original
+  if anything is lost without approval.
+- **Remove text only by name.** The approval must identify each entry or section
+  to remove. Remove its pointers in the same batch.
+- **Add no filler.** Create no placeholder guide, empty section or new memory
+  file. Set no length limit, entry quota or automatic purge.
+- **Leave directories where they are.** Moving or renaming them is a separate
+  batch. If one is approved, update the index in that same change (R21).
+- **Recheck.** Repeat the affected assessment read-only. A correct result has no
+  repaired finding left, proposes no further edit for it and writes nothing.
 
 ## Assessment record
 

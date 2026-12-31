@@ -321,6 +321,129 @@ owner or, for a new record, use a separate section in `ledger.md` where
 available. The workflow owns how evidence is
 weighed, how plans are ranked and the safeguards for a later approved execution.
 
+### Worked guidance repairs
+
+These examples follow the workflow's
+[index](remediation.md#assess-the-repository-index-and-readme-navigation) and
+[guidance](remediation.md#assess-guidance-ownership-and-project-memory) checks.
+In each one, the audit and plan change no files. A named approval then covers a
+repair under the [repair rules](remediation.md#approved-guidance-repairs). Finding
+IDs are per project.
+
+#### Create a missing index
+
+The [small Python command](#small-python-command) has approved R14, R15, R16 and
+R21, but no `docs/REPO_INDEX.md` and no link to one. Its `AGENTS.md` has this
+paragraph.
+
+```markdown
+## Where things are
+
+`tool.py` is the command and `tests/` has its tests. `scripts/` builds the report from the template in `assets/`. `docs/` has the usage guide. `build/` is generated: never edit it by hand, and run `scripts/build_report.py` before committing a template change.
+```
+
+| | F-001 · Missing index | F-002 · Mixed passage |
+| --- | --- | --- |
+| Evidence | No file at any path covers the directories by purpose. Neither entry point links to one | The paragraph lists locations and ends with a rule about `build/` |
+| Affected paths | `docs/REPO_INDEX.md` (new), `README.md`, `AGENTS.md` | `AGENTS.md` |
+| Proposed owner | `docs/REPO_INDEX.md` | The index for locations. Root `AGENTS.md` for the rule |
+| Risk | Low. A wrong row misdirects readers. Without an index, the list in `AGENTS.md` keeps growing | Moderate. The rule could leave with the locations |
+| Approval | Create the index and add both links | Replace the paragraph. Needs F-001 first |
+| Recheck | Follow both links, resolve every row and compare the rows with the tree | Find the whole rule in `AGENTS.md` and each location in the index |
+
+The user replies, “Create the index with both links (F-001) and split the
+paragraph (F-002).” The repair creates the [small project index](#small-project-index)
+and adds its link to `README.md`. The paragraph in `AGENTS.md` becomes two parts.
+
+```markdown
+## Repository navigation
+
+To find a directory, see the [repository index](docs/REPO_INDEX.md).
+
+## Working rules
+
+- `build/` is generated: never edit it by hand, and run `scripts/build_report.py` before committing a template change.
+```
+
+If the project already has a Working rules section, the rule joins it. With
+approval for F-001 only, the paragraph stays as it was.
+
+#### Repair an existing index
+
+The [multi-component project](#multi-component-project-index) keeps its index at
+`docs/code-map.md`. A line under the table reads, “Formats means export formats
+here, not page layout.” The audit finds four separate problems.
+
+| | F-001 · Unlinked | F-002 · Stale path | F-003 · Broken link | F-004 · Conflict |
+| --- | --- | --- | --- | --- |
+| Evidence | `README.md` links to `docs/code-map.md`. `AGENTS.md` does not | The row for `packages/web/src/features/find/` names a directory that was renamed to `search/` | The `schemas/` row shows the right path but links to `schemas/`, which resolves to `docs/schemas/` | `AGENTS.md` says never to edit the generated client. `docs/contributing.md` says to patch it by hand for urgent fixes. Neither names an owner |
+| Affected paths | `AGENTS.md` | `docs/code-map.md` | `docs/code-map.md` | `AGENTS.md`, `docs/contributing.md` |
+| Proposed owner | `docs/code-map.md`, the existing index | The same index | The same index | Undecided |
+| Risk | Low. A second index would compete with this one | Low. Confirm the new path before editing | Low. The target changes, not the description | High. Either choice drops an instruction someone may rely on |
+| Approval | Add one link | Correct the path and link in one row | Correct one link target | A decision on which instruction governs, then approval to edit the other |
+| Recheck | Both entry points reach the same file | The row matches the tree | The link resolves from `docs/` | Only the chosen instruction remains, with its conditions |
+
+The user approves F-001 to F-003 and leaves F-004 open. The repair adds the link
+and corrects two rows. The file keeps its name, its other rows and the line about
+formats. Both conflicting instructions stay, and F-004 stays open under its ID.
+
+A second audit reports only F-004. After the user settles it and that edit is
+made, an audit proposes nothing. If someone later moves `tools/` and updates its
+rows [in the same change](#reuse-and-update-an-index), the next audit still
+proposes nothing. If they forget the rows, it reports a stale path.
+
+#### Fix duplicate, misplaced and obsolete guidance
+
+The same project has four more findings. Each needs its own approval.
+
+| Finding | Evidence to show | Proposed repair |
+| --- | --- | --- |
+| Duplicate: `README.md` repeats the full setup steps from `docs/contributing.md` | Both texts side by side, with anything only one of them says | Keep the owner's steps. Replace the copy with a short summary and link. Bring any extra requirement to the owner first |
+| Misplaced: root `AGENTS.md` says “In `packages/web/`, keep basket totals in integer cents.” | The rule covers one folder and is not needed on every task | Move the whole rule to `packages/web/AGENTS.md` and add its “must read” line to the root |
+| Obsolete: a contributing section describes how to help finish the XML exporter | The exporter shipped, and nothing links to the section. It also says “Run the schema check before changing an exporter.” | Remove the finished steps. Keep the schema check in the contributing guide, because it still applies |
+| Broken reference: `docs/ARCHITECTURE.md` links to `docs/setup.md` | That file is gone. Its text is now under Setup in `docs/contributing.md` | Point the link there. If no replacement existed, report it and ask instead of creating an empty guide |
+
+The shared risk is losing a requirement that only the old text holds. To recheck,
+compare every requirement with the result and follow each changed link and
+required read.
+
+Length is not a finding. A long `AGENTS.md` whose rules all apply passes. If a
+rule turns out to be needed on every task, it stays in the root.
+
+#### Review project memory
+
+A project already keeps `docs/agent-notes.md`. These lines in root `AGENTS.md`
+lead to it and to the export rules.
+
+```markdown
+- Before changing export code, you must read `docs/agent-notes.md`.
+- Before editing or reviewing any file under `packages/export/`, you must read `packages/export/AGENTS.md`.
+```
+
+`packages/export/AGENTS.md` says, “Keep CSV export streaming. Loading a whole
+file runs out of memory on the smallest supported server.” The audit compares
+each note with that rule, the code and the project's settings.
+
+| ID | Entry in the notes | Evidence | Proposal |
+| --- | --- | --- | --- |
+| F-001 | “CSV export loads the whole file, so split anything over 10 MB first.” | Stale. The export now streams, and the current rule requires it | Remove |
+| F-002 | “Keep CSV export streaming. Loading a whole file runs out of memory on the smallest supported server.” | Duplicate. It repeats its owner in full, and the owner has its own required read | Remove |
+| F-003 | “Keep `xmlkit` below 3 until 3.1 fixes namespaces. Owner: export team.” | Expired. The project requires `xmlkit` 3.1 or later, and its namespace test runs in the existing checks | Remove |
+| None | “Never run two exports into one output folder. The second run deletes the first one's files.” | Still required. The code still clears the folder, and no other file has the warning | Keep |
+| None | “Keep the v1 JSON field names until the partner API drops them. Owner: API team.” | Active exception. The partner API still uses them | Keep |
+
+For F-001 to F-003 the affected path is `docs/agent-notes.md`. The owner of
+export rules stays `packages/export/AGENTS.md`. The risk is losing a condition
+that only the notes hold, so compare each entry with its owner first. The
+approval names each entry to remove. To recheck, read the remaining notes against
+current policy and follow both required reads.
+
+After the user approves removing those three entries, the notes hold the warning
+and the exception. Both “must read” lines and the export rule are unchanged. A
+second review proposes nothing. The project gains no new memory file, entry limit
+or automatic cleanup. If the evidence for one entry is missing, for example
+because nobody can tell which `xmlkit` version is in use, keep it and ask.
+
 ## What a run generates in a target
 
 Every adoption uses the [shared layout](bootstrap.md#shared-repository-rules).
@@ -339,7 +462,8 @@ The bootstrap lists the [root sections and topic owners](bootstrap.md#root-secti
 See [worked cleanups](#clean-up-root-agentsmd) of two real files.
 
 A run links to an existing [repository index](#repository-index). If there is
-none, the proposal includes one. Creating it needs its own approval.
+none, the proposal includes one as a follow-up. Accepting all recommendations
+does not create it. Name it in your reply if you want it.
 
 ### Always-on and on-demand
 
@@ -524,7 +648,7 @@ only for a release.
 | “One release per batch of changes” | Keep in full. It holds the branch policy and the list of what counts as release content |
 | “Keep `main` consistent with its release” | Keep in full, including “Do not commit, merge or push unless asked.” |
 | The numbered steps in “Preparing and merging a release” | Move to `docs/RELEASING.md` with a required read |
-| Two limits inside those steps, on GitHub's merge button and on pushing | Keep in the root. They apply even to someone who never opens the guide |
+| Three limits inside those steps, on GitHub's merge button, on pushing and on keeping stable IDs and anchors | Keep in the root. They apply even to someone who never opens the guide |
 | “Considered and not adopted” | Move to a decision record with a required read before proposing toolkit changes |
 | “To do”, which has no items | Remove, or use `docs/ROADMAP.md` if there is real future work. Show its rules for future items in the proposal and carry them to the roadmap if one is used |
 
@@ -534,6 +658,7 @@ The root then has these lines under Git and delivery.
 - Before preparing, merging, tagging or pushing a release, you must read `docs/RELEASING.md`, even for a version bump.
 - Never merge with GitHub's merge button: no local hook runs there.
 - Push `main` and the tag together only when asked.
+- Keep stable IDs and anchors where possible.
 - Before proposing a change to the toolkit's rules, workflow, checks or tooling, you must read `docs/DECISIONS.md`. Do not propose a recorded item again without new information.
 ```
 
@@ -544,7 +669,9 @@ not check reads in other sections, so check them by reading.
 
 The proposal also names what the move affects. Here, new files in `docs/` need an
 entry in the project's list of repository-only files. That list is repeated in a
-release script, and changing the script needs separate approval.
+release script, and changing the script needs separate approval. `versioning.md`
+and a comment in the release hook tests also say that `AGENTS.md` holds the
+release steps, so both need the new location.
 
 #### Check that nothing was lost
 
@@ -591,7 +718,8 @@ that repeats or contradicts its owner is a candidate for removal. A short
 reminder that links to its owner, a warning that still applies, a supported
 migration and an exception that has not ended are not. Keep adoption records and
 approvals. If you cannot tell whether an entry still matters, keep it and ask.
-A review proposes these changes. Removing an entry needs approval.
+A review proposes these changes. Removing an entry needs approval. See a
+[worked review](#review-project-memory).
 
 ## Repository layout
 
@@ -678,8 +806,8 @@ file to fill them. If an existing standalone script sits elsewhere in a skill,
 
 Root `README.md` links to `skills/outline/SKILL.md`, the export and preview
 READMEs, `docs/contributing.md`, the optional roadmap, root `AGENTS.md` and
-`docs/REPO_INDEX.md`. The index can cover the three skill folders with one row
-for `skills/`. Each skill README links to its `SKILL.md` entry point, its
+`docs/REPO_INDEX.md`. The index gives each skill folder its own row, because the
+three have different purposes. Each skill README links to its `SKILL.md` entry point, its
 script, the shared renderer and its tests. For example, from
 `skills/export/README.md` follow `scripts/export.py`, `../../shared/render.py`
 and `../../tests/export/test_export.py`. The preview README points to
@@ -791,7 +919,7 @@ needs one table.
 | Source | [`scripts/`](../scripts/) | Script that builds the report |
 | Inputs | [`assets/`](../assets/) | Report template. Edit it here, then run `scripts/build_report.py` to regenerate `build/report.html` |
 | Testing | [`tests/`](../tests/) | Tests for the command |
-| Guides | [`docs/`](./) | Usage guide, plans and this index |
+| Guides | [`docs/`](./) | Usage guide, this index and any roadmap |
 | Guides | [`.agent-rules/`](../.agent-rules/) | Shared rules that `AGENTS.md` tells agents to read |
 ```
 
@@ -901,6 +1029,9 @@ Update the index in the same change as the directories.
 | Remove `packages/web/e2e/` | Remove its row |
 | Use `tests/` for load tests only | Change its description |
 | Edit a file without changing what its directory is for | None |
+
+If the index already matches the tree and its links work, a review proposes no
+change. See [how a review handles index problems](#worked-guidance-repairs).
 
 #### Clean up a mixed README section
 

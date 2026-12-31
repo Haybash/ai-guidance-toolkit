@@ -225,10 +225,11 @@ Propose the smallest useful structure:
 - Look for an existing directory index at any path before proposing one. Link
   an equivalent index where it is. If several compete, ask which one owns the
   inventory. If none exists, include the proposed path and table in the output.
-  Creating or repairing an index, or consolidating an inventory into it, needs
-  its own explicit approval. Approving the guidance does not cover it. Until the
-  index exists, leave out links to it, keep any existing inventory and name the
-  main packages and where tests and configuration live in the orientation.
+  Creating or repairing an index, or consolidating an inventory into it, is a
+  follow-up that needs its own explicit approval. Approving the guidance or
+  accepting all recommendations does not cover it. The user must name it. Until
+  the index exists, leave out links to it, keep any existing inventory and name
+  the main packages and where tests and configuration live in the orientation.
 - If Phase 1 classed the layout as early or absent, write the layout proposal
   (R04, R21) itself in the run's output, as a follow-up, not only a note that one is
   needed: the target modules and their responsibilities, where tests,
@@ -281,10 +282,11 @@ response before applying any part so the user can still cancel everything.
 Require explicit approval for each move, material policy change, resolution
 of unexplained differences and replacement with its reason. One
 response can cover all clearly listed recommendations including those
-decisions. Bulk approval never waives stronger protections, resolves unknowns
-or permits blanket replacement. A relaxation requires a specific authorized
-override naming the protection and reason. Do not ask again for choices
-already covered. Reopen affected items if the facts or proposed effects change.
+decisions. Bulk approval never waives stronger protections, resolves unknowns,
+covers index follow-ups or permits blanket replacement. A relaxation requires a
+specific authorized override naming the protection and reason. Do not ask again
+for choices already covered. Reopen affected items if the facts or proposed
+effects change.
 
 <a name="rule-catalog--adapt-do-not-paste-wholesale"></a>
 
@@ -1187,7 +1189,8 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
 5. Where guidance moved, was split or was shortened, compare every requirement
    in the original with the result. Fail on a lost trigger, condition,
    exception, approval gate or required read, even if every link resolves.
-   Fail if a required read became an optional link. Report only the
+   Fail if a required read became an optional link. Where the user approved
+   that exact change, report it as approved instead. Report only the
    differences. A changed adopted rule also fails check 4.
 
 The optional [Python example](scripts/layout.py) covers structural cases.
@@ -1294,7 +1297,10 @@ Both optional modes are read-only; no application changes, formatting, installs,
 report files or project-code/test execution. In bootstrap audit or propose
 mode, return the assessment record in the response only. In apply mode,
 obtain separate approval to save it after the assessment.
-A plan is not implementation approval.
+A plan is not implementation approval. Neither is adopting a rule: R21 makes a
+missing or stale index a finding, and creating or repairing it still needs
+approval under the companion's
+[repair rules](remediation.md#approved-guidance-repairs).
 Guidance `MODE=apply` and optional remediation selection are independent choices:
 approved guidance edits can finish without authorizing any remediation work.
 

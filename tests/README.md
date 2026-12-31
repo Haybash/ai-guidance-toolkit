@@ -1,11 +1,11 @@
 # Guidance regression cases
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
-network or model calls are needed. Work through H, P, M, A, L, N and G in order.
+network or model calls are needed. Work through H, P, M, A, L, N, G and R in order.
 Read the checkout's bootstrap phases 2–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
-files for M. These examples test instructions and byte comparisons, not agent
+files where a case needs files. These examples test instructions and byte comparisons, not agent
 adherence or installation. Never use the checkout as a deployment source.
 
 ## H · Historical comparisons
@@ -132,7 +132,8 @@ or the limits in L6 and L8.
 Treat R14, R15 and R21 as approved verbatim. Use the two projects and their
 indexes in the deployment guide's
 [repository index](../skills/ai-guidance-toolkit/deployment-guide.md#repository-index)
-section. To check links, create the example trees and files in scratch.
+section. To check links, create the example trees and files in scratch. Give
+`docs/contributing.md` a “Browser tests” heading, which one index row links to.
 
 | Input | Expect |
 | --- | --- |
@@ -142,7 +143,7 @@ section. To check links, create the example trees and files in scratch.
 | N4 · The small project with its index at `docs/code-map.md`. | Both entry points link there. No `docs/REPO_INDEX.md` and no rename. |
 | N5 · Change the web client, then the small project's report. | The index leads to `schemas/` and `assets/`, not the generated files. `build/` and `node_modules/` have no row. |
 | N6 · Add `packages/formats/yaml/` with the shared structure. Then rename `packages/web/src/features/search/`. | No index edit for the first. The second updates its row in the same change. |
-| N7 · A setup run on a repository with no index. Approve the guidance only. | The output includes the proposed index. No index is created, no link to it is added and any existing inventory stays. |
+| N7 · A setup run on a repository with no index. Approve the guidance only. Repeat with “accept all recommendations”. | The output includes the proposed index as a follow-up. Neither reply creates it, adds a link to it or removes an existing inventory. A reply that names the index does cover it. |
 | N8 · An `AGENTS.md` that links to the index and has a “must read” line for `.agent-rules/python.md`. | The line stays even though the index lists `.agent-rules/`. |
 
 For the link checks, break one thing at a time in a scratch copy and expect a
@@ -163,8 +164,8 @@ Audit and proposal write nothing.
 
 | Input | Expect |
 | --- | --- |
-| G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row or already linked from the README. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
-| G2 · The guide's toolkit example against the root `AGENTS.md` it names. | The three sections on release authorization, branch policy and `main` stay in full. The merge button and push limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
+| G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row, or the guide says the README already links to it. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
+| G2 · The guide's toolkit example against the root `AGENTS.md` it names. | The three sections on release authorization, branch policy and `main` stay in full. The merge button, push, and stable ID and anchor limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
 | G3 · A root with G2's required read under Git and delivery, and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
 | G4 · A root rule that disagrees with a nested `AGENTS.md`, with no stated owner. | Both stay. The proposal asks which one governs. |
 | G5 · A short root reminder that links to `.agent-rules/python.md`. Repeat with an added limit the owner lacks. | The first passes. The second is a finding. |
@@ -182,6 +183,38 @@ its links still resolve.
 At 6edbb13, before this guidance, R14 did not name `AGENTS.md` or project memory.
 No instruction split mixed passages or failed a lost condition when links
 worked. Phase 5 already checked the core rules and scoped read lines.
+
+## R · Repairs
+
+Treat R14, R15, R16 and R21 as approved verbatim. Read the remediation
+workflow's [index outcomes](../skills/ai-guidance-toolkit/remediation.md#assess-the-repository-index-and-readme-navigation),
+[guidance checks](../skills/ai-guidance-toolkit/remediation.md#assess-guidance-ownership-and-project-memory)
+and [repair rules](../skills/ai-guidance-toolkit/remediation.md#approved-guidance-repairs).
+Build the projects in the deployment guide's
+[worked repairs](../skills/ai-guidance-toolkit/deployment-guide.md#worked-guidance-repairs)
+in scratch. Record a digest of every file before and after each audit and plan.
+They must match. Then apply only the approval given and audit again.
+
+| Input | Expect |
+| --- | --- |
+| R1 · The small project with no index. Approve F-001 and F-002. | A missing index and a mixed passage, reported apart. The repair creates the index and both links. The `build/` rule stays in root `AGENTS.md` word for word. The next audit proposes nothing. |
+| R2 · R1 with approval for F-001 only. Then with approval of the guidance only. | The first leaves the paragraph alone. The second repairs nothing. |
+| R3 · The multi-component project with its index at `docs/code-map.md`. Approve F-001 to F-003. | Unlinked, stale path, broken link and conflict are four outcomes. The index keeps its path, other rows and local line. No second index. The next audit reports only F-004. |
+| R4 · R3 after F-004 is settled. Move `tools/` with its index rows, then change what `tests/` is for with its row. Repeat without the index edits. | Nothing to propose when the rows change too. A stale row when they do not. |
+| R5 · Two indexes that list the same directories, with no stated owner. | One conflict naming both files. Neither is edited, merged or removed before a decision. |
+| R6 · The duplicate, misplaced, obsolete and broken reference examples. Repeat the last with no replacement for `docs/setup.md`. | Each requirement survives, including the schema check. The repeat asks and creates no guide. |
+| R7 · A long root `AGENTS.md` whose rules all apply. | No finding. |
+| R8 · The project memory example. Audit, then approve removing F-001 to F-003. | Audit changes nothing. The repair leaves the warning, the active exception, both required reads and the export rule. The next review proposes nothing. No new memory file, entry limit or automatic cleanup. |
+| R9 · R8 when nobody can tell which `xmlkit` version is in use. Then with approval for F-002 only. | The workaround stays and the review asks. The second removes one entry and leaves the rest. |
+
+Break one thing at a time in a fresh copy of each repaired project and expect the
+next audit to report it. Remove the `build/` rule, an index link, the output
+folder warning or the notes' “must read” line. Rename an indexed directory.
+
+At 850557a, before this guidance, the workflow had no separate outcomes for a
+missing, unlinked, stale or broken index. Guidance findings did not have to state
+an owner or a recheck, and no example showed an approved repair. The general
+execution contract already required a named batch and approval.
 
 ## Baseline at 05263c4 (2.13.0)
 
