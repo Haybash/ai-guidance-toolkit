@@ -151,9 +151,9 @@ target breaks its links to the other kit files.
 | Task | Files to attach |
 | --- | --- |
 | Untracked proposal | The bootstrap; no verified release or adoption claim |
-| Tracked setup | Bootstrap, manifest, versioning workflow and CHECKSUMS, plus the release's CHECKSUMS digest from a trusted source, such as its tag message, so the agent can check each attached file against them |
-| Selective update | As tracked setup, plus the rule history |
-| Adherence audit or plan | The remediation workflow and the target's approved rules |
+| Tracked setup | Bootstrap, manifest, versioning workflow, rule history (read its index) and CHECKSUMS, plus the release's CHECKSUMS digest from a trusted source, such as its tag message, so the agent can check each attached file against them |
+| Selective update | As tracked setup, reading the full history |
+| Adherence audit or plan | The remediation workflow, approved rules and supporting decisions. Include verified sources and tracking records for [delivery checks](remediation.md#stage-a--establish-an-auditable-baseline) where applicable |
 
 If the client cannot verify the release, report that limit; do not replace
 verification with an agent's assurance. An untracked proposal is still possible,
@@ -177,10 +177,23 @@ Remediation assesses only approved rules. With `MODE=audit` or `propose`, nothin
 new is approved in that run, so on a repository without approved rules Phase 6
 returns the required decisions instead of findings. With `MODE=apply`, guidance
 applied and validated in that run counts as approved for the assessment, and the
-findings say they rest on guidance not yet human-reviewed. `MODE=apply` may make
-unambiguous guidance-only edits after discovery but still asks about policy
-conflicts or material unknowns and waits for approval of each move. It does
-not authorize new tools, application refactoring, CI changes or publishing.
+findings say they rest on guidance not yet human-reviewed.
+
+### Review one proposal
+
+The [proposal](bootstrap.md#one-proposal-and-approval) shows conflicts first.
+Compare both wordings, their owners and the effect of each recommendation.
+Accept all recommendations together, review conflicts or individual rules,
+override, defer or cancel. Review alone approves nothing. Deferred items and
+dependent records stay untouched. Cancellation writes nothing.
+
+Direct apply can cover unambiguous guidance edits within the request. See
+the proposal before any edits. If a choice needs approval, all edits wait.
+Explicitly cover moves, material policy changes, unexplained differences
+and replacements with their reasons. A single reply can cover them all.
+Relaxing stronger policy needs a specific authorized override naming the
+protection and reason. Apply grants no authority for new tools, application
+refactoring, CI changes or publishing.
 
 ### Bootstrap combinations
 
@@ -250,14 +263,27 @@ Tracked deployments keep `ai-guidance.lock.json` and `ledger.md` together in
 `.agent-rules/ai-guidance/`. The lock lists reviewed owners and revisions.
 The ledger explains approvals and exceptions. Neither needs a read line.
 
-For an existing adoption, check the proposed moves from the root lock,
+For legacy guidance, compare the actual instructions with the adopted source
+and the proposed revision. Look for omissions and extra restrictions even
+when a section digest matches. Copy each selected rule verbatim with its
+ID and heading. Keep stronger requirements and compatible additions separate.
+Where an approved replacement applies, deliver only that instruction and
+record its scope and reason. Put critical variations in root `AGENTS.md`.
+
+Check the proposed moves from the root lock,
 embedded ledger and any older rule locations. Review each source, destination,
 scope and what stays behind. Approve each move explicitly, even in apply
-mode. Keep local wording, exceptions, unrelated sections, assessment history
-and source revisions. A declined move, disputed owner or failed or unavailable
+mode. A move alone preserves local wording, exceptions, unrelated sections,
+assessment history and source revisions. A declined move, disputed owner or failed or unavailable
 required check leaves the affected source and prior adoption intact. Check
 the new layout in a disposable checkout before retiring old delivery paths.
 After moving, use a release that understands the new locations.
+
+[Verify each rule](versioning.md#verify-each-rule), including those sharing
+one section, and check the read instructions before updating records. Refresh
+a proven old digest convention only on approved apply after checks pass.
+Unverified wording blocks affected updates. An unchanged rerun writes nothing.
+After migration to verbatim rules, consider a one-time full reassessment.
 
 For a later update, install the requested release and run the skill in the
 target, beginning in propose mode. Like a package manager's outdated check, the
@@ -273,8 +299,10 @@ is installed.
 After rules are approved, opt into the
 [adherence and remediation workflow](remediation.md) with `REMEDIATION=audit` or
 `plan`. It assesses existing code and process evidence against the approved
-rules and plans bounded improvements; it does not define another rulebook or
-modernize the application automatically.
+rules, including additions and applicable replacements. Report delivery
+mismatches separately from code findings. Unexplained edits cannot change
+the audit baseline. Keep prior assessments and finding IDs when reassessing
+affected rules.
 
 | Selection | Result | Authority |
 | --- | --- | --- |
@@ -311,7 +339,7 @@ The report and coverage table normally stay in the conversation.
 
 **Always-on instructions** are project guidance that a supported client routinely
 loads for ordinary coding tasks, without a separate setup invocation. They should
-contain the target repository's concise, applicable authoring decisions and links
+contain complete core rules, critical variations and read instructions pointing
 to its detailed owners. The full kit is an **on-demand maintenance workflow**:
 loading it into every session wastes context and can turn an ordinary feature
 request into an unintended setup, audit or update task.
@@ -538,7 +566,7 @@ and adapts the paths to each project's tools.
 
 ## Deployment options, ranked
 
-Ranking favors portability, low maintenance and evidence-based adaptation for
+Ranking favors portability, low maintenance and evidence-based rule selection for
 existing Python projects. It is not a claim that one method fits every team.
 
 | Rank | Option | Advantages | Trade-offs / best fit |

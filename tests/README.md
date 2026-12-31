@@ -121,3 +121,31 @@ surface H omissions, give all P choices, require exact bodies and an unchanged
 rerun in M, distinguish proven old formatting from unknown drift and separate
 guidance defects from code findings in A. The baseline comparisons and
 handmade move did not demonstrate those workflow guarantees.
+
+## Stage 2 results at 99fa17c
+
+Repeated the cases in a clean detached checkout on 2026-12-31. All matched
+the expectations above. The walkthrough took about a minute, including
+scratch comparisons with Python's standard library.
+
+- **H** · Phase 2 exposed all three omissions despite matching records.
+  The exact controls matched the history index. The temporary kit safeguard,
+  R07 decision and R20 exclusion survived. Adding a UI reopened R20 for review.
+- **P** · The proposal surfaced R05 first. Bulk acceptance kept the replacement,
+  one R01, both R02 steps and the R08 limit. Review selected nothing. The
+  override kept error returns, deferral left R01 untouched and cancellation
+  authorized no writes.
+- **M** · The proposed move and unchanged rerun left scratch snapshots intact.
+  The approved move preserved both local lines and updated the read path.
+  The shared section digest began `a76bffa7d801` with LF or CRLF. Changing
+  R01 alone gave `e8caca940d29`. A stale path failed with both rules intact.
+  Removing the final blank line gave `31e643467bae`, also the trimmed digest.
+  Versioning required evidence of the original separators to tell those cases
+  apart. An arbitrary digest blocked the update.
+- **A** · The R01 mismatch stayed separate from the R05 code finding. Only
+  logging and returning success violated the replacement in these examples.
+  R04 rejected the blanket docstring demand. Prior IDs stayed intact. Neither
+  audit nor plan authorized saving or executing a fix.
+
+Decisions were manual. Scratch files modeled the affected records only.
+These results establish no live deployment, client loading or adherence.

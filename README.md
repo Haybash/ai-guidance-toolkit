@@ -7,15 +7,17 @@
 AI Guidance Toolkit is a **versioned rules-and-workflow bundle** for guiding
 AI-assisted repository organization, structure and coding best practices. Its
 primary purpose is development guidance, not deployment. The bootstrap, agent
-delivery guidance, optional assessment and version tracking support adapting and
+delivery guidance, optional assessment and version tracking support selecting and
 maintaining those rules in a particular repository.
 
 ## What this toolkit does
 
-- **Define development guidance:** [rules](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
+- **Define development guidance:** [rules](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--copy-selected-rules-verbatim)
    for maintainable code, repository organization, documentation, testing and security.
-- **Adapt guidance to each repository:** [the bootstrap](skills/ai-guidance-toolkit/bootstrap.md) respects
-   existing conventions, tooling, contracts and approved policies.
+- **Select rules for each repository.** [The bootstrap](skills/ai-guidance-toolkit/bootstrap.md)
+   compares existing guidance with the catalog. It copies selected rules verbatim,
+   keeps stronger local requirements and separates additions. An approved local
+   replacement takes the place of the source in its agreed scope.
 - **Make guidance usable by coding agents:** [agent delivery](skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
    puts critical rules in root `AGENTS.md` and tells each client when to read
    shared detail in `.agent-rules/` or a folder's own `AGENTS.md`.
@@ -41,7 +43,7 @@ guidance lives and leaves application structure and tooling to each project.
 The general principles cover design and reuse, architecture, test integrity,
 security, documentation, approval and human accountability. The
 **language-specific rules and bootstrap currently target Python repositories**
-(see the [rule catalog](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale));
+(see the [rule catalog](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--copy-selected-rules-verbatim));
 the broader name does not make those clauses universal.
 
 It is a documentation-and-workflow toolkit, not an executable application,
@@ -73,15 +75,20 @@ or cloning these documents installs nothing.
    nothing is written. The [bootstrap inputs](skills/ai-guidance-toolkit/bootstrap.md#optional-inputs)
    list every option. Without skill support, use the
    [sample deployment prompt](skills/ai-guidance-toolkit/deployment-guide.md#run-without-skill-support).
-3. Confirm the clients and modes you use. Review the evidence, applicability
-   decisions, ownership and proposed files. Approve the changes you want in
-   the same conversation, including each move of existing guidance or records.
+3. Confirm the clients and modes you use. For [existing guidance](skills/ai-guidance-toolkit/deployment-guide.md#updates-and-version-tracking),
+   check omissions and extra restrictions even if the recorded digest matches.
+   Review conflicts or individual rules, override or defer choices, cancel or
+   approve the recommendations together. Check the evidence, applicability,
+   owners and files. Explicitly cover each move, policy change, resolution of
+   unexplained differences and replacement with its reason in the same reply.
 4. Review the resulting diff and reported checks. In a fresh session, verify that
    each intended client loads the guidance with a safe read-only task. Commit
    through the repository's normal human review process.
 
 For a read-only review choose `MODE=audit`; to check code against approved rules
-add `REMEDIATION=audit` or `plan`. Every combination, with example prompts, is in
+add `REMEDIATION=audit` or `plan`. The report separates delivery issues from
+code findings. Saving an assessment and implementing a batch each need separate
+approval. Every combination, with example prompts, is in
 [mode and remediation combinations](skills/ai-guidance-toolkit/deployment-guide.md#mode-and-remediation-combinations).
 
 ## Where things live
@@ -98,7 +105,7 @@ add `REMEDIATION=audit` or `plan`. Every combination, with example prompts, is i
 
 ## Rules
 
-The [bootstrap's rule catalog](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
+The [bootstrap's rule catalog](skills/ai-guidance-toolkit/bootstrap.md#rule-catalog--copy-selected-rules-verbatim)
 is the single rule inventory; this list is navigation only. Each run explains
 every rule group's disposition for the target.
 
@@ -128,6 +135,6 @@ every rule group's disposition for the target.
 
 The kit is licensed under [MIT No Attribution (MIT-0)](LICENSE); the skill
 folder carries an identical copy, so installed copies include it. MIT-0 does not
-require keeping the copyright or license notice, so guidance adapted into a
+require keeping the copyright or license notice, so guidance copied into a
 target repository needs no attribution. The author attribution applies to this
 guidance kit, not to target repositories or their software.

@@ -6,7 +6,7 @@ For AI Guidance Toolkit maintainers and repository-guidance owners preserving
 provenance and updating only applicable guidance. This document owns the source
 identity and revision conventions, release identity and verification, the target
 lock file and ledger, and the reconciliation procedure, not the development
-rules themselves. The [bootstrap catalog](bootstrap.md#rule-catalog--adapt-do-not-paste-wholesale)
+rules themselves. The [bootstrap catalog](bootstrap.md#rule-catalog--copy-selected-rules-verbatim)
 owns those rules; the [manifest](release.json) alone owns numeric source metadata;
 the [changelog](CHANGELOG.md) owns the release history. Explicitly read this
 workflow, the manifest and the [rule history](rule-history.md) (its index for
@@ -320,7 +320,7 @@ adoption.
    Include any legacy digest refresh and all entries sharing affected
    sections. If nothing changed, propose no edits, date updates or log entries.
 6. **Apply only authorized guidance.** Keep existing owners except for explicitly
-   approved [moves](bootstrap.md#phase-4--apply-the-authorized-adaptation).
+   approved [moves](bootstrap.md#phase-4--apply-the-approved-guidance).
    Leave declined moves and dependent edits untouched. Resolve material
    conflicts before editing affected clauses. Do not regenerate every rule,
    overwrite unapproved portions or refactor the application to satisfy new prose.

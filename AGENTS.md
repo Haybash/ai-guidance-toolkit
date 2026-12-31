@@ -103,8 +103,20 @@ Recorded so they are not proposed again without new information.
     versioning.md.
   - Trimming the overlap between R03, R07 and R11.
   - Spelling out in R05 that retries are logged separately; R19 covers them.
-  - A fixed "essential" sentence per rule, which conflicts with "adapt, do not
-    paste wholesale".
+  - Rewriting selected rules or reducing them to an essential sentence. A
+    matching section digest can preserve omissions, as the [historical
+    cases](tests/README.md) show. Compare each complete rule with its source.
+  - Per-point checklists, quote tables, mandatory bullet tags and individual
+    sign-offs. They repeat the source review at every adoption. Keep one
+    proposal with the evidence needed to decide actual differences.
+  - Hedge-word scores and extra model judges. Neither can establish local
+    authority or applicability. Extra calls also add cost and dependencies.
+  - Automatic restoration or blanket replacement. Either can erase stronger
+    policy or an approved exception. Keep decisions explicit and preserve
+    the ledger. Per-rule lock fields would require migration when existing
+    source references and owner digests already support direct comparisons.
+  - Putting every rule in the root loads irrelevant detail on ordinary tasks.
+    Keep scoped owners and verify read paths alongside the text.
   - Defaulting `check-release` to compare against `main`; that fails on older
     tags.
   - Integrating or targeting rule-sync tools (Ruler, rulesync, APM): an extra

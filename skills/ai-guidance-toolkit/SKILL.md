@@ -1,6 +1,6 @@
 ---
 name: ai-guidance-toolkit
-description: Sets up, updates or audits the development and AI coding-agent guidance of a Python repository by adapting AI Guidance Toolkit's rules to that repository's own conventions, with an optional read-only adherence assessment. Use only when the user explicitly asks to run AI Guidance Toolkit, or to set up, update or audit a repository's guidance with it. Not for ordinary coding tasks.
+description: Sets up, updates or audits a Python repository's development and AI coding-agent guidance using verbatim toolkit rules and explicit local decisions, with an optional read-only adherence assessment. Use only when the user explicitly asks to run AI Guidance Toolkit, or to set up, update or audit a repository's guidance with it. Not for ordinary coding tasks.
 argument-hint: "[MODE=audit|propose|apply] [REMEDIATION=off|audit|plan] [TARGET_ROOT=path]"
 disable-model-invocation: true
 license: MIT-0
@@ -38,6 +38,14 @@ Take input values from the user's request, for example
 [optional inputs](bootstrap.md#optional-inputs) define every input and its
 default; the defaults are `MODE=propose` and `REMEDIATION=off`.
 
+Audit and propose write nothing. Compare existing wording with the source
+even if a legacy digest matches. For propose or apply, present a
+[single proposal](bootstrap.md#one-proposal-and-approval).
+Apply only authorized changes. Keep selected rules intact, additions separate
+and only the approved replacement in its scope. Verify delivery before
+advancing records. Saving an assessment and executing a remediation batch
+each require separate approval.
+
 ## What to read
 
 Read each file in full when its step applies. A link or a summary is not a read.
@@ -50,7 +58,8 @@ Read each file in full when its step applies. A link or a summary is not a read.
 3. [remediation.md](remediation.md), only when `REMEDIATION` is `audit` or `plan`
    (bootstrap Phase 6). If the user asks only for the adherence assessment of a
    repository that already has approved rules, follow remediation.md instead of
-   the bootstrap.
+   the bootstrap. For tracked assessments, follow its [delivery checks](remediation.md#stage-a--establish-an-auditable-baseline)
+   even when running independently. Report missing evidence as unverified.
 4. [rule-history.md](rule-history.md): its index for tracked setup, which gives
    each rule text's digest for the lock file, and all of it during an update,
    where its entries are the earlier rule texts the reconciliation compares

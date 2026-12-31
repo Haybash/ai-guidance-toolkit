@@ -268,7 +268,9 @@ or permits blanket replacement. A relaxation requires a specific authorized
 override naming the protection and reason. Do not ask again for choices
 already covered. Reopen affected items if the facts or proposed effects change.
 
-## Rule catalog — adapt, do not paste wholesale
+<a name="rule-catalog--adapt-do-not-paste-wholesale"></a>
+
+## Rule catalog — copy selected rules verbatim
 
 Adapt the selection and layout to the repository. Keep each selected rule
 intact. After adoption the effective rules govern contributors and agents.
@@ -933,7 +935,9 @@ paths from the target repository root, even when starting in a subfolder.
    with the ledger if moving it is approved. Preserve all runs and findings.
    Never give records a rule read line.
 
-## Phase 4 — Apply the authorized adaptation
+<a name="phase-4--apply-the-authorized-adaptation"></a>
+
+## Phase 4 — Apply the approved guidance
 
 Work only in apply mode and within the approved scope. Recheck the source,
 local text and decisions against the proposal before writing.
