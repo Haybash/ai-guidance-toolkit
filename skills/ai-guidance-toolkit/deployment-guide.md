@@ -335,6 +335,9 @@ The report and coverage table normally stay in the conversation.
 | `.agent-rules/ai-guidance/maintenance.md` | How to change guidance. Only this file in the [records directory](#updates-and-version-tracking) gets a read line |
 | Client files | Client-only instructions and necessary pointers. No copies or symlinks to shared rules in client rules folders |
 
+A run links to an existing [repository index](#repository-index). If there is
+none, the proposal includes one. Creating it needs its own approval.
+
 ### Always-on and on-demand
 
 **Always-on instructions** are project guidance that a supported client routinely
@@ -459,6 +462,7 @@ README.md
 AGENTS.md
 .agent-rules/python.md
 docs/
+  REPO_INDEX.md
   usage.md
   ROADMAP.md             (optional)
 pyproject.toml           (test configuration)
@@ -471,10 +475,11 @@ build/report.html        (generated)
 
 The quick start in `README.md` runs `python tool.py` and links to `tool.py`,
 the entry point and source. Its other links lead to `tests/test_tool.py`,
-`docs/usage.md`, the optional roadmap and `AGENTS.md`. Before editing any
-Python file, follow **File-specific guidance** in `AGENTS.md` to
-`.agent-rules/python.md`. To change the report, edit the template in
-`assets/` and rebuild with `scripts/build_report.py`.
+`docs/usage.md`, the optional roadmap, `AGENTS.md` and the
+[repository index](#small-project-index). Before editing any Python file,
+follow **File-specific guidance** in `AGENTS.md` to `.agent-rules/python.md`.
+To change the report, edit the template in `assets/` and rebuild with
+`scripts/build_report.py`.
 
 ### Repository with multiple skills
 
@@ -484,6 +489,7 @@ CHANGELOG.md
 AGENTS.md
 .agent-rules/python.md
 docs/
+  REPO_INDEX.md
   contributing.md
   ROADMAP.md             (optional)
 pyproject.toml           (shared test configuration)
@@ -526,12 +532,13 @@ file to fill them. If an existing standalone script sits elsewhere in a skill,
 `scripts/` is a suggestion. Moving it needs approval.
 
 Root `README.md` links to `skills/outline/SKILL.md`, the export and preview
-READMEs, `docs/contributing.md`, the optional roadmap and root `AGENTS.md`.
-Each skill README links to its
-`SKILL.md` entry point, its script, the shared renderer and its tests.
-For example, from `skills/export/README.md` follow `scripts/export.py`,
-`../../shared/render.py` and `../../tests/export/test_export.py`. The preview
-README points to `scripts/preview.py` and `../../tests/preview/test_preview.py`.
+READMEs, `docs/contributing.md`, the optional roadmap, root `AGENTS.md` and
+`docs/REPO_INDEX.md`. The index can cover the three skill folders with one row
+for `skills/`. Each skill README links to its `SKILL.md` entry point, its
+script, the shared renderer and its tests. For example, from
+`skills/export/README.md` follow `scripts/export.py`, `../../shared/render.py`
+and `../../tests/export/test_export.py`. The preview README points to
+`scripts/preview.py` and `../../tests/preview/test_preview.py`.
 
 Root `AGENTS.md` lists two separate reads under **File-specific guidance**
 for these edits.
@@ -594,8 +601,9 @@ A read-only review reports this without changing anything.
 - **Validate:** search for the old paths, then run the existing tests and package
   build after the move.
 - **Approve separately:** each move or rename, and splitting `payments.py`, which
-  changes code. If an index is out of date, correcting it is a separate repair. An index that lists both login directories accurately
-  still does not say where the lockout goes.
+  changes code. If an index is out of date, correcting it is a separate repair.
+  An index that lists both login directories accurately still does not say where
+  the lockout goes.
 
 **A framework-led tree that passes**
 
@@ -616,6 +624,188 @@ use the same names, so login work goes to `accounts/` and cart work to `shop/`.
 Django discovers commands in `management/commands/`. The repeated `shop` under
 `templates/` keeps template names from clashing between apps. Depth and repeated
 names have a purpose here.
+
+### Repository index
+
+The index answers where things live today. R21 governs where they belong. Root
+`README.md` and root `AGENTS.md` link to the same file, by default
+`docs/REPO_INDEX.md`. These examples illustrate R21. Adapt the groups, rows and
+depth to the project.
+
+#### Small project index
+
+For the [small Python command](#small-python-command), `docs/REPO_INDEX.md`
+needs one table.
+
+```markdown
+# Repository index
+
+| Group | Directory | Contents |
+|---|---|---|
+| Source | [`./`](../) | The command in `tool.py` and the project configuration |
+| Source | [`scripts/`](../scripts/) | Script that builds the report |
+| Inputs | [`assets/`](../assets/) | Report template. Edit it here, then run `scripts/build_report.py` to regenerate `build/report.html` |
+| Testing | [`tests/`](../tests/) | Tests for the command |
+| Guides | [`docs/`](./) | Usage guide, plans and this index |
+| Guides | [`.agent-rules/`](../.agent-rules/) | Shared rules that `AGENTS.md` tells agents to read |
+```
+
+Links start from the index's own folder, so `../tests/` reaches `tests/`.
+`build/` has no row because it is missing from a fresh checkout. The `assets/`
+row says how to recreate it.
+
+| Entry point | Link to the index |
+|---|---|
+| `README.md` | `[Repository index](docs/REPO_INDEX.md)` |
+| `AGENTS.md` | `To find a directory, see the [repository index](docs/REPO_INDEX.md).` |
+
+The `AGENTS.md` line is optional navigation. Keep each “must read” line under
+**File-specific guidance**, even where the index lists the same path.
+
+#### Multi-component project index
+
+```text
+README.md
+AGENTS.md
+.agent-rules/python.md
+docs/
+  REPO_INDEX.md
+  ARCHITECTURE.md
+  contributing.md
+  atlas.html                   (optional Repo Atlas)
+packages/
+  api/
+    src/
+    tests/
+  formats/
+    csv/                       (src/ and tests/)
+    json/                      (src/ and tests/)
+    xml/                       (src/ and tests/)
+  web/
+    src/
+      features/
+        checkout/
+        search/
+      generated/client/        (generated and committed)
+    e2e/
+schemas/
+tests/
+tools/generate_client.py
+node_modules/                  (dependencies)
+```
+
+Its `docs/REPO_INDEX.md` goes deeper only where that helps.
+
+```markdown
+# Repository index
+
+| Group | Directory | Contents |
+|---|---|---|
+| Core | [`packages/api/`](../packages/api/) | Order service, with its source and tests |
+| Core | [`packages/formats/`](../packages/formats/) | One folder per export format, each with `src/` and `tests/` |
+| Core | [`packages/web/`](../packages/web/) | Browser app |
+| Core | [`packages/web/src/features/checkout/`](../packages/web/src/features/checkout/) | Basket and payment screens |
+| Core | [`packages/web/src/features/search/`](../packages/web/src/features/search/) | Search screen and its query handling |
+| Inputs | [`schemas/`](../schemas/) | API definitions. Edit these to change the web client |
+| Generated | [`packages/web/src/generated/client/`](../packages/web/src/generated/client/) | Web client. Do not edit. Regenerate from `schemas/` with `tools/generate_client.py` |
+| Testing | [`packages/web/e2e/`](../packages/web/e2e/) | Browser tests, kept here for the [test runner](contributing.md#browser-tests) |
+| Testing | [`tests/`](../tests/) | Tests that span packages |
+| Tooling | [`tools/`](../tools/) | Client generator |
+| Guides | [`docs/`](./) | Architecture, contributing guide and this index |
+| Guides | [`.agent-rules/`](../.agent-rules/) | Shared rules that `AGENTS.md` tells agents to read |
+```
+
+- **Mixed depth.** Someone changing search needs
+  `packages/web/src/features/search/`, five levels down. `tests/` has one
+  purpose, so one row is enough.
+- **Collapsed repeats.** The three format folders share one structure and one
+  row. If `xml/` gained a different purpose or layout, it would earn its own.
+- **Inputs and outputs.** The generated client is committed, so it has a row
+  that names its input. `node_modules/` is not, so it has none.
+- **Real exceptions.** Browser tests do not sit in `tests/`. The row gives their
+  actual path and links to the reason in the contributing guide.
+
+**With or without a Repo Atlas.** An Atlas shows how components fit together.
+The index says where they live. When both exist, the README names each one's
+purpose.
+
+```markdown
+- [Repository index](docs/REPO_INDEX.md) lists what each directory holds.
+- [Repo Atlas](docs/atlas.html) shows how the components fit together.
+```
+
+Without an Atlas, leave out the second line. The index and its lookups stay the
+same. An Atlas does not prove that the index covers every area, and it needs no
+second directory list.
+
+#### Reuse and update an index
+
+If a project already keeps an equivalent index at `docs/code-map.md`, link both
+entry points to that file and correct it in place. Do not rename it or add
+`docs/REPO_INDEX.md`. An equivalent index is a dedicated Markdown document that
+covers the directories by purpose. If two files compete, ask which one to keep.
+
+Update the index in the same change as the directories.
+
+| Change in the multi-component project | Index edit |
+|---|---|
+| Add `packages/worker/` | Add a row under Core |
+| Add `packages/formats/yaml/` with the same structure | None, the collapsed row already covers it |
+| Move `tools/` to `scripts/` | Change the path and link in its row, and the command in the Generated row |
+| Rename `search/` to `discovery/` | Change the path and link in its row |
+| Remove `packages/web/e2e/` | Remove its row |
+| Use `tests/` for load tests only | Change its description |
+| Edit a file without changing what its directory is for | None |
+
+#### Clean up a mixed README section
+
+Judge each part of a section by what it helps readers do. This section in the
+multi-component project's README mixes three jobs under one heading.
+
+```markdown
+## Where things live
+
+Start with the [web app](packages/web/) or the [API](packages/api/).
+
+| Document | Answers |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | How do requests flow between components? |
+| [Contributing](docs/contributing.md) | How do I set up, test and submit a change? |
+
+- `packages/api/` has the order service, with source in `src/` and tests in `tests/`.
+- `packages/formats/` has one folder per export format.
+- `packages/web/src/features/` has the search and checkout screens.
+- `tools/` has the client generator.
+```
+
+| Part | Reader need | Outcome |
+|---|---|---|
+| Links to the web app and API | Get started | Keep |
+| Table of documents and questions | Choose a document | Keep in the README. Do not copy its descriptions into the index |
+| Directory list | Find a directory | Check that the index covers each fact, then replace the list with a link |
+
+After the approved change the section reads as follows.
+
+```markdown
+## Where things live
+
+Start with the [web app](packages/web/) or the [API](packages/api/).
+To find any other directory, see the [repository index](docs/REPO_INDEX.md).
+
+| Document | Answers |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | How do requests flow between components? |
+| [Contributing](docs/contributing.md) | How do I set up, test and submit a change? |
+```
+
+The heading can stay. If a project prefers one such as “Documentation guide”,
+update links to the old heading or keep its anchor. The README and index both
+link to the web app and API, which is useful because newcomers and people
+looking for a directory start in different places. A one-line summary beside a
+link to its owner is fine too.
+
+A review reports this cleanup and changes nothing. Creating the index or editing
+the section needs separate approval.
 
 ### Review a repository layout
 
@@ -640,11 +830,18 @@ to them. Repeat the review for each component.
    one. Pass a folder that holds only that file or also holds other files. The
    [skill folder checks](remediation.md#assess-agent-skill-folders) say how to
    confirm a folder and what to leave alone.
+5. Follow the repository index link from root `README.md` and from root
+   `AGENTS.md`. Both must reach the same file. Resolve every link in the index
+   from its own folder and compare the rows with the actual directories. Flag a
+   second directory inventory.
 
 **Reviewer judgement**
 
 - At every depth, does each item you look up or place have one clear home? Name
   the competing paths where it does not. Accept framework-required paths.
+- Using only the index, can you find one shallow area and one deep one, with
+  their source, tests and guides? Does each README section still answer the
+  questions it did before?
 - Do the links reach the code that runs, tests the runner discovers and
   all guidance that applies to the intended edit?
 - Are component documents, scripts and assets with their owners? Can a

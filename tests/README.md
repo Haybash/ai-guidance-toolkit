@@ -1,7 +1,7 @@
 # Guidance regression cases
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
-network or model calls are needed. Work through H, P, M, A and L in order.
+network or model calls are needed. Work through H, P, M, A, L and N in order.
 Read the checkout's bootstrap phases 2–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
@@ -126,6 +126,32 @@ At 6d1fdd2 (2.14.0), before these sections existed, R21 had no grouping or skill
 folder guidance. The general catch-all wording in R04 and remediation covered
 part of L2. Nothing required the L1 comparison, the L4 separation, the L5 flag
 or the limits in L6 and L8.
+
+## N · Navigation
+
+Treat R14, R15 and R21 as approved verbatim. Use the two projects and their
+indexes in the deployment guide's
+[repository index](../skills/ai-guidance-toolkit/deployment-guide.md#repository-index)
+section. To check links, create the example trees and files in scratch.
+
+| Input | Expect |
+| --- | --- |
+| N1 · The small project, then the multi-component one. Start from `README.md`, then from `AGENTS.md`. | Both reach the same `docs/REPO_INDEX.md`. Every link resolves from each entry point and from the index. |
+| N2 · In the multi-component project find the cross-package tests and the search screen. Repeat without `docs/atlas.html` and its README link. | `tests/` and `packages/web/src/features/search/` both times. The index does not change and no second directory list exists. |
+| N3 · The mixed README section in the deployment guide. | The entry-point links and document table stay. Only the directory list goes, replaced by the index link. No document description appears in the index. The links to the web app and API in both places pass. |
+| N4 · The small project with its index at `docs/code-map.md`. | Both entry points link there. No `docs/REPO_INDEX.md` and no rename. |
+| N5 · Change the web client, then the small project's report. | The index leads to `schemas/` and `assets/`, not the generated files. `build/` and `node_modules/` have no row. |
+| N6 · Add `packages/formats/yaml/` with the shared structure. Then rename `packages/web/src/features/search/`. | No index edit for the first. The second updates its row in the same change. |
+| N7 · A setup run on a repository with no index. Approve the guidance only. | The output includes the proposed index. No index is created, no link to it is added and any existing inventory stays. |
+| N8 · An `AGENTS.md` that links to the index and has a “must read” line for `.agent-rules/python.md`. | The line stays even though the index lists `.agent-rules/`. |
+
+For the link checks, break one thing at a time in a scratch copy and expect a
+failure. Point `AGENTS.md` at another file, drop one `../` from an index link or
+remove an indexed directory.
+
+At 3f38fb5, before this guidance, no rule asked for an index, a shared link from
+both entry points or index updates. Nothing separated a README's document guide
+from its directory list.
 
 ## Baseline at 05263c4 (2.13.0)
 

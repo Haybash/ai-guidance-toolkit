@@ -186,6 +186,25 @@ and where they would put a related one.
 
 The deployment guide has [worked examples](deployment-guide.md#find-and-place-items-at-any-depth).
 
+### Assess the repository index and README navigation
+
+Where approved rules cover navigation (R21 with R14 and R15), start from root
+`README.md` and root `AGENTS.md` and look up real directories.
+
+- **Reuse what exists.** Look for an equivalent index at any path before
+  reporting one as missing. A different name or location is no gap.
+- **Judge README sections by use, not by heading.** Keep the guide to which
+  document answers each question and links to key entry points. In a mixed
+  section, propose consolidating only the detailed directory inventory in the
+  index and linking to it. Never propose copying document descriptions there.
+- **Accept useful repetition.** Shared links and brief summaries that point to
+  their owner are no gap where they serve different readers.
+- **Leave optional maps optional.** A missing visual map is no gap. An existing
+  one does not show that the index covers the directories.
+
+Creating, repairing or consolidating content needs separate approval. The
+deployment guide has a [worked example](deployment-guide.md#clean-up-a-mixed-readme-section).
+
 ### Assess agent skill folders
 
 Confirm a skill folder from a client's skill location, a plugin manifest or the

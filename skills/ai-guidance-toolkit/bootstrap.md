@@ -93,7 +93,7 @@ Build a compact evidence table covering:
 | Python support | Declared minimum and tested versions, platforms, runtime constraints and any metadata/CI disagreement |
 | Packaging | Build backend, dependency/lock management, development environment, entry points, package data and distribution checks |
 | Validation | Existing tests, fixtures, lint/format/type/security/build checks; snapshot or golden-file convention, if any; browser UI testing tool and how a local environment starts, with its startup cost; exact definitions, working directory, prerequisites and side effects; no assumed tool stack |
-| Documentation | Existing overview/index, contributor workflows, detailed rules, references and topic owners; gaps, duplicates and intentional summaries |
+| Documentation | Existing overview/index, any directory index and its path, contributor workflows, detailed rules, references and topic owners; gaps, duplicates and intentional summaries |
 | Agents | Intended clients/harnesses and usage modes; native guidance files already present; settings/version/discovery constraints and scope |
 | Policy and safety | Approved tools/data use, AI disclosure/source notices if applicable, licensing, sensitive inputs, local artifacts and controlled execution environments |
 | Delivery | Applicable review/release expectations and the requested outcomes; optional ticket criteria, not ticket status as proof of implementation |
@@ -215,10 +215,18 @@ Propose the smallest useful structure:
   Keep contributor procedures at their owners and give each agent rule one home.
 - Link useful guidance from the existing overview/contributor navigation. Do not
   create a new universal documentation map when a maintained index already fits.
-- Give agents a short orientation in the core layer: a few lines naming the main
-  packages, entry points and where tests and configuration live, or a link to an
-  existing architecture document. List only what rarely changes, and update it
+- Give agents a short orientation in the core layer: a few lines naming the
+  essential entry points and a link to the repository index (R21) for finding
+  directories. Link an existing architecture document where useful. Do not
+  repeat the directory inventory. List only what rarely changes, and update it
   when the layout changes (R14).
+- Look for an existing directory index at any path before proposing one. Link
+  an equivalent index where it is. If several compete, ask which one owns the
+  inventory. If none exists, include the proposed path and table in the output.
+  Creating or repairing an index, or consolidating an inventory into it, needs
+  its own explicit approval. Approving the guidance does not cover it. Until the
+  index exists, leave out links to it, keep any existing inventory and name the
+  main packages and where tests and configuration live in the orientation.
 - If Phase 1 classed the layout as early or absent, write the layout proposal
   (R04, R21) itself in the run's output, as a follow-up, not only a note that one is
   needed: the target modules and their responsibilities, where tests,
@@ -412,6 +420,29 @@ avoid empty directories and placeholder documents.
   `docs/`, including `docs/ROADMAP.md` if there is a roadmap. Keep a project
   `CHANGELOG.md` at the root when used. Keep supplemental READMEs, package
   changelogs and shipped documents beside what they describe.
+- **Repository index.** Keep one Markdown index of the directories, by default
+  `docs/REPO_INDEX.md`. Reuse an equivalent index at its existing path. Link
+  root `README.md` and root `AGENTS.md` straight to that file instead of
+  repeating its inventory there. Keep rules and required reads where agents
+  must see them. A link to the index never replaces one.
+  - Use a table with Group, Directory and Contents. Group rows by purpose.
+    Show each repository-relative path as a link that resolves from the index
+    and briefly say what the directory holds.
+  - Cover every functional area so readers can find related source, tests and
+    guides without a list of every file. Choose depth by purpose in each
+    branch. Include deeper paths that distinguish components, tasks or
+    ownership, and give a simple area one row. Combine repeated structures
+    whose differences do not affect navigation. Split a large table by group.
+  - Name the maintained input for generated output. Leave out caches,
+    dependencies, temporary files and other directories missing from a fresh
+    checkout.
+  - Describe the actual tree. Link each layout exception to its recorded
+    reason.
+  - Update the index in the same change that adds, moves, renames, removes or
+    repurposes a relevant directory.
+  - Keep the index usable on its own. If the project also has a visual map,
+    label the two links by what each shows and keep the directory inventory
+    in the index alone.
 - **Source and tests.** Keep source with its package and tests where the
   runner finds them. Prefer `tests/` when there is no convention. Link each
   component to its tests, including those in a shared suite.
@@ -723,6 +754,14 @@ is the owner; split a topic out only when it gains a distinct reader or a second
 document needs to link to it, not because the README grew. A fact stated in both
 the README and another document is the signal to check.
 
+Keep the README's links to key entry points and its guide to which document
+answers each question. Judge a section by what it helps readers do, not by its
+heading. Where a section also lists directories in detail, consolidate only that
+inventory in the repository index (R21) and link to it. Do not copy the document
+descriptions into the index. Shared links and brief summaries that point to
+their owner are fine where they serve different readers (R14). Keep existing
+links working when a heading changes.
+
 ### R16 — Effective, agent-aware instruction delivery
 
 Write always-on and must-never-break rules directly in root `AGENTS.md`,
@@ -883,7 +922,7 @@ requires.
 | Layer | Loads | Default rules |
 | --- | --- | --- |
 | **Core** | Every task, from the always-on entry point | R01, R02, R10–R14, R17, R18 and all critical local variations |
-| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance R16. Browser UI changes and end-to-end tests R20. Layout proposals and file placement R21 |
+| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance R16. Browser UI changes and end-to-end tests R20. Layout proposals, file placement and directory changes R21 |
 | **Task-triggered** | When the agent judges that a task matches a description | Optional detail for recognizable tasks, such as adding or changing a dependency (R08, R13), using external material (R13), changing a public contract (R04) or changing the user-visible behavior of a browser UI (R20) |
 
 - Keep one complete owner per rule. Where a scoped rule matters earlier,
@@ -1079,6 +1118,9 @@ this bootstrap, perform the same checks by inspection.
 - Check relative links/anchors, overview reachability, preserved useful anchors,
   canonical ownership, complete core rules, accurate reminders and
   noncontradictory adapters.
+- Where a repository index exists, follow it from root `README.md` and root
+  `AGENTS.md`. Check that both reach the same file, that every link in it
+  resolves from its own folder and that its rows match the actual tree.
 - Reconcile every rule group's disposition with the implemented owners. Explain
   exclusions, unresolved decisions and legitimate stronger local requirements.
 - For tracked adoption, verify the lock entries against actual local owners,
