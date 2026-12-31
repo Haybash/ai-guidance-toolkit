@@ -488,6 +488,39 @@ for these edits.
 Read both for the export script, only the Python topic for its test or
 the preview script, and only the folder instructions for the export template.
 
+### Review a repository layout
+
+Start with the repository's file list and the exceptions in each owning
+guide. Include project guides found outside `docs/`, even if nothing links
+to them. Repeat the review for each component.
+
+**Mechanical checks**
+
+1. Check for root `README.md`. Compare project guides, the project changelog
+   and any roadmap with R21's paths, matching case. Flag a root `ROADMAP.md`
+   even if its link works. Skip the roadmap check when none exists.
+2. Walk from the root README through any component READMEs to the entry
+   point, source, tests, guides and applicable agent instructions. Resolve
+   each local link from its own file and check any heading it names.
+   Check required reads in `AGENTS.md` too. Flag missing routes and broken
+   links, including links to an absent roadmap.
+3. Compare tool paths with the project's configuration and documented
+   discovery checks. For example, if the VS Code extension root is
+   `editors/code/`, then `editors/code/package.json` passes.
+
+**Reviewer judgement**
+
+- Do the links reach the code that runs, tests the runner discovers and
+  all guidance that applies to the intended edit?
+- Are component documents, scripts and assets with their owners? Can a
+  contributor tell which inputs to edit and which outputs to regenerate?
+- For each deviation, does the owning guide give the path, reason and a
+  check that confirms the exception? Leave unverified exceptions open.
+
+Hand off each finding with the expected and observed paths, the check and
+its result. Separate confirmed exceptions from proposed fixes. Get approval
+before moving files, then repeat the affected checks after changes.
+
 ### Why these locations?
 
 The comparison below uses `utility-skills` at `ceecb74f45e8` (its `README.md`,
