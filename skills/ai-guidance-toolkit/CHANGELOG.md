@@ -14,6 +14,26 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.14.0 — 2026-12-31 — preserve complete rules during adoption and updates
+
+- A matching section digest can hide omissions in an earlier adaptation.
+  Bootstrap revision 16 and skill launcher revision 5 compare existing
+  guidance with the source before edits. Copy each selected rule verbatim
+  into one shared owner. Keep local additions separate and deliver only
+  the approved replacement where it applies.
+- Deployment guide revision 10 shows how to review differences in one
+  proposal. For an existing adoption, start in propose mode. Preserve
+  stronger local requirements and prior decisions. Get explicit approval
+  for moves and replacements before applying changes.
+- Versioning revision 6 checks each rule against its exact source text,
+  even when several rules share a section. Verify wording and read paths
+  before updating the lock and ledger. Remediation revision 6 reports
+  delivery errors separately from code findings. After migration, consider
+  a full reassessment. Saving it and applying fixes need separate approval.
+- R01, R02, R03, R15 and R18 have editorial changes only. Earlier wording
+  remains available by digest. All rule IDs and revisions stay unchanged,
+  no rules retire and existing lock files and ledgers remain compatible.
+
 ## 2.13.0 — 2026-12-30 — repository layout and navigation
 
 - R21 revision 1 gives readers a route from the root README to source,

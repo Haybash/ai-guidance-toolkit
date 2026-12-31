@@ -586,7 +586,7 @@ private absolute path or global policy into a shared install.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-12-30. Recheck the target's actual version and settings at deployment.
+2026-12-31. Recheck the target's actual version and settings at deployment.
 Current web documentation may describe features unavailable in an installed
 client.
 
@@ -600,7 +600,7 @@ client.
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-12-30.
+sources on 2026-12-31.
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
@@ -612,7 +612,7 @@ sources on 2026-12-30.
 - [Grok Build skills: locations and `disable-model-invocation`](https://docs.grok.com/build/agents-window/skills)
 
 The `skills` command's sources, tag pinning (`owner/repo#ref`), flags and
-copy-versus-link behavior were checked against its version 1.7.4 on 2026-12-30.
+copy-versus-link behavior were checked against its version 1.7.4 on 2026-12-31.
 
 - [`skills` command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md)
 - [Requirements and telemetry](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/README.md)

@@ -826,7 +826,7 @@ Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
 clients for this layout. No other client has been tested, even if it reads
 `AGENTS.md`. The other entries describe discovery options only.
 The client notes above were checked against the official sources on
-2026-12-30. Confirm current behavior before relying on them.
+2026-12-31. Confirm current behavior before relying on them.
 
 Verify imports and context limits, including from nested launch directories.
 For a selected client without native discovery, use a verified pointer where
