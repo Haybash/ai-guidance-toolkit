@@ -116,7 +116,9 @@ If no approved policy is available, report that gap. Do not invent vendor approv
 disclosure obligations. Pause affected work if authorization depends on it.
 
 On every run, inventory shared and client-only rules, imports, copies and
-links, including local rules outside the catalog. Check both the old locations
+links, including local rules outside the catalog and any memory files the
+repository maintains for agents. Leave personal, user-global and
+provider-managed memory alone. Check both the old locations
 (root `ai-guidance.lock.json`, ledger and assessment sections in guidance)
 and `.agent-rules/ai-guidance/`, plus any separately agreed record owner.
 Read all candidates before deciding what is missing. Flag competing records
@@ -250,6 +252,9 @@ Compare each existing section with the [shared layout](#shared-repository-rules)
 List each proposed move separately, including splits, records and removal of
 copies or links. Show source and destination paths and sections, effective
 scope before and after, affected pointers and what remains at the source.
+Where one passage mixes locations with obligations, propose an outcome for each
+part. Name the [owner](#root-sections-and-topic-owners) of each fact and quote
+each obligation in full with the place agents will see it.
 Report already correct items as unchanged. If nothing needs moving, say so.
 Even in apply mode, wait for explicit approval covering each listed move.
 Leave declined or unanswered items and their dependent changes untouched.
@@ -707,6 +712,14 @@ they identify/link the owner and neither extend nor contradict it. Distinct view
 with different meanings are not automatically redundant. When the source changes,
 update affected summaries/references and verify links.
 
+This rule covers root and nested `AGENTS.md` files and any memory files the
+repository maintains for agents (R16). Root `AGENTS.md` owns the requirements
+needed on every task and those that must never be broken. Other documents link
+back to them. Where another file owns a rule or procedure, link from `AGENTS.md`
+directly to that file or section. If agents must read it, say before which work.
+When behavior changes, review the instructions and reminders that describe it
+in the same change.
+
 Document current behavior. When a change fixes, improves, refactors or cleans up
 existing logic, update the affected documents and docstrings to describe what
 the code does now; do not add what it used to do, "previously" or "before X"
@@ -777,6 +790,34 @@ each rule file in `.agent-rules/` and each nested `AGENTS.md` its own “must re
 line naming the action, affected files and exact repository-relative path
 in backticks or as a link destination. Require all matching reads before
 work, even for a one-line change.
+
+Tell required reads apart from optional navigation. A required read names the
+action, its scope and the exact path, and says “must read”. Put one for another
+owner, such as a release procedure, beside the root rule it supports. A link
+that only helps someone find a file never replaces a required read.
+
+When you move or shorten guidance, separate locations from obligations. Keep
+each obligation complete, with its trigger, conditions, exceptions, approval
+gates and required reads, where agents see it before the work it governs.
+Compare the result with the source. Working links do not show that a
+requirement survived. Leave conflicts and unclear ownership for a decision.
+
+Treat memory files the repository maintains for agents as part of its guidance.
+Personal, user-global and provider-managed memory is outside this rule. Do not
+require a new memory file. Before persisting anything, name the future decision
+it will improve, then update the owner of that topic. Deliver detail for one
+feature through a scoped read. Keep temporary task steps and session
+observations in the task or session, and completed work in the task history.
+Changes belong in the changelog or version control. Keep the reasons behind
+current decisions in the decision record or beside the rule. Record a temporary
+exception with its owner, reason and the condition that ends it.
+
+When a feature or rule changes, review the instructions and project memory it
+affects. Look for duplicate and superseded entries. Keep essential reminders,
+critical warnings, supported migrations, active exceptions, adoption history
+and approvals. Show the evidence and get approval before removing an entry, and
+check that required reads survive. Keep it if its authority or use is uncertain.
+Do not set length targets or remove entries automatically.
 
 Maintain pointers only for the clients recorded in root `AGENTS.md`. For
 Claude Code, keep `@AGENTS.md` in `CLAUDE.md` beside each `AGENTS.md`.
@@ -922,7 +963,7 @@ requires.
 | Layer | Loads | Default rules |
 | --- | --- | --- |
 | **Core** | Every task, from the always-on entry point | R01, R02, R10–R14, R17, R18 and all critical local variations |
-| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance R16. Browser UI changes and end-to-end tests R20. Layout proposals, file placement and directory changes R21 |
+| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance and project memory R16. Browser UI changes and end-to-end tests R20. Layout proposals, file placement and directory changes R21 |
 | **Task-triggered** | When the agent judges that a task matches a description | Optional detail for recognizable tasks, such as adding or changing a dependency (R08, R13), using external material (R13), changing a public contract (R04) or changing the user-visible behavior of a browser UI (R20) |
 
 - Keep one complete owner per rule. Where a scoped rule matters earlier,
@@ -974,7 +1015,7 @@ paths from the target repository root, even when starting in a subfolder.
    supports automatic loading. Adapt these examples to actual paths and scopes,
    keeping each instruction on one line:
 
-   - Before editing or reviewing any agent guidance, including nested instructions, client pointers and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
+   - Before editing or reviewing any agent guidance, including nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
    - Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
    - Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
 4. **Pointers.** Add only those needed for selected clients. For Claude Code,
@@ -997,6 +1038,47 @@ paths from the target repository root, even when starting in a subfolder.
    `maintenance.md`. Keep assessment history in a distinct record section
    with the ledger if moving it is approved. Preserve all runs and findings.
    Never give records a rule read line.
+
+### Root sections and topic owners
+
+Use these sections in root `AGENTS.md` where they apply. Only the heading
+`## File-specific guidance` is fixed. Keep required content that sits under
+other headings, and leave out empty sections.
+
+| Section | Contents |
+| --- | --- |
+| Project overview | Purpose, essential context, selected clients and modes |
+| Repository navigation | A link to the repository index and the essential entry points |
+| Working rules | Complete always-on rules and critical local requirements, with their scope and exceptions |
+| Approval boundaries | Actions that need permission and when to stop |
+| Development and validation | Essential commands and required checks, linking to detailed procedures |
+| File-specific guidance | One “must read” line for each scoped rule file and nested `AGENTS.md` |
+| Git and delivery | Branch, commit, review and delivery safeguards |
+| Completion | Verification, reporting and handoff expectations |
+
+Copy each toolkit rule whole into the section that fits it best. Do not divide
+it between sections or restate it in a second one. For example, R18 already
+covers handoff, so Completion needs only local additions.
+
+Each topic has one owner. Reuse the project's existing owner where it has one,
+even at another path. Do not create a document only to fill a row.
+
+| Content | Usual owner |
+| --- | --- |
+| Requirements for every task and those that must never be broken | Root `AGENTS.md`, in full |
+| Introduction, quick start, key entry points and documentation guide | `README.md` (R15) |
+| Directory inventory | `docs/REPO_INDEX.md` or the existing equivalent (R21) |
+| Architecture, development, testing and release procedures | Topic guides such as `docs/ARCHITECTURE.md` and `docs/RELEASING.md` |
+| Rules that span folders, including language rules | `.agent-rules/<topic>.md` |
+| Rules limited to one folder | That folder's `AGENTS.md` |
+| Guidance maintenance | `.agent-rules/ai-guidance/maintenance.md` |
+| Adoption records | The lock and ledger beside it |
+| Planned work and history | `docs/ROADMAP.md` and `CHANGELOG.md`, where used |
+| Reasons behind current decisions | The project's decision record, or beside the rule |
+
+When a procedure moves to a topic guide, keep its must-never-break
+requirements and approval gates in the root and add the required read beside
+them. The guide links back to the root for those.
 
 <a name="phase-4--apply-the-authorized-adaptation"></a>
 
@@ -1102,6 +1184,11 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    missing section or unexplained digest mismatch. Report a proven legacy
    convention separately. Check proposed records before writing them.
    Refresh only on approved apply after all affected checks pass.
+5. Where guidance moved, was split or was shortened, compare every requirement
+   in the original with the result. Fail on a lost trigger, condition,
+   exception, approval gate or required read, even if every link resolves.
+   Fail if a required read became an optional link. Report only the
+   differences. A changed adopted rule also fails check 4.
 
 The optional [Python example](scripts/layout.py) covers structural cases.
 It flags noncurrent digests but cannot establish their cause or verify wording.
@@ -1121,6 +1208,10 @@ this bootstrap, perform the same checks by inspection.
 - Where a repository index exists, follow it from root `README.md` and root
   `AGENTS.md`. Check that both reach the same file, that every link in it
   resolves from its own folder and that its rows match the actual tree.
+- Check that each topic has one owner across root and nested `AGENTS.md`, topic
+  guides and project memory. Routine context should hold no temporary steps,
+  session observations or completed work. Propose removals. Do not make them
+  without approval.
 - Reconcile every rule group's disposition with the implemented owners. Explain
   exclusions, unresolved decisions and legitimate stronger local requirements.
 - For tracked adoption, verify the lock entries against actual local owners,

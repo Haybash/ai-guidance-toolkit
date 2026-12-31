@@ -335,6 +335,9 @@ The report and coverage table normally stay in the conversation.
 | `.agent-rules/ai-guidance/maintenance.md` | How to change guidance. Only this file in the [records directory](#updates-and-version-tracking) gets a read line |
 | Client files | Client-only instructions and necessary pointers. No copies or symlinks to shared rules in client rules folders |
 
+The bootstrap lists the [root sections and topic owners](bootstrap.md#root-sections-and-topic-owners).
+See [worked cleanups](#clean-up-root-agentsmd) of two real files.
+
 A run links to an existing [repository index](#repository-index). If there is
 none, the proposal includes one. Creating it needs its own approval.
 
@@ -447,6 +450,148 @@ only when it runs automatically and blocks failures. Consider hooks only
 after observing skipped reads. Each client needs separate setup and testing.
 An edit hook may miss shell changes, and loading a file cannot ensure
 compliance. Any enforcement change needs separate approval.
+
+### Clean up root AGENTS.md
+
+Sort each passage by when it must be seen, not by its length.
+
+| Passage | Where it goes |
+| --- | --- |
+| A requirement for every task, or one that must never be broken | Stays in the root, in full |
+| A rule for some files or one folder | Its scoped owner, with a “must read” line in the root |
+| A procedure for one kind of work | Its topic guide, with a required read beside the root rule it supports |
+| A location | The repository index, with one optional link |
+
+These examples show proposed results. They approve no change to either project.
+Each move, index and new guide needs its own approval.
+
+#### A paragraph that mixes locations with a warning
+
+This bullet comes from the `utility-skills` `AGENTS.md` at `08b197e7a910`.
+
+```markdown
+- `.claude-plugin/`: Claude Code's plugin manifest and the marketplace all apps use. `.github/plugin/` and `.codex-plugin/`: the Copilot and Codex manifests. `agents/<app>/` and `hooks/<app>.json`: each app's agents and hooks, named in its manifest. Don't use a default path such as `hooks/hooks.json`: an app can load it even when its manifest doesn't name it. `utility-skills-installer`: installs or uninstalls the plugin in each app. `ROADMAP.md`: ideas not yet picked up.
+```
+
+Most of it says where things are. One sentence is a warning. An app could load a
+hook file that its manifest never named, so agents must see the warning before
+they change hooks, agents or a manifest.
+
+The locations become rows in the index.
+
+```markdown
+| Group | Directory | Contents |
+|---|---|---|
+| Tooling | [`./`](../) | `utility-skills-installer`, which installs or uninstalls the plugin in each app, and project files |
+| Plugin | [`.claude-plugin/`](../.claude-plugin/) | Claude Code's plugin manifest and the marketplace all apps use |
+| Plugin | [`.github/plugin/`](../.github/plugin/) | Copilot manifest |
+| Plugin | [`.codex-plugin/`](../.codex-plugin/) | Codex manifest |
+| Plugin | [`agents/`](../agents/) | One folder of agents per app |
+| Plugin | [`hooks/`](../hooks/) | One hook file per app |
+```
+
+The warning stays in root `AGENTS.md` under Working rules, word for word. The
+sentence before it carries the context the old paragraph supplied.
+
+```markdown
+- **Hooks and agents:** `agents/<app>/` and `hooks/<app>.json` hold each app's agents and hooks, named in its manifest. Don't use a default path such as `hooks/hooks.json`: an app can load it even when its manifest doesn't name it.
+```
+
+A rule in `hooks/AGENTS.md` would miss someone editing a manifest or `agents/`,
+so the root is the right owner. A link such as “see the index for hook paths”
+would resolve and still lose the warning. The README already links to the
+roadmap, so that location needs no new home.
+
+The rest of the file keeps its protections.
+
+| Part | Outcome |
+| --- | --- |
+| The opening lines on how Claude Code, Codex and Copilot receive the guidance | Keep. They record the selected clients |
+| Working rules, release rules, skill rules and Git limits | Keep in full |
+| Both “must read” lines, with every path and trigger, including “even for a one-line change” | Keep unchanged |
+| Other directory bullets | Check the index covers each fact. Keep any rule they contain |
+
+#### A root file that also holds a procedure
+
+This toolkit's own root `AGENTS.md` at `61c04b4` mixes release limits with the
+steps for making a release. Agents need the limits on every change and the steps
+only for a release.
+
+| Part | Proposed outcome |
+| --- | --- |
+| The opening lines on what the file covers | Keep |
+| “Releases happen only when the maintainer asks” | Keep in full, including what counts as release preparation and that approving a change is not a release request |
+| “One release per batch of changes” | Keep in full. It holds the branch policy and the list of what counts as release content |
+| “Keep `main` consistent with its release” | Keep in full, including “Do not commit, merge or push unless asked.” |
+| The numbered steps in “Preparing and merging a release” | Move to `docs/RELEASING.md` with a required read |
+| Two limits inside those steps, on GitHub's merge button and on pushing | Keep in the root. They apply even to someone who never opens the guide |
+| “Considered and not adopted” | Move to a decision record with a required read before proposing toolkit changes |
+| “To do”, which has no items | Remove, or use `docs/ROADMAP.md` if there is real future work. Show its rules for future items in the proposal and carry them to the roadmap if one is used |
+
+The root then has these lines under Git and delivery.
+
+```markdown
+- Before preparing, merging, tagging or pushing a release, you must read `docs/RELEASING.md`, even for a version bump.
+- Never merge with GitHub's merge button: no local hook runs there.
+- Push `main` and the tag together only when asked.
+- Before proposing a change to the toolkit's rules, workflow, checks or tooling, you must read `docs/DECISIONS.md`. Do not propose a recorded item again without new information.
+```
+
+These reads sit beside the rules they support. **File-specific guidance** stays
+reserved for rule files in `.agent-rules/` and nested `AGENTS.md` files, which
+the optional [Python example](scripts/layout.py) also expects. That example does
+not check reads in other sections, so check them by reading.
+
+The proposal also names what the move affects. Here, new files in `docs/` need an
+entry in the project's list of repository-only files. That list is repeated in a
+release script, and changing the script needs separate approval.
+
+#### Check that nothing was lost
+
+Read each original requirement beside its new text. Links can all work while the
+protection is gone. These edits to the toolkit example would each fail.
+
+| Lost | Before | After a careless edit |
+| --- | --- | --- |
+| Condition | “Prepare a release only when the maintainer explicitly asks for it in the current conversation” | “Prepare a release only when the maintainer asks for it” |
+| Exception | “Release content is every tracked file except the repository-only files listed below” | “Release content is every tracked file” |
+| Approval gate | “Do not commit, merge or push unless asked.” | Line removed because the release guide describes how to push |
+| Required read | “Before preparing, merging, tagging or pushing a release, you must read `docs/RELEASING.md`” | `For releases, see the [release guide](docs/RELEASING.md).` |
+
+Treat a toolkit rule adopted into the file as one unit. Keep its heading and body
+word for word, or move the whole rule to its new owner. Put local text under a
+separate heading. If a location was written into the body of an adopted rule,
+report the difference from the source and wait for a decision.
+
+If two passages disagree and the project does not say which one governs, keep
+both and ask.
+
+### Keep project memory useful
+
+Some repositories keep a memory file for agents, such as notes on past work. The
+same ownership rules apply. If there is no such file, do not add one. Personal,
+user-global and provider-managed memory is never part of this review.
+
+Ask which future decision an entry improves. Suppose a project's notes hold these
+four entries.
+
+| Entry | Kind | Where it belongs |
+| --- | --- | --- |
+| “Keep CSV export streaming. Loading a whole file runs out of memory on the smallest supported server.” | Guides a future decision | The owner of export rules, such as `packages/export/AGENTS.md`, reached by its “must read” line. Remove the second copy from the notes |
+| “Next, rename the flag in the two remaining callers.” | Temporary task step | The task |
+| “The test suite took four minutes today.” | Session observation | The session. Do not persist it |
+| “Finished the YAML exporter and updated its tests.” | Completed work | The task history. The changelog records the change for users |
+
+Only the first stays in routine guidance. It guides work on one feature, so it
+loads through a scoped read. If breaking it could never be allowed, it would go
+in the root in full.
+
+When behavior changes, review the guidance and memory that describe it. An entry
+that repeats or contradicts its owner is a candidate for removal. A short
+reminder that links to its owner, a warning that still applies, a supported
+migration and an exception that has not ended are not. Keep adoption records and
+approvals. If you cannot tell whether an entry still matters, keep it and ask.
+A review proposes these changes. Removing an entry needs approval.
 
 ## Repository layout
 

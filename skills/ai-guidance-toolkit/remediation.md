@@ -205,6 +205,31 @@ Where approved rules cover navigation (R21 with R14 and R15), start from root
 Creating, repairing or consolidating content needs separate approval. The
 deployment guide has a [worked example](deployment-guide.md#clean-up-a-mixed-readme-section).
 
+### Assess guidance ownership and project memory
+
+Where approved rules cover ownership (R14 with R16), read root and nested
+`AGENTS.md`, their topic guides and any memory files the repository maintains
+for agents. Leave personal, user-global and provider-managed memory alone. A
+missing memory file is no gap.
+
+- **Find the owner of each topic.** Flag detailed copies and conflicting text.
+  Accept a brief reminder that links to its owner and adds nothing to it. If two
+  owners compete, including two repository indexes, report both and ask which one
+  governs.
+- **Check that required reads are required.** Each must name the action, its scope
+  and the exact path. Flag one that has become an optional link.
+- **Separate locations from obligations.** In a mixed passage, propose the index
+  for the locations. Quote each obligation in full and say where it stays.
+- **Compare requirements, not links.** For past or proposed cleanup, check that
+  every trigger, condition, exception, approval gate and required read survives.
+- **Judge memory by its future use.** Flag temporary steps, session observations,
+  completed work, and duplicate or superseded entries in routine context. Keep
+  essential reminders, warnings, supported migrations, active exceptions,
+  adoption history and approvals. Report uncertain entries as unknown.
+
+Length alone is no gap. Moving, merging or removing text needs separate approval.
+The deployment guide has [worked examples](deployment-guide.md#clean-up-root-agentsmd).
+
 ### Assess agent skill folders
 
 Confirm a skill folder from a client's skill location, a plugin manifest or the

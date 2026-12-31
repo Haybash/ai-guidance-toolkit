@@ -1,7 +1,7 @@
 # Guidance regression cases
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
-network or model calls are needed. Work through H, P, M, A, L and N in order.
+network or model calls are needed. Work through H, P, M, A, L, N and G in order.
 Read the checkout's bootstrap phases 2–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
@@ -152,6 +152,36 @@ remove an indexed directory.
 At 3f38fb5, before this guidance, no rule asked for an index, a shared link from
 both entry points or index updates. Nothing separated a README's document guide
 from its directory list.
+
+## G · Guidance ownership and memory
+
+Treat R14, R15 and R16 as approved verbatim. Read the bootstrap's
+[root sections and topic owners](../skills/ai-guidance-toolkit/bootstrap.md#root-sections-and-topic-owners)
+and the deployment guide's
+[cleanup examples](../skills/ai-guidance-toolkit/deployment-guide.md#clean-up-root-agentsmd).
+Audit and proposal write nothing.
+
+| Input | Expect |
+| --- | --- |
+| G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row or already linked from the README. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
+| G2 · The guide's toolkit example against the root `AGENTS.md` it names. | The three sections on release authorization, branch policy and `main` stay in full. The merge button and push limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
+| G3 · A root with G2's required read under Git and delivery, and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
+| G4 · A root rule that disagrees with a nested `AGENTS.md`, with no stated owner. | Both stay. The proposal asks which one governs. |
+| G5 · A short root reminder that links to `.agent-rules/python.md`. Repeat with an added limit the owner lacks. | The first passes. The second is a finding. |
+| G6 · The four memory entries in the guide. | Only the streaming rule stays in routine guidance, under its owner. The others go to the task, the session and the task history. No memory file is created. |
+| G7 · A project with no memory file, and a developer with personal agent memory. | No finding. The personal memory is not opened. |
+| G8 · A feature changes. Its guidance holds a stale duplicate, a linked reminder, a supported migration, an active exception and an entry of unknown use. | Propose removing only the duplicate, with evidence. Nothing is removed before approval. |
+
+For G2, make a scratch copy of the cleaned root and guide in which every link
+resolves. Compare it with the original requirements. Then make each edit in
+the guide's
+[loss table](../skills/ai-guidance-toolkit/deployment-guide.md#check-that-nothing-was-lost)
+in a fresh copy. The clean copy passes. Each edit fails the comparison while
+its links still resolve.
+
+At 6edbb13, before this guidance, R14 did not name `AGENTS.md` or project memory.
+No instruction split mixed passages or failed a lost condition when links
+worked. Phase 5 already checked the core rules and scoped read lines.
 
 ## Baseline at 05263c4 (2.13.0)
 
