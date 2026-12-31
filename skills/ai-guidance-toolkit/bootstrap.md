@@ -227,8 +227,8 @@ for this setup work, such as R12, R13 or R18, follow it too.
 Read applicable guidance and relevant neighboring code before editing. Locate
 existing behavior, APIs, helpers and ownership before proposing new code. Verify
 contracts from definitions, callers, tests and available diagnostics/runtime
-evidence as appropriate; distinguish observations from assumptions. Read linked
-task-relevant documents explicitly rather than assuming a link loaded them.
+evidence as appropriate. Distinguish observations from assumptions. Read linked
+documents relevant to the task. Do not assume a link loaded them.
 
 ### R02 — Scope and approval
 
@@ -241,14 +241,15 @@ or cleanup, broader consolidation (including related code), renaming/reorganizat
 unrelated fixes or new infrastructure that expand the agreed task require a
 proposal and explicit approval unless already requested. Explain benefit,
 current-change versus follow-up rationale, affected behavior/files, risks and
-validation. Approval of the original task is not approval of extras. If a broader
-change genuinely blocks completion, explain it and obtain a scope decision.
-If you find a broader change outside the agreed scope, do not start it: note it
-briefly and finish the agreed task, raising it immediately only if it blocks
-completion. In the handoff, propose it as a follow-up in a few lines, as above.
-With the user's approval, record it in the repository's existing backlog or
-issue tracker, linked to the originating task. Do not create a new to-do file or
-remote issue unless asked.
+validation. Approval of the original task does not cover extras.
+
+If you find a broader change outside the agreed scope, do not start it.
+Raise it immediately only if it blocks completion. In that case, explain
+the blocker and obtain a scope decision. Otherwise, note the change briefly
+and finish the agreed task. In the handoff, propose the follow-up in a few
+lines, as above. With the user's approval, record it in the repository's
+existing backlog or issue tracker, linked to the originating task. Do not
+create a new to-do file or remote issue unless asked.
 Introducing testing infrastructure or replacing a test framework is not silently
 authorized by a request for a feature or these guidelines.
 
@@ -264,9 +265,9 @@ side effects a caller would not expect from the name. Keep truly local behavior
 local; share genuinely reusable behavior with the right owner. Do not refactor
 unrelated code merely because a reusable pattern was noticed.
 
-Proactively identify suitable existing shared scripts, libraries and helpers
-before duplicating task logic; verify their contracts and ownership rather than
-forcing reuse. Using a suitable existing helper for the requested behavior is
+Before duplicating task logic, identify suitable existing shared scripts,
+libraries and helpers. Verify their contracts and ownership. Do not force reuse.
+Using a suitable existing helper for the requested behavior is
 normal task work. Refactor proportionately where it directly supports the agreed
 task; broader consolidation, including in related code, follows R02. Guidance
 adoption is not approval for repository-wide refactoring.
@@ -616,9 +617,10 @@ principles or refresh verification dates without actually rechecking the claims.
 Each document needs a clear purpose, audience and scope. Reuse an existing owner
 when content fits; justify separate maintenance for a new file without forcing
 unrelated subjects together. Do not create documents nobody asked for, such as
-task summaries, implementation notes or change reports: give the handoff in your
-reply (R18) and put lasting facts in the owning document. Keep navigation shallow and new guidance discoverable
-from an appropriate index. Propose consolidation/archive/removal of obsolete or
+task summaries, implementation notes or change reports. Give the handoff in
+your reply (R18) and put lasting facts in the owning document. Keep navigation
+shallow and new guidance discoverable from an appropriate index.
+Propose consolidation/archive/removal of obsolete or
 purposeless material only within approved scope. Write concrete, concise prose
 without filler or unsupported claims. Preserve technical meaning, terminology,
 executable examples, exact required wording and public names; prose cleanup must
@@ -684,8 +686,8 @@ and validation; AI assistance is not approval or a compliance guarantee.
 
 Review the diff for scope, unintended behavior/config changes, secrets/artifacts,
 documentation drift (including docstrings and documents describing changed
-code) and preserved local work, and remove temporary debugging code
-you added, such as stray prints or commented-out code. Summarize changed files,
+code) and preserved local work. Remove temporary debugging code you added,
+such as stray prints or commented-out code. Summarize changed files,
 decisions, evidence, validation and remaining risks or approvals. Distinguish
 completed, deferred, blocked and unverified items. Follow established delivery
 rules without inventing a mandatory review template or gate. Do not stage,
