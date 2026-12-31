@@ -14,6 +14,19 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.13.0 — 2026-12-30 — repository layout and navigation
+
+- R21 revision 1 gives readers a route from the root README to source,
+  tests, project guides and agent instructions. Keep project guides in
+  `docs/` and use `docs/ROADMAP.md` when a roadmap exists. Preserve paths
+  required by tools and document how to verify exceptions.
+- Bootstrap revision 15 applies R21 to layout proposals and file placement.
+  Deployment guide revision 9 shows two example repositories and separates
+  path and link checks from decisions about which component owns a file.
+- Existing rule IDs and record formats remain compatible. No rules retire.
+  Review R21 against local conventions and reconcile approved guidance in
+  tracked repositories. Get separate approval before moving files.
+
 ## 2.12.0 — 2026-12-30 — purposeful tests and complete bug fixes
 
 - R09 revision 4 asks what protection a test adds. Skip redundant cases,
