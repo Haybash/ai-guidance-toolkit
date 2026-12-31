@@ -390,6 +390,14 @@ wall-clock time, timezone or locale, unseeded randomness, sleeps, test order,
 machine-specific environment variables or paths, or shared mutable state, and
 create files only in temporary directories.
 
+Before adding a test or case, identify the meaningful behaviour or realistic
+regression it protects against and check whether existing tests already cover
+it. If it adds no meaningful protection, omit it. Extend an existing test when
+cases share a contract and failures remain easy to identify. Create a separate
+focused test when no existing test fits or when setup or expected outcomes
+differ enough to obscure a failure. A cosmetic review comment alone requires
+no new test.
+
 Include negative checks where they meaningfully verify the affected contract:
 relevant invalid/boundary inputs, rejected operations and failure outcomes.
 Assert the intended rejection, error or state/resource effects, not merely that
@@ -397,6 +405,10 @@ any exception occurred. Derive expectations from approved requirements and
 contract evidence. If missing context materially affects the expected behavior
 or feasibility of relevant negative coverage, ask the requirement owner rather
 than inventing outcomes; do not ask about every omitted case.
+
+Check other inputs and code paths governed by the same rule. Fix and test
+confirmed instances within the agreed scope together. Raise wider changes
+under R02.
 
 For new or changed reusable helpers, scripts, plugins and libraries, add or update
 appropriate unit-level coverage of input/output contracts, relevant side effects
@@ -430,6 +442,9 @@ that scope are follow-up candidates, not automatic work; broader remediation
 needs separate bounded approval under R02. Preserve applicable stronger approved
 local requirements.
 
+At handoff, identify unfinished tests, what remains to complete them and which
+tests were not run, with reasons.
+
 ### R10 — Test integrity
 
 Never change tests merely to make implementation changes pass. Investigate
@@ -440,6 +455,16 @@ change or an incorrect/outdated test. Ask if intended behavior is unclear; a
 passing run is not justification. Preserve meaningful coverage, rerun affected
 checks where feasible, and report the original failure, evidence/justification,
 change and actual validation results or limitations.
+
+For a bug fix, show the regression test failing for the intended reason before
+the fix and passing afterward. A setup error does not count. If reproduction
+is unsafe or infeasible, report why and what other evidence supports the fix.
+Use a disposable copy for reconstruction. Never stash or rewrite local work to
+show a failure.
+
+Before merge, review tests touched by the change. Combine duplicates and
+remove brittle implementation assumptions only when meaningful coverage is
+preserved. Explain how you checked. Keep any case whose coverage is uncertain.
 
 Stored expected outputs such as golden files and test snapshots are assertions
 too: updating them needs the same evidence as any other failing-test edit.
