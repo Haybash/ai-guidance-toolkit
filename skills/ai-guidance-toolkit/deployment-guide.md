@@ -411,6 +411,23 @@ after observing skipped reads. Each client needs separate setup and testing.
 An edit hook may miss shell changes, and loading a file cannot ensure
 compliance. Any enforcement change needs separate approval.
 
+## Repository layout
+
+### Why these locations?
+
+The comparison below uses `utility-skills` at `ceecb74f45e8` (its `README.md`,
+`AGENTS.md` and `tests/README.md`). The toolkit adopts its navigation patterns
+and adapts the paths to each project's tools.
+
+| What to find | What carries over and why |
+|---|---|
+| Start here | The toolkit uses the root `README.md` as a map to commands, code, tests and guides. Utility-skills links from there to each skill's README for local detail. [GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) also recognizes `docs/` and gives a README in `.github/` priority, so readers landing there benefit from a link back. |
+| Plans and changes | Utility-skills links to both `ROADMAP.md` and `CHANGELOG.md` at the root. The toolkit groups an optional roadmap at `docs/ROADMAP.md` with project guides so future work has one predictable home. A project changelog stays visible at the root when used. A package's own release notes travel with it, as in [this kit](CHANGELOG.md), so installed readers can check their version. |
+| Source and inputs | The [Agent Skills specification](https://agentskills.io/specification) requires `SKILL.md` in each skill. Utility-skills uses the optional `scripts/` and `references/` beside it. Grouping tools and assets by owner and distinguishing [generated outputs](bootstrap.md#r12--secrets-artifacts-and-execution-safety) helps readers find the inputs to edit. |
+| Python code and tests | [Python's packaging guide](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/) shows how flat and `src/` layouts affect imports. Point to the actual package so readers know which code runs. A shared `tests/` like utility-skills gives one starting point when no convention exists. Link to component tests wherever the [test runner discovers them](https://docs.pytest.org/en/stable/explanation/goodpractices.html). |
+| Configuration | Utility-skills keeps each plugin manifest where its client looks. Likewise, [VS Code](https://code.visualstudio.com/api/references/extension-manifest) requires `package.json` at the extension root, which can be a subdirectory. Naming that path and its discovery check shows which configuration controls the component. |
+| Agent instructions | Utility-skills routes agents from `AGENTS.md` to matching topics in `.agent-rules/`. The [guidance layers](bootstrap.md#deliver-rules-in-layers) let agents find the applicable instructions for a file without copying them into every component. |
+
 ## Deployment options, ranked
 
 Ranking favors portability, low maintenance and evidence-based adaptation for
