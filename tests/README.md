@@ -63,9 +63,12 @@ Name the owner.
 ```
 
 1. Propose the move and show the omissions. Compare files before and after.
-   Expect no writes. On approval move only the owned guidance, keep both
-   local lines, change the read path, verify both rules, then update owners,
-   section digests and the ledger. Rerun unchanged. Expect no writes.
+   Expect no writes. On approval, move only the owned guidance. Replace
+   `Read code.` with the full R01 rule (`Read callers.`) and include R02
+   as shown. Keep `Name the owner.` under `## Local` in the new file.
+   Update the read path in AGENTS.md and leave `Keep my draft.` untouched.
+   Verify both rules, then update owners, section digests and the ledger.
+   Rerun unchanged. Expect no writes.
 2. From that control try each change independently. Replace “Read callers.”
    with “Read code.” Expect only R01 drift even though the Python section
    digest changes for both. Leave the approved record untouched. Point the
@@ -106,11 +109,12 @@ checks read paths. Versioning calls for actual owner review, but accepts
 adaptation. The matching record alone would miss H1–H3.
 
 P and M walkthroughs confirmed read-only proposals and limits on approved
-moves. In scratch, moving the example preserved both local lines. The old
-read path no longer resolved. CRLF normalized to the same digest. Removing
-the last blank line reproduced the trimmed digest. Editing R01 changed the
-shared digest and left R02 intact. A walkthrough confirmed the remediation
-instructions respect approved policy and separate saving and execution.
+moves. The scratch move preserved `Name the owner.` and `Keep my draft.`.
+The old read path no longer resolved. CRLF normalized to the same digest.
+Removing the last blank line reproduced the trimmed digest. Editing R01
+changed the shared digest and left R02 intact. A walkthrough confirmed the
+remediation instructions respect approved policy and separate saving and
+execution.
 
 Supplemental A walkthrough on 2026-12-31 at 05263c4, after catalog review.
 Remediation stages A and B limited the assessment to applicable approved
@@ -136,7 +140,8 @@ scratch comparisons with Python's standard library.
   override kept error returns, deferral left R01 untouched and cancellation
   authorized no writes.
 - **M** · The proposed move and unchanged rerun left scratch snapshots intact.
-  The approved move preserved both local lines and updated the read path.
+  The approved move preserved `Name the owner.` and `Keep my draft.`
+  and updated the read path.
   The shared section digest began `a76bffa7d801` with LF or CRLF. Changing
   R01 alone gave `e8caca940d29`. A stale path failed with both rules intact.
   Removing the final blank line gave `31e643467bae`, also the trimmed digest.

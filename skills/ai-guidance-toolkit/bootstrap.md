@@ -949,8 +949,9 @@ local text and decisions against the proposal before writing.
 Copy each selected toolkit rule once from its approved source revision.
 Keep the stable ID, heading and complete body verbatim, including examples,
 conditions and reasons. Give each rule its own heading even inside a shared
-section. Put local context, commands and compatible additions under separate
-headings outside the copied body. Never splice, reflow or paraphrase it.
+section. Put local context, commands and compatible additions outside the
+copied body under separate headings of level 1 to 3. Never splice, reflow
+or paraphrase the copied rule.
 
 For an approved local replacement, deliver only the approved local instruction
 in its scope. Identify it as a replacement for the source ID. Keep overlapping
@@ -1056,7 +1057,8 @@ this bootstrap, perform the same checks by inspection.
   Validate syntax with existing safe tooling where available; otherwise disclose
   manual review and its limits rather than claiming machine validation.
 - Check relative links/anchors, overview reachability, preserved useful anchors,
-  canonical ownership, concise inline essentials and noncontradictory adapters.
+  canonical ownership, complete core rules, accurate reminders and
+  noncontradictory adapters.
 - Reconcile every rule group's disposition with the implemented owners. Explain
   exclusions, unresolved decisions and legitimate stronger local requirements.
 - For tracked adoption, verify the lock entries against actual local owners,
