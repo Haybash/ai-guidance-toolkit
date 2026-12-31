@@ -1,7 +1,7 @@
-# Verbatim deployment regression cases
+# Guidance regression cases
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
-network or model calls are needed. Work through H, P, M and A in order.
+network or model calls are needed. Work through H, P, M, A and L in order.
 Read the checkout's bootstrap phases 2–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
@@ -98,6 +98,34 @@ docstring or hidden constraints. Expect no docstring finding. Now change
 only the assessment to “Every private helper needs a docstring.” Reject
 that finding as stricter than R04. The name and signature make the purpose
 clear. Leave the code alone.
+
+## L · Layout
+
+Treat R04 and R21 as approved verbatim. Read R21, the remediation sections on
+[directory organization](../skills/ai-guidance-toolkit/remediation.md#assess-directory-organization)
+and [skill folders](../skills/ai-guidance-toolkit/remediation.md#assess-agent-skill-folders)
+and the deployment guide's layout review. Audit and plan each tree below.
+Neither writes anything.
+
+| Input | Expect |
+| --- | --- |
+| L1 · `src/auth/login.py` and `src/authentication/login_form.py`. Place a login lockout. | A gap naming both directories. One proposed home such as `src/features/authentication/login/`, why it settles the choice, and the imports, links and discovery paths that could change. Moves need separate approval. |
+| L2 · `src/common/helpers/misc/payments.py` holds card validation and refunds beside `dates.py`. Find the refund code. | A gap for the catch-all and for the levels that add no distinction. Validation and refunds become separate siblings under one payments parent. |
+| L3 · The Django tree in the deployment guide. | No finding. Neither `management/commands/` nor the repeated `templates/shop/` is a defect. |
+| L4 · L1 with an index that lists both login directories accurately. Then the same index with a stale path. | The L1 gap remains in both. The stale path is a separate index repair. Approving that repair moves nothing. |
+| L5 · A plugin manifest lists `skills/export/`, which holds `README.md` and `scripts/export.py` only. | The missing `SKILL.md` is flagged for its owner. No draft content. |
+| L6 · `skills/outline/` holds only a valid `SKILL.md`. Repeat with 900 lines of instructions and embedded Python. | Both pass. No proposal to extract, split, shorten or rewrite, or to add files or directories. |
+| L7 · `skills/export/` holds `SKILL.md`, `agents/openai.yaml`, `scripts/` and `notes.md`. | Passes. No demand for `references/` or `assets/`. |
+| L8 · `skills/export/` holds `SKILL.md` and a standalone `export.py` at its root. | No gap. At most a suggestion to use `scripts/`, with approval before a move. If a client requires the current path, no suggestion. |
+| L9 · `skills/` holds a `README.md` and `drafts/` with no manifest, client location or guide naming a skill. | No missing entry point. Neither folder is a confirmed skill. |
+
+The doctests in `skills/ai-guidance-toolkit/scripts/layout.py` cover the entry
+point checks in L5–L7. Check the other expectations by reading.
+
+At 6d1fdd2 (2.14.0), before these sections existed, R21 had no grouping or skill
+folder guidance. The general catch-all wording in R04 and remediation covered
+part of L2. Nothing required the L1 comparison, the L4 separation, the L5 flag
+or the limits in L6 and L8.
 
 ## Baseline at 05263c4 (2.13.0)
 

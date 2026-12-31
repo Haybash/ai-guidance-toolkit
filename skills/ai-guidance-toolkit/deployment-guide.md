@@ -427,6 +427,12 @@ if problems:
 ' < /path/to/inventory.json
 ```
 
+For a project with agent skills, include each `SKILL.md` in the inventory and
+pass the skill folders you have confirmed to `check`, for example
+`skill_dirs=["skills/export"]`.
+The check reports a missing, empty or linked `SKILL.md`. Inspect a linked one
+yourself. It ignores everything else in the folder.
+
 Treat any returned problem or error as a failed check.
 It reads no target files and checks only what you supply. Check trigger
 meaning, renamed or partial copies, client-specific formats and link anchors
@@ -486,12 +492,16 @@ skills/
     README.md
     AGENTS.md
     SKILL.md
+    agents/openai.yaml   (client settings)
     scripts/export.py
     assets/page.html
+  outline/
+    SKILL.md
   preview/
     README.md
     SKILL.md
     scripts/preview.py
+    references/formats.md
 shared/render.py
 tests/
   export/test_export.py
@@ -500,8 +510,24 @@ tools/package.py
 dist/                    (generated packages)
 ```
 
-Root `README.md` links to both skill READMEs, `docs/contributing.md`, the
-optional roadmap and root `AGENTS.md`. Each skill README links to its
+Each skill folder needs `SKILL.md` at its root. Everything else is optional.
+
+| Path in a skill folder | Purpose |
+|---|---|
+| `SKILL.md` | Required entry point with the skill's instructions |
+| `scripts/` | Executable code |
+| `references/` | Supporting documentation read on demand, such as the preview skill's `formats.md` |
+| `assets/` | Templates and static resources, such as the export page |
+| Other files and directories | Allowed, such as a README, `AGENTS.md` or settings a client expects at a fixed path |
+
+`skills/outline/` is complete with one file, even if its `SKILL.md` is long and
+contains code. Do not add empty directories to match its neighbors or split the
+file to fill them. If an existing standalone script sits elsewhere in a skill,
+`scripts/` is a suggestion. Moving it needs approval.
+
+Root `README.md` links to `skills/outline/SKILL.md`, the export and preview
+READMEs, `docs/contributing.md`, the optional roadmap and root `AGENTS.md`.
+Each skill README links to its
 `SKILL.md` entry point, its script, the shared renderer and its tests.
 For example, from `skills/export/README.md` follow `scripts/export.py`,
 `../../shared/render.py` and `../../tests/export/test_export.py`. The preview
@@ -515,6 +541,81 @@ for these edits.
 
 Read both for the export script, only the Python topic for its test or
 the preview script, and only the folder instructions for the export template.
+
+### Find and place items at any depth
+
+To test a tree, pick a real item. Can a newcomer predict where it is and where a
+related one belongs? These examples illustrate R21. They set no required tree,
+depth or number of siblings.
+
+**A tree with competing destinations**
+
+```text
+src/
+  auth/login.py
+  authentication/login_form.py
+  authentication/sessions.py
+  common/helpers/misc/
+    dates.py
+    payments.py          (card validation and refunds)
+```
+
+| Lookup or placement | Why it is ambiguous |
+|---|---|
+| Add a login lockout | `auth/` and `authentication/` both hold login code, and neither name rules the other out |
+| Fix a refund | Payment duties sit in a catch-all beside date formatting, with validation and refunds in one file |
+| Add another date format | `common/`, `helpers/` and `misc/` are three levels that say nothing about the contents |
+
+One possible regrouping gives each item one predictable home.
+
+```text
+src/
+  dates.py
+  features/
+    authentication/
+      login/
+      sessions/
+    payments/
+      validation/
+      refunds/
+```
+
+The lockout belongs in `src/features/authentication/login/`. A refund fix belongs
+in `src/features/payments/refunds/`, separate from its sibling
+`src/features/payments/validation/`. Dates stay in one shallow file because they
+need no further grouping.
+
+A read-only review reports this without changing anything.
+
+- **Affected paths:** the five files above.
+- **Could change:** imports of `auth`, `authentication` and
+  `common.helpers.misc`, public import paths, test discovery, packaging settings,
+  entry points and links in guides.
+- **Validate:** search for the old paths, then run the existing tests and package
+  build after the move.
+- **Approve separately:** each move or rename, and splitting `payments.py`, which
+  changes code. If an index is out of date, correcting it is a separate repair. An index that lists both login directories accurately
+  still does not say where the lockout goes.
+
+**A framework-led tree that passes**
+
+```text
+manage.py
+accounts/
+  models.py
+  tests/test_login.py
+shop/
+  models.py
+  management/commands/send_receipts.py
+  templates/shop/cart.html
+  tests/test_cart.py
+```
+
+This Django project gets no finding. Each app owns one area and comparable apps
+use the same names, so login work goes to `accounts/` and cart work to `shop/`.
+Django discovers commands in `management/commands/`. The repeated `shop` under
+`templates/` keeps template names from clashing between apps. Depth and repeated
+names have a purpose here.
 
 ### Review a repository layout
 
@@ -535,9 +636,15 @@ to them. Repeat the review for each component.
 3. Compare tool paths with the project's configuration and documented
    discovery checks. For example, if the VS Code extension root is
    `editors/code/`, then `editors/code/package.json` passes.
+4. Check each confirmed skill folder for `SKILL.md` at its root. Flag a missing
+   one. Pass a folder that holds only that file or also holds other files. The
+   [skill folder checks](remediation.md#assess-agent-skill-folders) say how to
+   confirm a folder and what to leave alone.
 
 **Reviewer judgement**
 
+- At every depth, does each item you look up or place have one clear home? Name
+  the competing paths where it does not. Accept framework-required paths.
 - Do the links reach the code that runs, tests the runner discovers and
   all guidance that applies to the intended edit?
 - Are component documents, scripts and assets with their owners? Can a

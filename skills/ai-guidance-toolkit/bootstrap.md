@@ -223,8 +223,9 @@ Propose the smallest useful structure:
   (R04, R21) itself in the run's output, as a follow-up, not only a note that one is
   needed: the target modules and their responsibilities, where tests,
   configuration and documentation live, and which files would move, naming
-  catch-all modules and misplaced code. If it classed the layout as established
-  but disorganized, recommend a remediation run with `REMEDIATION=plan` instead.
+  catch-all modules, directories that compete for the same work and misplaced
+  code. If it classed the layout as established but disorganized, recommend a
+  remediation run with `REMEDIATION=plan` instead.
   Moving files stays a separate, approved task.
 - Proposed guidance keeps what the evidence found: a command the repository does
   not declare appears only marked as inferred or as a question for the user
@@ -394,6 +395,17 @@ In the owning guide, record each exception to these locations, the affected
 path, why it must differ and how to verify it. Skip unused categories and
 avoid empty directories and placeholder documents.
 
+- **Grouping.** At every depth, let the hierarchy and names show where to
+  find an item and where to put a related one. Group the children of each
+  parent on one coherent basis, such as feature, component or layer. Other
+  levels can use another. Give siblings distinct responsibilities and
+  descriptive names. Place matching responsibilities consistently across
+  comparable components. Add a level only where it clarifies purpose or
+  ownership, and keep simple areas simple. Propose regrouping overlapping
+  siblings, catch-alls and scattered responsibilities where they leave a real
+  lookup or placement ambiguous. A name, depth or number of children alone
+  is no defect. Preserve established package boundaries, public paths and
+  framework conventions (R04).
 - **Documentation.** Use root `README.md` to link to the main command or
   package, source, tests, project guides and root `AGENTS.md` where present.
   Link through component READMEs for local detail. Keep project guides in
@@ -410,6 +422,14 @@ avoid empty directories and placeholder documents.
 - **Agent guidance.** Follow the required reads in root `AGENTS.md` for
   shared topics in `.agent-rules/` and folder rules in nested `AGENTS.md`
   files. Link to these owners instead of copying their instructions.
+- **Agent skills.** Follow the [Agent Skills specification](https://agentskills.io/specification).
+  Keep `SKILL.md` at the skill root. Prefer `scripts/` for executable code,
+  `references/` for supporting documentation read on demand and `assets/` for
+  templates and static resources. Create only the directories needed. Allow
+  additional files and directories and preserve paths required by the skill
+  or its clients. Only `SKILL.md` is required, and it can stand alone at any
+  length. These locations are for existing standalone files. They never
+  justify extracting, splitting or rewriting skill content.
 
 ### R05 — Explicit error handling
 

@@ -5,7 +5,8 @@ For real inventories use python3 -I -B as in the deployment guide to
 avoid writing unlisted bytecode files into the kit.
 Supply repository-relative POSIX paths and UTF-8 text, using None for
 symlinks (including linked rule directories). Include every guidance file,
-client rule, tracked record and owner. Keep any unrelated files out.
+client rule, tracked record, owner and SKILL.md in a confirmed skill folder.
+Keep any unrelated files out.
 A nonempty result fails the check. The examples use synthetic inputs.
 
 >>> root, topic, nested = "AGENTS.md", ".agent-rules/python.md", "api/AGENTS.md"
@@ -195,11 +196,37 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing or ambiguous heading: .agent-rules/python.md (Old)']
 >>> tracked(sha256="0" * 64)
 ['owner drift: .agent-rules/python.md']
+>>> def skill(name, *others, text="---\nname: export\n---\nExport the page.\n"):
+...     inventory = {"skills/export/" + path: "Notes." for path in others}
+...     return check({**inventory, "skills/export/" + name: text}, skill_dirs=["skills/export"])
+>>> check({}, skill_dirs=["skills/export"])
+['missing skill entry: skills/export/SKILL.md']
+>>> skill("README.md", "scripts/export.py", "docs/SKILL.md")
+['missing skill entry: skills/export/SKILL.md']
+>>> skill("skill.md")
+['missing skill entry: skills/export/SKILL.md']
+>>> skill("SKILL.md", text="\n")
+['missing skill entry: skills/export/SKILL.md']
+>>> skill("SKILL.md", text=None)
+['missing skill entry: skills/export/SKILL.md']
+>>> skill("SKILL.md")
+[]
+>>> skill("SKILL.md", text="# Export\n" + "Run this step.\n```python\nprint(1)\n```\n" * 500)
+[]
+>>> skill("SKILL.md", "agents/openai.yaml", "tools/run.py", "notes.md")
+[]
+>>> check({"SKILL.md": "Export the page."}, skill_dirs=["."])
+[]
+>>> check({"SKILL.md": "Export the page."}, skill_dirs=["skills/export/", "."])
+['missing skill entry: skills/export/SKILL.md']
+>>> check({"skills/README.md": "Not a skill."})
+[]
 """
 
 import json
 import re
 from hashlib import sha256
+from posixpath import join, normpath
 
 RECORDS = ".agent-rules/ai-guidance/"
 MAINTENANCE = RECORDS + "maintenance.md"
@@ -302,11 +329,13 @@ def _owner_problem(files, owner):
     return None
 
 
-def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS):
+def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS, skill_dirs=()):
     """Return structural failures for the supplied guidance inventory.
 
     Set claude for Claude Code and tracked for tracked adoption. Pass all
-    client rule directories if extending the defaults. Handles simple
+    client rule directories if extending the defaults. List confirmed skill
+    folders in skill_dirs to check that each has its own nonempty SKILL.md.
+    Nothing else in a skill folder is checked. Handles simple
     Markdown headings starting with #, standalone imports and one path after
     'must read'. Review other Markdown, scopes, anchors, partial copies and
     critical clauses separately. Malformed lock data can raise ValueError,
@@ -322,6 +351,10 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
     for path in entries | rules:
         if not (files.get(path) or "").strip():
             problems.append("missing guidance: " + path)
+    for folder in skill_dirs:
+        entry = normpath(join(folder, "SKILL.md"))
+        if not (files.get(entry) or "").strip():
+            problems.append("missing skill entry: " + entry)
     if claude:
         required = {path[:-len(root)] + "CLAUDE.md" for path in entries}
         pointers = {path for path in files if path.endswith("/CLAUDE.md")}

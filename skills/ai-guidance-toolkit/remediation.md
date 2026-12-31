@@ -162,6 +162,53 @@ Group related observations where one change addresses multiple rules. Avoid
 duplicate findings or a separate refactor for each catalog group. Keep IDs stable
 within a continuing assessment and mark superseded/merged findings explicitly.
 
+### Assess directory organization
+
+Where approved rules cover layout (R21 with R04), test the tree at every depth
+with real lookups and placements. Ask where someone would find an existing item
+and where they would put a related one.
+
+- **Record a gap only for a concrete ambiguity.** Name the item, the directories
+  that could each hold it and what in the tree leaves the choice open. Typical
+  causes are siblings with overlapping responsibilities, catch-alls that mix
+  unrelated work, one responsibility scattered across branches and intermediate
+  directories that add no distinction. A name, depth or number of children alone
+  is not evidence.
+- **Accept a clear layout.** Paths required by a framework, package or client need
+  no finding, even when they are deep or repeat a name.
+- **Describe the response.** Give the affected paths, the proposed grouping, how it
+  settles the lookup, the imports, links and discovery paths it could change and
+  how to validate them.
+- **Keep index repairs and moves apart.** Correcting an index to match today's tree
+  and moving or renaming files are separate candidates with separate approvals.
+  An accurate index does not resolve an ambiguous placement. Approval to repair
+  the index never covers a move.
+
+The deployment guide has [worked examples](deployment-guide.md#find-and-place-items-at-any-depth).
+
+### Assess agent skill folders
+
+Confirm a skill folder from a client's skill location, a plugin manifest or the
+project's own documentation. A name such as `skills/` alone does not confirm its
+children. For a confirmed folder, check only the entry point and where existing
+files sit.
+
+- Flag a missing `SKILL.md` at the skill root. Report it for the owner to resolve
+  and do not draft its content.
+- Accept `SKILL.md` on its own, including one with long instructions or embedded
+  code. Accept additional files and directories, and paths the skill or its
+  clients require.
+- Where useful, suggest `scripts/`, `references/` or `assets/` for existing
+  standalone files. Another location is a suggestion, not a gap. Never require
+  the directories.
+- Do not search skill content for material to extract. Never propose or perform
+  extracting code, splitting, shortening or rewriting skill files, or creating
+  supporting files or empty directories to fit the layout. This limit covers
+  audit, plan and approved layout batches. Changes to skill content need their
+  own request.
+
+### Finish the audit
+
 Sensitive findings must describe evidence without reproducing secret values.
 Flag an urgent security/correctness concern and its approved escalation path;
 urgency alone does not authorize credential rotation, data deletion or production
