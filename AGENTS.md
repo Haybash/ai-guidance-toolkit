@@ -81,7 +81,7 @@ repositories that use the toolkit. The toolkit's skill folder is
   clone with `git config core.hooksPath .githooks`.
 - After changing anything in `.githooks/`, run `.githooks/test-release-hooks`.
 - Repository-only files (`AGENTS.md`, `CLAUDE.md`, `.gitignore`,
-  `.gitattributes`, `.githooks/`) are outside the release content and never need
+  `.gitattributes`, `.githooks/`, root `tests/`) are outside the release content and never need
   a release. The list lives in `.githooks/release-lib.sh`; keep both in step.
 - The license is MIT-0: `LICENSE` in the skill folder, so installed copies
   carry it, with an identical copy at the root, where GitHub detects it, and

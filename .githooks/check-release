@@ -97,6 +97,7 @@ else
     has "$c" "$d$f" || fail "$d$f is missing from the commit"
   done
   git ls-tree --name-only "$c" | while IFS= read -r p; do
+    if listed "$p/" "$repo_only" && [ "$(git cat-file -t "$c:$p")" = tree ]; then continue; fi
     [ "$p" = README.md ] || [ "$p" = LICENSE ] || [ "$p" = skills ] || listed "$p" "$repo_only" ||
       fail "$p is at the repository root; release files belong in $skill_dir/, and only README.md, LICENSE and the repository-only files stay at the root"
   done || exit 1

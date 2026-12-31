@@ -250,6 +250,12 @@ check fail 'must record "CHECKSUMS SHA-256: ' "a tag message without the CHECKSU
 atag v9.9.9 t-new
 check ok - "a tagged new release passes (base main)" "$CR" t-new main
 no_text "does not exist yet" "a tagged release gets no missing-tag note" "$CR" t-new
+fresh t-tests t-new; mkdir -p tests; echo "fixture" > tests/input.md; commit_raw t-tests
+check ok - "root tests alone need no release" "$CR" t-tests t-new
+fresh t-tests-file t-new; echo "file" > tests; commit_raw t-tests-file
+check fail "unreleased changes" "a root file named tests stays protected" "$CR" t-tests-file
+fresh t-skill-tests t-new; mkdir -p "$S/tests"; echo "fixture" > "$S/tests/input.md"; commit_raw t-skill-tests
+check fail "unreleased changes" "tests in the skill are release content" "$CR" t-skill-tests
 fresh t-after-tag t-new; echo "unreleased edit" >> README.md; commit t-after-tag
 check fail "differs from tag v9.9.9" "an edit after tagging is rejected" "$CR" t-after-tag
 
