@@ -14,6 +14,24 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.12.0 — 2026-12-30 — purposeful tests and complete bug fixes
+
+- R09 revision 4 asks what protection a test adds. Skip redundant cases,
+  extend a test when failures stay clear and separate cases when their setup
+  or outcomes make failures hard to identify. A cosmetic comment alone needs
+  no new test. Check related inputs and paths so a fix covers every confirmed
+  instance in scope. At handoff, identify unfinished tests, next steps and
+  tests left unrun with reasons.
+- R10 revision 4 requires evidence that a regression test catches the defect
+  before the fix and passes afterward. Use a disposable copy for reconstruction.
+  If reproduction is unsafe or infeasible, explain why and give other evidence.
+  Before merge, review the tests touched, explain how consolidation preserved
+  coverage and keep cases whose coverage is uncertain.
+- All rule IDs and record formats remain compatible. No rules retire and no
+  component revisions change. The bootstrap workflow stays at revision 14.
+  Review R09 and R10 against local test guidance and reconcile approved
+  changes in tracked repositories. No repository-wide cleanup is required.
+
 ## 2.11.0 — 2026-12-30 — one shared layout for repository guidance
 
 - R16 revision 4 puts critical rules in root `AGENTS.md`. Each shared detail
