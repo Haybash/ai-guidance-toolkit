@@ -413,6 +413,81 @@ compliance. Any enforcement change needs separate approval.
 
 ## Repository layout
 
+Use [R21](bootstrap.md#r21--repository-layout) for placement decisions.
+These example trees show selected paths relative to the repository root.
+Follow the links described below from each project's README. Omit the
+roadmap and its link when the project has none.
+
+### Small Python command
+
+```text
+README.md
+AGENTS.md
+.agent-rules/python.md
+docs/
+  usage.md
+  ROADMAP.md             (optional)
+pyproject.toml           (test configuration)
+tool.py
+tests/test_tool.py
+scripts/build_report.py
+assets/report.html       (template)
+build/report.html        (generated)
+```
+
+The quick start in `README.md` runs `python tool.py` and links to `tool.py`,
+the entry point and source. Its other links lead to `tests/test_tool.py`,
+`docs/usage.md`, the optional roadmap and `AGENTS.md`. Before editing any
+Python file, follow **File-specific guidance** in `AGENTS.md` to
+`.agent-rules/python.md`. To change the report, edit the template in
+`assets/` and rebuild with `scripts/build_report.py`.
+
+### Repository with multiple skills
+
+```text
+README.md
+CHANGELOG.md
+AGENTS.md
+.agent-rules/python.md
+docs/
+  contributing.md
+  ROADMAP.md             (optional)
+pyproject.toml           (shared test configuration)
+skills/
+  export/
+    README.md
+    AGENTS.md
+    SKILL.md
+    scripts/export.py
+    assets/page.html
+  preview/
+    README.md
+    SKILL.md
+    scripts/preview.py
+shared/render.py
+tests/
+  export/test_export.py
+  preview/test_preview.py
+tools/package.py
+dist/                    (generated packages)
+```
+
+Root `README.md` links to both skill READMEs, `docs/contributing.md`, the
+optional roadmap and root `AGENTS.md`. Each skill README links to its
+`SKILL.md` entry point, its script, the shared renderer and its tests.
+For example, from `skills/export/README.md` follow `scripts/export.py`,
+`../../shared/render.py` and `../../tests/export/test_export.py`. The preview
+README points to `scripts/preview.py` and `../../tests/preview/test_preview.py`.
+
+Root `AGENTS.md` lists two separate reads under **File-specific guidance**
+for these edits.
+
+- Before editing or reviewing any Python file, you must read `.agent-rules/python.md`.
+- Before editing or reviewing any file under `skills/export/`, you must read `skills/export/AGENTS.md`.
+
+Read both for the export script, only the Python topic for its test or
+the preview script, and only the folder instructions for the export template.
+
 ### Why these locations?
 
 The comparison below uses `utility-skills` at `ceecb74f45e8` (its `README.md`,
