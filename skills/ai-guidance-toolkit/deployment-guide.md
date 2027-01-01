@@ -816,7 +816,7 @@ Sort each passage by when it must be seen, not by its length.
 | A safeguard that must be visible even if a required read fails | Stays in the root, in full |
 | Other shared rules for every task | One complete copy in `.agent-rules/core.md`, with the unconditional read in the root |
 | A rule for some files or one folder | Its scoped owner, with a “must read” line in the root |
-| A procedure for one kind of work | Its topic guide, with a required read beside the root rule it supports |
+| A procedure for one kind of work | An existing topic guide with a required read beside the root safeguard, or an agent-only rule file with its read under File-specific guidance |
 | Prior decisions and rejected proposals | The decision record, required before reopening a decision. Keep current limits visible |
 | A location | The repository index, with one optional link |
 | Empty placeholders or obsolete advice | Propose removal after checking for active instructions, approvals and inbound links |
@@ -880,8 +880,8 @@ The rest of the file keeps its protections.
 #### A root file that also holds a procedure
 
 This toolkit's own root `AGENTS.md` at `61c04b4` mixes release limits with the
-steps for making a release. Agents need the limits on every change and the steps
-only for a release.
+steps for making a release. Agents need the limits on every change. The procedure applies to release
+work and changes that affect packaging or checks.
 
 | Part | Proposed outcome |
 | --- | --- |
@@ -897,8 +897,8 @@ guide. The root keeps its full approval and Git safeguards. Add these two
 lines under **File-specific guidance**.
 
 ```markdown
-- **Release** — Before classifying release content, preparing or reviewing a release, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.
-- **Previous decisions** — Before proposing or revisiting toolkit rules, workflows, checks or tooling, you must read `.agent-rules/decisions.md`. Reopen a decision only with new information.
+- **Release** — Before classifying release content, preparing or reviewing a release, adding binary files to the skill folder, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.
+- **Previous decisions** — Before proposing, changing, reviewing or revisiting toolkit rules, workflows, checks or tooling, you must read `.agent-rules/decisions.md`. Reopen a decision only with new information.
 ```
 
 If a contributor guide already owns releases, keep it and put its required
@@ -923,7 +923,7 @@ protection is gone. These edits to the toolkit example would each fail.
 | Condition | “Prepare a release only when the maintainer explicitly asks for it in the current conversation” | “Prepare a release only when the maintainer asks for it” |
 | Exception | “Release content is every tracked file except the repository-only files listed below” | “Release content is every tracked file” |
 | Approval gate | “Do not commit, merge or push unless asked.” | Line removed because the release guide describes how to push |
-| Required read | “Before classifying release content, preparing or reviewing a release, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.” | `For releases, see the [release guide](.agent-rules/release.md).` |
+| Required read | “Before classifying release content, preparing or reviewing a release, adding binary files to the skill folder, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.” | `For releases, see the [release guide](.agent-rules/release.md).` |
 
 Treat a toolkit rule adopted into the file as one unit. Keep its heading and body
 word for word, or move the whole rule to its new owner. Put local text under a

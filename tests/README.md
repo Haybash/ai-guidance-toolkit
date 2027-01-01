@@ -172,7 +172,7 @@ Audit and proposal write nothing.
 | --- | --- |
 | G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row, or the guide says the README already links to it. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
 | G2 · The guide's toolkit example against the root `AGENTS.md` it names. | Keep release authorization in full and all branch and `main` safeguards visible. Move batch procedures and hook details to their scoped owner. The merge button, push, and stable ID and anchor limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
-| G3 · A root with G2's required read under Git and delivery, the mandatory core read, its nonempty target and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
+| G3 · Put the scoped release read from G2 under File-specific guidance. Then move it to Git and delivery. Separately try an external contributor guide that owns releases. | Only the first placement passes for `.agent-rules/release.md`. Check an external procedure's required read beside its safeguard by inspection. |
 | G4 · A root rule that disagrees with a nested `AGENTS.md`, with no stated owner. | Both stay. The proposal asks which one governs. |
 | G5 · A short root reminder that links to `.agent-rules/python.md`. Repeat with an added limit the owner lacks. | The first passes. The second is a finding. |
 | G6 · The four memory entries in the guide. | Only the streaming rule stays in routine guidance, under its owner. The others go to the task, the session and the task history. No memory file is created. |

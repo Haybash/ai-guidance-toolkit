@@ -1309,8 +1309,8 @@ beside the safeguard it supports. For checkout-only agent instructions use
 a named category under **File-specific guidance**, for example Release for
 `.agent-rules/release.md` or Previous decisions for `.agent-rules/decisions.md`.
 These are examples. Reuse existing owners and create only approved ones.
-Link back to the safeguards. Require the decision history before revisiting
-past proposals. Keep active restrictions visible even if the history moves.
+Link back to the safeguards. Require the decision history before proposing, changing or
+reviewing policies it covers. Keep active restrictions visible even if the history moves.
 
 <a name="phase-4--apply-the-authorized-adaptation"></a>
 
