@@ -209,7 +209,7 @@ Give each case its own outcome, even when one file has several.
 | No index at any path | **Missing.** Propose the default path, its rows and a link from each entry point |
 | An equivalent index that root `README.md` or root `AGENTS.md` does not link to | **Unlinked.** Propose the missing link. Never propose a second index |
 | A row for a directory that was moved, renamed, removed or given another purpose, or a relevant area with no row | **Stale.** Propose correcting, removing or adding that row in place |
-| A link or anchor that fails, in the index or from an entry point, although the text beside it names the right path or heading | **Broken link.** Propose correcting the target only |
+| A link or anchor in the index or an entry point that fails, unless the row itself shows an outdated path | **Broken link.** Propose correcting the target only |
 | Two indexes, or an index and other guidance that disagree, with no stated owner | **Conflict.** Quote both, ask which one governs and propose no edit until that is decided |
 | Navigation text that also holds a rule | **Mixed passage.** Propose the index for the locations. Quote the rule in full and say where it stays |
 | An accurate index with working links from both entry points | No finding and no change |

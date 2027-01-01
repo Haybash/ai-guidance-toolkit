@@ -167,6 +167,8 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['broken import: .claude/CLAUDE.md', 'missing import: CLAUDE.md']
 >>> check({"CLAUDE.md": "@AGENTS.md\nRun `cat @AGENTS.md now` or `` cat @AGENTS.md ``.\n"})
 []
+>>> check({"CLAUDE.local.md": "@api/AGENTS.md"})
+['duplicate import: CLAUDE.local.md']
 >>> check({"CLAUDE.local.md": None})
 []
 >>> def dotted(text):
@@ -204,6 +206,11 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing read: api/AGENTS.md']
 >>> native({".claude/rules/python.md": files[topic]})
 ['shared copy: .claude/rules/python.md']
+>>> bad = {**shared, root: core.replace(api, ""), nested: "", "ai-guidance.lock.json": "{}",
+...        ".claude/rules/python.md": files[topic]}
+>>> options = dict(tracked=True, skill_dirs=["skills/export"])
+>>> layout_problems(bad, claude=False, **options) == layout_problems(bad, claude="native", **options)
+True
 >>> layout_problems(shared, claude="Native")
 Traceback (most recent call last):
 ValueError: claude must be True, False or 'native', not 'Native'
