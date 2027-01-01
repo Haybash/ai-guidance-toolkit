@@ -14,6 +14,41 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.15.0 — 2026-12-31 — repository index and one shared agent entry point
+
+- R21 revision 2 adds one Markdown index of the directories, by default
+  `docs/REPO_INDEX.md`, linked from root `README.md` and root `AGENTS.md`.
+  Reuse an equivalent index. Creating a missing one needs approval. The rule
+  also covers grouping at every depth and agent skill folders, where only
+  `SKILL.md` is required.
+- R14 revision 3 applies single ownership to `AGENTS.md` files and to memory
+  files the repository maintains for agents. R15 revision 4 keeps the README's
+  guide to documents and moves only a detailed directory list to the index.
+- R16 revision 5 makes root `AGENTS.md` the one shared entry point by default.
+  Selecting Claude Code no longer requires a `CLAUDE.md` import. Add or keep a
+  client file only for a recorded need. The rule also separates required reads
+  from optional links and sets what belongs in project memory.
+- Bootstrap revision 17 chooses between native discovery and imports from
+  evidence, proposes index work as a separate follow-up and compares moved
+  guidance with its source. Remediation revision 7 adds checks for directory
+  organization, the index, guidance ownership, project memory and skill
+  folders, with rules for approved repairs. Deployment guide revision 11 adds
+  worked examples, including a migration from client-specific files.
+- `scripts/layout.py` takes `claude="native"` for verified native discovery.
+  `True` still requires an import beside every `AGENTS.md`, and now also reports
+  a shared file imported a second time. It gives missing, broken and duplicate
+  imports separate messages. `skill_dirs` checks confirmed skill folders. Any
+  other `claude` value, such as `None`, raises an error.
+- The client notes were rechecked against their official sources on 2026-12-31.
+  Native `AGENTS.md` loading in Claude Code comes from its documentation. It was
+  not tested for this release.
+- All rule IDs and record formats remain compatible and no rules retire.
+  Existing `CLAUDE.md` imports stay valid. Keep them, with `claude=True`, until
+  new sessions show native loading works and their removal is approved. In
+  tracked repositories, reconcile R14, R15, R16 and R21, and record the reason
+  for each client file that stays. Creating an index, moving files and cleaning
+  up guidance each need their own approval.
+
 ## 2.14.0 — 2026-12-31 — preserve complete rules during adoption and updates
 
 - A matching section digest can hide omissions in an earlier adaptation.
