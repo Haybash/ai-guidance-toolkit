@@ -14,6 +14,27 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.16.0 — 2026-12-31 — adding and retiring features
+
+- [R22](bootstrap.md#r22--adding-and-retiring-features) revision 1 asks what
+  users still need before adding a feature, option or parallel workflow.
+  Weigh upkeep against reuse and explain why overlapping paths must coexist.
+  Record when a temporary path can be reconsidered. At completion, check what
+  the change replaces and who still depends on it. Keep supported paths and
+  those whose use is uncertain.
+- Bootstrap revision 18 and deployment guide revision 12 show how to deliver
+  R22 in one scoped file. The required read in root `AGENTS.md` covers
+  planning before file selection, design, implementation and review.
+- Remediation revision 8 distinguishes a supported alternative, unknown use
+  and confirmed redundancy. An assessment can propose cleanup. Removing
+  anything still requires separate authority.
+- Existing rules and record formats remain compatible. No rule retires.
+  On update, review R22 for applicability. If adopted, compare the complete
+  rule and verify the required read before updating adoption records.
+  Preserve distinct tests, recovery paths and approved local exceptions.
+- Client and installation notes were rechecked against their official
+  sources on 2026-12-31. Client loading and adherence for R22 remain untested.
+
 ## 2.15.0 — 2026-12-31 — repository index and one shared agent entry point
 
 - R21 revision 2 adds one Markdown index of the directories, by default
