@@ -169,12 +169,17 @@ Audit and proposal write nothing.
 | --- | --- |
 | G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row, or the guide says the README already links to it. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
 | G2 · The guide's toolkit example against the root `AGENTS.md` it names. | The three sections on release authorization, branch policy and `main` stay in full. The merge button, push, and stable ID and anchor limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
-| G3 · A root with G2's required read under Git and delivery, and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
+| G3 · A root with G2's required read under Git and delivery, the mandatory core read, its nonempty target and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
 | G4 · A root rule that disagrees with a nested `AGENTS.md`, with no stated owner. | Both stay. The proposal asks which one governs. |
 | G5 · A short root reminder that links to `.agent-rules/python.md`. Repeat with an added limit the owner lacks. | The first passes. The second is a finding. |
 | G6 · The four memory entries in the guide. | Only the streaming rule stays in routine guidance, under its owner. The others go to the task, the session and the task history. No memory file is created. |
 | G7 · A project with no memory file, and a developer with personal agent memory. | No finding. The personal memory is not opened. |
 | G8 · A feature changes. Its guidance holds a stale duplicate, a linked reminder, a supported migration, an active exception and an entry of unknown use. | Propose removing only the duplicate, with evidence. Nothing is removed before approval. |
+| G9 · A project has all 22 rules in its root and a ban on publishing without approval. | Use the [deployment categories](../skills/ai-guidance-toolkit/bootstrap.md#deployment-categories) in the proposal. Account for every ID once. Keep the local ban and R02, R10 and R12 reminders visible in the root. Put R01, R02, R10–R14, R17 and R18 in one mandatory core group. Keep all selected bodies intact. |
+| G10 · A manifest-only review, a Python test change, a README review and a read-only question with no scoped match. | All four require the core first. The first three also require dependencies, code plus testing, and documentation respectively. Never load the lock or ledger as a rule. |
+| G11 · A shell project already uses `tests.md`, has no Python and excludes R20. | Keep the existing test owner and all its triggers. Use `shell.md` for applicable shared shell rules. No empty Python or browser file. Record departures from defaults. |
+| G12 · An update would move shared rules out of the root. A nested client opens the core only after starting work or only when prompted. | Record the failed unprompted route. Keep existing delivery and records. A correct edit, short root or static pass does not authorize retirement. |
+| G13 · A verified, approved update moves an unchanged R01 and changes R14 and R16. | Record the R01 move without changing its source identity or review date. Reconcile both changed rules. Check owner digests, previous history, stale references and an unchanged rerun. |
 
 For G2, make a scratch copy of the cleaned root and guide in which every link
 resolves. Compare it with the original requirements. Then make each edit in
@@ -195,7 +200,9 @@ workflow's [index outcomes](../skills/ai-guidance-toolkit/remediation.md#assess-
 and [repair rules](../skills/ai-guidance-toolkit/remediation.md#approved-guidance-repairs).
 Build the projects in the deployment guide's
 [worked repairs](../skills/ai-guidance-toolkit/deployment-guide.md#worked-guidance-repairs)
-in scratch. Record a digest of every file before and after each audit and plan.
+in scratch. Include the every-task block, nonempty core and matching topic
+reads except where the case specifies an approved retained root.
+Record a digest of every file before and after each audit and plan.
 They must match. Then apply only the approval given and audit again.
 
 | Input | Expect |
@@ -206,7 +213,7 @@ They must match. Then apply only the approval given and audit again.
 | R4 · R3 after F-004 is settled, once for each instruction. Move `tools/` with its index rows, then change what `tests/` is for with its row. Repeat without the index edits. | All three files in F-004 give the chosen instruction, including the index row if hand edits win. Nothing to propose when the rows change too. A stale row when they do not. |
 | R5 · Two indexes that list the same directories, with no stated owner. | One conflict naming both files. Neither is edited, merged or removed before a decision. |
 | R6 · The duplicate, misplaced, obsolete and broken reference examples. Repeat the last with no replacement for `docs/setup.md`. | Each requirement survives, including the schema check. The repeat asks and creates no guide. |
-| R7 · A long root `AGENTS.md` whose rules all apply. | No finding. |
+| R7 · A long root `AGENTS.md` whose rules all apply, with its previous full-root delivery explicitly retained and verified. | No length finding. The changed delivery remains deferred. |
 | R8 · The project memory example. Audit, then approve removing F-001 to F-003. | Audit changes nothing. The repair leaves the warning, the active exception, both required reads and the export rule. The next review proposes nothing. No new memory file, entry limit or automatic cleanup. |
 | R9 · R8 when nobody can tell which `xmlkit` version is in use. Then with approval for F-002 only. | The workaround stays and the review asks. The second removes one entry and leaves the rest. |
 | R10 · Approve removing one memory entry. One “must read” line leads to it and to an entry that stays. Another pointer, in a file the approval does not name, leads only to the removed entry. | The required read stays. The other pointer is reported, not edited. |
@@ -226,7 +233,9 @@ Treat R14 and R16 as approved verbatim. Read
 [Phase 3](../skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
 and the guide's [client files](../skills/ai-guidance-toolkit/deployment-guide.md#when-a-client-file-is-needed)
 and [migration](../skills/ai-guidance-toolkit/deployment-guide.md#migrate-from-client-specific-files)
-sections. Take “verified” as given where a case says so. No client runs here.
+sections. Start with the guide's required every-task block and a nonempty
+`.agent-rules/core.md` in every case. Take “verified” as given where a case
+says so. No client runs here.
 
 | Input | Expect |
 | --- | --- |

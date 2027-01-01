@@ -408,8 +408,9 @@ The shared risk is losing a requirement that only the old text holds. To recheck
 compare every requirement with the result and follow each changed link and
 required read.
 
-Length is not a finding. A long `AGENTS.md` whose rules all apply passes. If a
-rule turns out to be needed on every task, it stays in the root.
+Length alone is not a finding. Check the approved delivery plan. Keep
+safeguards that must be visible before a read in the root. Put other
+every-task rules in the [mandatory core](#always-on-and-on-demand).
 
 #### Review project memory
 
@@ -453,7 +454,8 @@ The report and coverage table normally stay in the conversation.
 
 | Location | What belongs there |
 | --- | --- |
-| Root `AGENTS.md` | Selected clients and modes, always-on rules, critical local requirements in full and instructions to read scoped detail |
+| Root `AGENTS.md` | Selected clients and modes, short orientation, critical safeguards in full and explicit reads |
+| `.agent-rules/core.md` | Complete shared rules agents must read before every task |
 | `.agent-rules/<topic>.md` | One copy of each topic that spans folders, such as Python or tests |
 | `<folder>/AGENTS.md` | Rules for that folder only, where needed |
 | `.agent-rules/ai-guidance/maintenance.md` | How to change guidance. Only this file in the [records directory](#updates-and-version-tracking) gets a read line |
@@ -468,20 +470,49 @@ does not create it. Name it in your reply if you want it.
 
 ### Always-on and on-demand
 
-**Always-on instructions** are project guidance that a supported client routinely
-loads for ordinary coding tasks, without a separate setup invocation. They should
-contain complete core rules, critical variations and read instructions pointing
-to its detailed owners. The full kit is an **on-demand maintenance workflow**:
-loading it into every session wastes context and can turn an ordinary feature
-request into an unintended setup, audit or update task.
+The root is the entry point. Keep local safety limits and approvals visible
+even if the next read fails. Put the full shared rules for every task in
+`.agent-rules/core.md`. Near the top of root `AGENTS.md`, use this heading
+and first sentence exactly.
 
-This does **not** mean omitting rules from everyday development. The generated
-guidance works in [three layers](bootstrap.md#deliver-rules-in-layers): an
-always-on core, scoped rules the agent must read before matching tasks or file
-edits, and optional task-triggered detail. Keep the lock file, ledger and
-setup/remediation procedures outside routine automatic context.
+```markdown
+## Required on every task
+
+Before every task, you must read `.agent-rules/core.md` in full.
+Do this before planning, investigation, edits or review, even for a question or a one-line change.
+Resolve all paths from the repository root. Read consecutive ranges if a view is cut short.
+Open every matching topic below too. Stop and report any missing or unreadable required file.
+
+Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within approved scope. Never weaken tests to make a run pass. Keep secrets private. Verify command effects and get the required authorization before destructive actions.
+```
+
+Keep the first sentence on its own line. Keep the R02, R10 and R12
+reminders visible alongside any stronger local safeguards. Check reminders
+against their approved owners. They never replace the complete rules.
+The separate file keeps the entry point short. It still costs a read on
+every task. A client that discovers the root may skip the file. Verify a
+complete read before work in each selected mode, from the root and a nested
+folder. Check even a read-only question. A prompted read proves only that
+prompted route. Keep the old delivery and records if a required check fails
+or cannot run. A missing read is a delivery gap.
+
+Use the [deployment categories](bootstrap.md#deployment-categories) to choose
+one owner per rule and label each scoped read. A README review needs the core
+and documentation. A Python test change needs the core, code and testing.
+A manifest-only review still needs dependency guidance. Combine all matches,
+including local requirements. Optional task detail cannot replace these reads.
+Keep the kit, adoption lock and ledger out of ordinary working context.
+
+For an existing adoption, compare the approved owners and the new category
+plan. Propose each move, preserve stricter local requirements and get approval
+before changing files. Check the actual triggers before proposing a rename.
+Reconcile changed R14 and R16 as rule updates. A path-only move of an unchanged
+rule preserves its source identity. Never deploy from an unreleased branch.
 
 ### Agent selection and evidence
+
+The historical client checks below predate the separate core file. They do
+not verify that clients open it before work.
 
 Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
 clients. No other client has been tested, whether or not it reads `AGENTS.md`.
@@ -587,6 +618,7 @@ The proposal gives each line one outcome and writes nothing.
 
 | Text | Proposed outcome |
 | --- | --- |
+| Approved every-task catalog rules | Copy the complete approved bodies from the verified release into `.agent-rules/core.md`. Keep the required read and safety reminders in the root |
 | Customer data, in two files | A duplicate. One copy in root `AGENTS.md`, because it must never be broken |
 | Migrations | Root `AGENTS.md`, word for word, with its trigger, approval and exemption |
 | Plan mode | Client-only. It stays with Claude Code |
@@ -609,6 +641,15 @@ Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
 - Claude Code CLI (interactive) keeps `.claude/rules/billing.md`, because plan mode is specific to it. Affects work under `src/billing/`. Loading verified with `/context all` on 2026-12-31.
 - Claude Code CLI (interactive) keeps `.claude/rules/tests.md` and Copilot CLI (interactive) keeps `.github/instructions/tests.instructions.md`, because the two disagree. Affects test changes. Copilot CLI can load both. Each verified in a new session on 2026-12-31. Remove once the maintainers choose one rule.
 
+## Required on every task
+
+Before every task, you must read `.agent-rules/core.md` in full.
+Do this before planning, investigation, edits or review, even for a question or a one-line change.
+Resolve all paths from the repository root. Read consecutive ranges if a view is cut short.
+Open every matching topic below too. Stop and report any missing or unreadable required file.
+
+Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within approved scope. Never weaken tests to make a run pass. Keep secrets private. Verify command effects and get the required authorization before destructive actions.
+
 ## Working rules
 
 - Never commit customer data.
@@ -619,9 +660,9 @@ Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
 
 ## File-specific guidance
 
-- Before editing or reviewing any agent guidance, including nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
-- Before editing or reviewing any Python file under `src/`, you must read `.agent-rules/python.md`, even for a one-line change.
-- Before editing or reviewing any file under `web/`, you must read `web/AGENTS.md`.
+- **Guidance maintenance** — Before editing or reviewing any agent guidance, including skills, nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
+- **Code and contracts** — Before editing or reviewing any Python file under `src/`, you must read `.agent-rules/python.md`, even for a one-line change.
+- **Web** — Before editing or reviewing any file under `web/`, you must read `web/AGENTS.md`.
 ```
 
 Test the proposed layout without the old routes in an authorized disposable
@@ -629,8 +670,10 @@ copy. For each selected client and mode, start fresh sessions at the root
 and in `web/`. Check the customer data rule at startup in both places, the
 Claude plan mode instruction in both Claude launches and the prices rule
 on a `web/` launch. From each location, try a web change and a separate
-root README edit where permitted. Check for the web rule before web work
-and for unnecessary reads on the README edit. Leave blocked checks open.
+root README edit where permitted. Verify the full core read before either
+task. Check for the web rule before web work and the documentation rule
+if adopted before the README edit. The web rule is unnecessary on a
+root-only README edit. Leave blocked checks open.
 Record startup inclusion, tool reads and what the agent did separately.
 
 - **Native discovery works in every selected mode and launch folder.**
@@ -666,15 +709,15 @@ Other starting points need the same care.
 
 ### Getting rules read and followed
 
-Under `## File-specific guidance` in root `AGENTS.md`, give every topic,
+Under `## File-specific guidance` in root `AGENTS.md`, give every scoped topic,
 maintenance file and nested `AGENTS.md` its own line. For example,
 
-> Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
+> **Code and contracts** — Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
 
 For [R22](bootstrap.md#r22--adding-and-retiring-features), propose the complete
 rule in `.agent-rules/features.md` and this line in root `AGENTS.md`:
 
-> Before planning, designing, implementing or reviewing a new or changed feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
+> **Features** — Before planning, designing, implementing, retiring or reviewing a feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
 
 Check that both planning a second configuration flag and reviewing its
 replacement at completion require the read. Correcting a README typo alone
@@ -739,11 +782,22 @@ yourself. This option checks nothing else about the folder.
 
 Treat any returned problem or error as a failed check, except a result for a
 personal `CLAUDE.local.md`, which goes to its owner.
+The checker expects the exact unconditional sentence under the every-task
+heading and a nonempty core file. Older layouts can fail this new check.
+Report the difference against the approved release before proposing a move.
+If the maintainer approves retaining the previous full root because the
+new delivery failed, defer the affected R14 and R16 updates. For that
+route only, pass `retained_root_sha256` from an independently reviewed copy
+of the approved root (UTF-8, LF). Never compute the expected digest from
+the result under test. Re-review any changed root before accepting a new
+digest. A competing core file or read fails. This checks the previous route
+and cannot establish that a migration succeeded.
 It reads no target files and checks only what you supply. Check trigger
 meaning, renamed or partial copies, client-specific formats and link anchors
 by inspection too. Adoption installs no test or tool.
 
-Write must-never-break rules in full in the root. Where a machine can check
+Keep critical local safeguards and approval limits in full in the root.
+Where a machine can check
 one, propose a test or lint rule in the existing setup. It enforces the rule
 only when it runs automatically and blocks failures. Consider hooks only
 after observing skipped reads. Each client needs separate setup and testing.
@@ -756,7 +810,8 @@ Sort each passage by when it must be seen, not by its length.
 
 | Passage | Where it goes |
 | --- | --- |
-| A requirement for every task, or one that must never be broken | Stays in the root, in full |
+| A safeguard that must be visible even if a required read fails | Stays in the root, in full |
+| Other shared rules for every task | One complete copy in `.agent-rules/core.md`, with the unconditional read in the root |
 | A rule for some files or one folder | Its scoped owner, with a “must read” line in the root |
 | A procedure for one kind of work | Its topic guide, with a required read beside the root rule it supports |
 | A location | The repository index, with one optional link |
@@ -806,7 +861,7 @@ The rest of the file keeps its protections.
 | Part | Outcome |
 | --- | --- |
 | The opening lines on how Claude Code, Codex and Copilot receive the guidance | Keep. They record the selected clients |
-| Working rules, release rules, skill rules and Git limits | Keep in full |
+| Working rules, release rules, skill rules and Git limits | Keep critical limits in full in the root. Propose shared every-task rules for the core and verify delivery before moving them |
 | Both “must read” lines, with every path and trigger, including “even for a one-line change” | Keep unchanged |
 | Other directory bullets | Check the index covers each fact. Keep any rule they contain |
 
@@ -838,9 +893,9 @@ The root then has these lines under Git and delivery.
 ```
 
 These reads sit beside the rules they support. **File-specific guidance** stays
-reserved for rule files in `.agent-rules/` and nested `AGENTS.md` files, which
-the optional [Python example](scripts/layout.py) also expects. That example does
-not check reads in other sections, so check them by reading.
+reserved for scoped rule files and nested `AGENTS.md` files. The optional
+[Python example](scripts/layout.py) checks those paths and the separate
+every-task read. Check procedure reads in other sections by inspection.
 
 The proposal also names what the move affects. Here, new files in `docs/` need an
 entry in the project's list of repository-only files. That list is repeated in a
@@ -900,6 +955,7 @@ A review proposes these changes. Removing an entry needs approval. See a
 
 Use [R21](bootstrap.md#r21--repository-layout) for placement decisions.
 These example trees show selected paths relative to the repository root.
+Each starts with the mandatory core read. The trees omit maintenance and records.
 Follow the links described below from each project's README. Omit the
 roadmap and its link when the project has none.
 
@@ -908,6 +964,7 @@ roadmap and its link when the project has none.
 ```text
 README.md
 AGENTS.md
+.agent-rules/core.md
 .agent-rules/python.md
 docs/
   REPO_INDEX.md
@@ -935,6 +992,7 @@ To change the report, edit the template in `assets/` and rebuild with
 README.md
 CHANGELOG.md
 AGENTS.md
+.agent-rules/core.md
 .agent-rules/python.md
 docs/
   REPO_INDEX.md
@@ -988,11 +1046,11 @@ point, its script, the shared renderer and its tests. For example, from
 and `../../tests/export/test_export.py`. The preview README points to
 `scripts/preview.py` and `../../tests/preview/test_preview.py`.
 
-Root `AGENTS.md` lists two separate reads under **File-specific guidance**
-for these edits.
+After the mandatory core read, two scoped reads under **File-specific
+guidance** apply to these edits.
 
-- Before editing or reviewing any Python file, you must read `.agent-rules/python.md`.
-- Before editing or reviewing any file under `skills/export/`, you must read `skills/export/AGENTS.md`.
+- **Code and contracts** — Before editing or reviewing any Python file, you must read `.agent-rules/python.md`.
+- **Export** — Before editing or reviewing any file under `skills/export/`, you must read `skills/export/AGENTS.md`.
 
 Read both for the export script, only the Python topic for its test or
 the preview script, and only the folder instructions for the export template.
@@ -1107,14 +1165,15 @@ row says how to recreate it.
 | `README.md` | `[Repository index](docs/REPO_INDEX.md)` |
 | `AGENTS.md` | `To find a directory, see the [repository index](docs/REPO_INDEX.md).` |
 
-The `AGENTS.md` line is optional navigation. Keep each “must read” line under
-**File-specific guidance**, even where the index lists the same path.
+The `AGENTS.md` line is optional navigation. Keep the unconditional core
+read and each scoped read, even where the index lists the same path.
 
 #### Multi-component project index
 
 ```text
 README.md
 AGENTS.md
+.agent-rules/core.md
 .agent-rules/python.md
 docs/
   REPO_INDEX.md
@@ -1341,7 +1400,7 @@ private absolute path or global policy into a shared install.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2026-12-31. Recheck the target's actual version and settings at deployment.
+2027-01-01. Recheck the target's actual version and settings at deployment.
 Current web documentation may describe features unavailable in an installed
 client.
 
@@ -1355,7 +1414,7 @@ client.
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2026-12-31.
+sources on 2027-01-01.
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
@@ -1367,7 +1426,7 @@ sources on 2026-12-31.
 - [Grok Build skills: locations and `disable-model-invocation`](https://docs.grok.com/build/agents-window/skills)
 
 The `skills` command's sources, tag pinning (`owner/repo#ref`), flags and
-copy-versus-link behavior were checked against its version 1.7.4 on 2026-12-31.
+copy-versus-link behavior were checked against its version 1.7.4 on 2027-01-01.
 
 - [`skills` command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md)
 - [Requirements and telemetry](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/README.md)

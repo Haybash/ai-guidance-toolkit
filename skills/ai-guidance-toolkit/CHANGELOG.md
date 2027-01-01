@@ -14,6 +14,23 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.17.0 — 2027-01-01 — required core reads and deployment categories
+
+- R14 revision 4 and R16 revision 6 separate the complete rules for every
+  task from the root entry point. Keep critical safeguards, approval limits
+  and safety reminders visible in `AGENTS.md`. Require a full read of
+  `.agent-rules/core.md` before any work, then every matching scoped file.
+- Bootstrap revision 19 and deployment guide revision 13 give the default
+  categories, owners and triggers. Check discovery and complete reads in each
+  selected mode from root and nested folders. A Claude import that works at
+  the root can miss that root on a nested launch. Prior trials do not verify
+  the new core read. The layout checker now checks the unconditional read.
+- Existing adopters should compare both changed rules, propose each move
+  and verify the new delivery in a disposable copy before retirement. If a
+  required read fails, keep the previous delivery and affected records.
+  With approval, verify a retained root separately and defer the affected
+  updates. No lock schema change or automatic file move.
+
 ## 2.16.0 — 2026-12-31 — adding and retiring features
 
 - [R22](bootstrap.md#r22--adding-and-retiring-features) revision 1 asks what

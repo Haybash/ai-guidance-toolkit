@@ -204,6 +204,9 @@ Use **retain** for the verbatim source, **adapt** for an approved local
 variation (separate addition or replacement), **not applicable** for an
 exclusion and **needs decision** for an open question. Identify the proposed
 owner and [delivery layer](#deliver-rules-in-layers) for each instruction.
+Use the [deployment categories](#deployment-categories) to group the proposal
+by when agents need the rules. Show the IDs, actual owner and proposed root
+read line for each group. Flag any departure from the defaults and why.
 
 Resolve only material unanswered questions: policy conflicts, intended clients,
 required versus existing behavior, ownership, or a proposed scope expansion. Do
@@ -763,10 +766,11 @@ with different meanings are not automatically redundant. When the source changes
 update affected summaries/references and verify links.
 
 This rule covers root and nested `AGENTS.md` files and any memory files the
-repository maintains for agents (R16). Root `AGENTS.md` owns the requirements
-needed on every task and those that must never be broken. Other documents link
-back to them. Where another file owns a rule or procedure, link from `AGENTS.md`
-directly to that file or section. If agents must read it, say before which work.
+repository maintains for agents (R16). Root `AGENTS.md` owns safeguards that
+must be visible before any read. `.agent-rules/core.md` owns the other shared
+rules for every task. Where another file owns a rule or procedure, link from
+`AGENTS.md` directly to that file or section. If agents must read it, say
+before which work.
 When behavior changes, review the instructions and reminders that describe it
 in the same change.
 
@@ -827,16 +831,25 @@ links working when a heading changes.
 
 ### R16 — Effective, agent-aware instruction delivery
 
-Write always-on and must-never-break rules directly in root `AGENTS.md`,
-including critical local variations. Keep scope, test integrity, validation,
-reporting, safety and documentation ownership actionable there. Point to
-supporting sources and require agents to read the ones their task needs.
+Keep root `AGENTS.md` focused on entry points, required reads and safeguards
+agents must see even if a read fails. Keep those safeguards in full there,
+including critical local variations and approval boundaries. Put the complete
+shared rules for every task in `.agent-rules/core.md`. Give them one owner.
+Keep scope, test integrity, validation, reporting, safety and documentation
+ownership mandatory for every task.
+
+Near the top of root `AGENTS.md`, under `## Required on every task`, write:
+“Before every task, you must read `.agent-rules/core.md` in full.”
+Require this before planning, investigation, edits or review, even for a
+question or a one-line change. Stop and report missing or unreadable required
+guidance. A link, a client import or the existence of a file is not evidence
+of a complete read. Verify this route before moving existing rules.
 
 Keep one owner for each shared detail. Use `.agent-rules/<topic>.md` across
 folders and a nested `AGENTS.md` for rules limited to one folder. Keep this
 maintenance rule in `.agent-rules/ai-guidance/maintenance.md`. Keep adoption
 records separate. Under **File-specific guidance** in root `AGENTS.md`, give
-each rule file in `.agent-rules/` and each nested `AGENTS.md` its own “must read”
+each scoped rule file in `.agent-rules/` and each nested `AGENTS.md` its own “must read”
 line naming the action, affected files and exact repository-relative path
 in backticks or as a link destination. Require all matching reads before
 work, even for a one-line change.
@@ -988,7 +1001,8 @@ Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
 clients for this layout. No other client has been tested, even if it reads
 `AGENTS.md`. The other entries describe discovery options only.
 The client notes above were checked against the official sources on
-2026-12-31. Confirm current behavior before relying on them.
+2027-01-01. Confirm current behavior before relying on them. Prior client
+tests predate the separate core file and do not verify that read.
 
 Verify discovery, imports and context limits, including from nested launch
 directories. Then choose delivery for each selected client and mode.
@@ -1092,19 +1106,19 @@ requires.
 
 | Layer | Loads | Default rules |
 | --- | --- | --- |
-| **Core** | Every task, from the always-on entry point | R01, R02, R10–R14, R17, R18 and all critical local variations |
-| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance and project memory R16. Browser UI changes and end-to-end tests R20. Layout proposals, file placement and directory changes R21. Planning, design, implementation and review of features, options and parallel workflows R22 |
+| **Core** | Every task, before any work | Root safeguards and the unconditional read of the complete shared rules in `.agent-rules/core.md` |
+| **File-scoped** | Before work on matching files or tasks | All matching topics in the [deployment categories](#deployment-categories) below and applicable folder rules |
 | **Task-triggered** | When the agent judges that a task matches a description | Optional detail for recognizable tasks, such as adding or changing a dependency (R08, R13), using external material (R13), changing a public contract (R04) or changing the user-visible behavior of a browser UI (R20) |
 
 - Keep one complete owner per rule. Where a scoped rule matters earlier,
   include that action in the root read instruction, for example before
   planning tests or choosing a dependency. Keep concise, accurate reminders
   pointing to the owner for tests, reuse, dependencies and docstrings.
-  Promote a whole rule if it must always apply. If a client budget cannot
+  Promote a whole rule to the core if it must always apply. If a client budget cannot
   accommodate required guidance, flag the delivery gap and defer affected
   changes. Never shorten a rule to fit.
 - Use root read instructions for scoped detail, even where native discovery
-  may help. Keep critical decisions in the core. Task selection relies on
+  may help. Keep critical decisions visible in the root. Task selection relies on
   judgment, so use task triggers only for extra detail.
 - The task-triggered mechanism differs by client: Claude Code, a project skill
   in `.claude/skills/<name>/`; Codex, a skill in `.agents/skills/<name>/`;
@@ -1119,6 +1133,38 @@ requires.
 - Layers deliver guidance; they do not enforce it. A rule the project must
   enforce belongs in its existing checks, through a separately approved change.
 
+### Deployment categories
+
+Use these categories when deploying the catalog. Apply only the rules in
+scope. Paths below are relative to `.agent-rules/`. The last column says when
+the agent needs the group, including work before any file is chosen.
+
+| Category | Default file | Rule IDs | Read before |
+| --- | --- | --- | --- |
+| Core | `core.md` | R01, R02, R10–R14, R17, R18 | Every task, without a file or task filter |
+| Code and contracts | `python.md` | R03–R07, R19 | Designing, editing or reviewing Python code, interfaces and data contracts |
+| Dependencies | `dependencies.md` | R08 | Choosing tools or dependencies, deciding compatibility, or changing or reviewing packaging, manifests, installation or CI |
+| Testing | `testing.md` | R09 | Planning tests, changing or reviewing behavior, refactoring, or working on tests, fixtures or expected outputs |
+| Documentation | `documentation.md` | R15 | Writing or reviewing documentation, including READMEs and skill Markdown |
+| Guidance maintenance | `ai-guidance/maintenance.md` | R16 | Changing or reviewing instructions, skills, client pointers, project memory or adoption records |
+| Browser verification | `browser.md` | R20 | Planning, changing or reviewing browser behavior, rendering, UI templates or end-to-end tests |
+| Repository layout | `layout.md` | R21 | Proposing or reviewing layout, placing files or changing directories |
+| Features | `features.md` | R22 | Planning, designing, implementing, retiring or reviewing features, options or parallel workflows |
+
+The core and maintenance paths are fixed. Use the other default filenames
+for new shared topics. Keep an established scoped owner if it covers the
+same work. For another language use its name, such as
+`shell.md`, and reassess applicability, especially Python typing. If a
+contract spans languages, name all relevant triggers. Give project-only
+topics a descriptive name. Omit empty groups. Keep approved additions and
+replacements with their actual scopes.
+
+Never rename, merge or split scoped files for consistency alone. Propose
+changes where a grouping hides a trigger or loads unrelated detail. For
+example, a dependency rule in `python.md` must also reach a manifest-only
+review. Preserve every trigger until an approved move has been verified.
+Keep one complete copy of each selected rule, even when several tasks need it.
+
 ### Shared repository rules
 
 In Phase 2, show the following layout, client list, triggers and pointers.
@@ -1127,8 +1173,30 @@ paths from the target repository root, even when starting in a subfolder.
 
 1. **Core.** Every adoption gets root `AGENTS.md` and `.agent-rules/`,
    including small repositories and those with no previous instructions.
-   Write always-on rules, critical local variations and every rule that must
-   never be broken in full in the root. State any limits on where they apply.
+   Keep critical local requirements and approval gates in full in the root.
+   If a rule must be visible before any supporting file is opened, keep that
+   whole rule there and omit it from the group. Record the reason. Never
+   replace a safeguard with a summary. For the other every-task rules, use
+   one `.agent-rules/core.md` and put this block near the top of the root:
+
+   ```markdown
+   ## Required on every task
+
+   Before every task, you must read `.agent-rules/core.md` in full.
+   Do this before planning, investigation, edits or review, even for a question or a one-line change.
+   Resolve all paths from the repository root. Read consecutive ranges if a view is cut short.
+   Open every matching topic below too. Stop and report any missing or unreadable required file.
+
+   Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within approved scope. Never weaken tests to make a run pass. Keep secrets private. Verify command effects and get the required authorization before destructive actions.
+   ```
+
+   Keep the heading and first sentence on their own lines as shown. Keep
+   the scope, test integrity, privacy and controlled-action reminders
+   (R02, R10, R12) visible even in a new project. Match them to the approved
+   owners. These reminders never replace full rules or stricter local limits.
+   For tracked adoption, record the layer as `core` with the actual owner
+   path and section. Do not convert an every-task rule to file-scoped just
+   because it now lives under `.agent-rules/`.
 2. **Detail.** For each remaining shared rule, choose one owner by scope.
    Put guidance maintenance (R16) in `.agent-rules/ai-guidance/maintenance.md`
    on every adoption. The tracked lock and ledger beside it are records only.
@@ -1138,17 +1206,19 @@ paths from the target repository root, even when starting in a subfolder.
    adopted rules into client directories such as `.claude/rules/` or
    `.github/instructions/`.
 3. **Read instructions.** Under `## File-specific guidance` in root `AGENTS.md`,
-   write one line per rule file under `.agent-rules/` and per nested `AGENTS.md`.
+   write one line per scoped file under `.agent-rules/` and per nested `AGENTS.md`.
+   Label each line with its category. Never make the core read conditional
+   or repeat it in this list.
    Include the action, matching files or task, the words “must read” and the
    exact repository-relative path in backticks or as a Markdown link destination.
    Require every matching read, even for small changes or when a client
    supports automatic loading. Adapt these examples to actual paths and scopes,
    keeping each instruction on one line:
 
-   - Before editing or reviewing any agent guidance, including nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
-   - Before planning, designing, implementing or reviewing a new or changed feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
-   - Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
-   - Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
+   - **Guidance maintenance** — Before editing or reviewing any agent guidance, including skills, nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
+   - **Features** — Before planning, designing, implementing, retiring or reviewing a feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
+   - **Code and contracts** — Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
+   - **API** — Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
 4. **Client files.** Add none by default. Where
    [Phase 3](#phase-3--select-delivery-for-the-actual-agents) shows that Claude
    Code needs imports and the checks pass, put `@AGENTS.md` on its own line in
@@ -1158,8 +1228,15 @@ paths from the target repository root, even when starting in a subfolder.
    including in Copilot CLI.
 5. **Migrate by reconciliation.** Classify each rule by what it covers. This
    includes projects that start with client files and no `AGENTS.md`.
-   Keep core rules in root `AGENTS.md` and bring shared always-on sections
-   there from client files. Leave client-only instructions where they are.
+   Separate root safeguards from shared every-task rules as in step 1.
+   Test the proposed route in a disposable copy. Until approval and successful
+   checks for all selected modes, retain the existing delivery and records.
+   Where a project already delivers its full core in the root and cannot
+   move safely, propose retaining that route. Defer the affected R14 and R16
+   updates. Record the reason, modes and retry condition with approval.
+   Verify the retained root against its approved text. Do not claim a
+   successful migration or block unrelated verified updates.
+   Leave client-only instructions where they are.
    Route both local and adopted detail by step 2. Preserve wording, stronger
    requirements, exceptions and unrelated text. Carry every path filter,
    exclusion and task condition into the new instructions before retiring
@@ -1175,31 +1252,33 @@ paths from the target repository root, even when starting in a subfolder.
 
 ### Root sections and topic owners
 
-Use these sections in root `AGENTS.md` where they apply. Only the heading
-`## File-specific guidance` is fixed. Keep required content that sits under
+Use these sections in root `AGENTS.md` where they apply. Keep both required
+read headings as shown above. Preserve required content that sits under
 other headings, and leave out empty sections.
 
 | Section | Contents |
 | --- | --- |
 | Project overview | Purpose, essential context, selected clients and modes |
 | Repository navigation | A link to the repository index and the essential entry points |
-| Working rules | Complete always-on rules and critical local requirements, with their scope and exceptions |
+| Required on every task | Unconditional read of the shared core before work |
+| Working rules | Critical safeguards in full, with their scope and exceptions |
 | Approval boundaries | Actions that need permission and when to stop |
 | Development and validation | Essential commands and required checks, linking to detailed procedures |
 | File-specific guidance | One “must read” line for each scoped rule file and nested `AGENTS.md` |
 | Git and delivery | Branch, commit, review and delivery safeguards |
 | Completion | Verification, reporting and handoff expectations |
 
-Copy each toolkit rule whole into the section that fits it best. Do not divide
-it between sections or restate it in a second one. For example, R18 already
-covers handoff, so Completion needs only local additions.
+Copy each selected toolkit rule whole into its approved owner. Do not divide
+it between sections or restate it in a second one. For example, R18 in the
+core covers handoff, so Completion needs only local additions.
 
 Each topic has one owner. Reuse the project's existing owner where it has one,
 even at another path. Do not create a document only to fill a row.
 
 | Content | Usual owner |
 | --- | --- |
-| Requirements for every task and those that must never be broken | Root `AGENTS.md`, in full |
+| Safeguards that must be visible before a read | Root `AGENTS.md`, in full |
+| Shared rules required on every task | `.agent-rules/core.md`, in full |
 | Introduction, quick start, key entry points and documentation guide | `README.md` (R15) |
 | Directory inventory | `docs/REPO_INDEX.md` or the existing equivalent (R21) |
 | Architecture, development, testing and release procedures | Topic guides such as `docs/ARCHITECTURE.md` and `docs/RELEASING.md` |
@@ -1258,8 +1337,8 @@ else depends on it or remains in it. Report what stays in its old location.
    matching and nonmatching files. For optional task pointers, use the client's
    verified format and a description naming the task.
 4. Keep full procedures and exact command examples at their established owners.
-   Record the selected clients and modes in root `AGENTS.md` with the core and
-   read instructions. Never hide critical rules in comments or append long
+   Record the selected clients and modes in root `AGENTS.md` with the mandatory
+   core and scoped reads. Never hide critical rules in comments or append long
    bootstrap instructions. Generated guidance must remain usable without
    fetching external advice on every task.
 5. Preserve useful existing guidance and stable anchors/references; update
@@ -1298,13 +1377,19 @@ not install a Markdown parser, agent plugin or framework just for validation.
 files as applicable. Report each failure with its path. A missing input leaves
 the affected check unverified. Follow Phase 4 on failed or unverified moves.
 
-1. Compare the core with the approved must-never-break rules and local
-   variations. Fail if any requirement is missing or only linked.
-2. List every shared rule file and nested `AGENTS.md` independently of the
+1. Compare root safeguards with the approved requirements and local
+   variations. Fail if one is missing or only linked. Check the unconditional
+   core read and its target separately. Fail a conditional, missing or
+   duplicate read, an empty group or a complete rule copied into both places.
+   Confirm one complete owner per selected rule against the category plan.
+   For an explicitly retained prior root, check the complete approved
+   rules there instead and confirm no competing core file or read exists.
+   Report this as verification of the previous route only.
+2. List every scoped rule file and nested `AGENTS.md` independently of the
    root instructions. Include maintenance and exclude records. Match each
    to its own instruction under `## File-specific guidance` as defined in
    [step 3](#shared-repository-rules). Check both directions. Fail on a
-   missing line, vague trigger, bare mention, wrong destination, missing file
+   missing line or category, vague trigger, bare mention, wrong destination, missing file
    or broken anchor. Check the actual link target, even for a path in the label.
 3. Check each selected client against its Phase 3 delivery. Where Phase 3
    verified Claude Code imports and a workflow needs them, require one
@@ -1387,8 +1472,11 @@ this bootstrap, perform the same checks by inspection.
   request/tool evidence. Include nested/monorepo launch contexts when relevant.
   Do not launch an external service or send project data to an unapproved client
   to perform this test.
-- In fresh sessions for each selected client and mode, check the core without
-  prompting, then look for the required reads before work on matching files,
+- In fresh sessions for each selected client and mode, check root discovery
+  and a complete core read before work, without prompting for either file.
+  Test root and nested launches. Include a read-only question and a small
+  unrelated edit. Both require the core. A missing, late or truncated read
+  blocks the move for that mode. Then check the reads before work on matching files,
   including nested scopes. Check optional task triggers on a matching task.
   Use a separate nonmatching task to check for unintended delivery. Distinguish
   automatic inclusion from explicit reads and observed behavior. If ambiguous,
