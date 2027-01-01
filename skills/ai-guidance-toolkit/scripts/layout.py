@@ -171,14 +171,26 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['duplicate import: CLAUDE.local.md']
 >>> check({"CLAUDE.local.md": None})
 []
->>> def dotted(text):
-...     paths = {path.replace("api/", "./api/"): body for path, body in files.items()}
-...     paths.update({root: core.replace("`api/", "`./api/"), "./api/CLAUDE.md": text})
+>>> def nested_import(prefix, text=None):
+...     paths = files.copy()
+...     paths[root] = core.replace("`api/", "`" + prefix)
+...     paths[prefix + "AGENTS.md"] = paths.pop(nested)
+...     del paths["api/CLAUDE.md"]
+...     if text is not None:
+...         paths[prefix + "CLAUDE.md"] = text
 ...     return layout_problems(paths, claude=True)
->>> dotted("@AGENTS.md\n")
+>>> nested_import("./api/", "@AGENTS.md\n")
 []
->>> dotted("@AGENTS.md\n@AGENTS.md\n")
+>>> nested_import("./api/", "@AGENTS.md\n@AGENTS.md\n")
 ['duplicate import: ./api/CLAUDE.md']
+>>> nested_import("api//", "@AGENTS.md\n")
+[]
+>>> nested_import("api//")
+['missing import: api//CLAUDE.md']
+>>> nested_import("api//", "@AGENTS.md\n@AGENTS.md\n")
+['duplicate import: api//CLAUDE.md']
+>>> nested_import("./lib/api///", "@AGENTS.md\n@./AGENTS.md\n")
+['duplicate import: ./lib/api///CLAUDE.md']
 >>> shared = {path: text for path, text in files.items() if not path.endswith("CLAUDE.md")}
 >>> layout_problems(shared, claude="native")
 []
@@ -392,7 +404,8 @@ def _read_targets(core):
 def _import_problems(files, entries):
     """Check that each shared entry point has one import, in the CLAUDE.md beside it."""
     targets = {normpath(entry) for entry in entries}  # Inventory paths can start with "./".
-    required = {join(dirname(entry), "CLAUDE.md") for entry in entries}
+    # Keep the exact inventory prefix, including repeated separators, for sibling lookups.
+    required = {entry[:-len("AGENTS.md")] + "CLAUDE.md" for entry in entries}
     imports = {}
     for path in required | {path for path in files if basename(path) in CLAUDE_FILES}:
         standalone = 0

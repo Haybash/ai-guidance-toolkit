@@ -37,8 +37,10 @@ so a ledger reference that names a digest can be matched to its tag.
 - `scripts/layout.py` takes `claude="native"` for verified native discovery.
   `True` still requires an import beside every `AGENTS.md`. It now also detects
   a second import written another way or placed in another file. Missing,
-  broken and duplicate imports have separate messages. `skill_dirs` checks
-  confirmed skill folders. Any other `claude` value, such as `None`, raises an error.
+  broken and duplicate imports have separate messages. When Claude Code is
+  not selected, `False` skips both import and native discovery checks. Any
+  other `claude` value, such as `None`, raises an error. `skill_dirs` checks
+  confirmed skill folders.
 - The client notes were rechecked against their official sources on 2026-12-31.
   Native `AGENTS.md` loading in Claude Code comes from its documentation. It was
   not tested for this release.
