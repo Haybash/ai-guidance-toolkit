@@ -78,3 +78,45 @@ class Routing(unittest.TestCase):
         result = check([complete, (False, "left right"), task])
         self.assertEqual(result["extra_reads"], ["extra"])
         self.assertFalse(result["incomplete_or_late"])
+
+
+class Clients(unittest.TestCase):
+    def test_evidence_only_from_tool_results(self):
+        import json
+        from clients import trace
+        for client, start, end in [
+            ("claude", {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "input": {"file_path": "task.txt"}}]}},
+             {"type": "user", "message": {"content": [{"type": "tool_result", "content": "marker"}]}}),
+            ("codex", {"type": "item.started", "item": {"type": "command_execution", "command": "cat task.txt"}},
+             {"type": "item.completed", "item": {"type": "command_execution",
+                 "exit_code": 0, "aggregated_output": "marker"}}),
+            ("copilot", {"type": "tool.execution_start", "data": {"arguments": {"path": "task.txt"}}},
+             {"type": "tool.execution_complete", "data": {"success": True, "result": "marker"}}),
+        ]:
+            with self.subTest(client=client):
+                raw = "\n".join(map(json.dumps, (start, end)))
+                events, answer = trace(client, raw, "task.txt")
+                self.assertTrue(events[0][0])
+                self.assertIn("marker", events[-1][1])
+                self.assertFalse(answer)
+
+    def test_edit_and_unexpected_file(self):
+        from clients import intact
+        with TemporaryDirectory() as d:
+            path = Path(d)
+            (path / "sample").write_text("ok")
+            self.assertTrue(intact(path, {"sample": "ok"}))
+            self.assertFalse(intact(path, {"sample": "oops"}))
+            (path / "extra").touch()
+            self.assertFalse(intact(path, {"sample": "ok"}))
+
+    def test_no_implicit_live_case(self):
+        import subprocess
+        import sys
+        from smoke import HERE
+        for options in (["--case", "docs"], ["--allow-model-call"]):
+            result = subprocess.run([sys.executable, "-I", "-B", str(HERE / "smoke.py"),
+                                     ".", "--live", "codex", *options], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b"--live requires", result.stderr)

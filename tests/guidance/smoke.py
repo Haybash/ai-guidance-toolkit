@@ -97,7 +97,12 @@ def main():
     parser.add_argument("repo", type=Path)
     parser.add_argument("--profile", type=Path, help="local JSON topic overrides")
     parser.add_argument("--case", choices=cases("python"), help="preview a single task")
+    parser.add_argument("--live", choices=("claude", "codex", "copilot"),
+                        help="send approved guidance to a configured model in a disposable fixture")
+    parser.add_argument("--allow-model-call", action="store_true")
     args = parser.parse_args()
+    if args.live and not (args.case and args.allow_model_call):
+        parser.error("--live requires --case and --allow-model-call")
     try:
         profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else {}
         files = inventory(args.repo.resolve(strict=True))
@@ -112,6 +117,9 @@ def main():
                     return 2
                 continue
             print(name, case.target, "needs", *sorted(case.required(topics)))
+            if args.live:
+                from clients import run
+                return run(args.live, case, files, topics)
         return 0
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print("FAIL static |", error, file=sys.stderr)
