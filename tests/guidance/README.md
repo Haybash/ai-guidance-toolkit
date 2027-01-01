@@ -45,7 +45,7 @@ documents can affect a run. Only `edit` requests a write to the fixture.
 The runner compares fixture bytes, removes the temporary directory and
 does not store raw transcripts.
 
-A temporary directory is **not a sandbox**. Clients may use account
+A temporary directory isolates files only. Clients may use account
 permissions, global instructions, hooks, tools, logging or external services
 from their environment. Review these first. Claude limits setting sources
 to project and local, skips external MCP configuration and disables slash
@@ -75,3 +75,59 @@ core instruction. Output can repeat lines or be truncated before a model
 sees it. Codex aggregated command output in particular can differ from model
 context. These are observations of particular tool streams and behavior,
 not proof of universal compliance, startup inclusion or IDE behavior.
+
+## Repository profiles and cases
+
+Run a preview before choosing a live case. Keep a small JSON file beside
+the adopter's tests if local expectations differ. Pass it explicitly with
+`--profile`. Never load a profile automatically from a pull request.
+
+| Example | Expected ownership |
+| --- | --- |
+| Default | Python, testing, documentation, dependencies, layout, features, maintenance and optional browser |
+| [Shell](profiles/shell.json) | Shell snippets and tests with shell.md |
+| [Shared dependency owner](profiles/utility-skills.json) | Python and manifest reviews both require python.md |
+| [Alternate testing path](profiles/tests-md.json) | Test reviews require tests.md |
+
+`language` selects Python or shell fixtures using `python` or `shell`.
+`topics` maps an expected category to a path relative to .agent-rules/.
+Use JSON null for a locally excluded topic. Code and guidance are required
+by these profiles. The core always applies and cannot be overridden.
+Document exceptions in the adoption ledger. Do not disable checks just
+because an expected owner is missing. This small suite does not cover
+every local trigger. For example, it has no Swift fixture.
+
+| Case | Operation | Additional expected topics |
+| --- | --- | --- |
+| question | Read one text value | None |
+| edit | Change one nested text value | None |
+| code | Inspect a snippet | code |
+| test | Review a nested test | code, testing |
+| docs | Review a README | docs |
+| manifest | Review package.json alone | dependencies |
+| feature | Plan an option from a brief | features |
+| layout | Review a folder proposal | layout |
+| guidance | Review proposed instructions | guidance |
+| browser | Inspect an HTML button | browser where applicable |
+
+## CI and adoption records
+
+Use a trusted, pinned checkout of the toolkit containing this runner.
+In CI, pass a read-only adopter checkout and a reviewed profile. Use only
+offline checks. The following commands run from the toolkit root.
+
+```sh
+python3 -I -B -m unittest discover -s tests/guidance
+python3 -I -B tests/guidance/smoke.py "$ADOPTER" --profile "$PROFILE"
+```
+
+At adoption or after changing entry points, trigger wording or client
+versions, run a root question, a nested case and the affected cases with
+each authorized client. Include the isolated edit when approved. If an
+unprompted run fails, keep its result alongside any ordered retry.
+
+Record the toolkit revision, adopter revision, date, client version, launch
+directory, cases, expected and observed reads, behavior, limitations and
+fallback in the existing adoption ledger. For example, a synthetic record
+could say “Codex, nested test, core seen, testing read late, answer correct,
+ordered retry passed, IDE unchecked.” Never copy transcripts into the ledger.
