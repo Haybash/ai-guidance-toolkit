@@ -214,6 +214,15 @@ True
 >>> layout_problems(shared, claude="Native")
 Traceback (most recent call last):
 ValueError: claude must be True, False or 'native', not 'Native'
+>>> for number in (0, 0.0, 1, 1.0):
+...     try:
+...         layout_problems(shared, claude=number)
+...     except ValueError as error:
+...         print(error)
+claude must be True, False or 'native', not 0
+claude must be True, False or 'native', not 0.0
+claude must be True, False or 'native', not 1
+claude must be True, False or 'native', not 1.0
 >>> check({".github/instructions/other.instructions.md": files[topic]})
 ['shared copy: .github/instructions/other.instructions.md']
 >>> check({".claude/rules": None})
@@ -462,7 +471,7 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
     through another file and critical clauses separately. Malformed lock data
     can raise ValueError, KeyError or TypeError and must stop verification.
     """
-    if claude not in (True, False, "native"):
+    if not isinstance(claude, bool) and not (isinstance(claude, str) and claude == "native"):
         raise ValueError(f"claude must be True, False or 'native', not {claude!r}")
     files = {path: text.replace("\r\n", "\n").replace("\r", "\n") if text is not None else None
              for path, text in inventory.items()}
