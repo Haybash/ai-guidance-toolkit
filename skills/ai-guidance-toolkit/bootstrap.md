@@ -355,6 +355,29 @@ normal task work. Refactor proportionately where it directly supports the agreed
 task; broader consolidation, including in related code, follows R02. Guidance
 adoption is not approval for repository-wide refactoring.
 
+### R22 — Adding and retiring features
+
+Before designing a feature, option or parallel workflow, identify who needs
+to do what and check whether they can already do it. If an existing setting
+gives the same consumers the same result, use it instead of adding a second
+configuration flag.
+
+Add behavior only for a concrete unmet need. Compare reuse, extension and
+simplification with a separate path for that same need. Prefer adapting
+or reusing existing behavior when it fits.
+Weigh ongoing user effort, implementation upkeep, dependencies, testing,
+documentation and compatibility against the benefit. Keep optional behavior
+isolated where practical. Avoid speculative switches, extension points and
+abstractions.
+
+Explain any meaningful overlap that must remain. For example, keep the old
+flag alongside the new setting if a supported client can use only the flag.
+For each temporary flag, workaround or compatibility path, record its purpose
+and a verifiable retirement condition where the path is maintained. Review
+the flag for retirement when the support policy drops the last client that
+needs it. Meeting the condition alone never authorizes removal. Keep the
+path if any supported consumer needs it or its use remains uncertain.
+
 ### R04 — Architecture, ownership and public contracts
 
 Respect established package/layer boundaries, imports, naming and lifecycle or
