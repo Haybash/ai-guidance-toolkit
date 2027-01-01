@@ -18,7 +18,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
         }
       ],
       "checked_on": "2027-01-01"
@@ -42,7 +42,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
         }
       ],
       "checked_on": "2027-01-01"
@@ -78,9 +78,9 @@
           "sha256": "62fad2f7a584b770655fe7f83438a8b4939ea0f38382d725c8762a7ffacb6112"
         },
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/release.md",
           "section": "One release per batch of changes",
-          "sha256": "dd4c8c01d72dd9de0669aeef251cb8735cf35a5d51feacbfff30416ad2deae0f"
+          "sha256": "9d43cd6ec14db3cae5102345bd5842ca7eb6e4a391175e1f2bfa5d607d99c585"
         }
       ],
       "checked_on": "2027-01-01"
@@ -179,7 +179,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
         }
       ],
       "checked_on": "2027-01-01"
@@ -196,19 +196,24 @@
           "sha256": "4f26831607ef0251d492780cd70d463b4b951a14d2dbe6a4f5f498554ec4bd36"
         },
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/release.md",
           "section": "Preparing and merging a release",
-          "sha256": "efab9f855ceff7e975a62d2f4a039a075e20b3be255645979a7312375ac8dfb8"
+          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
         },
         {
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
-          "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
         },
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
         }
       ],
       "checked_on": "2027-01-01"
@@ -227,12 +232,17 @@
         {
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
-          "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
         },
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
         }
       ],
       "checked_on": "2027-01-01"
@@ -251,7 +261,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
         }
       ],
       "checked_on": "2027-01-01"
@@ -270,7 +280,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
         }
       ],
       "checked_on": "2027-01-01"
@@ -303,7 +313,7 @@
         {
           "path": "AGENTS.md",
           "section": "File-specific guidance",
-          "sha256": "c4be09b929066ad5bdbeb9f26b106533bba556a9554d4d6b3f82da75b57ee519"
+          "sha256": "d3384fb71ef1d03912664c0d587d01f27500adc4353af7b679ab9b46b9bc1fd2"
         },
         {
           "path": ".agent-rules/ai-guidance/maintenance.md",
@@ -318,7 +328,12 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/decisions.md",
+          "section": "Considered and not adopted",
+          "sha256": "225b05ae79244c957f6c8498e8e4191a55bc7fbfa5a4c717f6832d8547945a77"
         }
       ],
       "checked_on": "2027-01-01"
@@ -337,12 +352,17 @@
         {
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
-          "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
         },
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
         }
       ],
       "checked_on": "2027-01-01"
@@ -364,24 +384,29 @@
           "sha256": "ed72f6a8e33a7316a02225265f8265f0f4499b798642190b2bd500fc6fb0b5b5"
         },
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/release.md",
           "section": "One release per batch of changes",
-          "sha256": "dd4c8c01d72dd9de0669aeef251cb8735cf35a5d51feacbfff30416ad2deae0f"
+          "sha256": "9d43cd6ec14db3cae5102345bd5842ca7eb6e4a391175e1f2bfa5d607d99c585"
         },
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/release.md",
           "section": "Preparing and merging a release",
-          "sha256": "efab9f855ceff7e975a62d2f4a039a075e20b3be255645979a7312375ac8dfb8"
+          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
         },
         {
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
-          "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
         },
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
         }
       ],
       "checked_on": "2027-01-01"

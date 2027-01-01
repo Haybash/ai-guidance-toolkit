@@ -22,6 +22,20 @@ The test review reached the code and testing topics before the test file.
 These checks used tool logs, not startup diagnostics. They do not establish
 delivery of the whole checkout, interactive clients or IDE behavior.
 
+## Local guidance review · 2027-01-01
+
+Release authorization, branch and tag protection, local merge rules and the hook test gate stay visible. Release procedure and past decisions have separate triggers. The empty To do section was removed with approval. No recorded decision was discarded. This supersedes the earlier direction to keep these sections together.
+
+The maintainer approved this section review under TASK-42.3. The v2.17.0 rule texts and existing exceptions remain unchanged. The lock reflects the new owners.
+
+A disposable Codex CLI 0.180.0 release probe initially lacked evidence of
+the required read. After clarifying read order, release review, revisiting
+a decision and a combined release policy review passed. A root question
+showed a core read but missed the requested confirmation. The ordered
+retry passed. Some trials opened additional topics.
+These were tool-output checks with synthetic tasks. Other clients and
+startup diagnostics were not rechecked in this pass.
+
 ## Previous adoption and decisions
 
 The following records describe the earlier delivery. The current entry

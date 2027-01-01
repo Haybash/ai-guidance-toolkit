@@ -1,6 +1,6 @@
 # Shared definitions for the release scripts in this folder; sourced, not run.
 
-# Repository-only paths, outside the release content (see AGENTS.md). Every
+# Repository-only paths, outside the release content (see .agent-rules/release.md). Every
 # other tracked file is release content, which from 2.0.0 is the skill folder,
 # README.md and the root copy of LICENSE: a release's
 # annotated tag vX.Y.Z fixes it, and main must match the tag of the release its

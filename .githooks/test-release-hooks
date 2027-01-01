@@ -67,7 +67,7 @@ declare_release() {
   perl -0pi -e "s/^## /## $1 — 2026-11-09 — test release\n\n- Test entry.\n\n## /m" "${k}CHANGELOG.md"
 }
 # atag <name> [<commit>]: makes an annotated release tag; from 2.0.0's layout on,
-# its message records the SHA-256 of CHECKSUMS, as AGENTS.md's release steps do.
+# its message records the SHA-256 of CHECKSUMS, as described in .agent-rules/release.md.
 atag() {
   c=${2:-HEAD}
   if git cat-file -e "$c:$S/CHECKSUMS" 2>/dev/null; then
