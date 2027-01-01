@@ -9,7 +9,7 @@ import signal
 import subprocess
 import tempfile
 
-from scenarios import assess, prepare
+from scenarios import PLAN, assess, prepare
 
 ORDERED = ("First open only the full root AGENTS.md. Finish every unconditional read. "
            "Then list and open all matching guidance in full, including documentation for "
@@ -125,7 +125,10 @@ def run(client, case, files, topics, ordered=False):
     with tempfile.TemporaryDirectory(prefix="guidance-probe-") as folder:
         root = Path(folder).resolve()
         try:
-            sample, markers, value, receipt = prepare(files, case)
+            sample, markers, value, receipt = prepare(files, case, sample_plan="plan" in topics)
+            if PLAN in sample:
+                print("Synthetic plan and ordered-read guide included")
+                sample["docs/DEVELOPMENT.md"] = "# Development\n\n## Agent guidance\n\n" + ORDERED + "\n"
             for path, text in sample.items():
                 dest = root / path
                 dest.parent.mkdir(exist_ok=True, parents=True)

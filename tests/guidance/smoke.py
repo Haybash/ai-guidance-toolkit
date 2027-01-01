@@ -12,11 +12,13 @@ sys.path.insert(0, str(HERE.parents[1] / "skills/ai-guidance-toolkit/scripts"))
 import layout
 
 sys.path.insert(0, str(HERE))
-from scenarios import cases
+from scenarios import PLAN, cases
+from sections import check_sections
 
 DEFAULTS = dict(code="python.md", testing="testing.md", docs="documentation.md",
                 dependencies="dependencies.md", layout="layout.md", features="features.md",
                 guidance="ai-guidance/maintenance.md", browser="browser.md")
+TOPICS = {topic for case in cases("python").values() for topic in case.topics}
 SKIP = {".git", ".venv", "node_modules", "__pycache__"}
 
 
@@ -77,11 +79,13 @@ def routes(files, profile):
     problems = layout.layout_problems(files, claude="native")
     if problems:
         raise ValueError("\n".join(problems))
-    if not isinstance(profile, dict) or set(profile) - {"language", "topics"}:
-        raise ValueError("expected a profile with language and/or topics")
+    fields = {"language", "topics", "sections", "triggers", "scoped",
+              "absent_headings", "sample_plan", "also_read"}
+    if not isinstance(profile, dict) or set(profile) - fields:
+        raise ValueError("invalid profile or unknown field")
     overrides = profile.get("topics", {})
     language = profile.get("language", "python")
-    if language not in ("python", "shell") or not isinstance(overrides, dict) or set(overrides) - DEFAULTS.keys():
+    if language not in ("python", "shell") or not isinstance(overrides, dict) or set(overrides) - TOPICS:
         raise ValueError("unsupported language or topic")
     result = {"core": layout.CORE}
     for topic, filename in {**DEFAULTS, "code": language + ".md", **overrides}.items():
@@ -95,6 +99,20 @@ def routes(files, profile):
         if path in (layout.CORE, layout.LEDGER) or path not in files:
             raise ValueError(f"unexpected or missing {topic} owner: {path}")
         result[topic] = path
+    if not isinstance(profile.get("sample_plan", False), bool):
+        raise ValueError("sample_plan must be a boolean")
+    if profile.get("sample_plan"):
+        result["plan"] = PLAN
+    extra = profile.get("also_read", {})
+    if not isinstance(extra, dict):
+        raise ValueError("also_read must map cases to extra topics")
+    available = cases(language)
+    for name, topics in extra.items():
+        if (name not in available or not isinstance(topics, list) or not topics
+                or not all(isinstance(k, str) and k in result for k in topics)
+                or not set(available[name].topics) <= result.keys()):
+            raise ValueError("unknown case or unavailable required topic: " + name)
+    check_sections(files, profile, result)
     return result
 
 
@@ -116,8 +134,9 @@ def main():
         profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else {}
         files = inventory(args.repo.resolve(strict=True))
         topics = routes(files, profile)
-        print("PASS static | native layout | expected routes only, triggers not checked |", "tracked" if layout.LOCK in files else "untracked")
-        for name, case in cases(profile.get("language", "python")).items():
+        print("PASS static | native layout | profile expectations only, client behavior untested |", "tracked" if layout.LOCK in files else "untracked")
+        scenarios = cases(profile.get("language", "python"), profile.get("also_read"))
+        for name, case in scenarios.items():
             if args.case and args.case != name:
                 continue
             if not set(case.topics) <= topics.keys():

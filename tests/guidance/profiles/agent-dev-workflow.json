@@ -1,0 +1,33 @@
+{
+  "language": "shell",
+  "topics": {
+    "navigation": "navigation.md",
+    "contracts": "contracts.md"
+  },
+  "sections": {
+    "Checkout safeguards": [
+      "Preserve macOS Bash 3.2.",
+      "Never run `setup.sh` without `--check` unless asked.",
+      "Commit or push only when asked.",
+      "Edits to linked skills affect live sessions immediately."
+    ]
+  },
+  "triggers": {
+    "navigation": [
+      "locating components"
+    ],
+    "contracts": [
+      "reviewing schemas",
+      "script interfaces",
+      "workflow headings"
+    ]
+  },
+  "scoped": {
+    "contracts": [
+      "output markers"
+    ],
+    "navigation": [
+      "tools-example.md"
+    ]
+  }
+}

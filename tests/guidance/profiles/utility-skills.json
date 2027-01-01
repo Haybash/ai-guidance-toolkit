@@ -1,1 +1,60 @@
-{"topics":{"dependencies":"python.md"}}
+{
+  "topics": {
+    "dependencies": "python.md",
+    "navigation": "navigation.md",
+    "skills": "skills.md",
+    "validation": "validation.md",
+    "release": "release.md"
+  },
+  "sections": {
+    "Git": [
+      "Never force-push or rewrite pushed history"
+    ],
+    "Working rules": [
+      "Manual handoff notes require a direct handoff command",
+      "Run Basic and targeted checks",
+      "hooks/<app>.json",
+      "Don't use a default path such as `hooks/hooks.json`",
+      "Stop on missing, stale or failed evidence.",
+      "Commit or push only when asked."
+    ]
+  },
+  "triggers": {
+    "release": [
+      "reviewing a release",
+      "preparing a commit"
+    ],
+    "navigation": [
+      "locating components",
+      "plugin hooks"
+    ],
+    "skills": [
+      "reviewing or removing skills",
+      "frontmatter"
+    ],
+    "validation": [
+      "planning checks",
+      "offering a merge"
+    ]
+  },
+  "scoped": {
+    "release": [
+      "patch for wording"
+    ],
+    "skills": [
+      "Frontmatter `name` must equal the folder name"
+    ],
+    "validation": [
+      "--checkpoint",
+      "--local-ff"
+    ],
+    "navigation": [
+      "Python scripts live in"
+    ]
+  },
+  "also_read": {
+    "edit": [
+      "validation"
+    ]
+  }
+}
