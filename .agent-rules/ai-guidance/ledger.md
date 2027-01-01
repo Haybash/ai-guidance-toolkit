@@ -1,0 +1,109 @@
+# AI Guidance Toolkit adoption
+
+## Current adoption · 2027-01-01
+
+The maintainer approved the shared delivery change across the five adoption PRs.
+Used the external [v2.17.0 tag](https://github.com/Haybash/ai-guidance-toolkit/tree/v2.17.0)
+at `d7b4eb9278d19a22457cfc0874ced00b0a816000`. Verified the annotated
+tag and every checksum. The [lock](ai-guidance.lock.json) records the digest.
+Reconciled all 22 decisions against v2.16.0. R14 revision 4 and R16
+revision 6 replace the earlier root placement instructions. The
+[root](../../AGENTS.md#required-on-every-task) keeps local safeguards and
+requires the [core](../core.md) before any work. The core owns R01, R02,
+R10–R14, R17 and R18. Labelled reads cover the other applicable topics.
+Existing exceptions and local additions stand. No remediation was performed.
+
+Checked the tagged layout and owner digests. Disposable headless probes
+used the full core with an end marker, the required-read block and synthetic
+topic and task files. Claude Code 2.1.358 and Codex CLI 0.180.0
+read through the core before a root question, a nested one-line text edit
+and a nested Python test review. The edit changed the requested value.
+The test review reached the code and testing topics before the test file.
+These checks used tool logs, not startup diagnostics. They do not establish
+delivery of the whole checkout, interactive clients or IDE behavior.
+
+## Local guidance review · 2027-01-01
+
+Release authorization, branch and tag protection, local merge rules and the hook test gate stay visible. Release procedure and past decisions have separate triggers. The empty To do section was removed with approval. No recorded decision was discarded. This supersedes the earlier direction to keep these sections together.
+
+The maintainer approved this section review under TASK-42.3. The v2.17.0 rule texts and existing exceptions remain unchanged. The lock reflects the new owners.
+
+A disposable Codex CLI 0.180.0 release probe initially lacked evidence of
+the required read. After clarifying read order, release review, revisiting
+a decision and a combined release policy review passed. A root question
+showed a core read but missed the requested confirmation. The ordered
+retry passed. Some trials opened additional topics.
+These were tool-output checks with synthetic tasks. Other clients and
+startup diagnostics were not rechecked in this pass.
+
+## Previous adoption and decisions
+
+The following records describe the earlier delivery. The current entry
+supersedes their placement, release and client verification details.
+
+The [lock](ai-guidance.lock.json) records the source and local owners.
+[Release v2.16.0](https://github.com/Haybash/ai-guidance-toolkit/tree/v2.16.0)
+at `dd6b1876b3cdf93541f96a07f8d88cd2c72bfb0f` was verified outside the
+checkout against its annotated tag and all eleven checksum entries.
+Each selected rule has one complete source body unless replaced below.
+The [root](../../AGENTS.md) lists the required reads for shared topics.
+No folder-only rule or additional checkout client file was found.
+
+## First adoption for the toolkit checkout
+
+In the TASK-42.3 conversation on 2027-01-01 the maintainer approved
+the hook fix and tests on a separate branch (#9), then the first
+adoption and disposable trials (#10). The base is `dd6b187`. The hook suite passed
+109 checks before adoption. The repository-only list includes the root
+.agent-rules directory, its lock and this ledger. A directory with the same
+name under the skill is still release content.
+
+The old root contained maintainer instructions and release decisions.
+Keep those sections intact, including every approval, validation, revision,
+tag and Git restriction. They govern this checkout. The catalog, product
+examples, history and regression cases concern deployment to other
+repositories. Keep them intact and outside the adoption inventory.
+There was no previous adoption, assessment, scoped checkout guidance or
+nested entry point.
+
+- R01–R02, R10–R14 and R17–R18 apply at the root with the stricter
+  maintainer rules. Never infer release permission from approval of edits.
+- R03–R07 and R19 govern implementation and the Python layout checker.
+  Apply language-specific examples only where relevant. Return problems
+  through the existing interface. No logging or code change is requested.
+- R08 governs packaging and dependencies. R09 covers changes in behavior
+  and tests, including release hooks. The required hook suite still applies.
+- R15 covers documentation. R16 covers repository guidance and memory.
+  Do not treat example instructions in shipped material as checkout policy.
+- R20 is excluded because this project does not serve a browser interface.
+  R21 and R22 apply to placement and feature decisions. There is no new
+  roadmap, index, release preparation, code audit or remediation.
+
+## Verification
+
+The root CLAUDE.md contained only the import. With it absent, Claude Code
+2.1.358 headless listed the root AGENTS.md from the root and tests/.
+Claude and Codex CLI 0.180.0 opened Python and testing guidance before
+each Python test edit and documentation without Python before each README
+edit. Some Python edits also triggered a documentation read. All eight
+fixture edits and reply markers matched. Retire the import for these
+workflows. Other modes and clients remain unverified.
+
+The release content comparison against the base found no differences in
+the skill, root README or LICENSE. The inventory includes no adopted copy
+of a toolkit file. The scoped documents contain just the applicable rules
+and checkout context.
+
+Claude used project and local settings only. Codex ignored user config.
+Nested edit sessions had access to the disposable root via --add-dir.
+The probes used synthetic test and README files, the proposed guidance
+and lock, without the ledger. No general guarantee of adherence follows.
+
+Layout and index decisions remain with TASK-42.2. No roadmap exists.
+
+
+The static check compares the actual headings and whole rule text, all
+owner and source digests, relative links and native layout. A repeat on
+the unchanged proposal required no edits. Client checks used synthetic
+edits and temporary markers in copies of the proposed guidance. A marker
+in a reply alone cannot establish discovery or general compliance.

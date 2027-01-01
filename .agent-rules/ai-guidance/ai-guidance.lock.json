@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "kit_id": "ai-guidance-toolkit",
+  "release": "2.17.0",
+  "checksums_sha256": "d38c03523a37fb5f58fe689f797c4c5778209d67767b13e8c90b4b29662d1f50",
+  "rules": {
+    "R01": {
+      "revision": 1,
+      "source_sha256": "56772a415c6bc1b7852578fb08e56700ccc20c4c6f1ebca19917025664f7a86f",
+      "disposition": "adopted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R01 — Evidence and existing conventions",
+          "sha256": "bd1eeec97bec306d7f16522d7e50e2ef0742f264c5c09b55a868953958a4caeb"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R02": {
+      "revision": 3,
+      "source_sha256": "ee876f2975b3e2280c2705b297a151fdbbf78cac9f6789813f317dc3371052b4",
+      "disposition": "adapted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R02 — Scope and approval",
+          "sha256": "a5e4b309a0484f0a957c06efa6420c9994ef57425301cdd0906b34301e45c65c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Releases happen only when the maintainer asks",
+          "sha256": "ed72f6a8e33a7316a02225265f8265f0f4499b798642190b2bd500fc6fb0b5b5"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R03": {
+      "revision": 3,
+      "source_sha256": "71f6c9df625c1829df526dcf56cbf6cd3aa8a4034cec56a7fd8f52316c27facd",
+      "disposition": "adopted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/python.md",
+          "section": "R03 — Simple, purposeful design and reuse",
+          "sha256": "e7e10dbc48755c019d882f47e41567e50dc3a1310020677fa4e5ba6427d10130"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R04": {
+      "revision": 6,
+      "source_sha256": "8dea9372e15fd9352115979097f482dc8cc5bfb15e2a177699ecf7900762d6ed",
+      "disposition": "adapted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/python.md",
+          "section": "R04 — Architecture, ownership and public contracts",
+          "sha256": "d7306275b04ec7ed6b7a9a8d2cadf203dc56c6547c3bf2b9e1301cb7666addeb"
+        },
+        {
+          "path": ".agent-rules/python.md",
+          "section": "Checker conventions",
+          "sha256": "62fad2f7a584b770655fe7f83438a8b4939ea0f38382d725c8762a7ffacb6112"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "One release per batch of changes",
+          "sha256": "9d43cd6ec14db3cae5102345bd5842ca7eb6e4a391175e1f2bfa5d607d99c585"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R05": {
+      "revision": 2,
+      "source_sha256": "96790b1d40ac2c2c3d42dbe3c1af61d48a2cfb325c1aa01aca358b5cbe2fb94d",
+      "disposition": "adapted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/python.md",
+          "section": "R05 — Explicit error handling",
+          "sha256": "45316a34e1e0947d6582eaa8b377f5cef814abe5e2d91916fa4eae298d8d7404"
+        },
+        {
+          "path": ".agent-rules/python.md",
+          "section": "Checker conventions",
+          "sha256": "62fad2f7a584b770655fe7f83438a8b4939ea0f38382d725c8762a7ffacb6112"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R06": {
+      "revision": 2,
+      "source_sha256": "405fc7213c1f8d079fdd9f512c888f2cbd1cc4122668aeddc919a64de99b1052",
+      "disposition": "adopted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/python.md",
+          "section": "R06 — Boundary validation and resource handling",
+          "sha256": "1ab2580565f09cd863f7f890e2b5f0c062bd25286a62f9c55442a98196857efb"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R07": {
+      "revision": 1,
+      "source_sha256": "7efe2da8dcb67217650c32f0ceb69882949f139f5e8ce0615c4c7841e3695810",
+      "disposition": "adapted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/python.md",
+          "section": "R07 — Accurate Python typing",
+          "sha256": "4fdc24f15379e437b694d9e9480ec14b075114f835a496dd333af12cee93fead"
+        },
+        {
+          "path": ".agent-rules/python.md",
+          "section": "Checker conventions",
+          "sha256": "62fad2f7a584b770655fe7f83438a8b4939ea0f38382d725c8762a7ffacb6112"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R08": {
+      "revision": 2,
+      "source_sha256": "2d84ca5466032afff2e8fd40a0d372b55a2b0953180e6b7cdd3eeb20e831a158",
+      "disposition": "adopted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/dependencies.md",
+          "section": "R08 — Compatibility, packaging and dependencies",
+          "sha256": "2d84ca5466032afff2e8fd40a0d372b55a2b0953180e6b7cdd3eeb20e831a158"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R09": {
+      "revision": 4,
+      "source_sha256": "bd5274f6cc4040983a30b50ce21b78c1ef116748c95856512ba31af650c19ec1",
+      "disposition": "adopted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/testing.md",
+          "section": "R09 — Meaningful tests of behavior",
+          "sha256": "bd5274f6cc4040983a30b50ce21b78c1ef116748c95856512ba31af650c19ec1"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R10": {
+      "revision": 4,
+      "source_sha256": "c75e6eb1b1bef67962b83b8a94e30e5d110241849224a39fa758fbe704590321",
+      "disposition": "adopted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R10 — Test integrity",
+          "sha256": "029e21b603c84548899becdc5f3e52f730bbb99cef8eda32dd3fbb58d24cbd3f"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R11": {
+      "revision": 2,
+      "source_sha256": "d2ebe115d34c32a9f6c76cc22312d3679aa063f5446845c977f9d457944f7af2",
+      "disposition": "adapted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R11 — Existing validation and honest evidence",
+          "sha256": "4f26831607ef0251d492780cd70d463b4b951a14d2dbe6a4f5f498554ec4bd36"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Preparing and merging a release",
+          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Keep `main` consistent with its release",
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R12": {
+      "revision": 2,
+      "source_sha256": "2504c968f7a013849521f6bdf6993877c70ef17677c068b5dcdca791cb5293bb",
+      "disposition": "adapted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R12 — Secrets, artifacts and execution safety",
+          "sha256": "6ac6f36c461ee8699ae1246249c4b52a9864ed504df52294300291398ea482e4"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Keep `main` consistent with its release",
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R13": {
+      "revision": 2,
+      "source_sha256": "6b69f715b9e4bdf76d0babbc1c517ef1d45160cf492fde2a7a24178bf0eb2e74",
+      "disposition": "adopted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R13 — External references and supply-chain boundaries",
+          "sha256": "41d3641a658b358a82aba4e635d9106fc4e082b09cdf875c42949c605d298a85"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R14": {
+      "revision": 4,
+      "source_sha256": "9eb0bc23fbb7007d38c07a52d56301ec8c8ff6c5d0a6a90915b9a141c459cbbf",
+      "disposition": "adopted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R14 — One authoritative documentation owner per topic",
+          "sha256": "2c45f0434aa6afcee553c47847b69afde7cb681ac99903f0738f885d5c64291c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R15": {
+      "revision": 4,
+      "source_sha256": "63498cf9cb9011a08ce2b26f1de40d0d793f4c3c767baa01327d220431e89c96",
+      "disposition": "adopted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/documentation.md",
+          "section": "R15 — Purposeful documents, navigation and clear prose",
+          "sha256": "63498cf9cb9011a08ce2b26f1de40d0d793f4c3c767baa01327d220431e89c96"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R16": {
+      "revision": 6,
+      "source_sha256": "342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641",
+      "disposition": "adapted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/ai-guidance/maintenance.md",
+          "section": "R16 — Effective, agent-aware instruction delivery",
+          "sha256": "342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "File-specific guidance",
+          "sha256": "d3384fb71ef1d03912664c0d587d01f27500adc4353af7b679ab9b46b9bc1fd2"
+        },
+        {
+          "path": ".agent-rules/ai-guidance/maintenance.md",
+          "section": "Local maintenance",
+          "sha256": "61b3aff35ae8780b8cf694516a6d571c6efc16bd64f7f80399342aec6f8a4a45"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Clients and scope",
+          "sha256": "f34c43df376c7bec66dabcee4761c80958ed6c99f260afe759d54500b82271b1"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/decisions.md",
+          "section": "Considered and not adopted",
+          "sha256": "225b05ae79244c957f6c8498e8e4191a55bc7fbfa5a4c717f6832d8547945a77"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R17": {
+      "revision": 2,
+      "source_sha256": "b14661960daad678cbaffab75dac7cc71632186ba914af6d090b2f1489848994",
+      "disposition": "adapted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R17 — Organization policy and human accountability",
+          "sha256": "f7bc936c35aae24cc0053d9feab85866ff08abc607413677dfa18b3e0ee78a10"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Keep `main` consistent with its release",
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R18": {
+      "revision": 3,
+      "source_sha256": "a9b79619bc7aef08cdb13ec2007afcd25e31f9c29cc9f3ecb4188d7b6d7903ca",
+      "disposition": "adapted",
+      "layer": "core",
+      "owners": [
+        {
+          "path": ".agent-rules/core.md",
+          "section": "R18 — Review, local work preservation and handoff",
+          "sha256": "a9b79619bc7aef08cdb13ec2007afcd25e31f9c29cc9f3ecb4188d7b6d7903ca"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Releases happen only when the maintainer asks",
+          "sha256": "ed72f6a8e33a7316a02225265f8265f0f4499b798642190b2bd500fc6fb0b5b5"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "One release per batch of changes",
+          "sha256": "9d43cd6ec14db3cae5102345bd5842ca7eb6e4a391175e1f2bfa5d607d99c585"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Preparing and merging a release",
+          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Keep `main` consistent with its release",
+          "sha256": "51d8feb8c4a31212e29a2767fd4aa5dd033760745f6d06318b0dcd1f5730b3b4"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+        },
+        {
+          "path": ".agent-rules/release.md",
+          "section": "Release checks and file boundaries",
+          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R19": {
+      "revision": 1,
+      "source_sha256": "6aedb6be6a471d4e80bf41b5c0857b45b028427ed335dc57c4a5982bc8be7d99",
+      "disposition": "adapted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/python.md",
+          "section": "R19 — Diagnostic logging",
+          "sha256": "6aedb6be6a471d4e80bf41b5c0857b45b028427ed335dc57c4a5982bc8be7d99"
+        },
+        {
+          "path": ".agent-rules/python.md",
+          "section": "Checker conventions",
+          "sha256": "62fad2f7a584b770655fe7f83438a8b4939ea0f38382d725c8762a7ffacb6112"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R20": {
+      "revision": 1,
+      "source_sha256": "0e4e4ff397dedcb721b66091791dd5744bb8136f4f3db9343b11ee8b0a833697",
+      "disposition": "excluded",
+      "layer": null,
+      "owners": [],
+      "checked_on": "2027-01-01"
+    },
+    "R21": {
+      "revision": 2,
+      "source_sha256": "efbc1af952f0bfb956c5fd2e5dd51dff8505be7d91e40eb660b026b10f7404da",
+      "disposition": "adapted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/layout.md",
+          "section": "R21 — Repository layout",
+          "sha256": "efbc1af952f0bfb956c5fd2e5dd51dff8505be7d91e40eb660b026b10f7404da"
+        },
+        {
+          "path": ".agent-rules/layout.md",
+          "section": "Current paths",
+          "sha256": "c8fb14dde692630e021bf3fb44ee9d97b1cde459491fdcb59e77e77ef5d90dee"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    },
+    "R22": {
+      "revision": 1,
+      "source_sha256": "dd1c3fc0cad780a1e6ec879961e6fc99aa81ad3e61d2001c1f451d31a605d2de",
+      "disposition": "adopted",
+      "layer": "file-scoped",
+      "owners": [
+        {
+          "path": ".agent-rules/features.md",
+          "section": "R22 — Adding and retiring features",
+          "sha256": "dd1c3fc0cad780a1e6ec879961e6fc99aa81ad3e61d2001c1f451d31a605d2de"
+        }
+      ],
+      "checked_on": "2027-01-01"
+    }
+  }
+}
