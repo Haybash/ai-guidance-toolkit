@@ -712,7 +712,7 @@ Other starting points need the same care.
 Under `## File-specific guidance` in root `AGENTS.md`, give every scoped topic,
 maintenance file and nested `AGENTS.md` its own line. For example,
 
-> **Code and contracts** — Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
+> **Code and contracts** — Before designing, editing or reviewing Python code, interfaces or data contracts, even before choosing files, you must read `.agent-rules/python.md`, even for a one-line change.
 
 For [R22](bootstrap.md#r22--adding-and-retiring-features), propose the complete
 rule in `.agent-rules/features.md` and this line in root `AGENTS.md`:
@@ -786,13 +786,16 @@ The checker expects the exact unconditional sentence under the every-task
 heading and a nonempty core file. Older layouts can fail this new check.
 Report the difference against the approved release before proposing a move.
 If the maintainer approves retaining the previous full root because the
-new delivery failed, defer the affected R14 and R16 updates. For that
+new delivery failed or could not be verified, defer the affected R14 and
+R16 updates. For that
 route only, pass `retained_root_sha256` from an independently reviewed copy
 of the approved root (UTF-8, LF). Never compute the expected digest from
 the result under test. Re-review any changed root before accepting a new
 digest. A competing core file or read fails. This checks the previous route
 and cannot establish that a migration succeeded.
-It reads no target files and checks only what you supply. Check trigger
+Inspect the whole root for subheadings or exceptions that narrow the
+every-task read, even if the exact sentence passes.
+The checker reads no target files and checks only what you supply. Check trigger
 meaning, renamed or partial copies, client-specific formats and link anchors
 by inspection too. Adoption installs no test or tool.
 
@@ -1049,7 +1052,7 @@ and `../../tests/export/test_export.py`. The preview README points to
 After the mandatory core read, two scoped reads under **File-specific
 guidance** apply to these edits.
 
-- **Code and contracts** — Before editing or reviewing any Python file, you must read `.agent-rules/python.md`.
+- **Code and contracts** — Before designing, editing or reviewing Python code, interfaces or data contracts, even before choosing files, you must read `.agent-rules/python.md`.
 - **Export** — Before editing or reviewing any file under `skills/export/`, you must read `skills/export/AGENTS.md`.
 
 Read both for the export script, only the Python topic for its test or

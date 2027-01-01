@@ -1217,7 +1217,7 @@ paths from the target repository root, even when starting in a subfolder.
 
    - **Guidance maintenance** — Before editing or reviewing any agent guidance, including skills, nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
    - **Features** — Before planning, designing, implementing, retiring or reviewing a feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
-   - **Code and contracts** — Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
+   - **Code and contracts** — Before designing, editing or reviewing Python code, interfaces or data contracts, even before choosing files, you must read `.agent-rules/python.md`, even for a one-line change.
    - **API** — Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
 4. **Client files.** Add none by default. Where
    [Phase 3](#phase-3--select-delivery-for-the-actual-agents) shows that Claude
@@ -1476,7 +1476,10 @@ this bootstrap, perform the same checks by inspection.
   and a complete core read before work, without prompting for either file.
   Test root and nested launches. Include a read-only question and a small
   unrelated edit. Both require the core. A missing, late or truncated read
-  blocks the move for that mode. Then check the reads before work on matching files,
+  blocks the move for that mode. If there is no prior delivery, require
+  explicit reading or attachment of the root and core before work and
+  verify that fallback separately. Leave automatic delivery unverified.
+  Then check the reads before work on matching files,
   including nested scopes. Check optional task triggers on a matching task.
   Use a separate nonmatching task to check for unintended delivery. Distinguish
   automatic inclusion from explicit reads and observed behavior. If ambiguous,
