@@ -11,20 +11,61 @@ Keep any unrelated files out.
 A nonempty result fails the check. The examples use synthetic inputs.
 
 >>> root, topic, nested = "AGENTS.md", ".agent-rules/python.md", "api/AGENTS.md"
+>>> required = "## Required on every task\nBefore every task, you must read `.agent-rules/core.md` in full.\n"
 >>> heading = "## File-specific guidance\n"
 >>> maintenance = "Before changing guidance, you must read `" + MAINTENANCE + "`.\n"
 >>> python = "Before editing Python files, you must read [Python](" + topic + ").\n"
 >>> api = "Before editing files under api/, you must read `api/AGENTS.md`.\n"
->>> core = heading + maintenance + python + api
->>> files = {root: core, MAINTENANCE: "Keep imports current.", topic: "# Python\n",
+>>> core = required + heading + maintenance + python + api
+>>> files = {root: core, CORE: "Verify assumptions.", MAINTENANCE: "Keep imports current.", topic: "# Python\n",
 ...          nested: "Keep API compatibility.", "CLAUDE.md": "@AGENTS.md\n",
 ...          "api/CLAUDE.md": "@AGENTS.md\n"}
 >>> def check(changes, **options):
 ...     return layout_problems({**files, **changes}, claude=True, **options)
 >>> check({})
 []
->>> layout_problems({root: heading + maintenance, MAINTENANCE: "Keep imports current."}, claude=False)
+>>> layout_problems({root: required + heading + maintenance, CORE: "Check scope.",
+...                  MAINTENANCE: "Keep imports current."}, claude=False)
 []
+>>> check({CORE: None})
+['missing guidance: .agent-rules/core.md']
+>>> check({CORE: "  \n"})
+['missing guidance: .agent-rules/core.md']
+>>> check({root: core.replace(required, "")})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: core.replace("Before every task", "Before editing Python")})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: core.replace(" in full.", " if needed.")})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: core.replace("Required on every task", "Optional")})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: "~~~\n" + required + "~~~\n" + core[len(required):]})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: "<!--\n" + required + "-->\n" + core[len(required):]})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: required + core})
+['duplicate read: .agent-rules/core.md']
+>>> check({root: core + "Before editing, you must read `.agent-rules/core.md`.\n"})
+['duplicate read: .agent-rules/core.md']
+>>> check({root: core[len(required):] + "Before editing, you must read `.agent-rules/core.md`.\n"})
+['missing unconditional read: .agent-rules/core.md']
+>>> check({root: core + "## Other\nYou must read [Core](.agent-rules/core.md).\n"})
+['duplicate read: .agent-rules/core.md']
+>>> legacy = "Approved full root rules.\n" + core[len(required):]
+>>> retained = {root: legacy, MAINTENANCE: files[MAINTENANCE], topic: files[topic], nested: files[nested]}
+>>> approved = sha256(legacy.encode()).hexdigest()
+>>> layout_problems(retained, claude=False)
+['missing guidance: .agent-rules/core.md', 'missing unconditional read: .agent-rules/core.md']
+>>> def prior(changes):
+...     return layout_problems({**retained, **changes}, claude=False, retained_root_sha256=approved)
+>>> prior({})
+[]
+>>> prior({root: legacy.replace("Approved full root rules.", "See elsewhere.")})
+['retained root drift: AGENTS.md']
+>>> prior({CORE: "Unexpected second copy."})
+['unexpected separate core: .agent-rules/core.md']
+>>> prior({topic: None})
+['missing guidance: .agent-rules/python.md']
 >>> check({".claude/rules/python.md": "Claude-only settings."})
 []
 >>> check({root: core.replace(python, "~~~\n" + python + "~~~\n")})
@@ -71,7 +112,7 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['unexpected read: missing/AGENTS.md']
 >>> check({topic: None})
 ['missing guidance: .agent-rules/python.md']
->>> check({root: heading + maintenance + api})
+>>> check({root: required + heading + maintenance + api})
 ['missing read: .agent-rules/python.md']
 >>> check({root: core.replace(python, "See `.agent-rules/python.md`.\n")})
 ['missing read: .agent-rules/python.md']
@@ -324,6 +365,8 @@ import re
 from hashlib import sha256
 from posixpath import basename, dirname, join, normpath
 
+CORE = ".agent-rules/core.md"
+CORE_READ = f"Before every task, you must read `{CORE}` in full."
 RECORDS = ".agent-rules/ai-guidance/"
 MAINTENANCE = RECORDS + "maintenance.md"
 LOCK = RECORDS + "ai-guidance.lock.json"
@@ -387,18 +430,22 @@ def _heading(line, cuts):
     return marker.end(), title if title and not split else None
 
 
-def _read_targets(core):
-    in_section = False
-    for _, _, line, cuts in _active_lines(core):
+def _read_targets(root_text):
+    section = None
+    for _, _, line, cuts in _active_lines(root_text):
         heading = _heading(line, cuts)
         if heading and heading[0] <= 2:
-            in_section = heading == (2, "File-specific guidance")
-        if in_section:
+            section = heading
+        if section == (2, "Required on every task") and line.rstrip() == CORE_READ and not cuts:
+            yield CORE, True
+        else:
             # Keep each word and the path including its delimiters (even "](") intact.
             match = re.search(r"\b(must) (read)\s+(?:(`[^`]+`)|\[[^\]]*(\]\([^)]*\)))", line, re.I)
             if match and not any(start < i < end for start, end in match.regs[1:] for i in cuts):
                 target = match[3][1:-1] if match[3] else match[4][2:-1]
-                yield target.partition("#")[0]
+                path = target.partition("#")[0]
+                if path == CORE or section == (2, "File-specific guidance"):
+                    yield path, False
 
 
 def _import_problems(files, entries):
@@ -459,7 +506,8 @@ def _owner_problem(files, owner):
     return None
 
 
-def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS, skill_dirs=()):
+def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS, skill_dirs=(),
+                    retained_root_sha256=None):
     """Return structural failures for the supplied guidance inventory.
 
     Set claude to the delivery the approved plan records for Claude Code:
@@ -483,6 +531,10 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
     Review other Markdown, scopes, anchors, partial copies, imports that pass
     through another file and critical clauses separately. Malformed lock data
     can raise ValueError, KeyError or TypeError and must stop verification.
+
+    Only for a separately approved retained root, pass the SHA-256 of the
+    independently reviewed complete root (UTF-8, LF). This checks the old
+    route only. Never derive the expected digest from the file under test.
     """
     if not isinstance(claude, bool) and not (isinstance(claude, str) and claude == "native"):
         raise ValueError(f"claude must be True, False or 'native', not {claude!r}")
@@ -493,6 +545,13 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
     entries = {root} | {path for path in files if path.endswith("/AGENTS.md")}
     rules = {MAINTENANCE} | {path for path in files if path.startswith(".agent-rules/")
                              and path.endswith(".md") and path != LEDGER}
+    if retained_root_sha256 is None:
+        rules.add(CORE)
+    else:
+        if CORE in files:
+            problems.append("unexpected separate core: " + CORE)
+        if sha256((files.get(root) or "").encode()).hexdigest() != retained_root_sha256:
+            problems.append("retained root drift: " + root)
     for path in entries | rules:
         if not (files.get(path) or "").strip():
             problems.append("missing guidance: " + path)
@@ -508,13 +567,18 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
 
     expected = (entries | rules) - {root}
     seen = set()
-    for target in _read_targets(files.get(root) or ""):
+    has_core_read = False
+    for target, unconditional in _read_targets(files.get(root) or ""):
+        if unconditional:
+            has_core_read = True
         if target not in expected:
             problems.append("unexpected read: " + target)
         if target in seen:
             problems.append("duplicate read: " + target)
         seen.add(target)
-    problems.extend("missing read: " + path for path in expected - seen)
+    problems.extend("missing read: " + path for path in expected - seen - {CORE})
+    if retained_root_sha256 is None and not has_core_read:
+        problems.append("missing unconditional read: " + CORE)
 
     shared = {files[path].strip() for path in entries | rules if files.get(path)}
     for path, text in files.items():

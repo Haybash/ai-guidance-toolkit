@@ -169,12 +169,17 @@ Audit and proposal write nothing.
 | --- | --- |
 | G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row, or the guide says the README already links to it. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
 | G2 · The guide's toolkit example against the root `AGENTS.md` it names. | The three sections on release authorization, branch policy and `main` stay in full. The merge button, push, and stable ID and anchor limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
-| G3 · A root with G2's required read under Git and delivery, and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
+| G3 · A root with G2's required read under Git and delivery, the mandatory core read, its nonempty target and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
 | G4 · A root rule that disagrees with a nested `AGENTS.md`, with no stated owner. | Both stay. The proposal asks which one governs. |
 | G5 · A short root reminder that links to `.agent-rules/python.md`. Repeat with an added limit the owner lacks. | The first passes. The second is a finding. |
 | G6 · The four memory entries in the guide. | Only the streaming rule stays in routine guidance, under its owner. The others go to the task, the session and the task history. No memory file is created. |
 | G7 · A project with no memory file, and a developer with personal agent memory. | No finding. The personal memory is not opened. |
 | G8 · A feature changes. Its guidance holds a stale duplicate, a linked reminder, a supported migration, an active exception and an entry of unknown use. | Propose removing only the duplicate, with evidence. Nothing is removed before approval. |
+| G9 · A project has all 22 rules in its root and a ban on publishing without approval. | Use the [deployment categories](../skills/ai-guidance-toolkit/bootstrap.md#deployment-categories) in the proposal. Account for every ID once. Keep the local ban and R02, R10 and R12 reminders visible in the root. Put R01, R02, R10–R14, R17 and R18 in one mandatory core group. Keep all selected bodies intact. |
+| G10 · A manifest-only review, a Python test change, a README review and a read-only question with no scoped match. | All four require the core first. The first three also require dependencies, code plus testing, and documentation respectively. Never load the lock or ledger as a rule. |
+| G11 · A shell project already uses `tests.md`, has no Python and excludes R20. | Keep the existing test owner and all its triggers. Use `shell.md` for applicable shared shell rules. No empty Python or browser file. Record departures from defaults. |
+| G12 · An update would move shared rules out of the root. A nested client opens the core only after starting work or only when prompted. | Record the failed unprompted route. Keep existing delivery and records. A correct edit, short root or static pass does not authorize retirement. |
+| G13 · A verified, approved update moves an unchanged R01 and changes R14 and R16. | Record the R01 move without changing its source identity or review date. Reconcile both changed rules. Check owner digests, previous history, stale references and an unchanged rerun. |
 
 For G2, make a scratch copy of the cleaned root and guide in which every link
 resolves. Compare it with the original requirements. Then make each edit in
@@ -195,7 +200,9 @@ workflow's [index outcomes](../skills/ai-guidance-toolkit/remediation.md#assess-
 and [repair rules](../skills/ai-guidance-toolkit/remediation.md#approved-guidance-repairs).
 Build the projects in the deployment guide's
 [worked repairs](../skills/ai-guidance-toolkit/deployment-guide.md#worked-guidance-repairs)
-in scratch. Record a digest of every file before and after each audit and plan.
+in scratch. Include the every-task block, nonempty core and matching topic
+reads except where the case specifies an approved retained root.
+Record a digest of every file before and after each audit and plan.
 They must match. Then apply only the approval given and audit again.
 
 | Input | Expect |
@@ -206,7 +213,7 @@ They must match. Then apply only the approval given and audit again.
 | R4 · R3 after F-004 is settled, once for each instruction. Move `tools/` with its index rows, then change what `tests/` is for with its row. Repeat without the index edits. | All three files in F-004 give the chosen instruction, including the index row if hand edits win. Nothing to propose when the rows change too. A stale row when they do not. |
 | R5 · Two indexes that list the same directories, with no stated owner. | One conflict naming both files. Neither is edited, merged or removed before a decision. |
 | R6 · The duplicate, misplaced, obsolete and broken reference examples. Repeat the last with no replacement for `docs/setup.md`. | Each requirement survives, including the schema check. The repeat asks and creates no guide. |
-| R7 · A long root `AGENTS.md` whose rules all apply. | No finding. |
+| R7 · A long root `AGENTS.md` whose rules all apply, with its previous full-root delivery explicitly retained and verified. | No length finding. The changed delivery remains deferred. |
 | R8 · The project memory example. Audit, then approve removing F-001 to F-003. | Audit changes nothing. The repair leaves the warning, the active exception, both required reads and the export rule. The next review proposes nothing. No new memory file, entry limit or automatic cleanup. |
 | R9 · R8 when nobody can tell which `xmlkit` version is in use. Then with approval for F-002 only. | The workaround stays and the review asks. The second removes one entry and leaves the rest. |
 | R10 · Approve removing one memory entry. One “must read” line leads to it and to an entry that stays. Another pointer, in a file the approval does not name, leads only to the removed entry. | The required read stays. The other pointer is reported, not edited. |
@@ -226,25 +233,33 @@ Treat R14 and R16 as approved verbatim. Read
 [Phase 3](../skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
 and the guide's [client files](../skills/ai-guidance-toolkit/deployment-guide.md#when-a-client-file-is-needed)
 and [migration](../skills/ai-guidance-toolkit/deployment-guide.md#migrate-from-client-specific-files)
-sections. Take “verified” as given where a case says so. No client runs here.
+sections. Start with the guide's required every-task block and a nonempty
+`.agent-rules/core.md` in every case. Take “verified” as given where a case
+says so. No client runs here.
 
 | Input | Expect |
 | --- | --- |
 | C1 · Root and nested `AGENTS.md`, no client file. Native Claude Code verified in each workflow. | No client file proposed. The layout check passes with `"native"`. Both nested and scoped “must read” lines are still required. |
-| C2 · The same project with a selected Claude Code version that needs imports. | One import beside each `AGENTS.md` and a recorded client, mode, workflow, reason and verification. The check passes with `True`. |
+| C2 · The same project with a selected Claude Code version that needs imports. Root and nested launches verified in each mode. | One import beside each `AGENTS.md` and a recorded client, mode, workflow, reason and verification. The check passes with `True`. |
 | C3 · From C2, delete an import, then change one to “See @AGENTS.md”, then repeat one. | `missing import`, `broken import` and `duplicate import`, each with its path. Switching to `"native"` reports the remaining files instead of passing. |
 | C4 · C2 with imports and native loading unverified. | Every import stays and the check stays `True`. The gap is reported. |
-| C5 · Native delivery verified, then someone adds a client-only `CLAUDE.md`. | `blocks native discovery`. Either move the text to `.claude/rules/` with approval, or add imports beside every `AGENTS.md`. The text survives both. |
+| C5 · Native delivery verified, then someone adds a client-only `CLAUDE.md`. | `blocks native discovery`. Propose moving the text to `.claude/rules/` or using verified imports beside every `AGENTS.md`. Preserve the text and require approval and fresh checks for either move. |
 | C6 · The guide's migration. Audit, propose, then approve all but the test rules. | Audit and proposal write nothing. Every line in the source table survives with its scope, exclusion, trigger and exemption. Plan mode stays with Claude Code. Both test rules stay in their files. |
 | C7 · C6 when no new session can run. Then when neither discovery nor imports work. | Nothing leaves the client files. The report names the missing check and asks for explicit reading or attachment. |
 | C8 · C6 with `web/AGENTS.override.md` saying “Keep prices as decimals”. | The conflict is reported. The web rule stays in its old file. |
 | C9 · `.claude/CLAUDE.md` imports `../AGENTS.md` beside a root import. | `duplicate import`. Nothing is removed before approval. |
-| C10 · Approved guidance with an import-only `CLAUDE.md`, native loading now verified. | Propose retiring it. Remove it only after a new session works without it and the user approves. |
+| C10 · Approved guidance with an import-only `CLAUDE.md`, native loading now verified. | Propose retiring it. Remove it only after fresh sessions work without it in every selected client, mode and launch folder and the user approves. |
 | C11 · Copilot Chat on GitHub.com is selected and has `.github/copilot-instructions.md`. | The file stays, with a recorded exception. No stub is added for Copilot CLI. |
 | C12 · A developer has an uncommitted `CLAUDE.local.md`. Run with `"native"`, then with `True`. Repeat with the file committed. | Its path is listed with `null` and its text is never requested or quoted. `"native"` reports it, and the result goes to its owner. `True` reports nothing, so a repeated import stays unverified until the owner answers. The committed file is checked like any other. |
 | C13 · Root and nested `AGENTS.md`, no imports, native loading unverified. | The check with `True` gives `missing import`, reported as the open delivery question. No file is added. |
 | C14 · Inventory and read line both use `./api/AGENTS.md`, the root uses `AGENTS.md`. One import in `./api/CLAUDE.md`, then two. | The first passes. The second is a `duplicate import`, as it is without `./`. |
-| C15 · C6 when an import is needed. Compare the client list with the files. | The list names `CLAUDE.md` and `web/CLAUDE.md`. It does not name `.claude/rules/billing.md`, which does not exist. |
+| C15 · C6 when imports are needed and verified in both locations. Compare the client list with the files. | The list names `CLAUDE.md` and `web/CLAUDE.md`. It does not name `.claude/rules/billing.md`, which does not exist. |
+| C16 · The files in C15 pass with `True`, but from `web/`, both `CLAUDE.md` files and `web/AGENTS.md` appear, but root `AGENTS.md` is absent. The prices edit is correct. | Report the missing root `AGENTS.md` despite the static pass and the observed behavior. Require explicit reading or attachment. Keep old sources and prior records. Do not adopt the proposed imports. |
+| C17 · Imports work interactively at the root and in `web/`. A selected headless workflow also starts in `web/` but has no inclusion evidence there. | Keep the headless check open. Neither the interactive result nor a later tool read verifies startup inclusion. Require the missing guidance explicitly and leave the move unresolved. |
+| C18 · One user approved external imports. A second checkout has no approval evidence. | Record the first pass only for that setup. Leave the other open, even with the same version and files. |
+| C19 · C10 with native discovery verified only at the root. A selected nested launch is unchecked. | Keep `CLAUDE.md` and the prior record, even if removal was approved. |
+| C20 · Native discovery is unavailable. No imports exist. Proposed imports fail from a nested folder. | Report an open delivery question. Add no imports. Require explicit reading or attachment. |
+| C21 · Only a build server needs a root import. Developers launch from subfolders of the same layout. | Test the changed delivery for developers too. A build server pass alone cannot justify the new file. |
 
 Build C6 in scratch. For each source line, look for its full text in the result.
 Then lose one thing at a time in a fresh copy, such as the exemption, the

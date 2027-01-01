@@ -19,8 +19,10 @@ maintaining those rules in a particular repository.
    keeps stronger local requirements and separates additions. An approved local
    replacement takes the place of the source in its agreed scope.
 - **Make guidance usable by coding agents:** [agent delivery](skills/ai-guidance-toolkit/bootstrap.md#phase-3--select-delivery-for-the-actual-agents)
-   puts critical rules in root `AGENTS.md` and tells each client when to read
-   shared detail in `.agent-rules/` or a folder's own `AGENTS.md`.
+   keeps critical safeguards in root `AGENTS.md`. Agents must read
+   `.agent-rules/core.md` before every task and all matching
+   [topic and folder rules](skills/ai-guidance-toolkit/bootstrap.md#deployment-categories)
+   before the work they govern.
 - **Optionally assess adherence:** [the assessment workflow](skills/ai-guidance-toolkit/remediation.md)
    identifies gaps and proposes prioritized, bounded improvements; implementation
    requires separate approval.
