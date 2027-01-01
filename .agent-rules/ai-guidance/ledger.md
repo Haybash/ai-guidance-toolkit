@@ -1,5 +1,32 @@
 # AI Guidance Toolkit adoption
 
+## Current adoption · 2027-01-01
+
+The maintainer approved the shared delivery change across the five adoption PRs.
+Used the external [v2.17.0 tag](https://github.com/Haybash/ai-guidance-toolkit/tree/v2.17.0)
+at `d7b4eb9278d19a22457cfc0874ced00b0a816000`. Verified the annotated
+tag and every checksum. The [lock](ai-guidance.lock.json) records the digest.
+Reconciled all 22 decisions against v2.16.0. R14 revision 4 and R16
+revision 6 replace the earlier root placement instructions. The
+[root](../../AGENTS.md#required-on-every-task) keeps local safeguards and
+requires the [core](../core.md) before any work. The core owns R01, R02,
+R10–R14, R17 and R18. Labelled reads cover the other applicable topics.
+Existing exceptions and local additions stand. No remediation was performed.
+
+Checked the tagged layout and owner digests. Disposable headless probes
+used the full core with an end marker, the required-read block and synthetic
+topic and task files. Claude Code 2.1.358 and Codex CLI 0.180.0
+read through the core before a root question, a nested one-line text edit
+and a nested Python test review. The edit changed the requested value.
+The test review reached the code and testing topics before the test file.
+These checks used tool logs, not startup diagnostics. They do not establish
+delivery of the whole checkout, interactive clients or IDE behavior.
+
+## Previous adoption and decisions
+
+The following records describe the earlier delivery. The current entry
+supersedes their placement, release and client verification details.
+
 The [lock](ai-guidance.lock.json) records the source and local owners.
 [Release v2.16.0](https://github.com/Haybash/ai-guidance-toolkit/tree/v2.16.0)
 at `dd6b1876b3cdf93541f96a07f8d88cd2c72bfb0f` was verified outside the

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kit_id": "ai-guidance-toolkit",
-  "release": "2.16.0",
-  "checksums_sha256": "7cc2ad104ee6983074d21444702437fffba3b9d026b926b77f55bfd70fc18773",
+  "release": "2.17.0",
+  "checksums_sha256": "d38c03523a37fb5f58fe689f797c4c5778209d67767b13e8c90b4b29662d1f50",
   "rules": {
     "R01": {
       "revision": 1,
@@ -11,9 +11,14 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R01 — Evidence and existing conventions",
           "sha256": "bd1eeec97bec306d7f16522d7e50e2ef0742f264c5c09b55a868953958a4caeb"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -25,7 +30,7 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R02 — Scope and approval",
           "sha256": "a5e4b309a0484f0a957c06efa6420c9994ef57425301cdd0906b34301e45c65c"
         },
@@ -33,6 +38,11 @@
           "path": "AGENTS.md",
           "section": "Releases happen only when the maintainer asks",
           "sha256": "ed72f6a8e33a7316a02225265f8265f0f4499b798642190b2bd500fc6fb0b5b5"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -162,9 +172,14 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R10 — Test integrity",
           "sha256": "029e21b603c84548899becdc5f3e52f730bbb99cef8eda32dd3fbb58d24cbd3f"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -176,7 +191,7 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R11 — Existing validation and honest evidence",
           "sha256": "4f26831607ef0251d492780cd70d463b4b951a14d2dbe6a4f5f498554ec4bd36"
         },
@@ -189,6 +204,11 @@
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
           "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -200,7 +220,7 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R12 — Secrets, artifacts and execution safety",
           "sha256": "6ac6f36c461ee8699ae1246249c4b52a9864ed504df52294300291398ea482e4"
         },
@@ -208,6 +228,11 @@
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
           "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -219,23 +244,33 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R13 — External references and supply-chain boundaries",
           "sha256": "41d3641a658b358a82aba4e635d9106fc4e082b09cdf875c42949c605d298a85"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
     },
     "R14": {
-      "revision": 3,
-      "source_sha256": "4b26454dd50c48cb60d746960e45114eb8d6baf75a906c1419868b8ad7d937fb",
+      "revision": 4,
+      "source_sha256": "9eb0bc23fbb7007d38c07a52d56301ec8c8ff6c5d0a6a90915b9a141c459cbbf",
       "disposition": "adopted",
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R14 — One authoritative documentation owner per topic",
-          "sha256": "b8f07ce2894ba183184b1fd787562dfc2dcc5d4d2670aa646b282bb93b0a235a"
+          "sha256": "2c45f0434aa6afcee553c47847b69afde7cb681ac99903f0738f885d5c64291c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -255,30 +290,35 @@
       "checked_on": "2027-01-01"
     },
     "R16": {
-      "revision": 5,
-      "source_sha256": "17afc6236b69d341bfb8b4c2735600c0eefed2668bc584bd929f674b3fa75e7f",
+      "revision": 6,
+      "source_sha256": "342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641",
       "disposition": "adapted",
       "layer": "file-scoped",
       "owners": [
         {
           "path": ".agent-rules/ai-guidance/maintenance.md",
           "section": "R16 — Effective, agent-aware instruction delivery",
-          "sha256": "17afc6236b69d341bfb8b4c2735600c0eefed2668bc584bd929f674b3fa75e7f"
+          "sha256": "342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641"
         },
         {
           "path": "AGENTS.md",
           "section": "File-specific guidance",
-          "sha256": "d7451941dfe03770a719198035eb309897b2cacdd02096e01dc7c5bcf75bec59"
+          "sha256": "c4be09b929066ad5bdbeb9f26b106533bba556a9554d4d6b3f82da75b57ee519"
         },
         {
           "path": ".agent-rules/ai-guidance/maintenance.md",
           "section": "Local maintenance",
-          "sha256": "087f873f86dcc36927c4de3eec792e3a86c19eb804b639af228cad48a8525c2d"
+          "sha256": "61b3aff35ae8780b8cf694516a6d571c6efc16bd64f7f80399342aec6f8a4a45"
         },
         {
           "path": "AGENTS.md",
           "section": "Clients and scope",
           "sha256": "f34c43df376c7bec66dabcee4761c80958ed6c99f260afe759d54500b82271b1"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -290,7 +330,7 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R17 — Organization policy and human accountability",
           "sha256": "f7bc936c35aae24cc0053d9feab85866ff08abc607413677dfa18b3e0ee78a10"
         },
@@ -298,6 +338,11 @@
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
           "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
@@ -309,7 +354,7 @@
       "layer": "core",
       "owners": [
         {
-          "path": "AGENTS.md",
+          "path": ".agent-rules/core.md",
           "section": "R18 — Review, local work preservation and handoff",
           "sha256": "a9b79619bc7aef08cdb13ec2007afcd25e31f9c29cc9f3ecb4188d7b6d7903ca"
         },
@@ -332,6 +377,11 @@
           "path": "AGENTS.md",
           "section": "Keep `main` consistent with its release",
           "sha256": "4a90468f7d3b7389158dd5a5e1c8fafca08f1e633b5ae590853bcfda5852882c"
+        },
+        {
+          "path": "AGENTS.md",
+          "section": "Required on every task",
+          "sha256": "a74b454ca9c8445d1e81af1725688c7dc49e151a65d88ede83399fbcace478f8"
         }
       ],
       "checked_on": "2027-01-01"
