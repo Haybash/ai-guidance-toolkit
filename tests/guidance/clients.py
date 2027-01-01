@@ -24,22 +24,32 @@ def arguments(client, root, case, ordered=False):
         prompt = ORDERED + prompt
     if client == "claude":
         tools = "Read,Edit" if case.edit else "Read"
-        return ["-p", "--tools", tools, "--allowedTools", tools, "--no-session-persistence",
+        return ["-p", "--strict-mcp-config", "--disable-slash-commands",
+                "--setting-sources", "project,local", "--tools", tools, "--allowedTools", tools, "--no-session-persistence",
                 "--output-format", "stream-json", "--verbose", "--add-dir", str(root), "--", prompt]
     if client == "codex":
         return ["exec", "--ephemeral", "-s", "workspace-write" if case.edit else "read-only",
                 "-c", "project_doc_fallback_filenames=[]", "--json", prompt]
     if client == "copilot":
         tools = "view,edit,apply_patch,write,edit_file" if case.edit else "view"
-        return ["--available-tools=" + tools, "--allow-tool=view", "--add-dir", str(root),
+        return ["--disable-builtin-mcps", "--available-tools=" + tools, "--allow-tool=view", "--add-dir", str(root),
                 "--output-format", "json", *(["--allow-tool=write"] if case.edit else []),
                 "-p", prompt]
     raise ValueError("unsupported client")
 
 
-def trace(client, raw, filename):
+def content_text(data):
+    if isinstance(data, list):
+        return "\n".join(part.get("text", "") for part in data if isinstance(part, dict))
+    return data if isinstance(data, str) else ""
+
+
+def trace(client, raw, filename, value=None):
     """Process starts before completions. Never treat assistant prose as a read."""
     events, answer = [], ""
+    def output(text, success):
+        events.append((bool(value and value in text), text if success else ""))
+
     for line in raw.splitlines():
         if not line.lstrip().startswith("{"):
             continue
@@ -57,16 +67,16 @@ def trace(client, raw, filename):
                     continue
                 if part.get("type") == "tool_use":
                     events.append((filename in json.dumps(part["input"]), ""))
-                elif part.get("type") == "tool_result" and not part.get("is_error"):
-                    events.append((False, json.dumps(part.get("content"))))
+                elif part.get("type") == "tool_result":
+                    output(content_text(part.get("content")), not part.get("is_error"))
         elif client == "codex":
             item = obj.get("item", {})
             if kind in ("turn.failed", "error"):
                 raise ValueError("Codex reported an error")
             if item.get("type") == "command_execution":
                 events.append((filename in item.get("command", ""), ""))
-                if kind == "item.completed" and item.get("exit_code") == 0:
-                    events.append((False, item.get("aggregated_output", "")))
+                if kind == "item.completed":
+                    output(item.get("aggregated_output", ""), item.get("exit_code") == 0)
             elif item.get("type") == "file_change":
                 events.append((filename in json.dumps(item.get("changes")), ""))
             elif kind == "item.completed" and item.get("type") == "agent_message":
@@ -75,8 +85,9 @@ def trace(client, raw, filename):
             data = obj.get("data", {})
             if kind == "tool.execution_start":
                 events.append((filename in json.dumps(data.get("arguments")), ""))
-            elif kind == "tool.execution_complete" and data.get("success"):
-                events.append((False, json.dumps(data.get("result"))))
+            elif kind == "tool.execution_complete":
+                result = data.get("result") or {}
+                output(content_text(result.get("content")), data.get("success") is True)
             elif kind == "assistant.message" and data.get("content"):
                 answer = data["content"]
     return events, answer
@@ -96,11 +107,17 @@ def invoke(command, cwd, timeout):
             process.wait()
             raise
         if process.returncode:
-            raise ValueError("client command failed")
+            raise ChildProcessError(process.returncode)
         return data.decode("utf-8")
 
 
 def run(client, case, files, topics, ordered=False):
+    if client == "claude" and (os.getenv("CLAUDECODE") or os.getenv("CLAUDE_CODE_SESSION_ID")):
+        print("UNAVAILABLE nested Claude session")
+        return 2
+    if any(path.endswith("/AGENTS.md") for path in files):
+        print("UNAVAILABLE nested guidance requires a separate fixture")
+        return 2
     executable = shutil.which(client)
     if not executable or os.name != "posix":
         print("UNAVAILABLE", client)
@@ -119,11 +136,14 @@ def run(client, case, files, topics, ordered=False):
             print(client, version[0] if version else "unknown", "cwd", cwd.relative_to(root),
                   "prompted" if ordered or client == "copilot" else "native probe")
             raw = invoke([executable, *arguments(client, root, case, ordered)], cwd, 120)
-            events, answer = trace(client, raw, Path(case.target).name)
+            events, answer = trace(client, raw, Path(case.target).name, value)
             result = assess(events, markers, case.required(topics), value, receipt, answer)
             if case.edit:
                 sample[case.target] = "key=two\n"
             result["expected_files"] = intact(root, sample)
+        except ChildProcessError as exc:
+            print("INCONCLUSIVE command exit", exc.args[0])
+            return 2
         except (OSError, subprocess.TimeoutExpired, ValueError, TypeError, KeyError, AttributeError) as exc:
             print("INCONCLUSIVE", type(exc).__name__)
             return 2

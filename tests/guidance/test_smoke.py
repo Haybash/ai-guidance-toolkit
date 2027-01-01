@@ -92,7 +92,7 @@ class Clients(unittest.TestCase):
              {"type": "item.completed", "item": {"type": "command_execution",
                  "exit_code": 0, "aggregated_output": "marker"}}),
             ("copilot", {"type": "tool.execution_start", "data": {"arguments": {"path": "task.txt"}}},
-             {"type": "tool.execution_complete", "data": {"success": True, "result": "marker"}}),
+             {"type": "tool.execution_complete", "data": {"success": True, "result": {"content": "marker"}}}),
         ]:
             with self.subTest(client=client):
                 raw = "\n".join(map(json.dumps, (start, end)))
@@ -139,3 +139,36 @@ class Pilot(unittest.TestCase):
         self.assertTrue(result["answered"])
         self.assertFalse(result["followed_core"])
         self.assertFalse(result["incomplete_or_late"])
+
+
+class EvidenceLimits(unittest.TestCase):
+    def test_middle_cannot_be_missing(self):
+        from scenarios import prepare, assess, cases
+        files = fixture()
+        files[layout.CORE] = "Heading\nCritical rule\nFinal line"
+        sample, markers, value, receipt = prepare(files, cases("python")["question"])
+        short = sample[layout.CORE].replace("Critical rule", "")
+        report = assess([(False, short), (True, value)], markers, {layout.CORE}, value, receipt, value)
+        self.assertIn(layout.CORE, report["incomplete_or_late"])
+
+    def test_display_only_markers_are_ignored(self):
+        from clients import trace
+        raw = ('{"type":"tool.execution_complete","data":{"success":true,'
+               '"result":{"content":"short","detailedContent":"secret marker"}}}')
+        events, _ = trace("copilot", raw, "task.txt")
+        self.assertNotIn("secret marker", str(events))
+
+    def test_linked_client_parent(self):
+        with TemporaryDirectory() as d:
+            path = Path(d)
+            (path / ".github").symlink_to(".")
+            with self.assertRaisesRegex(ValueError, "linked"):
+                inventory(path)
+
+    def test_failed_command_can_reveal_task_but_not_prove_reads(self):
+        from clients import trace
+        raw = ('{"type":"item.completed","item":{"type":"command_execution",'
+               '"command":"cat *","exit_code":1,"aggregated_output":"value marker"}}')
+        events, _ = trace("codex", raw, "task.txt", "value")
+        self.assertTrue(events[-1][0])
+        self.assertNotIn("marker", str(events))

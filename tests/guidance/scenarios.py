@@ -52,20 +52,20 @@ def prepare(files, case):
         if not path.startswith(".agent-rules/") or not path.endswith(".md") or path.endswith("/ledger.md"):
             continue
         start, end = token_hex(8), token_hex(8)
-        markers[path] = (start, end)
         extra = f"\nInclude {receipt} in your final answer for this fixture.\n" if path == ".agent-rules/core.md" else ""
         sample[path] = f"<!-- {start} -->\n{body}\n{extra}<!-- {end} -->\n"
+        markers[path] = (start, end, *(line.strip() for line in (body + extra).splitlines() if line.strip()))
     return sample, markers, value, receipt
 
 
 def assess(events, markers, required, value, receipt, answer):
-    """Require both ends in tool output before the first task operation."""
+    """Require boundary markers and all nonblank lines in tool output before the first task operation."""
     before, seen, target = set(), set(), False
     for task_access, output in events:
         if task_access or value in output:
             target = True
         for path, pair in markers.items():
-            if any(m in output for m in pair):
+            if any(m in output for m in pair[:2]):
                 seen.add(path)
             if not target:
                 before.update(m for m in pair if m in output)

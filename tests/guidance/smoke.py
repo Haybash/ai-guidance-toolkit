@@ -38,9 +38,13 @@ def inventory(root):
     """Collect instruction files only. Never open personal Claude files."""
     files = {}
     for folder, dirs, names in os.walk(root, onerror=raise_error):
+        if Path(folder).name == ".claude" and "worktrees" in dirs:
+            dirs.remove("worktrees")
         dirs[:] = [d for d in dirs if d not in SKIP]
         for name in names + [d for d in dirs if (Path(folder) / d).is_symlink()]:
             key = (Path(folder) / name).relative_to(root).as_posix()
+            if any(d.startswith(key + "/") for d in layout.CLIENT_DIRS) and (root / key).is_symlink():
+                raise ValueError("linked client directory: " + key)
             if name == "CLAUDE.local.md":
                 files[key] = None
             elif name == "AGENTS.override.md":
@@ -59,7 +63,7 @@ def inventory(root):
                 raise ValueError("missing rule owner in lock")
             for owner in rule["owners"]:
                 key = owner["path"]
-                if key not in files and key.endswith("/SKILL.md"):
+                if key not in files and key.endswith(".md") and not key.endswith("CLAUDE.local.md"):
                     files[key] = read(root, key)
     return files
 
@@ -81,6 +85,8 @@ def routes(files, profile):
         raise ValueError("unsupported language or topic")
     result = {"core": layout.CORE}
     for topic, filename in {**DEFAULTS, "code": language + ".md", **overrides}.items():
+        if filename is None and topic not in ("code", "guidance"):
+            continue
         if not isinstance(filename, str) or not re.fullmatch(r"(?:[\w-]+/)*[\w-]+\.md", filename):
             raise ValueError("invalid topic path for " + topic)
         path = ".agent-rules/" + filename
@@ -110,7 +116,7 @@ def main():
         profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else {}
         files = inventory(args.repo.resolve(strict=True))
         topics = routes(files, profile)
-        print("PASS static | native layout |", "tracked" if layout.LOCK in files else "untracked")
+        print("PASS static | native layout | expected routes only, triggers not checked |", "tracked" if layout.LOCK in files else "untracked")
         for name, case in cases(profile.get("language", "python")).items():
             if args.case and args.case != name:
                 continue
