@@ -162,6 +162,32 @@ Group related observations where one change addresses multiple rules. Avoid
 duplicate findings or a separate refactor for each catalog group. Keep IDs stable
 within a continuing assessment and mark superseded/merged findings explicitly.
 
+### Assess overlapping features
+
+Name the approved rule (such as R22) and the behavior it covers. A rule for
+new or changed features does not apply retroactively to untouched paths. Compare
+the affected paths for the same need. Cite the definitions, callers, tests
+and support commitments you inspected. Explain who benefits from keeping
+both paths and what maintaining or retiring each would cost.
+
+For example, trace an old configuration flag through its wrapper to the new
+setting it controls.
+
+- **Distinct need.** If a supported client still needs the flag, keep both.
+  The overlap itself is no gap.
+- **Unknown use.** If a local search finds no callers but external use is
+  unclear, keep the flag. Propose checking with downstream owners whether
+  their clients have migrated.
+- **Confirmed redundancy.** Verify any retirement condition. Show that the
+  setting covers every supported need and no consumer or commitment still
+  requires the flag. Propose retiring only the redundant path, preserving
+  distinct tests and required guidance. Report a confirmed gap only when
+  keeping the flag violates an applicable requirement. Otherwise retirement
+  is an optional opportunity.
+
+Audit and plan change nothing. Approval of a feature, guidance or assessment
+does not authorize cleanup. Execution needs a separately approved, bounded plan.
+
 ### Assess directory organization
 
 Where approved rules cover layout (R21 with R04), test the tree at every depth
