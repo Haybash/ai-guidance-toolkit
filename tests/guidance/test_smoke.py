@@ -51,3 +51,30 @@ class Offline(unittest.TestCase):
                 inventory(root)
             with self.assertRaises(ValueError):
                 read(root, "../outside")
+
+
+class Routing(unittest.TestCase):
+    def test_combined_and_shared_owners(self):
+        from scenarios import cases
+        files = fixture()
+        names = routes(files, {"topics": {"dependencies": "python.md"}})
+        self.assertEqual(cases("python")["test"].required(names),
+                         {layout.CORE, ".agent-rules/python.md", ".agent-rules/testing.md"})
+        self.assertEqual(cases("python")["manifest"].required(names),
+                         {layout.CORE, ".agent-rules/python.md"})
+        self.assertEqual(cases("shell")["test"].target, "sub/test_sample.sh")
+        self.assertEqual(cases("python")["question"].required(names), {layout.CORE})
+
+    def test_late_batched_partial_and_extra_reads(self):
+        from scenarios import assess
+        markers = {"core": ("start", "end"), "extra": ("left", "right")}
+        def check(events):
+            return assess(events, markers, {"core"}, "token", "receipt", "token receipt")
+        task = (True, "token")
+        complete = (False, "start end")
+        for events in [[task], [task, complete], [(False, "start"), task],
+                       [(False, "start end token")], [(True, "start end"), task]]:
+            self.assertEqual(check(events)["incomplete_or_late"], ["core"])
+        result = check([complete, (False, "left right"), task])
+        self.assertEqual(result["extra_reads"], ["extra"])
+        self.assertFalse(result["incomplete_or_late"])

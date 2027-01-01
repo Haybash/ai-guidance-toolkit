@@ -11,6 +11,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "skills/ai-guidance-toolkit/scripts"))
 import layout
 
+sys.path.insert(0, str(HERE))
+from scenarios import cases
+
 DEFAULTS = dict(code="python.md", testing="testing.md", docs="documentation.md",
                 dependencies="dependencies.md", layout="layout.md", features="features.md",
                 guidance="ai-guidance/maintenance.md", browser="browser.md")
@@ -93,14 +96,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
     parser.add_argument("--profile", type=Path, help="local JSON topic overrides")
+    parser.add_argument("--case", choices=cases("python"), help="preview a single task")
     args = parser.parse_args()
     try:
         profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else {}
         files = inventory(args.repo.resolve(strict=True))
         topics = routes(files, profile)
         print("PASS static | native layout |", "tracked" if layout.LOCK in files else "untracked")
-        for key, path in topics.items():
-            print(key, path)
+        for name, case in cases(profile.get("language", "python")).items():
+            if args.case and args.case != name:
+                continue
+            if not set(case.topics) <= topics.keys():
+                print("SKIP", name, "no matching owner")
+                if args.case:
+                    return 2
+                continue
+            print(name, case.target, "needs", *sorted(case.required(topics)))
         return 0
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print("FAIL static |", error, file=sys.stderr)
