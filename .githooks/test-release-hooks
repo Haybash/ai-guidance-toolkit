@@ -256,6 +256,27 @@ fresh t-tests-file t-new; echo "file" > tests; commit_raw t-tests-file
 check fail "unreleased changes" "a root file named tests stays protected" "$CR" t-tests-file
 fresh t-skill-tests t-new; mkdir -p "$S/tests"; echo "fixture" > "$S/tests/input.md"; commit_raw t-skill-tests
 check fail "unreleased changes" "tests in the skill are release content" "$CR" t-skill-tests
+fresh t-guidance t-new
+mkdir -p .agent-rules/ai-guidance
+echo "rule" > .agent-rules/python.md
+echo "{}" > .agent-rules/ai-guidance/ai-guidance.lock.json
+echo "decision" > .agent-rules/ai-guidance/ledger.md
+commit_raw t-guidance
+check ok - "root guidance, lock and ledger need no release" "$CR" t-guidance t-new
+fresh t-records t-guidance
+echo "update" >> .agent-rules/ai-guidance/ledger.md
+echo '{"revision": 2}' > .agent-rules/ai-guidance/ai-guidance.lock.json
+commit_raw t-records
+check ok - "editing only adoption records needs no release" "$CR" t-records t-guidance
+fresh t-guidance-file t-new; echo "file" > .agent-rules; commit_raw t-guidance-file
+check fail "unreleased changes" "a root file named .agent-rules stays protected" "$CR" t-guidance-file
+fresh t-skill-guidance t-guidance
+mkdir -p "$S/.agent-rules"; echo "rule" > "$S/.agent-rules/python.md"; commit_raw t-skill-guidance
+check fail "unreleased changes" "shipped .agent-rules stays protected" "$CR" t-skill-guidance t-new
+for file in README.md LICENSE; do
+  fresh "t-mixed-$file" t-guidance; echo "edit" >> "$file"; commit_raw "t-mixed-$file"
+  check fail "unreleased changes" "root guidance cannot hide changes to $file" "$CR" "t-mixed-$file" t-new
+done
 fresh t-after-tag t-new; echo "unreleased edit" >> README.md; commit t-after-tag
 check fail "differs from tag v9.9.9" "an edit after tagging is rejected" "$CR" t-after-tag
 

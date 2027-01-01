@@ -5,7 +5,7 @@
 # README.md and the root copy of LICENSE: a release's
 # annotated tag vX.Y.Z fixes it, and main must match the tag of the release its
 # release.json declares.
-repo_only="AGENTS.md CLAUDE.md .gitignore .gitattributes .githooks tests/"
+repo_only="AGENTS.md CLAUDE.md .gitignore .gitattributes .githooks tests/ .agent-rules/"
 
 # The skill folder, which holds the kit's files from 2.0.0 on.
 skill_dir="skills/ai-guidance-toolkit"

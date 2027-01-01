@@ -1,0 +1,68 @@
+# AI Guidance Toolkit adoption
+
+The [lock](ai-guidance.lock.json) records the source and local owners.
+[Release v2.16.0](https://github.com/Haybash/ai-guidance-toolkit/tree/v2.16.0)
+at `dd6b1876b3cdf93541f96a07f8d88cd2c72bfb0f` was verified outside the
+checkout against its annotated tag and all eleven checksum entries.
+Each selected rule has one complete source body unless replaced below.
+The [root](../../AGENTS.md) lists the required reads for shared topics.
+No folder-only rule or additional checkout client file was found.
+
+## First adoption for the toolkit checkout
+
+In the TASK-42.3 conversation on 2027-01-01 the maintainer approved
+the hook fix and tests on a separate branch (#9), then the first
+adoption and disposable trials (#10). The base is `dd6b187`. The hook suite passed
+109 checks before adoption. The repository-only list includes the root
+.agent-rules directory, its lock and this ledger. A directory with the same
+name under the skill is still release content.
+
+The old root contained maintainer instructions and release decisions.
+Keep those sections intact, including every approval, validation, revision,
+tag and Git restriction. They govern this checkout. The catalog, product
+examples, history and regression cases concern deployment to other
+repositories. Keep them intact and outside the adoption inventory.
+There was no previous adoption, assessment, scoped checkout guidance or
+nested entry point.
+
+- R01–R02, R10–R14 and R17–R18 apply at the root with the stricter
+  maintainer rules. Never infer release permission from approval of edits.
+- R03–R07 and R19 govern implementation and the Python layout checker.
+  Apply language-specific examples only where relevant. Return problems
+  through the existing interface. No logging or code change is requested.
+- R08 governs packaging and dependencies. R09 covers changes in behavior
+  and tests, including release hooks. The required hook suite still applies.
+- R15 covers documentation. R16 covers repository guidance and memory.
+  Do not treat example instructions in shipped material as checkout policy.
+- R20 is excluded because this project does not serve a browser interface.
+  R21 and R22 apply to placement and feature decisions. There is no new
+  roadmap, index, release preparation, code audit or remediation.
+
+## Verification
+
+The root CLAUDE.md contained only the import. With it absent, Claude Code
+2.1.358 headless listed the root AGENTS.md from the root and tests/.
+Claude and Codex CLI 0.180.0 opened Python and testing guidance before
+each Python test edit and documentation without Python before each README
+edit. Some Python edits also triggered a documentation read. All eight
+fixture edits and reply markers matched. Retire the import for these
+workflows. Other modes and clients remain unverified.
+
+The release content comparison against the base found no differences in
+the skill, root README or LICENSE. The inventory includes no adopted copy
+of a toolkit file. The scoped documents contain just the applicable rules
+and checkout context.
+
+Claude used project and local settings only. Codex ignored user config.
+Nested edit sessions had access to the disposable root via --add-dir.
+The probes used synthetic test and README files, the proposed guidance
+and lock, without the ledger. No general guarantee of adherence follows.
+
+Layout and index decisions remain with TASK-42.2. No roadmap exists.
+
+
+The static check compares the actual headings and whole rule text, all
+owner and source digests, relative links and native layout. A repeat on
+the unchanged proposal required no edits. Client checks used synthetic
+edits and temporary markers in copies of the proposed guidance. A marker
+in a reply alone cannot establish discovery or general compliance.
