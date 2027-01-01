@@ -390,7 +390,7 @@ workflow or editorial changes, set the affected revisions in the manifest, add
 the release's [changelog](CHANGELOG.md) entry, generate rule-history.md and
 CHECKSUMS with the repository's release script and tag the merged release with
 the CHECKSUMS digest in its message. The toolkit repository's maintainer
-instructions (AGENTS.md) hold the exact steps and checks. Never move or delete a
+instructions in `AGENTS.md` direct you to the exact steps and checks. Never move or delete a
 release tag. Publication to remote storage or Git hosting release actions require
 their own authorization.
 

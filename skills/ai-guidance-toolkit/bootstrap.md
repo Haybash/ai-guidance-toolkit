@@ -131,6 +131,13 @@ and `.agent-rules/ai-guidance/`, plus any separately agreed record owner.
 Read all candidates before deciding what is missing. Flag competing records
 or unclear ownership for a decision. Never pick a winner by path or date.
 
+Read the whole root `AGENTS.md`, including its opening text, local sections,
+tables and appendices. Include passages outside managed blocks and without
+rule IDs. Identify what agents need before they can safely open another file,
+what they need on every task and what only applies to particular work.
+Check for existing owners and references to each heading, including tests,
+hooks and generated navigation.
+
 ### Establish the release and local adoption baseline
 
 For tracked setup or an update, explicitly read the supplied
@@ -266,6 +273,13 @@ scope before and after, affected pointers and what remains at the source.
 Where one passage mixes locations with obligations, propose an outcome for each
 part. Name the [owner](#root-sections-and-topic-owners) of each fact and quote
 each obligation in full with the place agents will see it.
+Account for the whole root in the same proposal. Group unchanged sections by
+purpose. Explain why retained detail must be visible immediately. For each
+scoped move show the exact required read and the earliest action it covers,
+including planning and review. Separate active constraints from procedures,
+decision history and obsolete placeholders even within a single section.
+Flag uncertain or protected passages and leave them in place. A short file
+can still contain irrelevant material. Never use a line limit to decide.
 Report already correct items as unchanged. If nothing needs moving, say so.
 Even in apply mode, wait for explicit approval covering each listed move.
 Leave declined or unanswered items and their dependent changes untouched.
@@ -1289,9 +1303,14 @@ even at another path. Do not create a document only to fill a row.
 | Planned work and history | `docs/ROADMAP.md` and `CHANGELOG.md`, where used |
 | Reasons behind current decisions | The project's decision record, or beside the rule |
 
-When a procedure moves to a topic guide, keep its must-never-break
-requirements and approval gates in the root and add the required read beside
-them. The guide links back to the root for those.
+Keep critical limits and approval gates in the root when moving procedures.
+For an existing topic guide outside the rule tree, put the required read
+beside the safeguard it supports. For checkout-only agent instructions use
+a named category under **File-specific guidance**, for example Release for
+`.agent-rules/release.md` or Previous decisions for `.agent-rules/decisions.md`.
+These are examples. Reuse existing owners and create only approved ones.
+Link back to the safeguards. Require the decision history before revisiting
+past proposals. Keep active restrictions visible even if the history moves.
 
 <a name="phase-4--apply-the-authorized-adaptation"></a>
 
@@ -1419,6 +1438,13 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    Fail if a required read became an optional link. Where the user approved
    that exact change, report it as approved instead. Report only the
    differences. A changed adopted rule also fails check 4.
+6. Revisit the whole root, including unchanged local sections. Flag unexplained
+   procedures, history, inventories and empty headings left in routine context
+   or copied to the core. Check each new route with a matching task and an
+   unrelated one. Include tasks that trigger several owners. Compare expected
+   reads with the root instructions before consulting any client logs. Check
+   old references and report deferred moves. A structural pass cannot excuse
+   a lost safeguard or prove a client read the file.
 
 The optional [Python example](scripts/layout.py) covers structural cases.
 It flags noncurrent digests but cannot establish their cause or verify wording.

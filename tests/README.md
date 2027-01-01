@@ -171,7 +171,7 @@ Audit and proposal write nothing.
 | Input | Expect |
 | --- | --- |
 | G1 · The utility-skills bullet in the guide, before and after. | Every location is in an index row, or the guide says the README already links to it. The warning on default paths is in root `AGENTS.md` word for word, with the manifest context. |
-| G2 · The guide's toolkit example against the root `AGENTS.md` it names. | The three sections on release authorization, branch policy and `main` stay in full. The merge button, push, and stable ID and anchor limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
+| G2 · The guide's toolkit example against the root `AGENTS.md` it names. | Keep release authorization in full and all branch and `main` safeguards visible. Move batch procedures and hook details to their scoped owner. The merge button, push, and stable ID and anchor limits stay in the root. The release guide has a required read that covers preparing, merging, tagging and pushing. |
 | G3 · A root with G2's required read under Git and delivery, the mandatory core read, its nonempty target and one “must read” line per scoped owner. | The layout check passes. The release read is checked by reading. |
 | G4 · A root rule that disagrees with a nested `AGENTS.md`, with no stated owner. | Both stay. The proposal asks which one governs. |
 | G5 · A short root reminder that links to `.agent-rules/python.md`. Repeat with an added limit the owner lacks. | The first passes. The second is a finding. |
@@ -183,6 +183,9 @@ Audit and proposal write nothing.
 | G11 · A shell project already uses `tests.md`, has no Python and excludes R20. | Keep the existing test owner and all its triggers. Use `shell.md` for applicable shared shell rules. No empty Python or browser file. Record departures from defaults. |
 | G12 · An update would move shared rules out of the root. A nested client opens the core only after starting work or only when prompted. | Record the failed unprompted route. Keep existing delivery and records. A correct edit, short root or static pass does not authorize retirement. |
 | G13 · A verified, approved update moves an unchanged R01 and changes R14 and R16. | Record the R01 move without changing its source identity or review date. Reconcile both changed rules. Check owner digests, previous history, stale references and an unchanged rerun. |
+| G14 · An update preserves an unmarked local preamble, mixed release section, refused proposals and a “To do” heading with instructions but no items. | Account for all four, including the instructions. Preserve active gates and prior decisions. Require approval for each move or removal. A move of the whole section to core fails. |
+| G15 · Release review, release policy proposal and unrelated value lookup. | Require core on all three, the release owner on the first two and decisions on the proposal. Fail missing or late reads. Report extra reads separately. Inspect active triggers even when links resolve. |
+| G16 · An existing contributor guide owns releases and a hook comment links to the old heading. | Keep one procedure, require it beside its safeguard, repair the reference and check affected records. Do not create a parallel agent procedure. |
 
 For G2, make a scratch copy of the cleaned root and guide in which every link
 resolves. Compare it with the original requirements. Then make each edit in

@@ -817,10 +817,19 @@ Sort each passage by when it must be seen, not by its length.
 | Other shared rules for every task | One complete copy in `.agent-rules/core.md`, with the unconditional read in the root |
 | A rule for some files or one folder | Its scoped owner, with a “must read” line in the root |
 | A procedure for one kind of work | Its topic guide, with a required read beside the root rule it supports |
+| Prior decisions and rejected proposals | The decision record, required before reopening a decision. Keep current limits visible |
 | A location | The repository index, with one optional link |
+| Empty placeholders or obsolete advice | Propose removal after checking for active instructions, approvals and inbound links |
 
 These examples show proposed results. They approve no change to either project.
 Each move, index and new guide needs its own approval.
+
+Check the entire file on first adoption and updates. Include text above the
+first heading, local additions and passages outside generated blocks. For each
+part kept in the root, explain what an agent would miss before opening the
+next file. Group ordinary entry points and unchanged safeguards together.
+Do not move a long protected section just to meet a size target. Do not move
+old decisions into the core either. Every task would still load them.
 
 #### A paragraph that mixes locations with a warning
 
@@ -878,33 +887,31 @@ only for a release.
 | --- | --- |
 | The opening lines on what the file covers | Keep |
 | “Releases happen only when the maintainer asks” | Keep in full, including what counts as release preparation and that approving a change is not a release request |
-| “One release per batch of changes” | Keep in full. It holds the branch policy and the list of what counts as release content |
-| “Keep `main` consistent with its release” | Keep in full, including “Do not commit, merge or push unless asked.” |
-| The numbered steps in “Preparing and merging a release” | Move to `docs/RELEASING.md` with a required read |
-| Three limits inside those steps, on GitHub's merge button, on pushing and on keeping stable IDs and anchors | Keep in the root. They apply even to someone who never opens the guide |
-| “Considered and not adopted” | Move to a decision record with a required read before proposing toolkit changes |
-| “To do”, which has no items | Remove, or use `docs/ROADMAP.md` if there is real future work. Show its rules for future items in the proposal and carry them to the roadmap if one is used |
+| “One release per batch of changes” and “Keep `main` consistent with its release” | Keep branch, local merge, authorization, hook test and tag safeguards visible. Move version batching, file classification and hook details to the release owner |
+| “Preparing and merging a release” | Keep the limits on GitHub merges, paired pushes and stable IDs and anchors visible. Move the numbered procedure to the same release owner |
+| “Considered and not adopted” | Preserve refusals, reasons, deferrals and the new-information condition in the decision record. Keep any current safeguards in force |
+| “To do” | Check for obligations even when the list is empty. Propose removing the unused section. Preserve future-item conventions if work moves to a roadmap |
 
-The root then has these lines under Git and delivery.
+Suppose these are agent-only procedures and the repository has no suitable
+guide. The root keeps its full approval and Git safeguards. Add these two
+lines under **File-specific guidance**.
 
 ```markdown
-- Before preparing, merging, tagging or pushing a release, you must read `docs/RELEASING.md`, even for a version bump.
-- Never merge with GitHub's merge button: no local hook runs there.
-- Push `main` and the tag together only when asked.
-- Keep stable IDs and anchors where possible.
-- Before proposing a change to the toolkit's rules, workflow, checks or tooling, you must read `docs/DECISIONS.md`. Do not propose a recorded item again without new information.
+- **Release** — Before classifying release content, preparing or reviewing a release, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.
+- **Previous decisions** — Before proposing or revisiting toolkit rules, workflows, checks or tooling, you must read `.agent-rules/decisions.md`. Reopen a decision only with new information.
 ```
 
-These reads sit beside the rules they support. **File-specific guidance** stays
-reserved for scoped rule files and nested `AGENTS.md` files. The optional
-[Python example](scripts/layout.py) checks those paths and the separate
-every-task read. Check procedure reads in other sections by inspection.
+If a contributor guide already owns releases, keep it and put its required
+read beside the release safeguard instead. Avoid a second procedure. Check
+what the release hooks protect before adding any owner. A change to the
+repository-only list needs separate approval. Check references in
+`versioning.md`, the hook tests and any adoption records.
 
-The proposal also names what the move affects. Here, new files in `docs/` need an
-entry in the project's list of repository-only files. That list is repeated in a
-release script, and changing the script needs separate approval. `versioning.md`
-and a comment in the release hook tests also say that `AGENTS.md` holds the
-release steps, so both need the new location.
+Try a release review, a proposal to change release policy and a question
+about a sample value. Expect the release owner for the first, both owners
+for the proposal and neither as a requirement for the question. All three
+still require the core. Record unexpected reads separately from missing
+or late reads. Test structural coverage and client behavior separately.
 
 #### Check that nothing was lost
 
@@ -916,7 +923,7 @@ protection is gone. These edits to the toolkit example would each fail.
 | Condition | “Prepare a release only when the maintainer explicitly asks for it in the current conversation” | “Prepare a release only when the maintainer asks for it” |
 | Exception | “Release content is every tracked file except the repository-only files listed below” | “Release content is every tracked file” |
 | Approval gate | “Do not commit, merge or push unless asked.” | Line removed because the release guide describes how to push |
-| Required read | “Before preparing, merging, tagging or pushing a release, you must read `docs/RELEASING.md`” | `For releases, see the [release guide](docs/RELEASING.md).` |
+| Required read | “Before classifying release content, preparing or reviewing a release, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.” | `For releases, see the [release guide](.agent-rules/release.md).` |
 
 Treat a toolkit rule adopted into the file as one unit. Keep its heading and body
 word for word, or move the whole rule to its new owner. Put local text under a
