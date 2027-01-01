@@ -99,8 +99,11 @@ def main():
     parser.add_argument("--case", choices=cases("python"), help="preview a single task")
     parser.add_argument("--live", choices=("claude", "codex", "copilot"),
                         help="send approved guidance to a configured model in a disposable fixture")
+    parser.add_argument("--ordered", action="store_true", help="explicit read sequence (default on Copilot)")
     parser.add_argument("--allow-model-call", action="store_true")
     args = parser.parse_args()
+    if args.ordered and not args.live:
+        parser.error("--ordered requires --live")
     if args.live and not (args.case and args.allow_model_call):
         parser.error("--live requires --case and --allow-model-call")
     try:
@@ -119,7 +122,7 @@ def main():
             print(name, case.target, "needs", *sorted(case.required(topics)))
             if args.live:
                 from clients import run
-                return run(args.live, case, files, topics)
+                return run(args.live, case, files, topics, args.ordered)
         return 0
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print("FAIL static |", error, file=sys.stderr)

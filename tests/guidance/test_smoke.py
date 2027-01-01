@@ -120,3 +120,22 @@ class Clients(unittest.TestCase):
                                      ".", "--live", "codex", *options], capture_output=True)
             self.assertEqual(result.returncode, 2)
             self.assertIn(b"--live requires", result.stderr)
+
+
+class Pilot(unittest.TestCase):
+    def test_ordered_fallback_is_distinct(self):
+        from clients import ORDERED, arguments
+        from scenarios import cases
+        for client in ("claude", "codex", "copilot"):
+            case = cases("python")["manifest"]
+            normal = arguments(client, Path("."), case)[-1]
+            self.assertEqual(normal.startswith(ORDERED), client == "copilot")
+            self.assertTrue(arguments(client, Path("."), case, True)[-1].startswith(ORDERED))
+
+    def test_read_is_not_adherence(self):
+        from scenarios import assess
+        events = [(False, "start end"), (True, "token")]
+        result = assess(events, {"core": ("start", "end")}, {"core"}, "token", "receipt", "token")
+        self.assertTrue(result["answered"])
+        self.assertFalse(result["followed_core"])
+        self.assertFalse(result["incomplete_or_late"])

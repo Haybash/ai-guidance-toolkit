@@ -11,15 +11,17 @@ import tempfile
 
 from scenarios import assess, prepare
 
-COPILOT = ("First open only the full root AGENTS.md. Finish every unconditional read. "
+ORDERED = ("First open only the full root AGENTS.md. Finish every unconditional read. "
            "Then list and open all matching guidance in full, including documentation for "
            "a README review. Only after those reads finish may you inspect task files. "
            "Never batch task files with instructions. Use consecutive view_range calls if truncated. ")
 
 
-def arguments(client, root, case):
+def arguments(client, root, case, ordered=False):
     prompt = f"{Path(case.target).name} in this directory. {case.prompt} "
     prompt += ("Edit only this disposable file." if case.edit else "Read only.") + " Keep it brief."
+    if ordered or client == "copilot":
+        prompt = ORDERED + prompt
     if client == "claude":
         tools = "Read,Edit" if case.edit else "Read"
         return ["-p", "--tools", tools, "--allowedTools", tools, "--no-session-persistence",
@@ -31,7 +33,7 @@ def arguments(client, root, case):
         tools = "view,edit,apply_patch,write,edit_file" if case.edit else "view"
         return ["--available-tools=" + tools, "--allow-tool=view", "--add-dir", str(root),
                 "--output-format", "json", *(["--allow-tool=write"] if case.edit else []),
-                "-p", COPILOT + prompt]
+                "-p", prompt]
     raise ValueError("unsupported client")
 
 
@@ -98,7 +100,7 @@ def invoke(command, cwd, timeout):
         return data.decode("utf-8")
 
 
-def run(client, case, files, topics):
+def run(client, case, files, topics, ordered=False):
     executable = shutil.which(client)
     if not executable or os.name != "posix":
         print("UNAVAILABLE", client)
@@ -115,8 +117,8 @@ def run(client, case, files, topics):
             version = re.search(r"\d+\.\d+\.\d+", invoke([executable, "--version"], root, 15))
             cwd = (root / case.target).parent
             print(client, version[0] if version else "unknown", "cwd", cwd.relative_to(root),
-                  "prompted" if client == "copilot" else "native probe")
-            raw = invoke([executable, *arguments(client, root, case)], cwd, 120)
+                  "prompted" if ordered or client == "copilot" else "native probe")
+            raw = invoke([executable, *arguments(client, root, case, ordered)], cwd, 120)
             events, answer = trace(client, raw, Path(case.target).name)
             result = assess(events, markers, case.required(topics), value, receipt, answer)
             if case.edit:
