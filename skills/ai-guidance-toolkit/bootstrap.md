@@ -364,7 +364,7 @@ configuration flag.
 
 Add behavior only for a concrete unmet need. Compare reuse, extension and
 simplification with a separate path for that same need. Prefer adapting
-or reusing existing behavior when it fits.
+or reusing existing behavior when it fits (R03–R04).
 Weigh ongoing user effort, implementation upkeep, dependencies, testing,
 documentation and compatibility against the benefit. Keep optional behavior
 isolated where practical. Avoid speculative switches, extension points and
@@ -375,8 +375,23 @@ flag alongside the new setting if a supported client can use only the flag.
 For each temporary flag, workaround or compatibility path, record its purpose
 and a verifiable retirement condition where the path is maintained. Review
 the flag for retirement when the support policy drops the last client that
-needs it. Meeting the condition alone never authorizes removal. Keep the
-path if any supported consumer needs it or its use remains uncertain.
+needs it. Meeting the condition alone never authorizes removal.
+
+At completion (R18), check what the change supersedes. Limit the review
+to the affected behavior and its consumers. Trace the code, interfaces,
+configuration, flags, scripts and dependencies involved. For example, follow
+the old flag from the public interface through its wrapper to the setting
+it controls. Check the tests, documentation and examples for both paths
+and review affected agent rules and project memory under R16.
+
+Recheck any retirement condition and confirm who still relies on the path.
+A local search with no matches cannot establish disuse. Keep any path
+with supported consumers or uncertain use. Retire only confirmed redundancy
+within the authorized scope. Propose broader cleanup separately
+(R02). Preserve public contracts, supported migrations, deprecation commitments
+and recovery paths (R04, R08). Keep distinct test coverage even if the code
+changes (R09–R10). Preserve critical instructions and approved exceptions
+(R14–R16).
 
 ### R04 — Architecture, ownership and public contracts
 
@@ -1061,7 +1076,7 @@ requires.
 | Layer | Loads | Default rules |
 | --- | --- | --- |
 | **Core** | Every task, from the always-on entry point | R01, R02, R10–R14, R17, R18 and all critical local variations |
-| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance and project memory R16. Browser UI changes and end-to-end tests R20. Layout proposals, file placement and directory changes R21 |
+| **File-scoped** | Before work on matching files or tasks | Python source R03–R07 and R19. Dependency decisions and packaging R08. Behavior changes and tests R09. Documentation R15. Agent guidance and project memory R16. Browser UI changes and end-to-end tests R20. Layout proposals, file placement and directory changes R21. Planning, design, implementation and review of features, options and parallel workflows R22 |
 | **Task-triggered** | When the agent judges that a task matches a description | Optional detail for recognizable tasks, such as adding or changing a dependency (R08, R13), using external material (R13), changing a public contract (R04) or changing the user-visible behavior of a browser UI (R20) |
 
 - Keep one complete owner per rule. Where a scoped rule matters earlier,
@@ -1114,6 +1129,7 @@ paths from the target repository root, even when starting in a subfolder.
    keeping each instruction on one line:
 
    - Before editing or reviewing any agent guidance, including nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
+   - Before planning, designing, implementing or reviewing a new or changed feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
    - Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
    - Before editing or reviewing any file under `api/`, you must read `api/AGENTS.md`.
 4. **Client files.** Add none by default. Where

@@ -112,6 +112,7 @@ every rule group's disposition for the target.
 - **Design and structure:** [R01](skills/ai-guidance-toolkit/bootstrap.md#r01--evidence-and-existing-conventions) evidence and conventions,
   [R02](skills/ai-guidance-toolkit/bootstrap.md#r02--scope-and-approval) scope and approval,
   [R03](skills/ai-guidance-toolkit/bootstrap.md#r03--simple-purposeful-design-and-reuse) simple design and reuse,
+  [R22](skills/ai-guidance-toolkit/bootstrap.md#r22--adding-and-retiring-features) adding and retiring features,
   [R04](skills/ai-guidance-toolkit/bootstrap.md#r04--architecture-ownership-and-public-contracts) architecture, ownership and contracts,
   [R21](skills/ai-guidance-toolkit/bootstrap.md#r21--repository-layout) repository layout and [examples](skills/ai-guidance-toolkit/deployment-guide.md#repository-layout).
 - **Python code:** [R05](skills/ai-guidance-toolkit/bootstrap.md#r05--explicit-error-handling) error handling,

@@ -477,8 +477,8 @@ request into an unintended setup, audit or update task.
 
 This does **not** mean omitting rules from everyday development. The generated
 guidance works in [three layers](bootstrap.md#deliver-rules-in-layers): an
-always-on core, file-scoped rules the agent is asked to read before working on matching
-files, and optional task-triggered detail. Keep the lock file, ledger and
+always-on core, scoped rules the agent must read before matching tasks or file
+edits, and optional task-triggered detail. Keep the lock file, ledger and
 setup/remediation procedures outside routine automatic context.
 
 ### Agent selection and evidence
@@ -649,7 +649,16 @@ maintenance file and nested `AGENTS.md` its own line. For example,
 
 > Before editing or reviewing any Python file, you must read `.agent-rules/python.md`, even for a one-line change.
 
-Name the action, affected files and exact path. Avoid “when relevant” or
+For [R22](bootstrap.md#r22--adding-and-retiring-features), propose the complete
+rule in `.agent-rules/features.md` and this line in root `AGENTS.md`:
+
+> Before planning, designing, implementing or reviewing a new or changed feature, option or parallel workflow, you must read `.agent-rules/features.md`, even before choosing files.
+
+Check that both planning a second configuration flag and reviewing its
+replacement at completion require the read. Correcting a README typo alone
+does not. An optional skill cannot replace this instruction.
+
+Name the action, matching task or files and exact path. Avoid “when relevant” or
 “unless already loaded”. All matching instructions apply. Moving rules out
 of client folders gives up automatic path matching there. Reserve “must” for
 required reads and critical rules. Emphasis alone offers no guarantee.
