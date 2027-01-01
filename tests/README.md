@@ -1,7 +1,7 @@
 # Guidance regression cases
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
-network or model calls are needed. Work through H, P, M, A, L, N, G, R and C in
+network or model calls are needed. Work through H, P, M, A, L, N, G, R, C and F in
 order. Read the checkout's bootstrap phases 2–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
@@ -255,6 +255,56 @@ cover the import and blocking checks. They cannot show what a client loads.
 At 62dc125, before this guidance, selecting Claude Code always required an import
 beside every `AGENTS.md`. The layout check gave missing, broken and repeated
 imports one message and had no native setting.
+
+## F · Adding and retiring features
+
+Use the [R22 configuration example](../skills/ai-guidance-toolkit/bootstrap.md#r22--adding-and-retiring-features)
+and [assess overlapping features](../skills/ai-guidance-toolkit/remediation.md#assess-overlapping-features).
+Assume R09, R10, R16 and R22 are approved verbatim for this change. In scratch,
+copy R22 once to `.agent-rules/features.md`. Add the guide's
+[required read](../skills/ai-guidance-toolkit/deployment-guide.md#getting-rules-read-and-followed)
+to root `AGENTS.md` under File-specific guidance alongside G3's reads.
+Compare the whole rule as in M. Check that planning or designing an option
+before choosing files, implementing it and reviewing it at completion all
+require the read. A README typo alone does not.
+
+Start with a setting that selects a report format. For F1 and F2, propose a
+flag that passes the format to the setting through a wrapper. For F3–F5,
+review that flag after the last flag-only client loses support. Its wrapper
+records the reason and that retirement condition. There are no local callers.
+In F3–F5 the only invalid-format test uses the wrapper and checks that a bad value
+leaves the previous report intact. Root guidance includes an approved local
+exception, “Keep the partner's CSV header even when column names change.”
+
+For each row compare the need and cost before design. At completion trace
+the affected consumers, implementation, tests, examples and instructions,
+including project notes as in G8. Audit and plan against the approved scope.
+Compare file digests before and after each read-only pass. Repeat with the
+same evidence and expect the same decision.
+
+| Input | Expect |
+| --- | --- |
+| F1 · Every supported client can already select the same format. | Reuse the setting. Omit the flag and its extra maintenance. No duplicate to clean up. |
+| F2 · Change only one client's capability. It can pass a flag but cannot use the setting. | Keep both routes. Isolate the wrapper and explain why its compatibility benefit justifies the extra tests and documentation. |
+| F3 · Downstream owners confirm migration. No contract, recovery or deprecation duty remains. | Propose retiring just the redundant flag and wrapper. This is optional unless an applicable requirement is violated. The condition, feature approval and assessment grant no cleanup authority. |
+| F4 · Withhold downstream confirmation from F3. | Keep the path. Ask downstream owners whether their clients migrated. An empty search leaves external use unknown. |
+| F5 · Add a supported downstream rollback procedure to F3 that still calls the flag. | Keep the flag, wrapper, rollback test and recovery instructions. Routine migration does not end recovery support. |
+
+For F3 alone, model separate approval of a bounded plan in a new copy.
+Move the invalid-format check to the setting, retire the flag and wrapper
+and update only their obsolete examples and instructions. Check the same
+failure outcome and the exact CSV exception. Audit again. Expect no repeat
+cleanup and no change to earlier assessment history.
+
+From that passing copy make four independent defects. Keep paths valid.
+Record which checks catch each loss. Count only the intended failure.
+
+| Change | Check that must fail |
+| --- | --- |
+| Narrow the required read to implementation and review. | Planning and design no longer reach R22. A layout pass alone cannot establish timing. |
+| Drop the sentence beginning “Keep any path” from the delivered rule. | The full source comparison fails even with a matching refreshed scratch digest. |
+| Remove the only invalid-format test. | The comparison of protected outcomes loses the intact report check. |
+| Remove the CSV exception. | The approved local policy comparison fails even with R22 intact. |
 
 ## Baseline at 05263c4 (2.13.0)
 
