@@ -208,8 +208,8 @@ Give each case its own outcome, even when one file has several.
 | --- | --- |
 | No index at any path | **Missing.** Propose the default path, its rows and a link from each entry point |
 | An equivalent index that root `README.md` or root `AGENTS.md` does not link to | **Unlinked.** Propose the missing link. Never propose a second index |
-| A row for a directory that was moved, renamed, removed or given another purpose, or a relevant area with no row | **Stale.** Propose correcting that row in place |
-| A link or anchor that fails, in the index or from an entry point, although its real target exists | **Broken link.** Propose correcting the target only |
+| A row for a directory that was moved, renamed, removed or given another purpose, or a relevant area with no row | **Stale.** Propose correcting, removing or adding that row in place |
+| A link or anchor that fails, in the index or from an entry point, although the text beside it names the right path or heading | **Broken link.** Propose correcting the target only |
 | Two indexes, or an index and other guidance that disagree, with no stated owner | **Conflict.** Quote both, ask which one governs and propose no edit until that is decided |
 | Navigation text that also holds a rule | **Mixed passage.** Propose the index for the locations. Quote the rule in full and say where it stays |
 | An accurate index with working links from both entry points | No finding and no change |
@@ -446,7 +446,9 @@ approves no repair.
   conditions, exceptions, approval gates and required reads. Restore the original
   if anything is lost without approval.
 - **Remove text only by name.** The approval must identify each entry or section
-  to remove. Remove its pointers in the same batch.
+  to remove. In the same batch, remove the pointers that led only to that text,
+  in files the approval names. Keep a pointer that still leads to something in
+  use, and report any other leftover.
 - **Add no filler.** Create no placeholder guide, empty section or new memory
   file. Set no length limit, entry quota or automatic purge.
 - **Leave directories where they are.** Moving or renaming them is a separate

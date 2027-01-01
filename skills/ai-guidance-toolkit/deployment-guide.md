@@ -376,16 +376,16 @@ here, not page layout.” The audit finds four separate problems.
 
 | | F-001 · Unlinked | F-002 · Stale path | F-003 · Broken link | F-004 · Conflict |
 | --- | --- | --- | --- | --- |
-| Evidence | `README.md` links to `docs/code-map.md`. `AGENTS.md` does not | The row for `packages/web/src/features/find/` names a directory that was renamed to `search/` | The `schemas/` row shows the right path but links to `schemas/`, which resolves to `docs/schemas/` | `AGENTS.md` says never to edit the generated client. `docs/contributing.md` says to patch it by hand for urgent fixes. Neither names an owner |
-| Affected paths | `AGENTS.md` | `docs/code-map.md` | `docs/code-map.md` | `AGENTS.md`, `docs/contributing.md` |
+| Evidence | `README.md` links to `docs/code-map.md`. `AGENTS.md` does not | The row for `packages/web/src/features/find/` names a directory that was renamed to `search/` | The `schemas/` row shows the right path but links to `schemas/`, which resolves to `docs/schemas/` | `AGENTS.md` says never to edit the generated client. `docs/contributing.md` says to patch it by hand for urgent fixes. The index row for the client says “Do not edit.” None of them names an owner |
+| Affected paths | `AGENTS.md` | `docs/code-map.md` | `docs/code-map.md` | `AGENTS.md`, `docs/contributing.md`, `docs/code-map.md` |
 | Proposed owner | `docs/code-map.md`, the existing index | The same index | The same index | Undecided |
 | Risk | Low. A second index would compete with this one | Low. Confirm the new path before editing | Low. The target changes, not the description | High. Either choice drops an instruction someone may rely on |
-| Approval | Add one link | Correct the path and link in one row | Correct one link target | A decision on which instruction governs, then approval to edit the other |
-| Recheck | Both entry points reach the same file | The row matches the tree | The link resolves from `docs/` | Only the chosen instruction remains, with its conditions |
+| Approval | Add one link | Correct the path and link in one row | Correct one link target | A decision on which instruction governs, then approval to edit every text that disagrees with it |
+| Recheck | Both entry points reach the same file | The row matches the tree | The link resolves from `docs/` | All three files give the chosen instruction, with its conditions |
 
 The user approves F-001 to F-003 and leaves F-004 open. The repair adds the link
 and corrects two rows. The file keeps its name, its other rows and the line about
-formats. Both conflicting instructions stay, and F-004 stays open under its ID.
+formats. All three texts in the conflict stay, and F-004 stays open under its ID.
 
 A second audit reports only F-004. After the user settles it and that edit is
 made, an audit proposes nothing. If someone later moves `tools/` and updates its
@@ -394,14 +394,15 @@ proposes nothing. If they forget the rows, it reports a stale path.
 
 #### Fix duplicate, misplaced and obsolete guidance
 
-The same project has four more findings. Each needs its own approval.
+Suppose a later audit of the same project finds four other problems, F-005 to
+F-008. Each needs its own approval.
 
 | Finding | Evidence to show | Proposed repair |
 | --- | --- | --- |
-| Duplicate: `README.md` repeats the full setup steps from `docs/contributing.md` | Both texts side by side, with anything only one of them says | Keep the owner's steps. Replace the copy with a short summary and link. Bring any extra requirement to the owner first |
-| Misplaced: root `AGENTS.md` says “In `packages/web/`, keep basket totals in integer cents.” | The rule covers one folder and is not needed on every task | Move the whole rule to `packages/web/AGENTS.md` (new) and add its “must read” line to the root. If the project uses Claude Code [imports](#when-a-client-file-is-needed), also create `packages/web/CLAUDE.md` |
-| Obsolete: a contributing section describes how to help finish the XML exporter | The exporter shipped, and nothing links to the section. It also says “Run the schema check before changing an exporter.” | Remove the finished steps. Keep the schema check in the contributing guide, because it still applies |
-| Broken reference: `docs/ARCHITECTURE.md` links to `docs/setup.md` | That file is gone. Its text is now under Setup in `docs/contributing.md` | Point the link there. If no replacement existed, report it and ask instead of creating an empty guide |
+| F-005 · Duplicate: `README.md` repeats the full setup steps from `docs/contributing.md` | Both texts side by side, with anything only one of them says | Keep the owner's steps. Replace the copy with a short summary and link. Bring any extra requirement to the owner first |
+| F-006 · Misplaced: root `AGENTS.md` says “In `packages/web/`, keep basket totals in integer cents.” | The rule covers one folder and is not needed on every task | Move the whole rule to `packages/web/AGENTS.md` (new) and add its “must read” line to the root. If the project uses Claude Code [imports](#when-a-client-file-is-needed), also create `packages/web/CLAUDE.md` |
+| F-007 · Obsolete: a contributing section describes how to help finish the XML exporter | The exporter shipped, and nothing links to the section. It also says “Run the schema check before changing an exporter.” | Remove the finished steps. Keep the schema check in the contributing guide, because it still applies |
+| F-008 · Broken reference: `docs/ARCHITECTURE.md` links to `docs/setup.md` | That file is gone. Its text is now under Setup in `docs/contributing.md` | Point the link there. If no replacement existed, report it and ask instead of creating an empty guide |
 
 The shared risk is losing a requirement that only the old text holds. To recheck,
 compare every requirement with the result and follow each changed link and
@@ -534,6 +535,7 @@ owns the choice and the
 | Claude Code finds `AGENTS.md` itself in every selected workflow, checked in new sessions | None. Client-only rules can stay in `.claude/rules/` | `"native"` |
 | A workflow uses a version or setting that cannot find it, or the project keeps its own `CLAUDE.md` | One `@AGENTS.md` import beside the root and every nested `AGENTS.md` | `True` |
 | Imports exist and native loading is unverified | Keep them all | `True` |
+| No imports exist and native loading is unverified | Add none yet. Find out whether native loading works first | `True`. Report `missing import` as the open delivery question, not as a file to add |
 | Neither route works | Keep what delivers the rules today. Ask for the files to be read or attached | `True` where imports exist. Otherwise check by reading and report the gap |
 | Claude Code is not selected | None for Claude Code | `False` |
 
@@ -578,10 +580,12 @@ The proposal gives each line one outcome and writes nothing.
 | Web prices | `web/AGENTS.md`, with a “must read” line for `web/` |
 | The two test rules | A conflict. Both stay where they are until someone decides |
 
-Copilot and Codex now get rules that only Claude had, and the reverse. The
-proposal says so, because the user may have meant a rule for one client only.
+Codex now gets rules that only the other clients had. The proposal says so,
+because the user may have meant a rule for one client only. GitHub lists
+`CLAUDE.md` and `.claude/rules/` for Copilot CLI too, so check what it already
+loads before calling a rule Claude-only.
 
-After approval, root `AGENTS.md` holds:
+After approval, and with native discovery verified, root `AGENTS.md` holds:
 
 ```markdown
 ## Project overview
@@ -589,7 +593,7 @@ After approval, root `AGENTS.md` holds:
 Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
 
 - Claude Code CLI keeps `.claude/rules/billing.md`, because plan mode is specific to it. Affects work under `src/billing/`. Loading verified with `/context all` on 2026-12-31.
-- Claude Code CLI keeps `.claude/rules/tests.md` and Copilot CLI keeps `.github/instructions/tests.instructions.md`, because the two disagree. Affects test changes. Each verified in a new session on 2026-12-31. Remove once the maintainers choose one rule.
+- Claude Code CLI keeps `.claude/rules/tests.md` and Copilot CLI keeps `.github/instructions/tests.instructions.md`, because the two disagree. Affects test changes. Copilot CLI can load both. Each verified in a new session on 2026-12-31. Remove once the maintainers choose one rule.
 
 ## Working rules
 
@@ -601,7 +605,7 @@ Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
 
 ## File-specific guidance
 
-- Before editing or reviewing any agent guidance, you must read `.agent-rules/ai-guidance/maintenance.md`.
+- Before editing or reviewing any agent guidance, including nested instructions, client pointers, project memory files and files under `.agent-rules/`, you must read `.agent-rules/ai-guidance/maintenance.md`.
 - Before editing or reviewing any Python file under `src/`, you must read `.agent-rules/python.md`, even for a one-line change.
 - Before editing or reviewing any file under `web/`, you must read `web/AGENTS.md`.
 ```
@@ -613,8 +617,12 @@ What happens to `CLAUDE.md` depends on what the checks show.
   task. The user approves removing `CLAUDE.md`, and the layout check uses
   `claude="native"`.
 - **An import is needed.** `CLAUDE.md` becomes `@AGENTS.md` followed by the plan
-  mode line, and `web/CLAUDE.md` holds only `@AGENTS.md`. The client list
-  records why. The check uses `claude=True`.
+  mode line, and `web/CLAUDE.md` holds only `@AGENTS.md`. No
+  `.claude/rules/billing.md` exists, so the line below replaces the one for it in
+  the client list. The check uses `claude=True`.
+
+  > Claude Code CLI 2.1.270 on the build server needs `CLAUDE.md` and `web/CLAUDE.md` imports, because native discovery starts at 2.1.277. `CLAUDE.md` also keeps the plan mode rule for `src/billing/`. Affects every Claude task. Verified with `/context all` on 2026-12-31.
+
 - **The checks cannot run, or neither route works.** Nothing leaves the client
   files. The proposal stays open and names the missing check. Until then, attach
   the rules to any session that does not load them, and say so in the report.
@@ -630,7 +638,7 @@ Other starting points need the same care.
 | `web/AGENTS.override.md` says “Keep prices as decimals” | Codex reads it instead of `web/AGENTS.md`, so the two conflict. Leave the web rule in its old file and ask |
 | The same rule covers `src/**` for one client and every Python file for another | Show both scopes. Do not widen or narrow either one without a decision |
 | `.claude/CLAUDE.md` and `CLAUDE.md` both import `AGENTS.md` | Duplicate delivery. Propose keeping the one beside `AGENTS.md` |
-| Copilot CLI is selected with Claude Code imports | GitHub lists both `AGENTS.md` and `CLAUDE.md` for Copilot CLI. Check whether the text arrives twice and record the result |
+| Copilot CLI is selected with Claude Code files | GitHub lists `AGENTS.md`, `CLAUDE.md` and `.claude/rules/` for Copilot CLI. Check whether text arrives twice or a Claude-only rule reaches it, and record the result |
 | Copilot Chat on GitHub.com is selected | GitHub does not list `AGENTS.md` for it. Keep `.github/copilot-instructions.md` and record the exception |
 | A path filter that a “must read” line cannot express | Keep the client rule and leave that move unresolved |
 
@@ -653,9 +661,18 @@ including client rules and tracked owners. Its examples run from the kit
 folder with `python3 -I -B -m doctest scripts/layout.py`. Review it first.
 This command tests synthetic examples only. For a real check, use a reviewed
 JSON object with repository-relative paths as keys, text as values and
-`null` for links. Include every `CLAUDE.md`, `.claude/CLAUDE.md` and
-`CLAUDE.local.md` in the project so that leftover or duplicate imports are
-found. From the kit folder, substitute your inventory path and set `claude` and
+`null` for links. Include every `CLAUDE.md` and `.claude/CLAUDE.md` in the
+project so that leftover or duplicate imports are found.
+
+An uncommitted `CLAUDE.local.md` is one developer's personal file. List its path
+with `null` and leave its text out unless the owner agrees to share it. It
+affects only that person's sessions, so give any result for it to them. With
+`"native"` the check reports the file, because it stops Claude Code finding
+`AGENTS.md` for its owner. With `True` the check cannot see inside it. Ask the
+owner whether it repeats an import and call that unverified until they answer. A
+committed one reaches everyone, so check it like any other project file.
+
+From the kit folder, substitute your inventory path and set `claude` and
 `tracked` from the approved plan. Keep `-B`. A normal import can write unlisted
 bytecode files and invalidate kit verification.
 
@@ -688,7 +705,8 @@ pass the skill folders you have confirmed to `check`, for example
 The check reports a missing, empty or linked `SKILL.md`. Inspect a linked one
 yourself. This option checks nothing else about the folder.
 
-Treat any returned problem or error as a failed check.
+Treat any returned problem or error as a failed check, except a result for a
+personal `CLAUDE.local.md`, which goes to its owner.
 It reads no target files and checks only what you supply. Check trigger
 meaning, renamed or partial copies, client-specific formats and link anchors
 by inspection too. Adoption installs no test or tool.
@@ -932,8 +950,8 @@ file to fill them. If an existing standalone script sits elsewhere in a skill,
 Root `README.md` links to `skills/outline/SKILL.md`, the export and preview
 READMEs, `docs/contributing.md`, the optional roadmap, root `AGENTS.md` and
 `docs/REPO_INDEX.md`. The index gives each skill folder its own row, because the
-three have different purposes. Each skill README links to its `SKILL.md` entry point, its
-script, the shared renderer and its tests. For example, from
+three have different purposes. Each skill README links to its `SKILL.md` entry
+point, its script, the shared renderer and its tests. For example, from
 `skills/export/README.md` follow `scripts/export.py`, `../../shared/render.py`
 and `../../tests/export/test_export.py`. The preview README points to
 `scripts/preview.py` and `../../tests/preview/test_preview.py`.

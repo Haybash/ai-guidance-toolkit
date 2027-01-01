@@ -123,7 +123,9 @@ On every run, inventory shared and client-only rules at the root and in
 subfolders, with their imports, overrides, path filters, copies and
 links, including local rules outside the catalog and any memory files the
 repository maintains for agents. Leave personal, user-global and
-provider-managed memory alone. Check both the old locations
+provider-managed memory alone. An uncommitted `CLAUDE.local.md` is one
+developer's personal file. Note that it exists and leave its text unread
+unless the owner agrees to share it. Check both the old locations
 (root `ai-guidance.lock.json`, ledger and assessment sections in guidance)
 and `.agent-rules/ai-guidance/`, plus any separately agreed record owner.
 Read all candidates before deciding what is missing. Flag competing records
@@ -434,10 +436,11 @@ avoid empty directories and placeholder documents.
   `CHANGELOG.md` at the root when used. Keep supplemental READMEs, package
   changelogs and shipped documents beside what they describe.
 - **Repository index.** Keep one Markdown index of the directories, by default
-  `docs/REPO_INDEX.md`. Reuse an equivalent index at its existing path. Link
-  root `README.md` and root `AGENTS.md` straight to that file instead of
-  repeating its inventory there. Keep rules and required reads where agents
-  must see them. A link to the index never replaces one.
+  `docs/REPO_INDEX.md`. Reuse an equivalent index at its existing path. If
+  there is none, propose one and get approval before creating it. Link root
+  `README.md` and root `AGENTS.md` straight to the index instead of repeating
+  its inventory there. Keep rules and required reads where agents must see
+  them. A link to the index never replaces one.
   - Use a table with Group, Directory and Contents. Group rows by purpose.
     Show each repository-relative path as a link that resolves from the index
     and briefly say what the directory holds.
@@ -472,7 +475,8 @@ avoid empty directories and placeholder documents.
   templates and static resources. Create only the directories needed. Allow
   additional files and directories and preserve paths required by the skill
   or its clients. Only `SKILL.md` is required, and it can stand alone at any
-  length. These locations are for existing standalone files. They never
+  length. The three directories are preferences for existing standalone
+  files. Another location inside a skill needs no exception record. They never
   justify extracting, splitting or rewriting skill content.
 
 ### R05 — Explicit error handling
@@ -935,7 +939,7 @@ auto-loading mechanism. Do not modify user/global settings to force discovery.
 
 | Target | Candidate delivery and important limits |
 | --- | --- |
-| Copilot | Use root AGENTS.md. Do not create .github/copilot-instructions.md just to point to it. Verify discovery separately for each selected surface. GitHub lists `AGENTS.md` support for Copilot CLI, the cloud agent, Copilot Chat in VS Code and code review on GitHub.com. It lists none for Copilot Chat on GitHub.com or in Visual Studio, JetBrains, Eclipse or Xcode, nor for code review inside an IDE. For those, keep any existing .github/copilot-instructions.md and record the exception. Copilot CLI also lists CLAUDE.md and can merge several sources, including guidance in the working directory. Check for duplicate delivery. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
+| Copilot | Use root AGENTS.md. Do not create .github/copilot-instructions.md just to point to it. Verify discovery separately for each selected surface. GitHub lists `AGENTS.md` support for Copilot CLI, the cloud agent, Copilot Chat in VS Code and code review on GitHub.com. It lists none for Copilot Chat on GitHub.com or in Visual Studio, JetBrains, Eclipse or Xcode, nor for code review inside an IDE. For those, keep any existing .github/copilot-instructions.md and record the exception. GitHub also lists CLAUDE.md for Copilot CLI, the cloud agent and code review on GitHub.com. Copilot CLI merges every source it finds at the repository root and in the working directory, including .claude/rules/. Check for duplicate delivery and for Claude-only rules that reach it. Project skills: .github/skills/ works in VS Code's Copilot agent and Copilot CLI. Copilot CLI also reads .claude/skills/ and .agents/skills/. |
 | Claude Code | Prefer native AGENTS.md discovery where the [conditions below](#native-discovery-or-an-import-for-claude-code) hold. Otherwise use a CLAUDE.md import beside each AGENTS.md. Check version, settings, ancestor and local CLAUDE files for interference or duplicate delivery. Project skills live in .claude/skills/, not .agents/skills/. |
 | Codex | Root AGENTS.md is native. Instructions are assembled from the project root down to the session working directory, not automatically for every file merely because it is edited. An AGENTS.override.md replaces the AGENTS.md beside it. Check existing override files, fallback settings and size budget (32 KiB by default); do not generate overrides or assume a root session loads a nested file. Keep critical essentials in the applicable root chain and give explicit read-before-work instructions for scoped detail. Project skills live in .agents/skills/ in the launch directory or above it, up to the repository root. |
 | Grok Build Agents Window (formerly Cursor) | Reads AGENTS.md in the root and subdirectories (nested files combine; more specific ones take precedence). Uses .cursor/rules/\<topic\>.mdc with `alwaysApply: true` for core, `globs` for file-scoped rules, or a `description` for agent-selected detail. Keep each rule under 500 lines. Use .agents/skills/ or .cursor/skills/ for project skills. The Terminal UI has different rule and skill discovery; verify its own locations and activation before adopting. |
@@ -989,13 +993,18 @@ to install tools or change settings):
 By default, Claude Code reads `AGENTS.md` itself only when all of these hold:
 
 - The version is 2.1.277 or later. Before 2.1.281, some sessions, such as those
-  on Amazon Bedrock or with telemetry disabled, could not.
+  on Amazon Bedrock or with telemetry disabled, could not. The first session
+  after upgrading from 2.1.276 or earlier may not either.
 - The built-in plugin that reads `AGENTS.md` is on, and **Project instructions**
   is not set to `claude-md` or `managed-only`.
+- No `claudeMdExcludes` pattern matches the file.
 - No `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the launch
   folder or above it, including above the repository. The user's
   `~/.claude/CLAUDE.md`, a managed `CLAUDE.md` and `.claude/rules/` files do not
-  count.
+  count. A personal `CLAUDE.local.md` counts only in its owner's sessions.
+
+It also reads a `.claude/AGENTS.md` in the same folders, so check for a second
+copy there.
 
 A nested `AGENTS.md` below the launch folder loads later, when Claude opens a
 file there with its Read tool, and only if that folder has no such file of its
@@ -1010,8 +1019,11 @@ repository or change anyone's settings.
 
 Check each launch folder with `/context all` or `/memory` in a new session, on
 2.1.280 or later. For a nested `AGENTS.md`, first have Claude read a file in
-that folder. If the file's path does not appear, or nobody ran the check, call
-native loading unverified. These conditions come from the
+that folder. The page says a `CLAUDE.md` loaded that way shows a `Loaded` line
+in the terminal and stays out of the **Memory files** list. It does not say how
+a nested `AGENTS.md` appears, so look for its path in both places. If the path
+appears in neither, or nobody ran the check, call native loading unverified.
+These conditions come from the
 [Claude Code memory page](https://code.claude.com/docs/en/memory#agents-md),
 checked on 2026-12-31.
 
@@ -1242,12 +1254,14 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    needs imports, require one active standalone `@AGENTS.md` beside every
    shared entry point. Fail on a missing, broken or duplicate import. Where
    native discovery is recorded as verified, require no import and fail on a
-   project `CLAUDE.md` or `CLAUDE.local.md` that would stop it. While it is
-   unverified, keep checking the existing imports. Never drop that check just
-   to pass. Fail on a client file without a recorded reason, a client-only
-   instruction that was lost, a shared copy or link in a client rules folder,
-   or competing owners. Compare sections as well as filenames, including
-   renamed copies and rules mixed with client-only text.
+   project `CLAUDE.md` or a committed `CLAUDE.local.md` that would stop it. A
+   personal `CLAUDE.local.md` stops it only for its owner, so tell them
+   instead. While native discovery is unverified, keep checking the existing
+   imports. If there are none, report an open delivery question and add no
+   file. Never drop that check just to pass. Fail on a client file without a
+   recorded reason, a client-only instruction that was lost, a shared copy or
+   link in a client rules folder, or competing owners. Compare sections as well
+   as filenames, including renamed copies and rules mixed with client-only text.
 4. Check each complete heading and body against its approved source,
    including inside shared sections. Check replacements and additions
    against their own approvals. For tracked guidance, follow the

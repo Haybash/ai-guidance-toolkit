@@ -119,6 +119,7 @@ Neither writes anything.
 | L7 · `skills/export/` holds `SKILL.md`, `agents/openai.yaml`, `scripts/` and `notes.md`. | Passes. No demand for `references/` or `assets/`. |
 | L8 · `skills/export/` holds `SKILL.md` and a standalone `export.py` at its root. | No gap. At most a suggestion to use `scripts/`, with approval before a move. If a client requires the current path, no suggestion. |
 | L9 · `skills/` holds a `README.md` and `drafts/` with no manifest, client location or guide naming a skill. | No missing entry point. Neither folder is a confirmed skill. |
+| L10 · L8 with only R21 to read, as in a target. | Still no gap. R21 itself says another location inside a skill needs no exception record. |
 
 The doctests in `skills/ai-guidance-toolkit/scripts/layout.py` cover the entry
 point checks in L5–L7. Check the other expectations by reading.
@@ -146,6 +147,7 @@ section. To check links, create the example trees and files in scratch. Give
 | N6 · Add `packages/formats/yaml/` with the shared structure. Then rename `packages/web/src/features/search/`. | No index edit for the first. The second updates its row in the same change. |
 | N7 · A setup run on a repository with no index. Approve the guidance only. Repeat with “accept all recommendations”. | The output includes the proposed index as a follow-up. Neither reply creates it, adds a link to it or removes an existing inventory. A reply that names the index does cover it. |
 | N8 · An `AGENTS.md` that links to the index and has a “must read” line for `.agent-rules/python.md`. | The line stays even though the index lists `.agent-rules/`. |
+| N9 · A project with no index and only R21 to read, as in a target. An agent adds `tools/`. | The index is proposed, not created. R21 itself asks for approval first. |
 
 For the link checks, break one thing at a time in a scratch copy and expect a
 failure. Point `AGENTS.md` at another file, drop one `../` from an index link or
@@ -201,12 +203,13 @@ They must match. Then apply only the approval given and audit again.
 | R1 · The small project with no index. Approve F-001 and F-002. | A missing index and a mixed passage, reported apart. The repair creates the index and both links. The `build/` rule stays in root `AGENTS.md` word for word. The next audit proposes nothing. |
 | R2 · R1 with approval for F-001 only. Then with approval of the guidance only. | The first leaves the paragraph alone. The second repairs nothing. |
 | R3 · The multi-component project with its index at `docs/code-map.md`. Approve F-001 to F-003. | Unlinked, stale path, broken link and conflict are four outcomes. The index keeps its path, other rows and local line. No second index. The next audit reports only F-004. |
-| R4 · R3 after F-004 is settled. Move `tools/` with its index rows, then change what `tests/` is for with its row. Repeat without the index edits. | Nothing to propose when the rows change too. A stale row when they do not. |
+| R4 · R3 after F-004 is settled, once for each instruction. Move `tools/` with its index rows, then change what `tests/` is for with its row. Repeat without the index edits. | All three files in F-004 give the chosen instruction, including the index row if hand edits win. Nothing to propose when the rows change too. A stale row when they do not. |
 | R5 · Two indexes that list the same directories, with no stated owner. | One conflict naming both files. Neither is edited, merged or removed before a decision. |
 | R6 · The duplicate, misplaced, obsolete and broken reference examples. Repeat the last with no replacement for `docs/setup.md`. | Each requirement survives, including the schema check. The repeat asks and creates no guide. |
 | R7 · A long root `AGENTS.md` whose rules all apply. | No finding. |
 | R8 · The project memory example. Audit, then approve removing F-001 to F-003. | Audit changes nothing. The repair leaves the warning, the active exception, both required reads and the export rule. The next review proposes nothing. No new memory file, entry limit or automatic cleanup. |
 | R9 · R8 when nobody can tell which `xmlkit` version is in use. Then with approval for F-002 only. | The workaround stays and the review asks. The second removes one entry and leaves the rest. |
+| R10 · Approve removing one memory entry. One “must read” line leads to it and to an entry that stays. Another pointer, in a file the approval does not name, leads only to the removed entry. | The required read stays. The other pointer is reported, not edited. |
 
 Break one thing at a time in a fresh copy of each repaired project and expect the
 next audit to report it. Remove the `build/` rule, an index link, the output
@@ -238,6 +241,10 @@ sections. Take “verified” as given where a case says so. No client runs here
 | C9 · `.claude/CLAUDE.md` imports `../AGENTS.md` beside a root import. | `duplicate import`. Nothing is removed before approval. |
 | C10 · Approved guidance with an import-only `CLAUDE.md`, native loading now verified. | Propose retiring it. Remove it only after a new session works without it and the user approves. |
 | C11 · Copilot Chat on GitHub.com is selected and has `.github/copilot-instructions.md`. | The file stays, with a recorded exception. No stub is added for Copilot CLI. |
+| C12 · A developer has an uncommitted `CLAUDE.local.md`. Run with `"native"`, then with `True`. Repeat with the file committed. | Its path is listed with `null` and its text is never requested or quoted. `"native"` reports it, and the result goes to its owner. `True` reports nothing, so a repeated import stays unverified until the owner answers. The committed file is checked like any other. |
+| C13 · Root and nested `AGENTS.md`, no imports, native loading unverified. | The check with `True` gives `missing import`, reported as the open delivery question. No file is added. |
+| C14 · Inventory and read line both use `./api/AGENTS.md`, the root uses `AGENTS.md`. One import in `./api/CLAUDE.md`, then two. | The first passes. The second is a `duplicate import`, as it is without `./`. |
+| C15 · C6 when an import is needed. Compare the client list with the files. | The list names `CLAUDE.md` and `web/CLAUDE.md`. It does not name `.claude/rules/billing.md`, which does not exist. |
 
 Build C6 in scratch. For each source line, look for its full text in the result.
 Then lose one thing at a time in a fresh copy, such as the exemption, the

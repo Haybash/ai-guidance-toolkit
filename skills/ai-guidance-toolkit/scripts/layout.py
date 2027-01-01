@@ -4,7 +4,8 @@ From the kit folder run python3 -I -B -m doctest scripts/layout.py.
 For real inventories use python3 -I -B as in the deployment guide to
 avoid writing unlisted bytecode files into the kit.
 Supply repository-relative POSIX paths and UTF-8 text, using None for
-symlinks (including linked rule directories). Include every guidance file,
+symlinks (including linked rule directories) and for a personal
+CLAUDE.local.md, whose text stays private. Include every guidance file,
 client rule, tracked record, owner and SKILL.md in a confirmed skill folder.
 Keep any unrelated files out.
 A nonempty result fails the check. The examples use synthetic inputs.
@@ -162,6 +163,20 @@ A nonempty result fails the check. The examples use synthetic inputs.
 []
 >>> check({".claude/CLAUDE.md": "@../AGENTS.md", "CLAUDE.local.md": "@AGENTS.md"})
 ['duplicate import: .claude/CLAUDE.md', 'duplicate import: CLAUDE.local.md']
+>>> check({".claude/CLAUDE.md": "@../AGENTS.md", "CLAUDE.md": ""})
+['broken import: .claude/CLAUDE.md', 'missing import: CLAUDE.md']
+>>> check({"CLAUDE.md": "@AGENTS.md\nRun `cat @AGENTS.md now` or `` cat @AGENTS.md ``.\n"})
+[]
+>>> check({"CLAUDE.local.md": None})
+[]
+>>> def dotted(text):
+...     paths = {path.replace("api/", "./api/"): body for path, body in files.items()}
+...     paths.update({root: core.replace("`api/", "`./api/"), "./api/CLAUDE.md": text})
+...     return layout_problems(paths, claude=True)
+>>> dotted("@AGENTS.md\n")
+[]
+>>> dotted("@AGENTS.md\n@AGENTS.md\n")
+['duplicate import: ./api/CLAUDE.md']
 >>> shared = {path: text for path, text in files.items() if not path.endswith("CLAUDE.md")}
 >>> layout_problems(shared, claude="native")
 []
@@ -169,12 +184,22 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ['missing import: CLAUDE.md', 'missing import: api/CLAUDE.md']
 >>> layout_problems(files, claude="native")
 ['blocks native discovery: CLAUDE.md', 'blocks native discovery: api/CLAUDE.md']
->>> def native(changes):
-...     return layout_problems({**shared, **changes}, claude="native")
+>>> def native(changes, **options):
+...     return layout_problems({**shared, **changes}, claude="native", **options)
 >>> native({".claude/CLAUDE.md": "Client only.", "web/CLAUDE.local.md": "Mine."})
 ['blocks native discovery: .claude/CLAUDE.md', 'blocks native discovery: web/CLAUDE.local.md']
+>>> native({"CLAUDE.local.md": None})
+['blocks native discovery: CLAUDE.local.md']
 >>> native({".claude/rules/plans.md": "Client only."})
 []
+>>> native({topic: ""})
+['missing guidance: .agent-rules/python.md']
+>>> native({}, skill_dirs=["skills/export"])
+['missing skill entry: skills/export/SKILL.md']
+>>> native({"ai-guidance.lock.json": "{}"})
+['unresolved legacy record: ai-guidance.lock.json']
+>>> native({}, tracked=True)
+['missing record: .agent-rules/ai-guidance/ai-guidance.lock.json', 'missing record: .agent-rules/ai-guidance/ledger.md']
 >>> native({root: core.replace(api, "")})
 ['missing read: api/AGENTS.md']
 >>> native({".claude/rules/python.md": files[topic]})
@@ -238,7 +263,8 @@ ValueError: claude must be True, False or 'native', not 'Native'
 ['missing or ambiguous heading: .agent-rules/python.md (Old)']
 >>> tracked(sha256="0" * 64)
 ['owner drift: .agent-rules/python.md']
->>> def skill(name, *others, text="---\nname: export\n---\nExport the page.\n"):
+>>> valid = "---\nname: export\ndescription: Exports the page. Use to save it as PDF.\n---\n# Export\n"
+>>> def skill(name, *others, text=valid):
 ...     inventory = {"skills/export/" + path: "Notes." for path in others}
 ...     return check({**inventory, "skills/export/" + name: text}, skill_dirs=["skills/export"])
 >>> check({}, skill_dirs=["skills/export"])
@@ -253,14 +279,14 @@ ValueError: claude must be True, False or 'native', not 'Native'
 ['missing skill entry: skills/export/SKILL.md']
 >>> skill("SKILL.md")
 []
->>> skill("SKILL.md", text="# Export\n" + "Run this step.\n```python\nprint(1)\n```\n" * 500)
+>>> skill("SKILL.md", text=valid + "Run this step.\n```python\nprint(1)\n```\n" * 500)
 []
 >>> skill("SKILL.md", "agents/openai.yaml", "tools/run.py", "notes.md")
 []
 >>> check({"SKILL.md": "Export the page."}, skill_dirs=["."])
 []
->>> check({"SKILL.md": "Export the page."}, skill_dirs=["skills/export/", "."])
-['missing skill entry: skills/export/SKILL.md']
+>>> check({}, skill_dirs=[".", "skills/export/"])
+['missing skill entry: SKILL.md', 'missing skill entry: skills/export/SKILL.md']
 >>> check({"skills/README.md": "Not a skill."})
 []
 """
@@ -349,21 +375,27 @@ def _read_targets(core):
 
 def _import_problems(files, entries):
     """Check that each shared entry point has one import, in the CLAUDE.md beside it."""
+    targets = {normpath(entry) for entry in entries}  # Inventory paths can start with "./".
     required = {join(dirname(entry), "CLAUDE.md") for entry in entries}
+    imports = {}
     for path in required | {path for path in files if basename(path) in CLAUDE_FILES}:
-        text = files.get(path, "")
         standalone = 0
         reached = []
-        for _, original, line, _ in _active_lines(text or ""):
+        for _, original, line, _ in _active_lines(files.get(path, "") or ""):
             standalone += original.strip() == "@AGENTS.md"
-            for target in re.findall(r"(?<!\S)@(\S+)", re.sub(r"`[^`]*`", "", line)):
+            prose = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", line)
+            for target in re.findall(r"(?<!\S)@(\S+)", prose):
                 target = normpath(join(dirname(path), target.rstrip(".,;:)")))
-                if target in entries:
+                if target in targets:
                     reached.append(target)
+        imports[path] = standalone, reached
+    delivered = {normpath(join(dirname(path), "AGENTS.md")) for path in required if imports[path][0]}
+    for path, (standalone, reached) in imports.items():
+        text = files.get(path, "")
         if path not in required:
-            if reached:
+            if delivered.intersection(reached):
                 yield "duplicate import: " + path
-            elif standalone:
+            elif reached or standalone:
                 yield "broken import: " + path
         elif text is not None and not text.strip():
             yield "missing import: " + path
@@ -405,10 +437,12 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
 
     - True requires one standalone @AGENTS.md import in the CLAUDE.md beside
       every AGENTS.md. Use it while any workflow needs the import or native
-      loading is unverified.
+      loading is unverified. A missing import in a project that has none then
+      marks an open delivery choice. It is no reason to add the file.
     - "native" expects no import and reports each project CLAUDE.md or
       CLAUDE.local.md, because by default one stops Claude Code reading
-      AGENTS.md itself. A pass does not show that a session loaded anything.
+      AGENTS.md itself. A personal CLAUDE.local.md does that only in its
+      owner's sessions. A pass does not show that a session loaded anything.
     - False skips both checks. Use it only if Claude Code is not selected.
 
     Any other value raises ValueError. Every other check is the same for all
