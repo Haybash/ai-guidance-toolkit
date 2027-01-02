@@ -93,7 +93,7 @@ class Sections(unittest.TestCase):
     def test_profiles_cover_local_cases(self):
         expected = {"toolkit": ["release", "decisions", "release-policy"],
                     "agent-dev-workflow": ["contracts", "navigation"],
-                    "utility-skills": ["validation", "navigation", "release"],
+                    "utility-skills": ["validation", "skill", "navigation", "release"],
                     "trailhead": ["screenshots", "navigation"], "refactoring": ["refactor"]}
         for name, names in expected.items():
             profile = json.loads((HERE / "profiles" / (name + ".json")).read_text())

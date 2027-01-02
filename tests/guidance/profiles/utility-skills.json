@@ -3,7 +3,8 @@
     "dependencies": "python.md",
     "navigation": "navigation.md",
     "validation": "validation.md",
-    "release": "release.md"
+    "release": "release.md",
+    "skills": "ai-guidance/maintenance.md"
   },
   "sections": {
     "Git": [
@@ -13,6 +14,8 @@
       "Manual handoff notes require a direct handoff command",
       "Only an explicitly invoked workflow may manage its own verified release note.",
       "you must read [Workflow handoffs](skills/handoff/SKILL.md#workflow-handoffs).",
+      "set `disable-model-invocation: true` on a skill that must run only when typed.",
+      "Don't pre-approve destructive commands such as `push`, `reset` or `rm` in `allowed-tools`",
       "Run Basic and targeted checks",
       "hooks/<app>.json",
       "Don't use a default path such as `hooks/hooks.json`",

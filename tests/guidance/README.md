@@ -200,7 +200,7 @@ the adopter's tests if local expectations differ. Pass it explicitly with
 | --- | --- |
 | Default | Python, testing, documentation, dependencies, layout, features, maintenance and optional browser |
 | [Shell](profiles/shell.json) | Shell snippets and tests with shell.md |
-| [Utility skills](profiles/utility-skills.json) | Shared Python and dependency owner, release, navigation, workflow handoffs and validation |
+| [Utility skills](profiles/utility-skills.json) | Shared Python and dependency owner, release, navigation, validation, handoffs and skill permissions |
 | [Toolkit checkout](profiles/toolkit.json) | Release safeguards, release procedure and decision history |
 | [Trailhead](profiles/trailhead.json) | Plan, privacy, generated maps, visual checks and navigation |
 | [Workflow](profiles/agent-dev-workflow.json) | Shell compatibility, contracts and navigation |
