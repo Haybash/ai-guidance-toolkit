@@ -2,10 +2,19 @@
 
 ## Current paths
 
-Keep the current checkout paths pending a separate layout review in
-TASK-42.2. This repository has neither a roadmap nor a directory index.
-Do not add a placeholder. Installed files must stay together in the skill
-folder. Check its layout with the release hooks.
+The [repository index](../docs/REPO_INDEX.md) lists the folders. Update it in
+the same change that adds, moves, renames, removes or repurposes a folder. The
+[index test](../tests/guidance/test_repo_index.py) checks its links and
+coverage. Check by hand that each description is still true. There is no
+roadmap. Do not add a placeholder. Installed files must stay together in the
+skill folder. Check its layout with the release hooks.
+
+**Temporary exception.** Root `README.md` does not link to the index yet. It is
+release content, so changing it needs a release, which only the maintainer can
+ask for. On 2027-01-02 the maintainer approved adding the link in the next
+release. Add `[Repository index](docs/REPO_INDEX.md)` there, then remove this
+paragraph, its line in the [release procedure](release.md#preparing-and-merging-a-release)
+and `PENDING` in the index test.
 
 ## Placement
 

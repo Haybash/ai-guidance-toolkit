@@ -1,5 +1,24 @@
 # AI Guidance Toolkit adoption
 
+## Repository layout · 2027-01-02
+
+Under TASK-42.2 the maintainer approved adding the
+[repository index](../../docs/REPO_INDEX.md) and treating root `docs/` as
+repository-only. The [release boundaries](../release.md#release-checks-and-file-boundaries)
+and the hooks list it together. No file moved, and there is no roadmap. No
+required read, rule text or released file changed, so no live client check ran.
+
+Root `README.md` is release content, so its link to the index waits for the next
+release. [Current paths](../layout.md#current-paths) records this temporary
+exception and how to end it.
+
+The [index test](../../tests/guidance/test_repo_index.py) checks the link from
+`AGENTS.md`, the pending README link, the link in each row and that every folder
+with tracked files is covered. A reviewer still judges the descriptions and
+depth. GitHub could require a check here because the repository is public. The
+maintainer chose local checks only, in line with the
+[earlier decision](../decisions.md#considered-and-not-adopted) against CI checks.
+
 ## Reconciliation with v2.18.0
 
 Under TASK-42.3 the maintainer approved checking this checkout against

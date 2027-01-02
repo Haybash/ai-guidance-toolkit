@@ -198,7 +198,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Preparing and merging a release",
-          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
+          "sha256": "c5ea2f453035c5ba919a7389077543789667d7196235726752a0b47050bab473"
         },
         {
           "path": "AGENTS.md",
@@ -213,7 +213,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
         }
       ],
       "checked_on": "2027-01-01"
@@ -242,7 +242,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
         }
       ],
       "checked_on": "2027-01-01"
@@ -323,7 +323,7 @@
         {
           "path": "AGENTS.md",
           "section": "Clients and scope",
-          "sha256": "f34c43df376c7bec66dabcee4761c80958ed6c99f260afe759d54500b82271b1"
+          "sha256": "7c0815942c000d510b4ca192ee54aef5b560fc369a7cacb6f9cdcf9e21bb628b"
         },
         {
           "path": "AGENTS.md",
@@ -362,7 +362,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
         }
       ],
       "checked_on": "2027-01-01"
@@ -391,7 +391,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Preparing and merging a release",
-          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
+          "sha256": "c5ea2f453035c5ba919a7389077543789667d7196235726752a0b47050bab473"
         },
         {
           "path": "AGENTS.md",
@@ -406,7 +406,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "a42016ef8fa62b704ab371e437a1fdf9c7bd0ca8de76b718da4ab78326e1ced4"
+          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
         }
       ],
       "checked_on": "2027-01-01"
@@ -452,7 +452,7 @@
         {
           "path": ".agent-rules/layout.md",
           "section": "Current paths",
-          "sha256": "c8fb14dde692630e021bf3fb44ee9d97b1cde459491fdcb59e77e77ef5d90dee"
+          "sha256": "1de6f6412f3fb8c0e03ee550b70bca37823d968506bc770a2613d6c2d46b9c3a"
         }
       ],
       "checked_on": "2027-01-01"

@@ -256,6 +256,12 @@ fresh t-tests-file t-new; echo "file" > tests; commit_raw t-tests-file
 check fail "unreleased changes" "a root file named tests stays protected" "$CR" t-tests-file
 fresh t-skill-tests t-new; mkdir -p "$S/tests"; echo "fixture" > "$S/tests/input.md"; commit_raw t-skill-tests
 check fail "unreleased changes" "tests in the skill are release content" "$CR" t-skill-tests
+fresh t-docs t-new; mkdir -p docs; echo "index" > docs/REPO_INDEX.md; commit_raw t-docs
+check ok - "root docs alone need no release" "$CR" t-docs t-new
+fresh t-docs-file t-new; rm -rf docs; echo "file" > docs; commit_raw t-docs-file
+check fail "unreleased changes" "a root file named docs stays protected" "$CR" t-docs-file
+fresh t-skill-docs t-new; mkdir -p "$S/docs"; echo "guide" > "$S/docs/guide.md"; commit_raw t-skill-docs
+check fail "unreleased changes" "docs in the skill are release content" "$CR" t-skill-docs
 fresh t-guidance t-new
 mkdir -p .agent-rules/ai-guidance
 echo "rule" > .agent-rules/python.md

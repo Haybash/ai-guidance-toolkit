@@ -39,6 +39,7 @@ The manifest prompt alone cannot establish how an agent handles a CI review.
 | Check | When to run | What it uses |
 | --- | --- | --- |
 | Runner unit tests | After editing the runner or profiles | Python and local examples. No AI usage. |
+| [Repository index test](test_repo_index.py) | After adding, moving or removing a folder | Python and this checkout. No AI usage. |
 | Offline preview | After changing guidance or records, before a live check, or in CI | Python and a checkout. No model calls. CI runner time may count toward your plan. |
 | Live case | At adoption or when a relevant instruction, client or version changes | One CLI session per case and client. Tool use may require several model requests. Retries use additional quota. |
 

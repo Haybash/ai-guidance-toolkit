@@ -20,6 +20,7 @@ Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within 
 
 Claude Code and Codex use these checkout instructions. The catalog and its
 examples describe the product. They are not additional checkout instructions.
+To find a directory, see the [repository index](docs/REPO_INDEX.md).
 Use native discovery of the root `AGENTS.md`. At startup in a subfolder,
 check that the root file is present in context. Open it explicitly if unsure.
 

@@ -18,6 +18,9 @@ Follow the [release authorization and Git safeguards](../AGENTS.md#releases-happ
 
 ## Preparing and merging a release
 
+**In the next release only:** add the [pending README link](layout.md#current-paths)
+to the repository index, then remove this line.
+
 1. Compare the branch with the last release tag (`git diff vX.Y.Z`), classify
    each change as meaning, workflow or editorial, and set the affected rule and
    component revisions following
@@ -59,8 +62,8 @@ Follow the [release authorization and Git safeguards](../AGENTS.md#releases-happ
   `.githooks/post-merge` warns right after such a merge. Enable them once per
   clone with `git config core.hooksPath .githooks`.
 - Repository-only files (`AGENTS.md`, `CLAUDE.md`, `.gitignore`,
-  `.gitattributes`, `.githooks/`, root `tests/` and root `.agent-rules/`,
-  including its adoption lock and ledger) are outside the release content
+  `.gitattributes`, `.githooks/`, root `tests/`, root `docs/` and root
+  `.agent-rules/`, including its adoption lock and ledger) are outside the release content
   and never need a release. Keep this list in step with
   `.githooks/release-lib.sh`. The skill folder stays protected in full.
 - The license is MIT-0: `LICENSE` in the skill folder, so installed copies
