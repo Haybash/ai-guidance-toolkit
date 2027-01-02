@@ -12,9 +12,10 @@ skill folder. Check its layout with the release hooks.
 **Temporary exception.** Root `README.md` does not link to the index yet. It is
 release content, so changing it needs a release, which only the maintainer can
 ask for. On 2027-01-02 the maintainer approved adding the link in the next
-release. Add `[Repository index](docs/REPO_INDEX.md)` there, then remove this
-paragraph, its line in the [release procedure](release.md#preparing-and-merging-a-release)
-and `PENDING` in the index test.
+release. Add `[Repository index](docs/REPO_INDEX.md)` there. Then remove this
+paragraph, the index's sentence about it, its line in the
+[release procedure](release.md#preparing-and-merging-a-release) and the entry in
+`PENDING` in the index test.
 
 ## Placement
 
