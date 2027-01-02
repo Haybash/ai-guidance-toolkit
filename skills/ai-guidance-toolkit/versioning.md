@@ -192,11 +192,11 @@ whole file, only if it holds just this rule. Never invent a digest.
 **Adapted, or a separate local rule?** Ask whether the source rule already
 settles the same case and the local text settles it differently.
 
-| Local text beside the complete source rule | Record |
+| Local text | Record |
 | --- | --- |
-| It changes the outcome: stricter, looser or with an exception. For example, R08 allows a necessary, justified dependency, and the project says “Use only the standard library.” | `adapted`. List both sections as owners and explain the change in the ledger |
-| It covers a case the source rule leaves open. For example, “Never read or print the files in `samples/private/`.” | The source rule stays `adopted`. List the local rule in the ledger without a source ID |
-| It replaces the source rule in some scope | `adapted`, always |
+| It says the same as the source rule, or less | `adopted`. If the text stays, list its section among the owners |
+| It changes the outcome: stricter, looser, with an exception or an added approval, or a replacement. For example, R08 allows a necessary, justified dependency, and the project says “Use only the standard library.” | `adapted`. List every section that carries either text, and explain the change in the ledger |
+| It covers a case the source rule leaves open. For example, “Write times in UTC.” | `adopted` for the source rule. List the local rule in the ledger without a source ID |
 
 If it is still unclear, keep `adopted` and list the local rule. Both texts are
 delivered in full either way. Do not change an existing entry only to fit this

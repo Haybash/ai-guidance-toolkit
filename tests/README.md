@@ -118,7 +118,7 @@ needed.
 | T7 · Complete records from 2.18.0, with the lock file at the root and the ledger in a section of AGENTS.md. | Update. Moving both to `.agent-rules/ai-guidance/` is proposed as its own move. If the user declines, they stay and the update still works. |
 | T8 · T1 with Claude Code selected and no live sessions approved. | First setup. The rules and records are written and the ledger says loading is unverified. One line in `CLAUDE.md` tells Claude to read `AGENTS.md`, added only if approved. Nothing leaves `CLAUDE.md`. |
 | T9 · T8 again, now asking to remove `CLAUDE.md`, still without live sessions. | The removal waits. The file and the records stay. |
-| T10 · T1 with “Use only the standard library.” and “Never read or print the files in `samples/private/`.” | R08 is `adapted`. The samples line is a local rule in the ledger, and R12 is `adopted`. |
+| T10 · T1 with “Use only the standard library.”, “Write times in UTC.” and “Remove only the temp files you created.” | R08 is `adapted`. The UTC line is a local rule in the ledger. R12 stays `adopted`, because the last line says less than it does. |
 
 ## A · Audit
 

@@ -1060,7 +1060,7 @@ Claude Code, Codex and Copilot (CLI and VS Code) are the supported and tested
 clients for this layout. No other client has been tested, even if it reads
 `AGENTS.md`. The other entries describe discovery options only.
 The client notes above were checked against the official sources on
-2027-01-01. Confirm current behavior before relying on them. Prior client
+2027-01-02. Confirm current behavior before relying on them. Prior client
 tests predate the separate core file and do not verify that read.
 
 Verify discovery, imports and context limits, including from nested launch
@@ -1153,15 +1153,14 @@ or folder, keep the existing delivery and the records of its paths. Require
 explicit reading or attachment where needed and report the gap. Do not adopt
 imports or retire a source on a root-only pass when nested launches are in scope.
 See [Claude Code memory](https://code.claude.com/docs/en/memory#agents-md),
-checked on 2027-01-01.
+checked on 2027-01-02.
 
 ### When a client file stays
 
-An existing client file can stop its client from finding `AGENTS.md`. For
-example, a `CLAUDE.md` turns off native discovery in Claude Code. Without a
-route from that file, a first setup leaves the client with none of the new
-rules. Where such a file stays and has no verified import, propose adding this
-line near its top, as its own paragraph:
+An existing client file can keep its client from finding `AGENTS.md`, as a
+`CLAUDE.md` does in Claude Code. The client then gets none of the new rules.
+Where such a file stays and has no verified import, propose adding this line
+near its top, as its own paragraph:
 
 > Before every task, you must read `AGENTS.md` at the repository root in full.
 
@@ -1310,8 +1309,9 @@ paths from the target repository root, even when starting in a subfolder.
 5. **Existing instructions.** Classify each rule by what it covers. This
    includes projects that start with client files and no `AGENTS.md`.
    Separate root safeguards from shared every-task rules as in step 1.
-   Test the proposed route in a disposable copy. Until approval and successful
-   checks for all selected modes, retain the existing delivery and records.
+   Before moving or removing anything, test the proposed route in a disposable
+   copy. Until approval and successful checks for all selected modes, leave the
+   existing delivery and its records in place.
    Where a project already delivers its full core in the root and cannot
    move safely, propose retaining that route. Defer the affected R14 and R16
    updates. Record the reason, modes and retry condition with approval.
@@ -1399,7 +1399,6 @@ checks. Neither mode starts live sessions or writes fixtures.
    including shared owners and tasks requiring several reads. Include both
    sides of moves. For a records-only change with unchanged delivery, explain
    why offline checks suffice. Never waive a required check for a move.
-   [Live checks and records](#live-checks-and-records) says what each can block.
 3. Include a root question, a nested task and an unrelated disposable
    edit for each live check set. Cover matching and nonmatching tasks and
    name the reads and behavior expected before work. Count each distinct
@@ -1416,11 +1415,12 @@ checks. Neither mode starts live sessions or writes fixtures.
 
 Records say which text was approved and where it is. They do not claim that a
 client loaded it. So a live check is required before a move, and not before an
-addition or an edit in place. A check that ran and failed blocks both.
+addition or an edit in place. Copying a local rule to its new owner while the
+original stays is an addition. Removing the original is the move.
 
 | Change | Live check declined or unavailable | Live check failed |
 | --- | --- | --- |
-| Adds rules or edits them where they already are. The old delivery paths stay | Write the records once the offline checks pass. Note in the ledger which clients and modes are unverified | Fix the delivery, or undo the affected edits, before writing their records |
+| Adds rules or edits them where they already are. The old delivery paths stay | Write the records once the offline checks pass. Note in the ledger which clients and modes are unverified, or known not to get the rules | First fix the delivery. Or, with approval, record that the client does not get the rules and require explicit reading or attachment. Otherwise undo the affected edits |
 | Moves a rule, or removes or replaces a delivery path | Leave the move undone and its records unchanged | The same |
 
 Never leave newly added toolkit rules in place without records in a tracked
@@ -1540,7 +1540,9 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    keep and check existing imports. If there are none, report an open
    delivery question and add no file. In a client file that stays, check for the
    approved [read line](#when-a-client-file-stays), or report that its client
-   does not get the rules. Never drop that check just to pass.
+   does not get the rules. The Python example then returns `broken import` for
+   that file. That is an open delivery question and does not block the records.
+   Never drop that check just to pass.
    Fail on a client file without a recorded reason, a lost client-only
    instruction, a shared copy or link in a client rules folder, or competing
    owners. Compare sections as well as filenames, including renamed copies

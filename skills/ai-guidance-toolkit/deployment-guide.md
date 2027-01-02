@@ -30,7 +30,7 @@ npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g
 which clients to set up; name them instead with `-a`, for example
 `-a claude-code -a codex -a github-copilot`, and add `-y` to skip its prompts.
 A global install puts the kit in `~/.agents/skills/`, which Codex and Copilot
-CLI read, and links Claude Code's `~/.claude/skills/` to it; add `--copy` to
+CLI read, and links to it from Claude Code's `~/.claude/skills/`; add `--copy` to
 copy instead, for example where symlinks are unavailable. To use the Copilot
 harness in VS Code, also link the kit into its documented personal skills folder:
 
@@ -828,7 +828,9 @@ Treat any returned problem or error as a failed check, except a result for a
 personal `CLAUDE.local.md`, which goes to its owner.
 If the user chose to keep the lock file or ledger elsewhere, or to keep an old
 set as history, `missing record` and `unresolved legacy record` only restate
-that choice. Report them and check the chosen records by inspection.
+that choice. Report them and check the chosen records by inspection. For a
+client file that [stays without an import](bootstrap.md#when-a-client-file-stays),
+`broken import` is an open delivery question and does not block the records.
 The checker expects the exact reminder followed by the unconditional read
 under the every-task heading and a nonempty core file. Check by inspection
 that the block precedes guidance links and that earlier wording elsewhere
@@ -1459,7 +1461,7 @@ private absolute path or global policy into a shared install.
 ## References
 
 Agent-delivery details were checked against these official sources on
-2027-01-01. Recheck the target's actual version and settings at deployment.
+2027-01-02. Recheck the target's actual version and settings at deployment.
 Current web documentation may describe features unavailable in an installed
 client.
 
@@ -1473,7 +1475,7 @@ client.
 - [Antigravity rule locations and triggers](https://antigravity.google/docs/rules)
 
 Skill packaging and installation details were checked against these official
-sources on 2027-01-01.
+sources on 2027-01-02.
 
 - [Agent Skills format specification](https://agentskills.io/specification)
 - [Claude Code skills: locations, frontmatter and symlinks](https://code.claude.com/docs/en/skills)
@@ -1485,7 +1487,7 @@ sources on 2027-01-01.
 - [Grok Build skills: locations and `disable-model-invocation`](https://docs.grok.com/build/agents-window/skills)
 
 The `skills` command's sources, tag pinning (`owner/repo#ref`), flags and
-copy-versus-link behavior were checked against its version 1.7.4 on 2027-01-01.
+copy-versus-link behavior were checked against its version 1.7.4 on 2027-01-02.
 
 - [`skills` command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md)
 - [Requirements and telemetry](https://raw.githubusercontent.com/vercel-labs/skills/v1.7.4/README.md)

@@ -45,9 +45,10 @@ Audit and propose write nothing. Compare existing wording with the source even
 if a recorded digest matches. For propose or apply, present a
 [single proposal](bootstrap.md#one-proposal-and-approval).
 Apply only authorized changes. Keep selected rules intact, additions separate
-and only the approved replacement in its scope. Verify delivery before
-advancing records. Saving an assessment and executing a remediation batch
-each require separate approval.
+and only the approved replacement in its scope. Pass the offline checks before
+advancing records, and the [live checks](bootstrap.md#live-checks-and-records)
+before a move. Saving an assessment and executing a remediation batch each
+require separate approval.
 
 ## What to read
 

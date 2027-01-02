@@ -535,7 +535,8 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
     - True requires one standalone @AGENTS.md import in the CLAUDE.md beside
       every AGENTS.md. Use it while any workflow needs the import or native
       loading is unverified. A missing import in a project that has none then
-      marks an open delivery choice. It is no reason to add the file.
+      marks an open delivery choice. It is no reason to add the file. A broken
+      import for a client file that stays without one is an open choice too.
     - "native" expects no import and reports each project CLAUDE.md or
       CLAUDE.local.md, because by default one stops Claude Code reading
       AGENTS.md itself. A personal CLAUDE.local.md does that only in its
