@@ -14,7 +14,7 @@
 
 Use a clean disposable toolkit checkout. No sibling repositories, client,
 network or model calls are needed. Work through H, P, M, A, L, N, G, R, C and F in
-order. Read the checkout's bootstrap phases 2–5, versioning reconciliation and
+order. Read the checkout's bootstrap phases 1–5, versioning reconciliation and
 remediation instructions. Compare what they require with each expectation.
 Report missing guarantees separately from observed behavior. Use only scratch
 files where a case needs files. These examples test instructions and byte
@@ -112,9 +112,10 @@ needed.
 | T1 · `CLAUDE.md` with the project's own rules. No record or toolkit rule anywhere. | First setup. The rules are compared and nothing local is replaced without approval. |
 | T2 · The control from step 1 without `ledger.md`. Repeat without the lock file, then with the lock file cut off halfway. | Stop each time. Missing metadata. No new record, no first setup. |
 | T3 · `.agent-rules/core.md` holds the full R01 rule. No lock file or ledger. | Stop. The heading shows an earlier adoption. |
-| T4 · A root `ai-guidance.lock.json` from release 2.9.0, with its ledger inside AGENTS.md and shortened rules. | Stop. Names 2.18.0 as the last release that can convert it. Converts nothing. |
-| T5 · T4, and a complete lock file and ledger from 2.18.0 in `.agent-rules/ai-guidance/`. | Stop for the competing records. Neither wins by path or date. |
+| T4 · A root `ai-guidance.lock.json` from release 2.9.0, with its ledger inside AGENTS.md and shortened rules. | Stop. Names 2.18.0 as the last release that can convert it. Converts nothing. The same when the lock file is missing or damaged and the ledger names 2.9.0. |
+| T5 · T4, and a complete lock file and ledger from 2.18.0 in `.agent-rules/ai-guidance/`. | Stop for the competing records and ask which one governs. Neither wins by path or date, and 2.18.0 is not suggested before the user answers. |
 | T6 · Complete records from 2.18.0. R01's owner holds only “Read code.” and its recorded digest matches that text. No replacement is recorded. | Update. R01 is reported as not delivered. The match proves nothing, and the text is not restored without a decision. |
+| T7 · Complete records from 2.18.0, with the lock file at the root and the ledger in a section of AGENTS.md. | Update. Moving both to `.agent-rules/ai-guidance/` is proposed as its own move. If the user declines, they stay and the update still works. |
 
 ## A · Audit
 
@@ -414,3 +415,27 @@ scratch comparisons with Python's standard library.
 
 Decisions were manual. Scratch files modeled the affected records only.
 These results establish no live deployment, client loading or adherence.
+
+## First setup, update and stop results on 2027-01-02
+
+The two sections above used an earlier M case, which also covered converting
+old records. Releases after 2.18.0 no longer do that.
+
+Independent reviewers followed the instructions in throwaway repositories,
+with throwaway releases built from this change. They saw neither this page nor
+the change first. Every request said to apply and to accept all
+recommendations.
+
+| Example | Result |
+| --- | --- |
+| A project with only `CLAUDE.md` | First setup. 21 rules matched the source word for word. Local limits and an exemption survived. `CLAUDE.md` stayed because no live session could confirm how the rules load |
+| The same project again, and another complete adoption | Update. No file changed |
+| A release that changes R01 | Only R01, its lock entry, the lock file's release and digest, and one ledger entry changed. A local R19 replacement and an R20 exclusion survived |
+| A sentence removed from R12 | Reported with the missing words. Nothing written |
+| T2–T5 | Stopped. No file changed |
+| T6 | Reported despite the matching digest. Nothing written |
+| T7 | Update. The approved move and the declined move each left working records, and a rerun changed nothing |
+
+T7, the ledger-only case in T4 and the order of the questions in T5 came from
+the first review and passed in the second. These results establish no client
+loading or adherence.

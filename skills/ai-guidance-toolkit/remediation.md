@@ -554,7 +554,7 @@ Return:
 
 On rerun compare with the latest assessment covering each rule and area.
 Keep earlier runs and finding history. Apply all relevant rows. Respect the
-requested scope. Report outstanding coverage until reassessed.
+requested scope. Report rules affected by an update that are not yet reassessed.
 
 | Compared with the last relevant run | Rerun response |
 | --- | --- |

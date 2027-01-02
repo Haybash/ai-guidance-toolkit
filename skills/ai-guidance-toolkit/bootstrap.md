@@ -146,21 +146,32 @@ choice and its evidence.
 | The target has | Path |
 | --- | --- |
 | No adoption record and no other sign that the toolkit was used, such as a rule heading with a toolkit ID. It can have its own instructions and client files | **First setup.** Compare those instructions with the catalog in Phase 2. Nothing local is replaced, moved or removed without approval |
-| One readable lock file and one ledger, together in `.agent-rules/ai-guidance/` or at an agreed owner, and the lock file names release 2.14.0 or later | **Update.** Follow the [reconciliation procedure](versioning.md#reconciliation-procedure) |
+| One complete lock file and one complete ledger, wherever they are kept, and the lock file names release 2.14.0 or later | **Update.** Follow the [reconciliation procedure](versioning.md#reconciliation-procedure) |
 | Anything else | **Stop** |
+
+A record is complete when it can be read in full. A rule with no lock entry, or
+an entry the ledger does not explain, is settled during the update.
 
 To stop, change no guidance and no records, even in apply mode. Report what is
 there, what is missing and which decision is needed. A missing, damaged or old
 record never makes the run a first setup, and accepting all recommendations
 does not either.
 
-- **Lock file from a release before 2.14.0.** Those releases let a target shorten
-  or reword rules. This release has no steps to convert them. Tell the user that
-  2.18.0 is the last release that does. They can install it, finish the
-  conversion and then update from there.
-- **Missing, incomplete, unreadable or competing records.** Follow
+- **More than one lock file or ledger.** Ask the user which one governs and what
+  happens to the others, whatever releases they name. Then choose the path
+  again, counting only the records they chose. Once approved, note the answer in
+  the governing ledger so that later runs do not ask again.
+- **Records from a release before 2.14.0.** Use the release in the lock file. If
+  that is missing or unreadable, use the latest one the ledger names. Those
+  releases let a target shorten or reword rules. This release has no steps to
+  convert them. Tell the user that 2.18.0 is the last release that does. They
+  can install it, finish the conversion and then update from there.
+- **Missing, incomplete or unreadable records.** Follow
   [missing metadata](versioning.md#missing-metadata-or-previous-source). Continue
-  only after the user approves the recovered records or a new starting point.
+  only after the user approves the recovered records, a new starting point or
+  working without records. Acceptance given before they see that proposal does
+  not count. Without records, compare and propose as in Phase 2, and write no
+  lock file or ledger.
 
 ### Establish the release and local adoption baseline
 
@@ -287,11 +298,13 @@ Propose the smallest useful structure:
   durable maintenance needs justify a file. Do not add a report, checklist file,
   policy copy, PR/MR template or archive just because the bootstrap produced it.
 - For verified tracked adoption, propose `ai-guidance.lock.json` and `ledger.md`
-  in `.agent-rules/ai-guidance/`. Keep both out of routine reading. Never copy
-  the source kit into targets.
+  in `.agent-rules/ai-guidance/`. If an update finds its records elsewhere,
+  propose moving them there with any assessment history. Where they share a file
+  with guidance, move only their sections. Keep both records out of routine
+  reading. Never copy the source kit into targets.
 
 Compare each existing section with the [shared layout](#shared-repository-rules).
-List each proposed move separately, including splits and removal of
+List each proposed move separately, including splits, records and removal of
 copies or links. Show source and destination paths and sections, effective
 scope before and after, affected pointers and what remains at the source.
 Where one passage mixes locations with obligations, propose an outcome for each

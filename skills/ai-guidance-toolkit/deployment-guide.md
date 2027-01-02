@@ -104,11 +104,11 @@ Install notes:
 **Update:** read the new release's [changelog](CHANGELOG.md) entry and install
 its tag the same way: `npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g`
 again, or `git -C ~/src/ai-guidance-toolkit fetch --tags` and check out the new
-tag. Then run the skill in each target repository. Where the target has complete
-adoption records, the run is an [update](#updates-and-version-tracking). Installing a
-release changes no target repository by itself. **Remove:** uninstall with the
-same tool (`npx skills@1.7.4 remove ai-guidance-toolkit -g`) and remove any
-VS Code link you added. For a linked git clone, remove the links you created.
+tag. Then run the skill in each target repository. The run first works out
+whether it is [an update](#updates-and-version-tracking). Installing a release
+changes no target repository by itself. **Remove:** uninstall with the same tool
+(`npx skills@1.7.4 remove ai-guidance-toolkit -g`) and remove any VS Code link
+you added. For a linked git clone, remove the links you created.
 
 ## Run without skill support
 
@@ -269,11 +269,11 @@ Each run first works out [which path applies](bootstrap.md#first-setup-or-update
 | --- | --- |
 | No sign of the toolkit, with or without its own instructions | A first setup. It compares your instructions with the rules and proposes what to keep, add or move |
 | A complete lock file and ledger from release 2.14.0 or later | An update. It proposes only what changed |
-| A lock file from a release before 2.14.0 | Stops without changing anything. Install release 2.18.0, the last one that can convert those rules, and finish that first. Then update to the newer release |
+| Records from a release before 2.14.0 | Stops without changing anything. Install release 2.18.0, the last one that can convert those rules, and finish that first. Then update to the newer release |
 | Missing, incomplete, unreadable or competing records | Stops without changing anything and asks. It never starts over on its own |
 
 Where you already have instructions, compare them with the source rule. Look for
-omissions and extra restrictions. Copy each selected rule verbatim with its
+omissions and extra restrictions, even when a recorded digest matches. Copy each selected rule verbatim with its
 ID and heading. Keep stronger requirements and compatible additions separate.
 Where an approved replacement applies, deliver only that instruction and
 record its scope and reason. Put critical variations in root `AGENTS.md`.

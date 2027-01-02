@@ -78,7 +78,8 @@ or cloning these documents installs nothing.
    list every option. Without skill support, use the
    [sample deployment prompt](skills/ai-guidance-toolkit/deployment-guide.md#run-without-skill-support).
 3. Confirm the clients and modes you use. For [existing guidance](skills/ai-guidance-toolkit/deployment-guide.md#updates-and-version-tracking),
-   check omissions and extra restrictions against the source rule.
+   check omissions and extra restrictions against the source rule, even if the
+   recorded digest matches.
    Review conflicts or individual rules, override or defer choices, cancel or
    approve the recommendations together. Check the evidence, applicability,
    owners and files. Explicitly cover each move, policy change, resolution of

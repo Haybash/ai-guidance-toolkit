@@ -141,7 +141,7 @@ or kit files into targets for tracking.
 
 The bootstrap decides whether a target needs a
 [first setup, an update or a stop](bootstrap.md#first-setup-or-update). An update
-starts from one complete lock file and ledger. Look for each record
+starts from one complete lock file and one complete ledger. Look for each record
 independently, including outside `.agent-rules/ai-guidance/`, and read the
 actual text. Keep the complete ledger and any approved assessment history,
 including exceptions and unresolved decisions. Preserve historical references
@@ -210,9 +210,11 @@ Illustrative entry only; placeholders are deliberately **not an adoption record*
 }
 ```
 
-No label proves exact delivery or approval of a particular omission. For a
-replacement, the source fields still identify the toolkit text reviewed.
-Track the actual local instruction in `owners`.
+No label proves exact delivery or approval of a particular omission. An older
+entry can say `adapted` for reworded text that nobody approved as a replacement,
+so check its text like any other rule. For a replacement, the source fields
+still identify the toolkit text reviewed. Track the actual local instruction in
+`owners`.
 
 ### Ledger
 
@@ -360,8 +362,9 @@ records/content evidence. Do not equate similarity with confirmed adoption or
 backdate revision claims. Propose the recovered records, or a new verified
 starting baseline, through explicit review/approval. Until then leave the
 guidance and any remaining records as they are. Record unknown history in the
-ledger once approved. A lock file from a release before 2.14.0 is not missing
-metadata: the run [stops](bootstrap.md#first-setup-or-update).
+ledger once approved. Competing records, and records from a release before
+2.14.0, are not missing metadata. The bootstrap says
+[what to do with each](bootstrap.md#first-setup-or-update).
 
 If a previous source cannot be verified, do not claim a true three-way
 comparison. Use a clearly labeled two-way/manual review of actual local guidance
