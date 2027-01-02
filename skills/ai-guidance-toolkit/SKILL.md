@@ -101,7 +101,7 @@ these read-only commands there:
 - `git status --porcelain`: must print nothing.
 
 Report the kit ID, the release, the SHA-256 of the CHECKSUMS file itself and,
-with the git method, the tag and commit. That digest identifies the release's
+with the git method, the tag and commit. That digest identifies the skill folder's
 exact files, and the release's annotated tag message records it. Read earlier
 rule texts from rule-history.md. Do not fetch, install, check out or switch
 releases; installing a release is the user's choice.
