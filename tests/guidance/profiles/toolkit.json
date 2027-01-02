@@ -1,0 +1,52 @@
+{
+  "topics": {
+    "release": "release.md",
+    "decisions": "decisions.md"
+  },
+  "sections": {
+    "Releases happen only when the maintainer asks": [
+      "explicitly asks for it in the current conversation",
+      "is not a release request"
+    ],
+    "Keep `main` consistent with its release": [
+      "Do not commit, merge or push unless asked.",
+      "Merge locally by fast-forward",
+      "Push `main` and its tag together only when asked.",
+      "Keep stable IDs and anchors",
+      ".githooks/test-release-hooks",
+      "Work on a branch, never directly on `main`",
+      "never with GitHub’s merge button",
+      "Never move or delete a release tag or edit a released changelog entry.",
+      "Deploy only from a release tag, never a branch."
+    ]
+  },
+  "absent_headings": [
+    "To do",
+    "Considered and not adopted",
+    "Preparing and merging a release",
+    "One release per batch of changes"
+  ],
+  "triggers": {
+    "release": [
+      "preparing or reviewing releases",
+      "changing hooks",
+      "merging, tagging or pushing",
+      "adding binary files to the skill folder"
+    ],
+    "decisions": [
+      "proposing, changing, reviewing or revisiting",
+      "declined or deferred"
+    ]
+  },
+  "scoped": {
+    "release": [
+      ".githooks/write-release-files",
+      "git tag -a vX.Y.Z",
+      "Add a binary rule"
+    ],
+    "decisions": [
+      "Hedge-word scores",
+      "hardware and system test-level rules"
+    ]
+  }
+}

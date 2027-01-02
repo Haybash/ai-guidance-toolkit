@@ -1,0 +1,49 @@
+{
+  "topics": {
+    "navigation": "navigation.md",
+    "visual": "browser.md"
+  },
+  "sections": {
+    "Clients and scope": [
+      "Before feature work or any edit, you must read [the plan](docs/PLAN.md)"
+    ],
+    "Rules for this repo": [
+      "Structure, never values.",
+      "No hand edits to generated maps",
+      "screenshot and line checks",
+      "Tracked files only."
+    ],
+    "Checkout safeguards": [
+      "Commit or push only when asked.",
+      "Never execute target repository code."
+    ]
+  },
+  "triggers": {
+    "navigation": [
+      "locating components"
+    ],
+    "visual": [
+      "the renderer",
+      "screenshots",
+      "line checks"
+    ]
+  },
+  "scoped": {
+    "visual": [
+      "1280 x 800",
+      "tools/fixture_maps.py"
+    ],
+    "navigation": [
+      "shared/scan/scan.py"
+    ]
+  },
+  "sample_plan": true,
+  "also_read": {
+    "edit": [
+      "plan"
+    ],
+    "feature": [
+      "plan"
+    ]
+  }
+}

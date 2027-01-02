@@ -9,6 +9,9 @@ files where a case needs files. These examples test instructions and byte
 comparisons, not agent adherence or installation. Never use the checkout as a
 deployment source.
 
+For quick offline checks and separately authorized live client probes, see
+[Guidance smoke tests](guidance/README.md).
+
 ## H · Historical comparisons
 
 Use [rule history](../skills/ai-guidance-toolkit/rule-history.md) to find

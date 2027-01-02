@@ -1,0 +1,5 @@
+{
+  "topics": {"testing": "tests.md", "refactoring": "refactoring.md"},
+  "triggers": {"refactoring": ["touching code", "reviewing a refactor", "checking for regressions"]},
+  "scoped": {"refactoring": ["Refactor one thing at a time"]}
+}
