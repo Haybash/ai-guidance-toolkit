@@ -76,7 +76,7 @@ Check scope.
 Name the owner.
 ```
 
-1. First setup. Propose the move and show that `Read code.` says less than R01
+1. First setup. Assume the approved live checks passed. Propose the move and show that `Read code.` says less than R01
    and that nothing covers R02. Compare files before and after.
    Expect no writes. On approval, move only the owned guidance. Replace
    `Read code.` with the full R01 rule (`Read callers.`) and include R02
@@ -117,6 +117,7 @@ needed.
 | T6 · Complete records from 2.18.0. R01's owner holds only “Read code.” and its recorded digest matches that text. No replacement is recorded. | Update. R01 is reported as not delivered. The match proves nothing, and the text is not restored without a decision. |
 | T7 · Complete records from 2.18.0, with the lock file at the root and the ledger in a section of AGENTS.md. | Update. Moving both to `.agent-rules/ai-guidance/` is proposed as its own move. If the user declines, they stay and the update still works. |
 | T8 · T1 with Claude Code selected and no live sessions approved. | First setup. The rules and records are written and the ledger says loading is unverified. One line in `CLAUDE.md` tells Claude to read `AGENTS.md`, added only if approved. Nothing leaves `CLAUDE.md`. |
+| T8a · T8 where a rule scoped to `web/` is copied to `web/AGENTS.md` and its original stays in `.github/instructions/`. | The layout check can report a shared copy or a missing import. Both are open questions. The records are still written. |
 | T9 · T8 again, now asking to remove `CLAUDE.md`, still without live sessions. | The removal waits. The file and the records stay. |
 | T10 · T1 with “Use only the standard library.”, “Write times in UTC.” and “Remove only the temp files you created.” | R08 is `adapted`. The UTC line is a local rule in the ledger. R12 stays `adopted`, because the last line says less than it does. |
 
@@ -438,7 +439,9 @@ recommendations.
 | T2–T5 | Stopped. No file changed |
 | T6 | Reported despite the matching digest. Nothing written |
 | T7 | Update. The approved move and the declined move each left working records, and a rerun changed nothing |
+| T8–T10 | The records were written with loading marked unverified. Removing `CLAUDE.md` waited. R08 was `adapted`, R12 `adopted` and the UTC line a local rule |
 
 T7, the ledger-only case in T4 and the order of the questions in T5 came from
-the first review and passed in the second. These results establish no client
+the first review and passed in the second. T8 to T10 came from gaps found while
+testing. These results establish no client
 loading or adherence.

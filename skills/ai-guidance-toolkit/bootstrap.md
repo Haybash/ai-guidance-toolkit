@@ -1420,7 +1420,7 @@ original stays is an addition. Removing the original is the move.
 
 | Change | Live check declined or unavailable | Live check failed |
 | --- | --- | --- |
-| Adds rules or edits them where they already are. The old delivery paths stay | Write the records once the offline checks pass. Note in the ledger which clients and modes are unverified, or known not to get the rules | First fix the delivery. Or, with approval, record that the client does not get the rules and require explicit reading or attachment. Otherwise undo the affected edits |
+| Adds rules or edits them where they already are. The old delivery paths stay | Write the records once the offline checks pass. Note in the ledger which clients and modes are unverified, or known not to get the rules | First fix the delivery. Or, with approval, record that the client does not get the rules and require explicit reading or attachment. Otherwise undo only the edits that client depends on, and make the records match |
 | Moves a rule, or removes or replaces a delivery path | Leave the move undone and its records unchanged | The same |
 
 Never leave newly added toolkit rules in place without records in a tracked
@@ -1540,13 +1540,16 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    keep and check existing imports. If there are none, report an open
    delivery question and add no file. In a client file that stays, check for the
    approved [read line](#when-a-client-file-stays), or report that its client
-   does not get the rules. The Python example then returns `broken import` for
-   that file. That is an open delivery question and does not block the records.
-   Never drop that check just to pass.
+   does not get the rules. Never drop that check just to pass.
    Fail on a client file without a recorded reason, a lost client-only
    instruction, a shared copy or link in a client rules folder, or competing
    owners. Compare sections as well as filenames, including renamed copies
    and rules mixed with client-only text.
+   While a move waits for its live check, two results are open questions, not
+   failures. One is a matching copy of a local rule still at its source. The
+   other is a client file that stays without an import. The Python example can
+   return `shared copy`, `missing import` or `broken import` for them. Report
+   each with its file and the waiting move. They do not block the records.
 4. Check each complete heading and body against its approved source,
    including inside shared sections. Check replacements and additions
    against their own approvals. For tracked guidance, follow the

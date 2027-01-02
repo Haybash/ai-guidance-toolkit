@@ -22,7 +22,10 @@ so a ledger reference that names a digest can be matched to its tag.
   kept. Missing, damaged, competing or older records stop the run. Nothing is
   written, even in apply mode with every recommendation accepted.
 - The steps that converted rules shortened or reworded before 2.14.0 are
-  retired. Release 2.18.0 is the last one that has them.
+  retired. Release 2.18.0 is the last one that has them. The check for an older
+  way of computing digests and the advice to reassess everything once after
+  converting went with them. A digest in the old style now shows as a mismatch
+  that needs a decision.
 - Records no longer wait for live client sessions when a change only adds rules
   or edits them in place. The ledger says which clients are unverified. Moving
   or removing guidance still needs the live check first.
