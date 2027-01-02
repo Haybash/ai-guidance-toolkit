@@ -4,9 +4,9 @@
 # Writes the two generated release files into the skill folder, from the files
 # on disk and the release tags:
 # - rule-history.md: the full text of every earlier revision of each rule;
-# - CHECKSUMS: the SHA-256 of every file in the skill folder except CHECKSUMS
-#   and operating-system metadata, written last so that it covers
-#   rule-history.md.
+# - CHECKSUMS: the SHA-256 of every file in the skill folder except CHECKSUMS,
+#   operating-system metadata and Python bytecode, written last so that it
+#   covers rule-history.md.
 # Run it while preparing a release, after release.json, CHANGELOG.md and every
 # other skill-folder change are final, then commit the result.
 # check-release rebuilds both from the commit and fails on any difference. The

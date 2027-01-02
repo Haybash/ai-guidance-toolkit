@@ -65,7 +65,8 @@ Follow the [release authorization and Git safeguards](../AGENTS.md#releases-happ
   `.githooks/release-lib.sh`. The skill folder stays protected in full.
 - The license is MIT-0: `LICENSE` in the skill folder, so installed copies
   carry it, with an identical copy at the root, where GitHub detects it, and
-  `license: MIT-0` in SKILL.md's frontmatter. `check-release` enforces all
-  three.
+  `license: MIT-0` in SKILL.md's frontmatter. When either copy exists,
+  `check-release` requires both, identical, and a `license:` line with any
+  value. Check by hand that the copies are present and the value is `MIT-0`.
 - `.gitattributes` treats every skill-folder file as text. Add a binary rule
   before adding a binary file, such as an image, to the skill folder.

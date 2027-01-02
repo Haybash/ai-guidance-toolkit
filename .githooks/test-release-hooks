@@ -34,13 +34,17 @@ check() {
     flunk "$desc (expected \"$text\"): $out"
   else pass "$desc"; fi
 }
-# no_text <text> <description> <command...>: passes when the command's output
-# lacks <text>, whatever its exit status.
+# no_text <text> <description> <command...>: passes when the command succeeds
+# and its output lacks <text>.
 no_text() {
   text=$1 desc=$2
   shift 2
   out=$("$@" 2>&1)
-  case $out in *"$text"*) flunk "$desc: $out" ;; *) pass "$desc" ;; esac
+  rc=$?
+  case $out in
+    *"$text"*) flunk "$desc: $out" ;;
+    *) if [ "$rc" -eq 0 ]; then pass "$desc"; else flunk "$desc (exit $rc): $out"; fi ;;
+  esac
 }
 g() { git -c user.name=release-test -c user.email=release-test@example.invalid -c core.hooksPath=/dev/null "$@"; }
 # fresh <branch> [<start>]: starts a scenario branch, by default from the
@@ -165,6 +169,9 @@ check ok - "write-release-files skips operating-system metadata on disk" "$CR" t
 g add -f "$S/.DS_Store"; commit_raw t-noise-2
 check fail "operating-system metadata" "committed operating-system metadata is rejected" "$CR" t-noise
 rm -f "$S/.DS_Store"
+fresh t-bytecode; declare_release 9.9.9; mkdir -p "$S/scripts/__pycache__"; echo "x" > "$S/scripts/__pycache__/a.pyc"
+commit t-bytecode
+check fail "does not list scripts/__pycache__/a.pyc" "Python bytecode cannot enter a release" "$CR" t-bytecode
 
 echo "== license"
 add_license_field() { perl -pi -e 's/^(disable-model-invocation: true)$/$1\nlicense: MIT/' "$S/SKILL.md"; }
@@ -349,6 +356,9 @@ check fail "declares release 1.2.0" "blocks a tag on a commit declaring another 
   ppt v9.9.7 "$(git rev-parse v9.9.7)" "$zero"
 check fail "CHECKSUMS SHA-256" "blocks a release tag without the CHECKSUMS digest" \
   ppt v9.9.6 "$(git rev-parse v9.9.6)" "$zero"
+g tag -a -m "No digest" other-name v9.9.9^{commit}
+check fail "is not the local tag v9.9.9" "blocks a different tag object pushed under a release tag's name" \
+  ppt v9.9.9 "$(git rev-parse other-name)" "$zero"
 
 echo "== post-merge"
 g checkout -q main

@@ -213,7 +213,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
+          "sha256": "30b60b006e135d0eac7fc46777466e4c0f9441658a26966cb5d15dc6cb6e9c1a"
         }
       ],
       "checked_on": "2027-01-01"
@@ -242,7 +242,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
+          "sha256": "30b60b006e135d0eac7fc46777466e4c0f9441658a26966cb5d15dc6cb6e9c1a"
         }
       ],
       "checked_on": "2027-01-01"
@@ -362,7 +362,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
+          "sha256": "30b60b006e135d0eac7fc46777466e4c0f9441658a26966cb5d15dc6cb6e9c1a"
         }
       ],
       "checked_on": "2027-01-01"
@@ -406,7 +406,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Release checks and file boundaries",
-          "sha256": "7303007a3c942e2dbc30c8b6860a8b48f9de5d46547b0204a8874fc5fb6aadc7"
+          "sha256": "30b60b006e135d0eac7fc46777466e4c0f9441658a26966cb5d15dc6cb6e9c1a"
         }
       ],
       "checked_on": "2027-01-01"

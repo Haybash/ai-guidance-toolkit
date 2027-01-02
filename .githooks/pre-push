@@ -5,8 +5,8 @@
 #   release never goes backwards and released CHANGELOG.md entries stay as they
 #   are;
 # - release tags (v*): never deleted, and never moved once on the remote; a new
-#   one must be annotated, sit on a commit declaring its release and pass
-#   check-release.
+#   one must be the local tag of that name, be annotated, sit on a commit
+#   declaring its release and pass check-release.
 # Other branches and tags are not checked.
 hooks=$(dirname "$0")
 . "$hooks/release-lib.sh"
@@ -48,6 +48,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       rel=$(release_of "$commit")
       if [ "v$rel" != "$tag" ]; then
         say "$tag is on a commit that declares release $rel"
+        continue
+      fi
+      # check-release reads the local tag, so the pushed object must be that tag.
+      if [ "$(git rev-parse -q --verify "refs/tags/$tag")" != "$local_sha" ]; then
+        say "the object pushed as $tag is not the local tag $tag; push the tag under its own name"
         continue
       fi
       "$hooks/check-release" "$commit" || status=1 ;;
