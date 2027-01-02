@@ -832,8 +832,8 @@ that choice. Report them and check the chosen records by inspection.
 `shared copy`, `missing import` and `broken import` can be open questions that do
 not block the records. Check 3 in
 [Phase 5](bootstrap.md#phase-5--validate-and-hand-off) says when.
-The checker expects the exact reminder followed by the unconditional read
-under the every-task heading and a nonempty core file. Check by inspection
+The checker expects the exact reminder and the unconditional read as two
+paragraphs under the every-task heading, and a nonempty core file. Check by inspection
 that the block precedes guidance links and that earlier wording elsewhere
 has been reconciled. Older layouts can fail this new check.
 Report the difference against the approved release before proposing a move.

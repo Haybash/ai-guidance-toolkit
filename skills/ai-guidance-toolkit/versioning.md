@@ -69,10 +69,11 @@ approval or guarantee safe content.
 
 Each release is an annotated git tag `vX.Y.Z` in the kit's repository, on the
 commit whose manifest declares that release. The release's files are this skill
-folder at that tag, plus the repository's README; an installed copy holds only
-the skill folder. [CHECKSUMS](CHECKSUMS) lists the SHA-256 of every file in the
-folder except itself, and the SHA-256 of the CHECKSUMS file identifies the
-release's exact files. The tag message records that digest.
+folder at that tag, plus the repository's README and root LICENSE; an installed
+copy holds only the skill folder. [CHECKSUMS](CHECKSUMS) lists the SHA-256 of
+every file in the folder except itself, and the SHA-256 of the CHECKSUMS file
+identifies the folder's exact files. The tag fixes the two root files, and its
+message records that digest.
 
 A source reference consists of the kit ID, the release and the CHECKSUMS digest;
 when git is available, add the tag, the full commit ID and a retrievable

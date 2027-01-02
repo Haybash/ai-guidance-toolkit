@@ -42,6 +42,8 @@ the bootstrap's Phase 5. The examples use synthetic inputs.
 ['missing guidance: .agent-rules/core.md']
 >>> check({root: core.replace(required, "")})
 ['missing unconditional read: .agent-rules/core.md']
+>>> check({root: core.replace("\n\n", "\n", 1)})
+['invalid opening reminder: AGENTS.md']
 >>> check({root: core.replace("Before every task", "Before editing Python")})
 ['missing unconditional read: .agent-rules/core.md']
 >>> check({root: core.replace(" in full.", " if needed.")})
@@ -442,13 +444,17 @@ def _heading(line, cuts):
 
 
 def _valid_opening(text):
-    """Check the two visible opening paragraphs in their own section."""
-    lines = [original.strip() for _, original, line, _ in _active_lines(text) if line.strip()]
+    """Check the two visible opening paragraphs, separated by a blank line, in their own section."""
+    visible = [(index, original.strip()) for index, original, line, _ in _active_lines(text) if line.strip()]
+    lines = [line for _, line in visible]
     heading = "## Required on every task"
     if lines.count(heading) != 1 or " ".join(" ".join(lines).split()).count(REMINDER) != 1:
         return False
     start = lines.index(heading) + 1
-    return lines[start:start + 2] == [REMINDER, CORE_READ]
+    if lines[start:start + 2] != [REMINDER, CORE_READ]:
+        return False
+    between = text.split("\n")[visible[start][0] + 1:visible[start + 1][0]]
+    return any(not line.strip() for line in between)
 
 
 def _read_targets(root_text):

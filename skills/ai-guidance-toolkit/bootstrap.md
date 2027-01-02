@@ -1267,7 +1267,7 @@ paths from the target repository root, even when starting in a subfolder.
    ```
 
    Put the reminder before any guidance links. Keep it and the core
-   read on separate lines exactly as shown. If equivalent wording exists,
+   read in separate paragraphs exactly as shown. If equivalent wording exists,
    propose moving or consolidating it, preserving stronger requirements.
    Do not move an approval or privacy gate out of sight. Keep
    the scope, test integrity, privacy and controlled-action reminders

@@ -97,6 +97,7 @@ approval. Every combination, with example prompts, is in
 ## Where things live
 
 This table lists the documents. To find a folder, see the [Repository index](docs/REPO_INDEX.md).
+To change the toolkit itself, start with [AGENTS.md](AGENTS.md) and the [tests guide](tests/README.md).
 
 | Document | Owns |
 | --- | --- |

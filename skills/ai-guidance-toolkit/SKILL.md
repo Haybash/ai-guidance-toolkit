@@ -23,8 +23,7 @@ does not authorize application changes, installs, commits or publishing.
   when it is unambiguous. If the workspace is this kit's own repository, or the
   target is unclear, ask before continuing.
 - **Maintainer files:** when this folder sits in a clone of the kit's repository,
-  the files outside it (AGENTS.md, CLAUDE.md, .githooks/) are for the kit's
-  maintainers. Ignore them during a run.
+  everything outside it is for the kit's maintainers. Ignore it during a run.
 - **People's guide:** [deployment-guide.md](deployment-guide.md) is for the
   person who installs and runs the kit. A run does not need it.
 - **Static review:** Phase 5 includes the shared layout checks. The optional

@@ -14,6 +14,20 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.19.1 — 2027-01-02 — opening paragraphs and release file corrections
+
+- The layout checker now requires a blank line between the reminder and the core
+  read in root `AGENTS.md`. R16 already asks for two paragraphs. The checker used
+  to accept them run together. The bootstrap and deployment guide say so too.
+- versioning.md names the root LICENSE among a release's files and says that the
+  CHECKSUMS digest covers the skill folder.
+- SKILL.md no longer lists maintainer files by name. The README links to the
+  toolkit's own `AGENTS.md` and tests guide.
+- Corrections only. No rule text, rule or component revision, or lock schema
+  changes. Adopters need no update unless the checker reports `invalid opening
+  reminder`. In that case, add the blank line, refresh the section digest and
+  note it in the ledger.
+
 ## 2.19.0 — 2027-01-02 — first setup, update or stop
 
 - Bootstrap revision 21, versioning revision 7 and skill revision 6 pick one
