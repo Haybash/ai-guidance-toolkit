@@ -386,7 +386,7 @@ Supplemental A walkthrough on 2026-12-31 at 05263c4, after catalog review.
 Remediation stages A and B limited the assessment to applicable approved
 clauses. R04 supported the clean result and ruled out the blanket demand.
 
-Repeat **all** cases in M4. Check specifically that revised instructions
+The stage 2 run below repeated all the cases to check that revised instructions
 surface H omissions, give all P choices, require exact bodies and an unchanged
 rerun in M, distinguish proven old formatting from unknown drift and separate
 guidance defects from code findings in A. The baseline comparisons and

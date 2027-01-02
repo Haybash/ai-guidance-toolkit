@@ -7,7 +7,7 @@ This index lists what each folder holds. The [README](../README.md) introduces t
 | Start here | [`./`](../) | README, agent entry point and licence |
 | Released skill | [`skills/ai-guidance-toolkit/`](../skills/ai-guidance-toolkit/) | The skill people install: rule catalog, deployment, assessment and versioning guides, changelog and release manifest |
 | Released skill | [`skills/ai-guidance-toolkit/agents/`](../skills/ai-guidance-toolkit/agents/) | Codex settings for the skill |
-| Released skill | [`skills/ai-guidance-toolkit/scripts/`](../skills/ai-guidance-toolkit/scripts/) | Helper that checks a list of paths during a layout review |
+| Released skill | [`skills/ai-guidance-toolkit/scripts/`](../skills/ai-guidance-toolkit/scripts/) | Optional checker for a target's guidance files: required reads, client imports, adoption records and section digests |
 | Release checks | [`.githooks/`](../.githooks/) | Git hooks and scripts that prepare and check a release, with their tests |
 | Testing | [`tests/`](../tests/) | Manual cases for what the toolkit tells agents to do |
 | Testing | [`tests/guidance/`](../tests/guidance/) | Checks of which guidance agents open, and the test of this index |
