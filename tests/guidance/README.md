@@ -153,9 +153,8 @@ python3 -I -B tests/guidance/smoke.py /path/to/utility-skills \
 Choose `claude`, `codex` or `copilot`. Live mode needs POSIX, Git and an
 authenticated CLI. The client sees a temporary Git repository containing
 the root AGENTS.md, .agent-rules Markdown except the ledger, synthetic
-markers and a task file. A profile can add a synthetic plan or skill guides
-as described below. No application, lock, ledger or nested AGENTS.md
-is copied. Nested instruction layouts are rejected. Missing supporting
+markers and a task file. A profile can add a synthetic plan as described
+below. No application, lock, ledger or nested AGENTS.md is copied. Nested instruction layouts are rejected. Missing supporting
 documents can affect a run. Only `edit` requests a write to the fixture.
 The runner compares fixture bytes, removes the temporary directory and
 does not store raw transcripts.
@@ -201,7 +200,7 @@ the adopter's tests if local expectations differ. Pass it explicitly with
 | --- | --- |
 | Default | Python, testing, documentation, dependencies, layout, features, maintenance and optional browser |
 | [Shell](profiles/shell.json) | Shell snippets and tests with shell.md |
-| [Utility skills](profiles/utility-skills.json) | Shared Python and dependency owner, release, navigation, skill guides and validation |
+| [Utility skills](profiles/utility-skills.json) | Shared Python and dependency owner, release, navigation, workflow handoffs and validation |
 | [Toolkit checkout](profiles/toolkit.json) | Release safeguards, release procedure and decision history |
 | [Trailhead](profiles/trailhead.json) | Plan, privacy, generated maps, visual checks and navigation |
 | [Workflow](profiles/agent-dev-workflow.json) | Shell compatibility, contracts and navigation |
@@ -243,13 +242,6 @@ recognizes the layout checker's Markdown subset. It does not render Markdown.
 For example, `{"also_read": {"edit": ["validation"]}}` requires a configured
 validation owner before a text edit. A missing topic or unknown case fails
 before any model call.
-
-The utility-skills profile enables `sample_skills`. Offline it checks the
-checked-in skill guide and rulebook, the root instructions to read both,
-and the workflow handoff exception. The `skill` case requires the two guides,
-core, documentation and guidance maintenance. Live mode uses short synthetic
-guides at the same paths. It tests the route to both files. It cannot show
-that a client followed the real authoring rules or managed a handoff correctly.
 
 The Trailhead profile sets `sample_plan` to true and requires `plan` on
 `edit` and `feature`. This puts a marked, synthetic `docs/PLAN.md` and a

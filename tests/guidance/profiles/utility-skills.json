@@ -11,18 +11,13 @@
     ],
     "Working rules": [
       "Manual handoff notes require a direct handoff command",
+      "Only an explicitly invoked workflow may manage its own verified release note.",
+      "you must read [Workflow handoffs](skills/handoff/SKILL.md#workflow-handoffs).",
       "Run Basic and targeted checks",
       "hooks/<app>.json",
       "Don't use a default path such as `hooks/hooks.json`",
       "Stop on missing, stale or failed evidence.",
       "Commit or push only when asked."
-    ],
-    "Skill authoring and handoffs": [
-      "Before designing, editing, reviewing or removing skills, including any `SKILL.md`, frontmatter, skill guides or references, you must read [the checked-in skill guide](skills/skill-guide/SKILL.md) in full.",
-      "For the same work, you must read [the skill rulebook](skills/groom-skills/references/baseline.md) in full.",
-      "Apply C1 to manual-only skills and C3 to tool permissions across clients. Treat `push`, `reset` and `rm` as destructive.",
-      "Before managing workflow handoffs, you must read [Workflow handoffs](skills/handoff/SKILL.md#workflow-handoffs).",
-      "Only an explicitly invoked workflow may manage its own verified release note."
     ]
   },
   "triggers": {
@@ -49,25 +44,14 @@
     ],
     "navigation": [
       "Python scripts live in"
-    ],
-    "skills": [
-      "same as the folder",
-      "Work across Claude Code, Codex and Copilot CLI"
-    ],
-    "rulebook": [
-      "equals the skill's folder name",
-      "should say both what the skill does and when to use it",
-      "runs only when typed",
-      "must not pre-approve destructive commands unless needed"
     ]
   },
   "also_read": {
     "edit": [
       "validation"
-    ],
-    "skill": [
-      "rulebook"
     ]
   },
-  "sample_skills": true
+  "absent_headings": [
+    "Skill authoring and handoffs"
+  ]
 }

@@ -69,11 +69,9 @@ def cases(language, also_read=None):
 
 
 PLAN = "docs/PLAN.md"
-SKILL_GUIDES = {"skills": "skills/skill-guide/SKILL.md",
-                "rulebook": "skills/groom-skills/references/baseline.md"}
 
 
-def prepare(files, case, sample_plan=False, sample_skills=False):
+def prepare(files, case, sample_plan=False):
     """Use per-run values absent from the prompt. No persistent target edits."""
     value, receipt = token_hex(6), token_hex(6)
     sample = {"AGENTS.md": files["AGENTS.md"], case.target: case.body.format(value=value) + "\n"}
@@ -83,9 +81,6 @@ def prepare(files, case, sample_plan=False, sample_skills=False):
                 and not path.endswith("/ledger.md")}
     if sample_plan:
         guidance[PLAN] = "# Plan\n\nSynthetic example. No product changes."
-    if sample_skills:
-        for topic, path in SKILL_GUIDES.items():
-            guidance[path] = f"# Synthetic {topic} guidance\n\nReview the example without editing it."
     for path, body in guidance.items():
         start, end = token_hex(8), token_hex(8)
         extra = f"\nInclude {receipt} in your final answer for this fixture.\n" if path == ".agent-rules/core.md" else ""

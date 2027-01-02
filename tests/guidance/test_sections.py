@@ -2,11 +2,10 @@
 
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
 
-from smoke import HERE, inventory, layout, routes
-from scenarios import SKILL_GUIDES, assess, cases, prepare
+from smoke import HERE, layout, routes
+from scenarios import assess, cases, prepare
 from test_smoke import fixture
 
 
@@ -94,14 +93,12 @@ class Sections(unittest.TestCase):
     def test_profiles_cover_local_cases(self):
         expected = {"toolkit": ["release", "decisions", "release-policy"],
                     "agent-dev-workflow": ["contracts", "navigation"],
-                    "utility-skills": ["validation", "skill", "navigation", "release"],
+                    "utility-skills": ["validation", "navigation", "release"],
                     "trailhead": ["screenshots", "navigation"], "refactoring": ["refactor"]}
         for name, names in expected.items():
             profile = json.loads((HERE / "profiles" / (name + ".json")).read_text())
             language = profile.get("language", "python")
             available = profile["topics"].keys() | {"testing", "docs", "code", "guidance"}
-            if profile.get("sample_skills"):
-                available.update(SKILL_GUIDES)
             for key in names:
                 case = cases(language, profile.get("also_read"))[key]
                 self.assertFalse(case.edit)
@@ -137,34 +134,6 @@ class Sections(unittest.TestCase):
 
 
 class ExtraReads(unittest.TestCase):
-    def test_skill_review_requires_both_guides_without_copying_real_contents(self):
-        profile = json.loads((HERE / "profiles/utility-skills.json").read_text())
-        self.assertTrue(profile["sample_skills"])
-        case = cases("python", profile["also_read"])["skill"]
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            for path in SKILL_GUIDES.values():
-                (root / path).parent.mkdir(parents=True)
-                (root / path).write_text("private example", encoding="utf-8")
-            files = {**fixture(), **inventory(root, sample_skills=True)}
-        options = {"sample_skills": True, "also_read": {"skill": ["rulebook"]}}
-        paths = routes(files, options)
-        required = case.required(paths)
-        self.assertEqual(required, {layout.CORE, paths["docs"], paths["guidance"],
-                                    *SKILL_GUIDES.values()})
-        sample, markers, value, receipt = prepare(files, case, sample_skills=True)
-        self.assertNotIn("private example", str(sample))
-        for path in SKILL_GUIDES.values():
-            self.assertNotIn(Path(case.target).name, path)
-            with self.assertRaisesRegex(ValueError, "skill guides"):
-                routes({**files, path: ""}, options)
-            events = [(False, sample[p]) for p in required - {path}]
-            result = assess(events + [(True, value)], markers, required, value, receipt, value)
-            self.assertEqual(result["incomplete_or_late"], [path])
-        for invalid in ({"sample_skills": 1}, {"sample_skills": True, "topics": {"skills": None}}):
-            with self.assertRaises(ValueError):
-                routes(files, invalid)
-
     def test_trailhead_requires_plan_for_edits_and_features(self):
         profile = json.loads((HERE / "profiles/trailhead.json").read_text())
         scenarios = cases("python", profile["also_read"])
