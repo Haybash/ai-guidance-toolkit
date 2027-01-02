@@ -87,6 +87,56 @@ new opening reminder fails this version. Compare that result with the
 approved baseline before proposing an update. A reminder alone does not
 establish that an adopter has reconciled the full v2.18 release.
 
+## Plan live checks offline
+
+During [setup and updates](../../skills/ai-guidance-toolkit/bootstrap.md#plan-guidance-verification),
+plan the cases before requesting approval. Run from a trusted toolkit checkout.
+Set `ADOPTER` to the checkout to inspect and `PROFILE` to a reviewed profile.
+For initial adoption, a client upgrade or uncertain scope, list all available
+cases for the affected clients. Repeat `--plan` once per CLI.
+
+```sh
+python3 -I -B tests/guidance/smoke.py "$ADOPTER" --profile "$PROFILE" \
+  --plan claude --plan codex
+```
+
+For a scoped update, supply the complete list of changed guidance paths
+relative to the repository root, separated and terminated by NUL bytes.
+For example, in Bash, with a trusted Git checkout and two reviewed commits
+`BASE` and `HEAD_SHA`, point `ADOPTER` at a clean checkout of `HEAD_SHA`.
+
+```bash
+set -o pipefail
+git -C "$ADOPTER" diff --no-renames --name-only -z "$BASE" "$HEAD_SHA" -- |
+  python3 -I -B tests/guidance/smoke.py "$ADOPTER" --profile "$PROFILE" \
+    --plan claude --plan codex --paths0
+```
+
+Discard the plan if either command fails. A commit diff misses local edits
+and untracked files. Omit `--paths0` if the input could be incomplete.
+The planner never runs Git or opens files named by the input. It matches
+paths against each case's required reads, including shared owners and
+`also_read`. It adds the root question, nested edit and nested test where
+available. Each case counts once per client. For the utility-skills profile,
+changing only `.agent-rules/python.md` selects those three plus `code` and
+`manifest`. Two clients mean ten initial sessions.
+
+Root, core or unmapped changes select all available cases. When a mixed
+diff leaves root and core alone, the planner also lists the cases and count
+for known owners. Use that smaller estimate only after confirming that
+every other path is unrelated to delivery and no move occurred. For moves,
+omit `--paths0` and cover the old and new locations manually as well.
+A change confined to the lock or ledger
+suggests zero sessions only if delivery stayed the same. Check uncovered
+owners, old and new triggers, launch locations, nonmatching tasks and
+unsupported modes manually. The count excludes manual work and retries.
+Nested instruction layouts require a separate plan.
+
+Planning cannot start a client. Present the proposed cases, services,
+data sent, disposable writes and estimated usage for approval. Wait for
+explicit permission to run the selected cases. Declined or unavailable
+checks stay open. Document the initial outcome even if a retry passes.
+
 ## Live checks cost model calls
 
 Use an approved client and service with reviewed, shareable guidance only.
@@ -241,6 +291,20 @@ core alone, then one additional owner, then two. Use a checkout with the
 scoped release and decision files. Older layouts should fail that profile.
 
 ## CI and adoption records
+
+Recommend offline checks when a pull request opens or its proposed changes
+are updated. Include additions, edits, renames and deletions of root and
+nested instructions, client files, `.agent-rules/**`, referenced owners,
+profiles and checker code. Check both sides of a rename. Run on every
+pull request if the path list could miss an owner. Check a new proposed
+merge when the target changes. Keep required checks runnable even when
+paths do not match. Adoption never enables CI or changes branch protection.
+
+Use no model credentials. Take the checker and profile from trusted,
+reviewed revisions outside the proposed change. Treat the candidate checkout
+as data. Review any new expectations independently before using them.
+Run the same commands locally if CI is absent. Fail on a nonzero exit.
+Check skipped cases against the intended coverage.
 
 Use a trusted, pinned checkout of the toolkit containing this runner.
 In CI, pass a read-only adopter checkout and a reviewed profile. Use only

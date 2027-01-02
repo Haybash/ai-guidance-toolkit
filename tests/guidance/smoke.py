@@ -20,6 +20,7 @@ DEFAULTS = dict(code="python.md", testing="testing.md", docs="documentation.md",
                 guidance="ai-guidance/maintenance.md", browser="browser.md")
 TOPICS = {topic for case in cases("python").values() for topic in case.topics}
 SKIP = {".git", ".venv", "node_modules", "__pycache__"}
+CLIENTS = ("claude", "codex", "copilot")
 
 
 def read(root, name):
@@ -125,16 +126,92 @@ def routes(files, profile):
     return result
 
 
+def changed_paths(data):
+    """Read a complete NUL-delimited list of repository paths without opening them."""
+    if not data.endswith(b"\0"):
+        raise ValueError("expected nonempty NUL-terminated paths, check the diff command")
+    paths = set(data[:-1].decode("utf-8").split("\0"))
+    if any(part in ("", ".", "..") for path in paths for part in path.split("/")):
+        raise ValueError("expected repository-relative paths")
+    return paths
+
+
+def plan(scenarios, topics, clients, changes, files):
+    """Print an offline estimate for supported CLI cases. Never invoke a client."""
+    if any(path.endswith("/AGENTS.md") for path in files):
+        raise ValueError("nested guidance needs a separate live plan")
+    available = {name: case for name, case in scenarios.items()
+                 if set(case.topics) <= topics.keys()}
+    owners = {path for case in available.values() for path in case.required(topics)}
+    selected = set(available)
+    unknown = set()
+    alternative = None
+    reason = "full preview"
+    if changes is not None:
+        affected = changes - {layout.LOCK, layout.LEDGER}
+        unknown = affected - owners - {"AGENTS.md"}
+        if affected & {"AGENTS.md", layout.CORE}:
+            reason = "shared entry or core changed"
+        elif not affected:
+            reason = "records only, check for delivery changes separately"
+            selected = set()
+        else:
+            mapped = {name for name, case in available.items() if affected & case.required(topics)}
+            if mapped:
+                mapped.update({"question", "edit", "test"} & available.keys())
+            if unknown:
+                reason = "full preview pending review of unmapped paths"
+                alternative = mapped
+            else:
+                reason = "changed owners plus root and nested controls"
+                selected = mapped
+    print("OFFLINE PLAN |", reason)
+    if unknown:
+        print("Review unmapped paths manually:", json.dumps(sorted(unknown)))
+    if alternative is not None:
+        print("Only if all unmapped paths are unrelated and no move occurred:",
+              ", ".join(sorted(alternative)) or "no mapped cases",
+              f"({len(alternative) * len(clients)} sessions).")
+    untested = {path for path in files if path.startswith(".agent-rules/") and path.endswith(".md")}
+    if layout.LOCK in files:
+        for rule in json.loads(files[layout.LOCK])["rules"].values():
+            untested.update(owner["path"] for owner in rule["owners"])
+    untested -= owners | {"AGENTS.md", layout.LEDGER}
+    if untested:
+        print("No dedicated case for these owners. Check applicability manually:",
+              json.dumps(sorted(untested)))
+    for name, case in available.items():
+        if name in selected:
+            print(name, "disposable edit" if case.edit else "read only",
+                  case.target, "needs", *sorted(case.required(topics)))
+    print(len(selected), "cases x", len(clients), "clients", ", ".join(clients),
+          "=", len(selected) * len(clients), "initial sessions")
+    print("No model calls made. Each session may use multiple requests. Retries use extra quota.")
+    if selected:
+        print("Confirm coverage and obtain approval for clients, services, shared guidance,"
+              " cases and disposable edits before a separate live run.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
     parser.add_argument("--profile", type=Path, help="local JSON topic overrides")
     parser.add_argument("--case", choices=cases("python"), help="preview a single task")
-    parser.add_argument("--live", choices=("claude", "codex", "copilot"),
+    parser.add_argument("--plan", choices=CLIENTS, action="append",
+                        help="preview cases and session count offline, repeat for each client")
+    parser.add_argument("--paths0", action="store_true",
+                        help="narrow the plan using NUL-separated changed paths on stdin")
+    parser.add_argument("--live", choices=CLIENTS,
                         help="send approved guidance to a configured model in a disposable fixture")
     parser.add_argument("--ordered", action="store_true", help="explicit read sequence (default on Copilot)")
     parser.add_argument("--allow-model-call", action="store_true")
     args = parser.parse_args()
+    if args.paths0 and not args.plan:
+        parser.error("--paths0 requires --plan")
+    if args.plan and (args.live or args.case or args.allow_model_call or args.ordered):
+        parser.error("--plan is offline and selects its own cases")
+    if args.plan and len(set(args.plan)) != len(args.plan):
+        parser.error("specify each client once")
     if args.ordered and not args.live:
         parser.error("--ordered requires --live")
     if args.live and not (args.case and args.allow_model_call):
@@ -146,6 +223,10 @@ def main():
         topics = routes(files, profile)
         print("PASS static | native layout | profile expectations only, client behavior untested |", "tracked" if layout.LOCK in files else "untracked")
         scenarios = cases(profile.get("language", "python"), profile.get("also_read"))
+        if args.plan:
+            changes = changed_paths(sys.stdin.buffer.read()) if args.paths0 else None
+            plan(scenarios, topics, args.plan, changes, files)
+            return 0
         for name, case in scenarios.items():
             if args.case and args.case != name:
                 continue

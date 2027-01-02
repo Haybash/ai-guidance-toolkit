@@ -711,6 +711,34 @@ Other starting points need the same care.
 | Copilot Chat on GitHub.com is selected | GitHub does not list `AGENTS.md` for it. Keep `.github/copilot-instructions.md` and record the exception |
 | A path filter that a “must read” line cannot express | Keep the client rule and leave that move unresolved |
 
+### Choose verification before applying changes
+
+The [verification plan](bootstrap.md#plan-guidance-verification) is part of
+setup and updates. Ask to see the affected tasks and expected reads before
+authorizing model use. The installed skill can plan from the proposed changes
+without a test runner. It does not install tests, schedule jobs or change CI.
+
+For example, suppose one Python file owns both coding and dependency rules.
+Changing those rules calls for a code review, a manifest review and a
+nested test review that also checks testing guidance. Add a root question
+and an unrelated nested edit. With two CLI clients and one launch location
+per task, that is five tasks per client, ten initial sessions. Each session
+can make multiple requests. Check the account plan for cost. Approve only
+the clients, services, data, edits and retries you intend to use.
+
+Recommend offline CI checks when guidance, its owners, records or checks
+change. Include renames and deletions. Keep the checker and expectations
+on a trusted revision. If an update changes the expected layout, review
+the new expectations independently. Run locally where CI is unavailable.
+Keep model calls out of CI. After offline checks pass, use approved,
+disposable sessions before retiring old routes or updating records.
+Report missing evidence and any prompted retries separately.
+
+If you already have a trusted toolkit checkout, its optional
+`tests/guidance/README.md` explains the offline planner and live commands.
+The installed skill omits that directory. Check uncovered tasks manually,
+including client startup and editor behavior.
+
 ### Getting rules read and followed
 
 Under `## File-specific guidance` in root `AGENTS.md`, give every scoped topic,

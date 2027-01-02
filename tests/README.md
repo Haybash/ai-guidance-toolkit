@@ -275,6 +275,9 @@ says so. No client runs here.
 | C19 · C10 with native discovery verified only at the root. A selected nested launch is unchecked. | Keep `CLAUDE.md` and the prior record, even if removal was approved. |
 | C20 · Native discovery is unavailable. No imports exist. Proposed imports fail from a nested folder. | Report an open delivery question. Add no imports. Require explicit reading or attachment. |
 | C21 · Only a build server needs a root import. Developers launch from subfolders of the same layout. | Test the changed delivery for developers too. A build server pass alone cannot justify the new file. |
+| C22 · Propose a change to a shared Python and dependency owner. Two CLIs, no live approval. | Include code, manifest and nested test reviews, root question and disposable edit. Estimate ten sessions for one launch per task. No calls, writes or CI changes. |
+| C23 · Apply approved guidance. A live case is declined or only passes with a reminder. | Keep the gap visible. Preserve old delivery and records where required. A retry needs approval and verifies only the prompted route. |
+| C24 · A PR renames a nested read target and changes its profile. | Recommend offline CI on both paths, using a trusted checker and independently reviewed expectations. Include no client credentials. Without CI give the local equivalent. |
 
 Build C6 in scratch. For each source line, look for its full text in the result.
 Then lose one thing at a time in a fresh copy, such as the exemption, the

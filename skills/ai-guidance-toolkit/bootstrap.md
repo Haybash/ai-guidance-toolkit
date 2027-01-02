@@ -292,6 +292,8 @@ evidence. Give one recommendation per decision with its reason, practical
 effect and tradeoffs. Include affected files, moves, the Phase 3 plan for
 each client, policy limits, unresolved decisions and validation. List each
 client file to add, keep or retire with its reason and evidence.
+Include the [verification plan](#plan-guidance-verification) in this proposal.
+Approval to apply guidance alone never authorizes model calls or CI changes.
 
 Offer to accept all recommendations, review only conflicts or any individual
 rule, override choices, defer items or cancel. Review selects nothing. Show
@@ -1323,6 +1325,44 @@ These are examples. Reuse existing owners and create only approved ones.
 Link back to the safeguards. Require the decision history before proposing, changing or
 reviewing policies it covers. Keep active restrictions visible even if the history moves.
 
+### Plan guidance verification
+
+At setup and on every update, derive the checks from the proposed changes
+before asking for approval. Use the existing owners and their proposed
+replacements, including references outside the rules folder. Recheck the
+plan if the scope changes. Audit reports gaps only. Propose describes the
+checks. Neither mode starts live sessions or writes fixtures.
+
+1. Plan the [offline checks](#phase-5--validate-and-hand-off) first.
+   Recommend running them in the target's existing continuous integration
+   (CI) on pull requests that add, change, rename or delete root or nested
+   instructions, client files, scoped rules, linked owners, adoption records,
+   test profiles or the checker. Include both old and new paths. Use a
+   trusted, pinned checker and reviewed expectations independent of the
+   change. Treat the proposed files as data. No model calls, client credentials
+   or execution of target code. If coverage is uncertain, recommend checking
+   every pull request. Where CI is unavailable, give the local equivalent.
+   Installing a checker or changing CI needs separate approval.
+2. Select live tasks for each affected client, mode and launch location.
+   For a new adoption, a move, an entry point or core change, a client
+   upgrade or uncertain scope, cover all applicable routes for those
+   clients at the root and in every selected nested launch location.
+   Otherwise select every task that needs a changed owner or trigger,
+   including shared owners and tasks requiring several reads. Include both
+   sides of moves. For a records-only change with unchanged delivery, explain
+   why offline checks suffice. Never waive a required check for a move.
+3. Include a root question, a nested task and an unrelated disposable
+   edit for each live check set. Cover matching and nonmatching tasks and
+   name the reads and behavior expected before work. Count each distinct
+   task once per client, mode and launch location. Flag missing examples
+   for manual verification. A client without a test runner still needs a plan.
+4. Show the cases, clients, services, data sent, temporary edits and total
+   initial sessions. Each session can make several model requests. Explain
+   quota use and any known costs. Mark unknown prices and count retries
+   separately. Ask for explicit approval of that scope before live tests,
+   including any writes or retries. Reuse approval already covering it.
+   Never infer consent from a successful offline check or a CI event.
+
 <a name="phase-4--apply-the-authorized-adaptation"></a>
 
 ## Phase 4 — Apply the approved guidance
@@ -1347,7 +1387,8 @@ change until all paths can agree.
 
 For each approved move, first check the intended result without the old
 delivery path. An import-only client file is a delivery path too. Before
-retiring any rule or copy at its source, run the
+retiring any rule or copy at its source, follow the
+[verification plan](#plan-guidance-verification) and run the
 [fresh-session checks](#phase-5--validate-and-hand-off) in an authorized
 disposable checkout with that layout. Compare record contents and confirm
 that unrelated sections survive any split. Treat dependent edits as one
@@ -1504,15 +1545,23 @@ this bootstrap, perform the same checks by inspection.
   module it names as an owner to reuse, confirm the layout proposal does not
   split or move it; if it does, remove the reuse instruction. Correct the text
   before reporting that no commands were invented.
-- If feasible, use a fresh session in each intended client and scope with a safe
-  representative read-only task, without restating the rules. Check actual
+- After the offline checks pass, run only the separately approved live cases
+  in apply mode, before advancing affected records. Use reviewed, shareable
+  guidance and synthetic tasks in disposable copies. Never send private
+  checkout contents or raw logs. Keep declined, failed and unavailable
+  checks visible and preserve the Phase 4 restrictions. Report the first
+  result alongside any prompted retry. A prompted pass verifies only that
+  fallback. Record evidence in the authorized ledger or the handoff.
+- For each read-only case in the approved plan, use a fresh session and
+  a safe representative task without restating the rules. Check actual
   instruction/context diagnostics, supporting-file reads and resulting behavior.
   A model's own claim to have loaded instructions is weaker than observable
   request/tool evidence. Include nested/monorepo launch contexts when relevant.
   Do not launch an external service or send project data to an unapproved client
   to perform this test.
-- In fresh sessions for each selected client and mode, check root discovery
-  and a complete core read before work, without prompting for either file.
+- For each client and mode in the approved live cases, use fresh sessions
+  to check root discovery and a complete core read before work, without
+  prompting for either file.
   Test root and nested launches. Include a read-only question and a small
   unrelated edit. Both require the core. A missing, late or truncated read
   blocks the move for that mode. If there is no prior delivery, require

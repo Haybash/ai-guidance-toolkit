@@ -25,6 +25,10 @@ so a ledger reference that names a digest can be matched to its tag.
   owners and check for lost conditions, duplicates and stale references.
   The layout checker now checks the reminder and its position. The maintainer
   reference in versioning was clarified without changing that workflow.
+- The same workflow revisions add a verification plan for setup and updates.
+  Select affected cases and estimate sessions before asking for live approval.
+  Recommend offline CI checks for guidance changes. No new installation,
+  automatic model calls or CI changes are required.
 - Existing adopters should reconcile R16, including any local reminder, and
   verify the opening block and matching reads. Preserve stronger wording and
   obtain approval before moving or removing existing instructions. A passing

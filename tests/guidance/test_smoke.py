@@ -1,6 +1,10 @@
 """Run with python3 -I -B -m unittest discover -s tests/guidance."""
 
+import os
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -62,6 +66,93 @@ class Offline(unittest.TestCase):
                 inventory(root)
             with self.assertRaises(ValueError):
                 read(root, "../outside")
+
+
+class Planning(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.checkout = Path(folder.name)
+        self.root = Path(__file__).resolve().parents[2]
+        shutil.copyfile(self.root / "AGENTS.md", self.checkout / "AGENTS.md")
+        for path in (self.root / ".agent-rules").rglob("*.md"):
+            relative = path.relative_to(self.root)
+            if relative.as_posix() != layout.LEDGER:
+                (self.checkout / relative).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, self.checkout / relative)
+
+    def preview(self, *args, paths=None, status=0, profile="tests/guidance/profiles/toolkit.json"):
+        """Exercise the CLI on disposable instructions with no client on PATH."""
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "tests/guidance/smoke.py", str(self.checkout),
+             "--profile", profile, *args],
+            cwd=self.root, env={**os.environ, "PATH": str(self.checkout / "no-clients")},
+            input=paths, capture_output=True)
+        self.assertEqual(result.returncode, status, result.stderr)
+        return (result.stdout + result.stderr).decode()
+
+    def test_combined_case_counted_once_and_model_calls_excluded(self):
+        text = self.preview("--plan", "claude", "--plan", "codex", "--paths0",
+                            paths=b".agent-rules/release.md\0.agent-rules/decisions.md\0")
+        self.assertIn("6 cases x 2 clients claude, codex = 12 initial sessions", text)
+        for name in ("question", "edit", "test", "release", "decisions", "release-policy"):
+            self.assertEqual(text.count("\n" + name + " "), 1)
+        self.assertNotIn("\nmanifest ", text)
+        self.assertIn("No model calls made", text)
+
+    def test_full_and_records_only_plans(self):
+        full = self.preview("--plan", "copilot")
+        self.assertIn("\nmanifest ", full)
+        self.assertNotIn("\nskill ", full)
+        for path in ("AGENTS.md", layout.CORE, "retired.md"):
+            plan = self.preview("--plan", "copilot", "--paths0", paths=path.encode() + b"\0")
+            self.assertEqual(plan.split("\nquestion ")[1], full.split("\nquestion ")[1])
+        records = self.preview("--plan", "claude", "--paths0",
+                               paths=(layout.LOCK + "\0" + layout.LEDGER + "\0").encode())
+        self.assertIn("0 initial sessions", records)
+        self.assertNotIn("disposable edit", records)
+
+    def test_mixed_updates_keep_full_estimate_until_unmapped_paths_are_reviewed(self):
+        args = ("--plan", "claude", "--plan", "codex", "--paths0")
+        release = b".agent-rules/release.md\0"
+        known = self.preview(*args, paths=release + layout.LOCK.encode() + b"\0")
+        self.assertIn("10 initial sessions", known)
+        self.assertNotIn("\nmanifest ", known)
+        mixed = self.preview(*args, paths=release + b"README.md\0")
+        self.assertIn('"README.md"', mixed)
+        self.assertIn("edit, question, release, release-policy, test (10 sessions)", mixed)
+        self.assertIn("24 initial sessions", mixed)
+        self.assertIn("\nmanifest ", mixed)
+        root = self.preview(*args, paths=release + b"AGENTS.md\0other.md\0")
+        self.assertNotIn("Only if", root)
+        self.assertIn("24 initial sessions", root)
+
+    def test_shared_and_extra_reads_select_every_matching_case(self):
+        import json
+        profile = self.checkout / "profile.json"
+        options = {"topics": {"dependencies": "python.md"}}
+        for extra in (False, True):
+            if extra:
+                options["also_read"] = {"feature": ["code"]}
+            profile.write_text(json.dumps(options), encoding="utf-8")
+            plan = self.preview("--plan", "claude", "--plan", "codex", "--paths0",
+                                paths=b".agent-rules/python.md\0", profile=str(profile))
+            for name in ("code", "test", "manifest", "question", "edit"):
+                self.assertIn("\n" + name + " ", plan)
+            self.assertEqual("\nfeature " in plan, extra)
+            self.assertIn("12 initial sessions" if extra else "10 initial sessions", plan)
+
+    def test_bad_inputs_never_authorize_sessions(self):
+        for args in (("--paths0",), ("--plan", "claude", "--plan", "claude"),
+                     ("--plan", "codex", "--case", "edit"),
+                     ("--plan", "claude", "--allow-model-call"),
+                     ("--plan", "codex", "--live", "codex", "--case", "test", "--allow-model-call")):
+            with self.subTest(args=args):
+                self.assertIn("error:", self.preview(*args, status=2))
+        for data in (b"", b"partial", b"../outside\0", b"/absolute\0", b"x\0\0"):
+            with self.subTest(data=data):
+                self.assertIn("FAIL static", self.preview("--plan", "codex", "--paths0",
+                                                         paths=data, status=1))
 
 
 class Routing(unittest.TestCase):
