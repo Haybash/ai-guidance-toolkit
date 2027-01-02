@@ -30,11 +30,14 @@
     "release": [
       "preparing or reviewing releases",
       "changing hooks",
+      "proposing or reviewing release policy",
+      "licensing or packaging",
       "merging, tagging or pushing",
       "adding binary files to the skill folder"
     ],
     "decisions": [
       "proposing, changing, reviewing or revisiting",
+      "release policy",
       "declined or deferred"
     ]
   },

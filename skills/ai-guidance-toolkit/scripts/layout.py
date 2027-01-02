@@ -33,6 +33,8 @@ A nonempty result fails the check. The examples use synthetic inputs.
 ...     assert check({root: core.replace(REMINDER, replacement)}) == ["invalid opening reminder: AGENTS.md"]
 >>> check({root: core.replace(REMINDER, "").replace(CORE_READ, CORE_READ + "\n" + REMINDER)})
 ['invalid opening reminder: AGENTS.md']
+>>> check({root: core + "- " + REMINDER.replace("callers", "\n  callers")})
+['invalid opening reminder: AGENTS.md']
 >>> check({CORE: None})
 ['missing guidance: .agent-rules/core.md']
 >>> check({CORE: "  \n"})
@@ -442,7 +444,7 @@ def _valid_opening(text):
     """Check the two visible opening paragraphs in their own section."""
     lines = [original.strip() for _, original, line, _ in _active_lines(text) if line.strip()]
     heading = "## Required on every task"
-    if lines.count(heading) != 1 or lines.count(REMINDER) != 1:
+    if lines.count(heading) != 1 or " ".join(" ".join(lines).split()).count(REMINDER) != 1:
         return False
     start = lines.index(heading) + 1
     return lines[start:start + 2] == [REMINDER, CORE_READ]

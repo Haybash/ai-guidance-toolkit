@@ -40,7 +40,8 @@ startup diagnostics were not rechecked in this pass.
 
 The maintainer approved a visible reminder under [Required on every task](../../AGENTS.md#required-on-every-task)
 before the core read. It reinforces R01 and R16. The source remains v2.17.0.
-Only local guidance changed. Existing safeguards and required reads still apply.
+Release policy proposals and reviews require both the release procedure and previous decisions.
+Existing safeguards and required reads still apply.
 
 ## Previous adoption and decisions
 

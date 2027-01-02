@@ -903,8 +903,8 @@ guide. The root keeps its full approval and Git safeguards. Add these two
 lines under **File-specific guidance**.
 
 ```markdown
-- **Release** — Before classifying release content, preparing or reviewing a release, adding binary files to the skill folder, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.
-- **Previous decisions** — Before proposing, changing, reviewing or revisiting toolkit rules, workflows, checks or tooling, you must read `.agent-rules/decisions.md`. Reopen a decision only with new information.
+- **Release** — Before planning, preparing or reviewing releases, proposing or reviewing release policy, classifying release content, adding binary files to the skill folder, changing hooks, packaging or licensing, or merging, tagging or pushing, you must read `.agent-rules/release.md`.
+- **Previous decisions** — Before proposing, changing, reviewing or revisiting toolkit rules, release policy, workflows, checks or tooling, you must read `.agent-rules/decisions.md`. Reopen a decision only with new information.
 ```
 
 If a contributor guide already owns releases, keep it and put its required
@@ -929,7 +929,7 @@ protection is gone. These edits to the toolkit example would each fail.
 | Condition | “Prepare a release only when the maintainer explicitly asks for it in the current conversation” | “Prepare a release only when the maintainer asks for it” |
 | Exception | “Release content is every tracked file except the repository-only files listed below” | “Release content is every tracked file” |
 | Approval gate | “Do not commit, merge or push unless asked.” | Line removed because the release guide describes how to push |
-| Required read | “Before classifying release content, preparing or reviewing a release, adding binary files to the skill folder, changing hooks, merging, tagging or pushing, you must read `.agent-rules/release.md`.” | `For releases, see the [release guide](.agent-rules/release.md).` |
+| Required read | “Before planning, preparing or reviewing releases, proposing or reviewing release policy, classifying release content, adding binary files to the skill folder, changing hooks, packaging or licensing, or merging, tagging or pushing, you must read `.agent-rules/release.md`.” | `For releases, see the [release guide](.agent-rules/release.md).` |
 
 Treat a toolkit rule adopted into the file as one unit. Keep its heading and body
 word for word, or move the whole rule to its new owner. Put local text under a

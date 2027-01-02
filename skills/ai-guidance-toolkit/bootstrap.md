@@ -1212,7 +1212,7 @@ paths from the target repository root, even when starting in a subfolder.
    Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within approved scope. Never weaken tests to make a run pass. Keep secrets private. Verify command effects and get the required authorization before destructive actions.
    ```
 
-   Put the reminder before any guidance references. Keep it and the core
+   Put the reminder before any guidance links. Keep it and the core
    read on separate lines exactly as shown. If equivalent wording exists,
    propose moving or consolidating it, preserving stronger requirements.
    Do not move an approval or privacy gate out of sight. Keep

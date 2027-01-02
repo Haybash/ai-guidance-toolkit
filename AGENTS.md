@@ -38,8 +38,8 @@ Resolve paths from the repository root. Stop and report a missing required file.
 - **Guidance maintenance** — You must read `.agent-rules/ai-guidance/maintenance.md` before writing or reviewing agent instructions, skills, project memory, client files or anything under `.agent-rules/`.
 - **Repository layout** — You must read `.agent-rules/layout.md` before proposing or reviewing a layout, placing files or changing directories.
 - **Features** — You must read `.agent-rules/features.md` before planning, designing, implementing, retiring or reviewing features, options or parallel workflows, before choosing files.
-- **Previous decisions** — Before proposing, changing, reviewing or revisiting toolkit rules, workflows, checks, tooling or previously declined or deferred changes, you must read `.agent-rules/decisions.md`.
-- **Release** — Before planning, preparing or reviewing releases or release plans, classifying changes, deciding release scope or revisions, adding binary files to the skill folder, changing hooks, licensing or packaging, or merging, tagging or pushing, you must read `.agent-rules/release.md`.
+- **Previous decisions** — Before proposing, changing, reviewing or revisiting toolkit rules, release policy, workflows, checks, tooling or previously declined or deferred changes, you must read `.agent-rules/decisions.md`.
+- **Release** — Before planning, preparing or reviewing releases or release plans, proposing or reviewing release policy, classifying changes, deciding release scope or revisions, adding binary files to the skill folder, changing hooks, licensing or packaging, or merging, tagging or pushing, you must read `.agent-rules/release.md`.
 
 ## Releases happen only when the maintainer asks
 
