@@ -1,10 +1,12 @@
 """Mutations of an untracked root should fail even when every link still works."""
 
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from smoke import HERE, layout, routes
-from scenarios import assess, cases, prepare
+from smoke import HERE, inventory, layout, routes
+from scenarios import SKILL_GUIDES, assess, cases, prepare
 from test_smoke import fixture
 
 
@@ -97,14 +99,72 @@ class Sections(unittest.TestCase):
         for name, names in expected.items():
             profile = json.loads((HERE / "profiles" / (name + ".json")).read_text())
             language = profile.get("language", "python")
+            available = profile["topics"].keys() | {"testing", "docs", "code", "guidance"}
+            if profile.get("sample_skills"):
+                available.update(SKILL_GUIDES)
             for key in names:
-                case = cases(language)[key]
+                case = cases(language, profile.get("also_read"))[key]
                 self.assertFalse(case.edit)
-                self.assertTrue(set(case.topics) <= profile["topics"].keys() | {"testing", "docs", "code", "guidance"})
+                self.assertTrue(set(case.topics) <= available)
                 self.assertIn("token", case.body.format(value="token"))
+
+    def test_toolkit_routes_require_the_trigger_even_without_a_lock(self):
+        profile = json.loads((HERE / "profiles/toolkit.json").read_text())
+        root = HERE.parents[1]
+        files = {"AGENTS.md": (root / "AGENTS.md").read_text(encoding="utf-8")}
+        for path in (root / ".agent-rules").rglob("*.md"):
+            key = path.relative_to(root).as_posix()
+            if key != layout.LEDGER:
+                files[key] = path.read_text(encoding="utf-8")
+        paths = routes(files, profile)
+        for topic, name, phrase in (
+            ("code", "code", "public contracts"),
+            ("dependencies", "manifest", "manifests"),
+            ("testing", "test", "expected outputs"),
+            ("docs", "docs", "reference documents"),
+            ("guidance", "guidance", "project memory"),
+            ("layout", "layout", "placing files"),
+            ("features", "feature", "before choosing files"),
+        ):
+            with self.subTest(topic=topic):
+                self.assertIn(paths[topic], cases("python")[name].required(paths))
+                changed = files["AGENTS.md"].replace(phrase, "other work")
+                with self.assertRaisesRegex(ValueError, "read trigger: " + topic):
+                    routes({**files, "AGENTS.md": changed}, profile)
+        changed = files["AGENTS.md"].replace("Stop and report a missing required file.", "")
+        with self.assertRaisesRegex(ValueError, "root safeguard"):
+            routes({**files, "AGENTS.md": changed}, profile)
 
 
 class ExtraReads(unittest.TestCase):
+    def test_skill_review_requires_both_guides_without_copying_real_contents(self):
+        profile = json.loads((HERE / "profiles/utility-skills.json").read_text())
+        self.assertTrue(profile["sample_skills"])
+        case = cases("python", profile["also_read"])["skill"]
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in SKILL_GUIDES.values():
+                (root / path).parent.mkdir(parents=True)
+                (root / path).write_text("private example", encoding="utf-8")
+            files = {**fixture(), **inventory(root, sample_skills=True)}
+        options = {"sample_skills": True, "also_read": {"skill": ["rulebook"]}}
+        paths = routes(files, options)
+        required = case.required(paths)
+        self.assertEqual(required, {layout.CORE, paths["docs"], paths["guidance"],
+                                    *SKILL_GUIDES.values()})
+        sample, markers, value, receipt = prepare(files, case, sample_skills=True)
+        self.assertNotIn("private example", str(sample))
+        for path in SKILL_GUIDES.values():
+            self.assertNotIn(Path(case.target).name, path)
+            with self.assertRaisesRegex(ValueError, "skill guides"):
+                routes({**files, path: ""}, options)
+            events = [(False, sample[p]) for p in required - {path}]
+            result = assess(events + [(True, value)], markers, required, value, receipt, value)
+            self.assertEqual(result["incomplete_or_late"], [path])
+        for invalid in ({"sample_skills": 1}, {"sample_skills": True, "topics": {"skills": None}}):
+            with self.assertRaises(ValueError):
+                routes(files, invalid)
+
     def test_trailhead_requires_plan_for_edits_and_features(self):
         profile = json.loads((HERE / "profiles/trailhead.json").read_text())
         scenarios = cases("python", profile["also_read"])

@@ -18,6 +18,11 @@
       "never with GitHub’s merge button",
       "Never move or delete a release tag or edit a released changelog entry.",
       "Deploy only from a release tag, never a branch."
+    ],
+    "File-specific guidance": [
+      "Before work, open every matching file in full, even for a one-line change.",
+      "Resolve paths from the repository root.",
+      "Stop and report a missing required file."
     ]
   },
   "absent_headings": [
@@ -27,6 +32,27 @@
     "One release per batch of changes"
   ],
   "triggers": {
+    "code": [
+      "before designing, editing or reviewing Python, scripts, CLI entry points, public contracts or data formats"
+    ],
+    "dependencies": [
+      "before choosing or acquiring tools or dependencies, deciding runtime support or changing or reviewing packaging, manifests, installation or CI"
+    ],
+    "testing": [
+      "before planning tests, changing or reviewing behavior, refactoring, or editing or reviewing tests, fixtures or expected outputs"
+    ],
+    "docs": [
+      "before writing or reviewing documentation, including READMEs, user guides, reference documents and skill Markdown"
+    ],
+    "guidance": [
+      "before writing or reviewing agent instructions, skills, project memory, client files or anything under `.agent-rules/`"
+    ],
+    "layout": [
+      "before proposing or reviewing a layout, placing files or changing directories"
+    ],
+    "features": [
+      "before planning, designing, implementing, retiring or reviewing features, options or parallel workflows, before choosing files"
+    ],
     "release": [
       "preparing or reviewing releases",
       "changing hooks",

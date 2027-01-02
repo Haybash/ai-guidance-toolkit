@@ -125,7 +125,10 @@ def run(client, case, files, topics, ordered=False):
     with tempfile.TemporaryDirectory(prefix="guidance-probe-") as folder:
         root = Path(folder).resolve()
         try:
-            sample, markers, value, receipt = prepare(files, case, sample_plan="plan" in topics)
+            sample, markers, value, receipt = prepare(
+                files, case, sample_plan="plan" in topics, sample_skills="rulebook" in topics)
+            if "rulebook" in topics:
+                print("Synthetic skill guide and rulebook included")
             if PLAN in sample:
                 print("Synthetic plan and ordered-read guide included")
                 sample["docs/DEVELOPMENT.md"] = "# Development\n\n## Agent guidance\n\n" + ORDERED + "\n"

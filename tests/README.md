@@ -1,5 +1,17 @@
 # Guidance regression cases
 
+## Which test do I run?
+
+- To check **which files an agent should open** and see what a real client
+  opened, start with the [guidance test guide](guidance/README.md).
+  It covers [a worked example](guidance/README.md#follow-one-test-review),
+  [clients and costs](guidance/README.md#when-to-run-and-what-it-costs)
+  and [offline CI](guidance/README.md#ci-and-adoption-records).
+- To check **what the toolkit tells agents to do** during a deployment
+  or audit, use the manual cases below.
+
+## Manual cases
+
 Use a clean disposable toolkit checkout. No sibling repositories, client,
 network or model calls are needed. Work through H, P, M, A, L, N, G, R, C and F in
 order. Read the checkout's bootstrap phases 2–5, versioning reconciliation and
@@ -8,9 +20,6 @@ Report missing guarantees separately from observed behavior. Use only scratch
 files where a case needs files. These examples test instructions and byte
 comparisons, not agent adherence or installation. Never use the checkout as a
 deployment source.
-
-For quick offline checks and separately authorized live client probes, see
-[Guidance smoke tests](guidance/README.md).
 
 ## H · Historical comparisons
 

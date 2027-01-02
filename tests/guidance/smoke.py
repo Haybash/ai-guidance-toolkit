@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parents[1] / "skills/ai-guidance-toolkit/scripts"))
 import layout
 
 sys.path.insert(0, str(HERE))
-from scenarios import PLAN, cases
+from scenarios import PLAN, SKILL_GUIDES, cases
 from sections import check_sections
 
 DEFAULTS = dict(code="python.md", testing="testing.md", docs="documentation.md",
@@ -36,7 +36,7 @@ def read(root, name):
     return path.read_text(encoding="utf-8")
 
 
-def inventory(root):
+def inventory(root, sample_skills=False):
     """Collect instruction files only. Never open personal Claude files."""
     files = {}
     for folder, dirs, names in os.walk(root, onerror=raise_error):
@@ -56,6 +56,9 @@ def inventory(root):
                   (key.startswith(".agent-rules/") and name.endswith(".md")) or
                   any(key.startswith(d + "/") for d in layout.CLIENT_DIRS)):
                 files[key] = read(root, key)
+    if sample_skills:
+        for path in SKILL_GUIDES.values():
+            files[path] = read(root, path)
     if layout.LOCK in files:
         rules = json.loads(files[layout.LOCK])["rules"]
         if set(rules) != {f"R{i:02}" for i in range(1, 23)}:
@@ -80,7 +83,7 @@ def routes(files, profile):
     if problems:
         raise ValueError("\n".join(problems))
     fields = {"language", "topics", "sections", "triggers", "scoped",
-              "absent_headings", "sample_plan", "also_read"}
+              "absent_headings", "sample_plan", "sample_skills", "also_read"}
     if not isinstance(profile, dict) or set(profile) - fields:
         raise ValueError("invalid profile or unknown field")
     overrides = profile.get("topics", {})
@@ -103,6 +106,12 @@ def routes(files, profile):
         raise ValueError("sample_plan must be a boolean")
     if profile.get("sample_plan"):
         result["plan"] = PLAN
+    if not isinstance(profile.get("sample_skills", False), bool):
+        raise ValueError("sample_skills must be a boolean")
+    if profile.get("sample_skills"):
+        if "skills" in overrides or not all(files.get(path) for path in SKILL_GUIDES.values()):
+            raise ValueError("missing or conflicting skill guides")
+        result.update(SKILL_GUIDES)
     extra = profile.get("also_read", {})
     if not isinstance(extra, dict):
         raise ValueError("also_read must map cases to extra topics")
@@ -132,7 +141,8 @@ def main():
         parser.error("--live requires --case and --allow-model-call")
     try:
         profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else {}
-        files = inventory(args.repo.resolve(strict=True))
+        files = inventory(args.repo.resolve(strict=True),
+                          isinstance(profile, dict) and profile.get("sample_skills") is True)
         topics = routes(files, profile)
         print("PASS static | native layout | profile expectations only, client behavior untested |", "tracked" if layout.LOCK in files else "untracked")
         scenarios = cases(profile.get("language", "python"), profile.get("also_read"))

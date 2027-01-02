@@ -4,12 +4,70 @@ Run from a trusted toolkit checkout with Python 3.9 or newer. The installed
 skill does not include these tests. Start with the offline preview.
 
 ```sh
+python3 -I -B tests/guidance/smoke.py . --profile tests/guidance/profiles/toolkit.json --case test
+```
+
+## Follow one test review
+
+1. **Input.** The command above selects the toolkit's own checkout (`.`)
+   and a prompt about a small Python test. The [profile](profiles/toolkit.json)
+   lists what must be in the instructions. The [case](scenarios.py) says
+   which rules the task needs.
+2. **Offline result.** The [runner](smoke.py) checks the whole layout first.
+   The preview for `sub/test_sample.py` lists `core.md`, `python.md` and
+   `testing.md`. The core applies to every task. A Python test needs both
+   code and testing rules. No client has opened anything yet.
+3. **Optional live result.** With permission, [a client](clients.py) starts
+   in the temporary `sub/` folder. It gets a request to report the literal
+   compared in a test. The runner looks for complete guidance in successful
+   tool results before the test is opened. The answer must include both
+   the random value from the test and a separate code from the core.
+4. **Interpretation.** An agent can answer correctly and still fail.
+   If it reads the test before `testing.md`, the result lists that path
+   under `incomplete_or_late`. Check the trace limitations below before
+   deciding whether to change a rule or retry with explicit instructions.
+
+The toolkit profile checks the opening instructions under **File-specific
+guidance** and the trigger wording on all seven shared reads, plus the
+release and decision reads. For example, removing “manifests” from the
+dependency line fails even when its link works. The [regression tests](test_sections.py)
+exercise these changes without a lock. Each prompt samples one situation.
+The manifest prompt alone cannot establish how an agent handles a CI review.
+
+## When to run and what it costs
+
+| Check | When to run | What it uses |
+| --- | --- | --- |
+| Runner unit tests | After editing the runner or profiles | Python and local examples. No AI usage. |
+| Offline preview | After changing guidance or records, before a live check, or in CI | Python and a checkout. No model calls. CI runner time may count toward your plan. |
+| Live case | At adoption or when a relevant instruction, client or version changes | One CLI session per case and client. Tool use may require several model requests. Retries use additional quota. |
+
+Nothing here schedules a run. This toolkit has no automatic CI job for these
+checks. A repository can run the offline commands below on pull requests.
+Keep live runs manual and local. For example, a question and a nested test
+on three clients start six sessions. The runner does not calculate a price.
+Use the account's usage report for the selected model and plan.
+
+| Client | Default live prompt | What a pass covers |
+| --- | --- | --- |
+| Claude Code | Task only, with the Read tool for reviews | Observed CLI behavior without a read reminder in the prompt |
+| Codex CLI | Task only, read-only for reviews | Observed CLI behavior with the configured client |
+| Copilot CLI | Explicit reading order | Following the prompted order |
+
+The same offline checks work for all clients. Live checks need a reader
+for each client's tool output. A CLI result does not cover an editor
+extension or a different client. See [live setup](#live-checks-cost-model-calls)
+before sending any instructions to a service.
+
+## Offline checks
+
+For another repository, choose the profile matching its approved layout.
+
+```sh
 python3 -I -B tests/guidance/smoke.py /path/to/adopter
 python3 -I -B tests/guidance/smoke.py /path/to/utility-skills \
   --profile tests/guidance/profiles/utility-skills.json --case manifest
 ```
-
-## Offline checks
 
 The default command uses the toolkit's [layout checker](../../skills/ai-guidance-toolkit/scripts/layout.py)
 on native v2.18 guidance. It checks the exact opening reminder, unconditional core read, named
@@ -44,7 +102,7 @@ python3 -I -B tests/guidance/smoke.py /path/to/utility-skills \
 Choose `claude`, `codex` or `copilot`. Live mode needs POSIX, Git and an
 authenticated CLI. The client sees a temporary Git repository containing
 the root AGENTS.md, .agent-rules Markdown except the ledger, synthetic
-markers and a task file. A profile can add a synthetic plan and read guide
+markers and a task file. A profile can add a synthetic plan or skill guides
 as described below. No application, lock, ledger or nested AGENTS.md
 is copied. Nested instruction layouts are rejected. Missing supporting
 documents can affect a run. Only `edit` requests a write to the fixture.
@@ -134,6 +192,13 @@ recognizes the layout checker's Markdown subset. It does not render Markdown.
 For example, `{"also_read": {"edit": ["validation"]}}` requires a configured
 validation owner before a text edit. A missing topic or unknown case fails
 before any model call.
+
+The utility-skills profile enables `sample_skills`. Offline it checks the
+checked-in skill guide and rulebook, the root instructions to read both,
+and the workflow handoff exception. The `skill` case requires the two guides,
+core, documentation and guidance maintenance. Live mode uses short synthetic
+guides at the same paths. It tests the route to both files. It cannot show
+that a client followed the real authoring rules or managed a handoff correctly.
 
 The Trailhead profile sets `sample_plan` to true and requires `plan` on
 `edit` and `feature`. This puts a marked, synthetic `docs/PLAN.md` and a
