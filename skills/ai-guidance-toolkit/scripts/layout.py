@@ -11,7 +11,7 @@ Keep any unrelated files out.
 A nonempty result fails the check. The examples use synthetic inputs.
 
 >>> root, topic, nested = "AGENTS.md", ".agent-rules/python.md", "api/AGENTS.md"
->>> required = "## Required on every task\nBefore every task, you must read `.agent-rules/core.md` in full.\n"
+>>> required = "## Required on every task\n" + REMINDER + "\n\n" + CORE_READ + "\n"
 >>> heading = "## File-specific guidance\n"
 >>> maintenance = "Before changing guidance, you must read `" + MAINTENANCE + "`.\n"
 >>> python = "Before editing Python files, you must read [Python](" + topic + ").\n"
@@ -27,6 +27,12 @@ A nonempty result fails the check. The examples use synthetic inputs.
 >>> layout_problems({root: required + heading + maintenance, CORE: "Check scope.",
 ...                  MAINTENANCE: "Keep imports current."}, claude=False)
 []
+>>> for replacement in ("", "Open the link.", "<!-- " + REMINDER + " -->",
+...                     "~~~\n" + REMINDER + "\n~~~", "Only if editing: " + REMINDER,
+...                     REMINDER + "\n" + REMINDER, "See the guide.\n" + REMINDER):
+...     assert check({root: core.replace(REMINDER, replacement)}) == ["invalid opening reminder: AGENTS.md"]
+>>> check({root: core.replace(REMINDER, "").replace(CORE_READ, CORE_READ + "\n" + REMINDER)})
+['invalid opening reminder: AGENTS.md']
 >>> check({CORE: None})
 ['missing guidance: .agent-rules/core.md']
 >>> check({CORE: "  \n"})
@@ -44,7 +50,7 @@ A nonempty result fails the check. The examples use synthetic inputs.
 >>> check({root: "<!--\n" + required + "-->\n" + core[len(required):]})
 ['missing unconditional read: .agent-rules/core.md']
 >>> check({root: required + core})
-['duplicate read: .agent-rules/core.md']
+['duplicate read: .agent-rules/core.md', 'invalid opening reminder: AGENTS.md']
 >>> check({root: core + "Before editing, you must read `.agent-rules/core.md`.\n"})
 ['duplicate read: .agent-rules/core.md']
 >>> check({root: core[len(required):] + "Before editing, you must read `.agent-rules/core.md`.\n"})
@@ -366,6 +372,8 @@ from hashlib import sha256
 from posixpath import basename, dirname, join, normpath
 
 CORE = ".agent-rules/core.md"
+REMINDER = ("A link never proves that a file loaded. Open it. Read adjoining files, "
+            "callers and the documents that refer to the change.")
 CORE_READ = f"Before every task, you must read `{CORE}` in full."
 RECORDS = ".agent-rules/ai-guidance/"
 MAINTENANCE = RECORDS + "maintenance.md"
@@ -428,6 +436,16 @@ def _heading(line, cuts):
     title = line[marker.end():].strip(" \t")
     split = any(not line[i - 1].isspace() and not line[i].isspace() for i in cuts if i < len(line))
     return marker.end(), title if title and not split else None
+
+
+def _valid_opening(text):
+    """Check the two visible opening paragraphs in their own section."""
+    lines = [original.strip() for _, original, line, _ in _active_lines(text) if line.strip()]
+    heading = "## Required on every task"
+    if lines.count(heading) != 1 or lines.count(REMINDER) != 1:
+        return False
+    start = lines.index(heading) + 1
+    return lines[start:start + 2] == [REMINDER, CORE_READ]
 
 
 def _read_targets(root_text):
@@ -579,6 +597,8 @@ def layout_problems(inventory, *, claude, tracked=False, client_dirs=CLIENT_DIRS
     problems.extend("missing read: " + path for path in expected - seen - {CORE})
     if retained_root_sha256 is None and not has_core_read:
         problems.append("missing unconditional read: " + CORE)
+    elif retained_root_sha256 is None and not _valid_opening(files[root]):
+        problems.append("invalid opening reminder: " + root)
 
     shared = {files[path].strip() for path in entries | rules if files.get(path)}
     for path, text in files.items():

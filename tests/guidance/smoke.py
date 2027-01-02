@@ -1,4 +1,4 @@
-"""Offline delivery checks for tracked or untracked native v2.17 layouts."""
+"""Offline delivery checks for tracked or untracked native v2.18 layouts."""
 
 import argparse
 import json

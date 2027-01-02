@@ -852,8 +852,14 @@ shared rules for every task in `.agent-rules/core.md`. Give them one owner.
 Keep scope, test integrity, validation, reporting, safety and documentation
 ownership mandatory for every task.
 
-Near the top of root `AGENTS.md`, under `## Required on every task`, write:
+Near the top of root `AGENTS.md`, before guidance links, begin
+`## Required on every task` with these two lines verbatim, in order.
+Use a separate paragraph for each.
+
+“A link never proves that a file loaded. Open it. Read adjoining files, callers and the documents that refer to the change.”
+
 “Before every task, you must read `.agent-rules/core.md` in full.”
+
 Require this before planning, investigation, edits or review, even for a
 question or a one-line change. Stop and report missing or unreadable required
 guidance. A link, a client import or the existence of a file is not evidence
@@ -1196,6 +1202,8 @@ paths from the target repository root, even when starting in a subfolder.
    ```markdown
    ## Required on every task
 
+   A link never proves that a file loaded. Open it. Read adjoining files, callers and the documents that refer to the change.
+
    Before every task, you must read `.agent-rules/core.md` in full.
    Do this before planning, investigation, edits or review, even for a question or a one-line change.
    Resolve all paths from the repository root. Read consecutive ranges if a view is cut short.
@@ -1204,7 +1212,10 @@ paths from the target repository root, even when starting in a subfolder.
    Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within approved scope. Never weaken tests to make a run pass. Keep secrets private. Verify command effects and get the required authorization before destructive actions.
    ```
 
-   Keep the heading and first sentence on their own lines as shown. Keep
+   Put the reminder before any guidance references. Keep it and the core
+   read on separate lines exactly as shown. If equivalent wording exists,
+   propose moving or consolidating it, preserving stronger requirements.
+   Do not move an approval or privacy gate out of sight. Keep
    the scope, test integrity, privacy and controlled-action reminders
    (R02, R10, R12) visible even in a new project. Match them to the approved
    owners. These reminders never replace full rules or stricter local limits.
@@ -1397,7 +1408,9 @@ files as applicable. Report each failure with its path. A missing input leaves
 the affected check unverified. Follow Phase 4 on failed or unverified moves.
 
 1. Compare root safeguards with the approved requirements and local
-   variations. Fail if one is missing or only linked. Check the unconditional
+   variations. Fail if one is missing or only linked. Check the opening reminder verbatim, once in the root,
+   immediately before the core read. Fail a missing, conditional, misplaced
+   or hidden reminder. Check the unconditional
    core read and its target separately. Fail a conditional, missing or
    duplicate read, an empty group or a complete rule copied into both places.
    Confirm one complete owner per selected rule against the category plan.

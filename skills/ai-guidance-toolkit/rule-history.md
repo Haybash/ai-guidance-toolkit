@@ -20,68 +20,69 @@ it.
 | Rule | Revision | Text SHA-256 | Releases | Text |
 | --- | --- | --- | --- | --- |
 | R01 | 1 | `4a5e14a26fec0e1d38e0e0989cba253b6c6f460994602c8a54affcd22486a501` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0 | [Below](#r01-revision-1-text-4a5e14a26fec) |
-| R01 | 1 | `56772a415c6bc1b7852578fb08e56700ccc20c4c6f1ebca19917025664f7a86f` | 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R01 | 1 | `56772a415c6bc1b7852578fb08e56700ccc20c4c6f1ebca19917025664f7a86f` | 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R02 | 1 | `99c3dfc4bb4eee1eeed592574bc7239cf8b94188099290f3dd16c003fa5c28aa` | 1.0.0, 1.0.1 | [Below](#r02-revision-1-text-99c3dfc4bb4e) |
 | R02 | 2 | `bd502c7dfbbfad86e76790738b138fdbffb6fc096dc18343220ee449ca33efe5` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r02-revision-2-text-bd502c7dfbbf) |
 | R02 | 3 | `990e539665045e88c22812a76a29453c16781c5b42305db4b69036524c8cbc5e` | 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0 | [Below](#r02-revision-3-text-990e53966504) |
-| R02 | 3 | `ee876f2975b3e2280c2705b297a151fdbbf78cac9f6789813f317dc3371052b4` | 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R02 | 3 | `ee876f2975b3e2280c2705b297a151fdbbf78cac9f6789813f317dc3371052b4` | 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R03 | 1 | `6382c60cb93c40453ce1627e7a563231021d93442ea95abfffeffc99d2358583` | 1.0.0, 1.0.1 | [Below](#r03-revision-1-text-6382c60cb93c) |
 | R03 | 2 | `dd6ff14dfb4bd79467fabe1d2979e824e0bbafa04c04ff978fc3ca0a85f8c0b3` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0 | [Below](#r03-revision-2-text-dd6ff14dfb4b) |
 | R03 | 3 | `c045859bf84f743d0f9d78aeaa1774c9238359b188aca061194703d1eebe07b3` | 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0 | [Below](#r03-revision-3-text-c045859bf84f) |
-| R03 | 3 | `71f6c9df625c1829df526dcf56cbf6cd3aa8a4034cec56a7fd8f52316c27facd` | 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R03 | 3 | `71f6c9df625c1829df526dcf56cbf6cd3aa8a4034cec56a7fd8f52316c27facd` | 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R04 | 1 | `1991fb30eaf9f580561aad5d68f4176fe0ab68e2e174c92a5095e9824c5169b3` | 1.0.0, 1.0.1 | [Below](#r04-revision-1-text-1991fb30eaf9) |
 | R04 | 2 | `6b6cbd4fd65e04fad1fcdfcef616a9b4834c6ee24fbe877b46e6fb9c6a461a2d` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r04-revision-2-text-6b6cbd4fd65e) |
 | R04 | 3 | `647de71680c9f801d7adf5a8ad329063dd78f7479033e374b9c068f927a7a7bb` | 2.1.0, 2.1.1, 2.2.0 | [Below](#r04-revision-3-text-647de71680c9) |
 | R04 | 4 | `396d7a98ac663f009ba9272367d7566d810f12ddd68bd4c9633388c7de0907be` | 2.3.0 | [Below](#r04-revision-4-text-396d7a98ac66) |
 | R04 | 5 | `1171e25517ab4f0409bd9f2556441df177f24ddb24c58dbe7875830cdd6d7f7e` | 2.4.0, 2.5.0, 2.6.0, 2.7.0 | [Below](#r04-revision-5-text-1171e25517ab) |
-| R04 | 6 | `8dea9372e15fd9352115979097f482dc8cc5bfb15e2a177699ecf7900762d6ed` | 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R04 | 6 | `8dea9372e15fd9352115979097f482dc8cc5bfb15e2a177699ecf7900762d6ed` | 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R05 | 1 | `d12ecd22df5f7aae25408e82df9871c4904c9c1119f3617b076b65f51f6107ca` | 1.0.0, 1.0.1 | [Below](#r05-revision-1-text-d12ecd22df5f) |
-| R05 | 2 | `96790b1d40ac2c2c3d42dbe3c1af61d48a2cfb325c1aa01aca358b5cbe2fb94d` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R05 | 2 | `96790b1d40ac2c2c3d42dbe3c1af61d48a2cfb325c1aa01aca358b5cbe2fb94d` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R06 | 1 | `6ec24d5e7adda1f40b6748cf82d467caeeb0ce29649f90b6ff719ab89d03e4e4` | 1.0.0, 1.0.1 | [Below](#r06-revision-1-text-6ec24d5e7add) |
-| R06 | 2 | `405fc7213c1f8d079fdd9f512c888f2cbd1cc4122668aeddc919a64de99b1052` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R07 | 1 | `7efe2da8dcb67217650c32f0ceb69882949f139f5e8ce0615c4c7841e3695810` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R06 | 2 | `405fc7213c1f8d079fdd9f512c888f2cbd1cc4122668aeddc919a64de99b1052` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R07 | 1 | `7efe2da8dcb67217650c32f0ceb69882949f139f5e8ce0615c4c7841e3695810` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R08 | 1 | `e4375933b6709af1192eed8bef1b5217637e154eb1abce07d8b4c46440c48e3a` | 1.0.0, 1.0.1 | [Below](#r08-revision-1-text-e4375933b670) |
-| R08 | 2 | `2d84ca5466032afff2e8fd40a0d372b55a2b0953180e6b7cdd3eeb20e831a158` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R08 | 2 | `2d84ca5466032afff2e8fd40a0d372b55a2b0953180e6b7cdd3eeb20e831a158` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R09 | 1 | `c9f49a91abc95effbbc0b0a2d25e832be75d4a371ebb5975d35c7208ed6a1c84` | 1.0.0, 1.0.1 | [Below](#r09-revision-1-text-c9f49a91abc9) |
 | R09 | 2 | `f150090b636141aae8802fc4489e6ee52677a1f1697b4034f5218a015c816601` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r09-revision-2-text-f150090b6361) |
 | R09 | 3 | `157d5efda1f93718736ea8bd56ea82ebee2d8e96546d11284b8cc24753916883` | 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0 | [Below](#r09-revision-3-text-157d5efda1f9) |
-| R09 | 4 | `bd5274f6cc4040983a30b50ce21b78c1ef116748c95856512ba31af650c19ec1` | 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R09 | 4 | `bd5274f6cc4040983a30b50ce21b78c1ef116748c95856512ba31af650c19ec1` | 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R10 | 1 | `3f426f2d63b37009444c68a7b328415d9f7f0519f00f8d16cc8e84c19eea7075` | 1.0.0, 1.0.1 | [Below](#r10-revision-1-text-3f426f2d63b3) |
 | R10 | 2 | `4cbcf17de57191f6485d151a166161d60e2d169a00db8700d3b6e06c4748121c` | 1.1.0, 1.2.0, 2.0.0 | [Below](#r10-revision-2-text-4cbcf17de571) |
 | R10 | 3 | `85b48d2fbc5f20cf455399c3f21042016d2dbc36e5ba9294021d3ba5a482dea4` | 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0 | [Below](#r10-revision-3-text-85b48d2fbc5f) |
-| R10 | 4 | `c75e6eb1b1bef67962b83b8a94e30e5d110241849224a39fa758fbe704590321` | 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R10 | 4 | `c75e6eb1b1bef67962b83b8a94e30e5d110241849224a39fa758fbe704590321` | 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R11 | 1 | `9b40119c5ca788bd6f178783b3a00604fa6584f3739622ab605cced40abe5e99` | 1.0.0, 1.0.1 | [Below](#r11-revision-1-text-9b40119c5ca7) |
-| R11 | 2 | `d2ebe115d34c32a9f6c76cc22312d3679aa063f5446845c977f9d457944f7af2` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R11 | 2 | `d2ebe115d34c32a9f6c76cc22312d3679aa063f5446845c977f9d457944f7af2` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R12 | 1 | `90c090cc7d6f19b81d7441c3358e5c9ca10df2f5d45d39f40a396f4d7ed9dc20` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0 | [Below](#r12-revision-1-text-90c090cc7d6f) |
-| R12 | 2 | `2504c968f7a013849521f6bdf6993877c70ef17677c068b5dcdca791cb5293bb` | 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R12 | 2 | `2504c968f7a013849521f6bdf6993877c70ef17677c068b5dcdca791cb5293bb` | 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R13 | 1 | `62883605df66028ebc34917950eaa5dcb43ceb33c806989f9cf3a76493482097` | 1.0.0, 1.0.1 | [Below](#r13-revision-1-text-62883605df66) |
-| R13 | 2 | `6b69f715b9e4bdf76d0babbc1c517ef1d45160cf492fde2a7a24178bf0eb2e74` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R13 | 2 | `6b69f715b9e4bdf76d0babbc1c517ef1d45160cf492fde2a7a24178bf0eb2e74` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R14 | 1 | `cee53e090aaa12f31410ecd713daef61e89690d773d899a229fda3c0c07788b4` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0 | [Below](#r14-revision-1-text-cee53e090aaa) |
 | R14 | 2 | `a79e01e2719398af067b4c317c9d273a62fcc902ebf6daaa4a53c5b71c9029c3` | 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0 | [Below](#r14-revision-2-text-a79e01e27193) |
 | R14 | 3 | `4b26454dd50c48cb60d746960e45114eb8d6baf75a906c1419868b8ad7d937fb` | 2.15.0, 2.16.0 | [Below](#r14-revision-3-text-4b26454dd50c) |
-| R14 | 4 | `9eb0bc23fbb7007d38c07a52d56301ec8c8ff6c5d0a6a90915b9a141c459cbbf` | 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R14 | 4 | `9eb0bc23fbb7007d38c07a52d56301ec8c8ff6c5d0a6a90915b9a141c459cbbf` | 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R15 | 1 | `ab34203b22623f0d75b71023454ec085b8214db0adcc44a44d87e5f2430509f7` | 1.0.0, 1.0.1, 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0 | [Below](#r15-revision-1-text-ab34203b2262) |
 | R15 | 2 | `b88e983a83124e2730cae47d19ca11f20ea8d147ff4a46195c17d7ff0d377137` | 2.8.0 | [Below](#r15-revision-2-text-b88e983a8312) |
 | R15 | 3 | `94c567f8e4f3039ccbbd5fbb44bd71ea8e260ac8d70bc51dc34d49faee0f2f79` | 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0 | [Below](#r15-revision-3-text-94c567f8e4f3) |
 | R15 | 3 | `a7dc29d243be50d2d4a81e02ae3387b1ea02912f0664dc509f1d7eb79c657ec2` | 2.14.0 | [Below](#r15-revision-3-text-a7dc29d243be) |
-| R15 | 4 | `63498cf9cb9011a08ce2b26f1de40d0d793f4c3c767baa01327d220431e89c96` | 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R15 | 4 | `63498cf9cb9011a08ce2b26f1de40d0d793f4c3c767baa01327d220431e89c96` | 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R16 | 1 | `0ac0ddddd6ba53b68a618fba70cc8c8e162afa19a3e05c1cedd86e485f60d4cf` | 1.0.0, 1.0.1, 1.1.0 | [Below](#r16-revision-1-text-0ac0ddddd6ba) |
 | R16 | 2 | `0dad8fc3753bbe1ec7460c9405fdefb1d9e3d6bc32d31d3925ed3c3b0aa82d2e` | 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0 | [Below](#r16-revision-2-text-0dad8fc3753b) |
 | R16 | 3 | `b66adf5a12551850541e18623637bb2cad7405a3d3d90c04756681819650b6cf` | 2.10.0 | [Below](#r16-revision-3-text-b66adf5a1255) |
 | R16 | 4 | `7d8b0d1af42054be60b2ee17b0489253d0ca45c458b2d1c8ad1118f7259768f5` | 2.11.0, 2.12.0, 2.13.0, 2.14.0 | [Below](#r16-revision-4-text-7d8b0d1af420) |
 | R16 | 5 | `17afc6236b69d341bfb8b4c2735600c0eefed2668bc584bd929f674b3fa75e7f` | 2.15.0, 2.16.0 | [Below](#r16-revision-5-text-17afc6236b69) |
-| R16 | 6 | `342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641` | 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R16 | 6 | `342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641` | 2.17.0 | [Below](#r16-revision-6-text-342b98d64bbb) |
+| R16 | 7 | `72fed5f9accdfba5cdbfc47c1ca3561db5424ab7b457dc0a36aec298a5ecf549` | 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R17 | 1 | `b92094b57cbc3037f50b98b7f536b19344185489d90902f2e5716bb432ca23f2` | 1.0.0, 1.0.1 | [Below](#r17-revision-1-text-b92094b57cbc) |
-| R17 | 2 | `b14661960daad678cbaffab75dac7cc71632186ba914af6d090b2f1489848994` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R17 | 2 | `b14661960daad678cbaffab75dac7cc71632186ba914af6d090b2f1489848994` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R18 | 1 | `4ef847716c72c73a1a3d2e67fa949b20bcb3122525df1ca71d7393fd7211638e` | 1.0.0, 1.0.1 | [Below](#r18-revision-1-text-4ef847716c72) |
 | R18 | 2 | `5e82d81ba7a4bd0ff17f2b19936c13eeb050a2f29a6db83907c349a76f421e08` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0 | [Below](#r18-revision-2-text-5e82d81ba7a4) |
 | R18 | 3 | `2241940e2f420c565e1d9f60990b022a2c97da9fb94f59a9152cec5c62fc8a1a` | 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0 | [Below](#r18-revision-3-text-2241940e2f42) |
-| R18 | 3 | `a9b79619bc7aef08cdb13ec2007afcd25e31f9c29cc9f3ecb4188d7b6d7903ca` | 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R19 | 1 | `6aedb6be6a471d4e80bf41b5c0857b45b028427ed335dc57c4a5982bc8be7d99` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R20 | 1 | `0e4e4ff397dedcb721b66091791dd5744bb8136f4f3db9343b11ee8b0a833697` | 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R18 | 3 | `a9b79619bc7aef08cdb13ec2007afcd25e31f9c29cc9f3ecb4188d7b6d7903ca` | 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R19 | 1 | `6aedb6be6a471d4e80bf41b5c0857b45b028427ed335dc57c4a5982bc8be7d99` | 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R20 | 1 | `0e4e4ff397dedcb721b66091791dd5744bb8136f4f3db9343b11ee8b0a833697` | 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0, 2.8.0, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 | R21 | 1 | `5f979e0a450aaec25f82e75638dbfe17aa6985a6f8f11b918009e9730e715e4d` | 2.13.0, 2.14.0 | [Below](#r21-revision-1-text-5f979e0a450a) |
-| R21 | 2 | `efbc1af952f0bfb956c5fd2e5dd51dff8505be7d91e40eb660b026b10f7404da` | 2.15.0, 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
-| R22 | 1 | `dd1c3fc0cad780a1e6ec879961e6fc99aa81ad3e61d2001c1f451d31a605d2de` | 2.16.0, 2.17.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R21 | 2 | `efbc1af952f0bfb956c5fd2e5dd51dff8505be7d91e40eb660b026b10f7404da` | 2.15.0, 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
+| R22 | 1 | `dd1c3fc0cad780a1e6ec879961e6fc99aa81ad3e61d2001c1f451d31a605d2de` | 2.16.0, 2.17.0, 2.18.0 | Current, in [bootstrap.md](bootstrap.md) |
 
 ## R01 revision 1, text 4a5e14a26fec
 
@@ -1027,6 +1028,86 @@ folders and a nested `AGENTS.md` for rules limited to one folder. Keep this
 maintenance rule in `.agent-rules/ai-guidance/maintenance.md`. Keep adoption
 records separate. Under **File-specific guidance** in root `AGENTS.md`, give
 each rule file in `.agent-rules/` and each nested `AGENTS.md` its own “must read”
+line naming the action, affected files and exact repository-relative path
+in backticks or as a link destination. Require all matching reads before
+work, even for a one-line change.
+
+Tell required reads apart from optional navigation. A required read names the
+action, its scope and the exact path, and says “must read”. Put one for another
+owner, such as a release procedure, beside the root rule it supports. A link
+that only helps someone find a file never replaces a required read.
+
+When you move or shorten guidance, separate locations from obligations. Keep
+each obligation complete, with its trigger, conditions, exceptions, approval
+gates and required reads, where agents see it before the work it governs.
+Compare the result with the source. Working links do not show that a
+requirement survived. Leave conflicts and unclear ownership for a decision.
+
+Treat memory files the repository maintains for agents as part of its guidance.
+Personal, user-global and provider-managed memory is outside this rule. Do not
+require a new memory file. Before persisting anything, name the future decision
+it will improve, then update the owner of that topic. Deliver detail for one
+feature through a scoped read. Keep temporary task steps and session
+observations in the task or session, and completed work in the task history.
+Changes belong in the changelog or version control. Keep the reasons behind
+current decisions in the decision record or beside the rule. Record a temporary
+exception with its owner, reason and the condition that ends it.
+
+When a feature or rule changes, review the instructions and project memory it
+affects. Look for duplicate and superseded entries. Keep essential reminders,
+critical warnings, supported migrations, active exceptions, adoption history
+and approvals. Show the evidence and get approval before removing an entry, and
+check that required reads survive. Keep it if its authority or use is uncertain.
+Do not set length targets or remove entries automatically.
+
+Root `AGENTS.md` is the one shared entry point for every client by default. Add
+or keep a client file only where a client recorded in the root needs it, for
+example because it cannot discover `AGENTS.md` or has instructions of its own.
+Selecting a client is not a reason. Record each exception beside the client list
+with the client and mode, the affected workflow, the reason and how it was
+verified. Where a client needs an import, keep one minimal import beside each
+`AGENTS.md`, such as `@AGENTS.md` on its own line in `CLAUDE.md`. If neither
+discovery nor imports work, require explicit reading or attachment and state the
+limit. Native discovery never replaces a required read.
+
+Keep client-only instructions in their own files. Never copy or symlink shared
+rules into client folders. Optional task instructions can point to shared
+detail. Keep critical rules in the root even when a task has its own trigger.
+When moving shared text out of client files, keep its wording, scope,
+exclusions and triggers. Leave the source in place while scopes conflict or the
+new delivery is unverified. Removing it needs approval.
+
+Rely on native discovery and imports only where verified. Discovery, inclusion
+and compliance are different: links, filenames and valid frontmatter do not prove
+loading or adherence. Test actual clients/scopes when feasible and report limits.
+Instructions guide behavior; they are not deterministic enforcement, universal
+autocomplete settings or substitutes for review, permissions and existing gates.
+
+## R16 revision 6, text 342b98d64bbb
+
+Releases: 2.17.0. Text SHA-256: `342b98d64bbb9a9ffcd1674a77795bc9f4eb3f9becaf6a4ec1f90df9ae340641`.
+
+### R16 — Effective, agent-aware instruction delivery
+
+Keep root `AGENTS.md` focused on entry points, required reads and safeguards
+agents must see even if a read fails. Keep those safeguards in full there,
+including critical local variations and approval boundaries. Put the complete
+shared rules for every task in `.agent-rules/core.md`. Give them one owner.
+Keep scope, test integrity, validation, reporting, safety and documentation
+ownership mandatory for every task.
+
+Near the top of root `AGENTS.md`, under `## Required on every task`, write:
+“Before every task, you must read `.agent-rules/core.md` in full.”
+Require this before planning, investigation, edits or review, even for a
+question or a one-line change. Stop and report missing or unreadable required
+guidance. A link, a client import or the existence of a file is not evidence
+of a complete read. Verify this route before moving existing rules.
+
+Keep one owner for each shared detail. Use `.agent-rules/<topic>.md` across
+folders and a nested `AGENTS.md` for rules limited to one folder. Keep this
+maintenance rule in `.agent-rules/ai-guidance/maintenance.md`. Keep adoption
+records separate. Under **File-specific guidance** in root `AGENTS.md`, give
+each scoped rule file in `.agent-rules/` and each nested `AGENTS.md` its own “must read”
 line naming the action, affected files and exact repository-relative path
 in backticks or as a link destination. Require all matching reads before
 work, even for a one-line change.

@@ -18,7 +18,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         }
       ],
       "checked_on": "2027-01-01"
@@ -42,7 +42,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         }
       ],
       "checked_on": "2027-01-01"
@@ -179,7 +179,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         }
       ],
       "checked_on": "2027-01-01"
@@ -208,7 +208,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         },
         {
           "path": ".agent-rules/release.md",
@@ -237,7 +237,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         },
         {
           "path": ".agent-rules/release.md",
@@ -261,7 +261,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         }
       ],
       "checked_on": "2027-01-01"
@@ -280,7 +280,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         }
       ],
       "checked_on": "2027-01-01"
@@ -328,7 +328,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         },
         {
           "path": ".agent-rules/decisions.md",
@@ -357,7 +357,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         },
         {
           "path": ".agent-rules/release.md",
@@ -401,7 +401,7 @@
         {
           "path": "AGENTS.md",
           "section": "Required on every task",
-          "sha256": "be339d7c922d0fecc9073eeb3406136d802bcf66c7464b283c3b7531f8b1ff96"
+          "sha256": "bca83e1ec15af446f779e79cc18d0d712c652c9c78ef989c425bb672b759a712"
         },
         {
           "path": ".agent-rules/release.md",

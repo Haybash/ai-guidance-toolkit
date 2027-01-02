@@ -9,7 +9,7 @@ from smoke import DEFAULTS, inventory, layout, read, routes
 
 def fixture():
     files = {layout.CORE: "Always."}
-    lines = ["## Required on every task", layout.CORE_READ, "## File-specific guidance"]
+    lines = ["## Required on every task", layout.REMINDER, layout.CORE_READ, "## File-specific guidance"]
     for name, filename in DEFAULTS.items():
         path = ".agent-rules/" + filename
         lines.append(f"- Before {name}, you must read `{path}`.")
@@ -26,6 +26,17 @@ class Offline(unittest.TestCase):
             broken = files["AGENTS.md"].replace(layout.CORE_READ, line)
             with self.assertRaisesRegex(ValueError, "core.md"):
                 routes({**files, "AGENTS.md": broken}, {})
+
+    def test_reminder_is_exact_and_precedes_core(self):
+        files = fixture()
+        expected = ("A link never proves that a file loaded. Open it. Read adjoining files, "
+                    "callers and the documents that refer to the change.")
+        self.assertEqual(layout.REMINDER, expected)
+        for replacement in ("", "Open linked files.", "<!-- " + expected + " -->",
+                            expected + "\n" + expected, "If editing, " + expected):
+            changed = files["AGENTS.md"].replace(expected, replacement)
+            with self.assertRaisesRegex(ValueError, "opening reminder"):
+                routes({**files, "AGENTS.md": changed}, {})
 
     def test_missing_owner_or_read(self):
         files = fixture()

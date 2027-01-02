@@ -14,6 +14,22 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.18.0 — 2027-01-01 — visible read reminder and whole-root review
+
+- R16 revision 7 requires a verbatim reminder before the unconditional core
+  read in root `AGENTS.md`. A link alone cannot show that an agent opened
+  the file or inspected related code and documents.
+- Bootstrap revision 20 and deployment guide revision 14 review every local
+  section during setup and updates. Keep immediate safeguards visible.
+  Give procedures and prior decisions specific read triggers. Reuse existing
+  owners and check for lost conditions, duplicates and stale references.
+  The layout checker now checks the reminder and its position. The maintainer
+  reference in versioning was clarified without changing that workflow.
+- Existing adopters should reconcile R16, including any local reminder, and
+  verify the opening block and matching reads. Preserve stronger wording and
+  obtain approval before moving or removing existing instructions. A passing
+  layout check cannot prove client adherence. No lock schema change.
+
 ## 2.17.0 — 2027-01-01 — required core reads and deployment categories
 
 - R14 revision 4 and R16 revision 6 separate the complete rules for every

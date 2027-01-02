@@ -36,6 +36,12 @@ retry passed. Some trials opened additional topics.
 These were tool-output checks with synthetic tasks. Other clients and
 startup diagnostics were not rechecked in this pass.
 
+## Opening referenced files · 2027-01-01
+
+The maintainer approved a visible reminder under [Required on every task](../../AGENTS.md#required-on-every-task)
+before the core read. It reinforces R01 and R16. The source remains v2.17.0.
+Only local guidance changed. Existing safeguards and required reads still apply.
+
 ## Previous adoption and decisions
 
 The following records describe the earlier delivery. The current entry

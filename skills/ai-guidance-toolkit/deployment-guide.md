@@ -473,10 +473,12 @@ does not create it. Name it in your reply if you want it.
 The root is the entry point. Keep local safety limits and approvals visible
 even if the next read fails. Put the full shared rules for every task in
 `.agent-rules/core.md`. Near the top of root `AGENTS.md`, use this heading
-and first sentence exactly.
+and both opening paragraphs exactly, before links to guidance.
 
 ```markdown
 ## Required on every task
+
+A link never proves that a file loaded. Open it. Read adjoining files, callers and the documents that refer to the change.
 
 Before every task, you must read `.agent-rules/core.md` in full.
 Do this before planning, investigation, edits or review, even for a question or a one-line change.
@@ -486,7 +488,7 @@ Open every matching topic below too. Stop and report any missing or unreadable r
 Guardrails from [the core](.agent-rules/core.md) apply immediately. Stay within approved scope. Never weaken tests to make a run pass. Keep secrets private. Verify command effects and get the required authorization before destructive actions.
 ```
 
-Keep the first sentence on its own line. Keep the R02, R10 and R12
+Keep each opening paragraph on one line. Keep the R02, R10 and R12
 reminders visible alongside any stronger local safeguards. Check reminders
 against their approved owners. They never replace the complete rules.
 The separate file keeps the entry point short. It still costs a read on
@@ -643,6 +645,8 @@ Selected clients: Claude Code CLI, Codex CLI, Copilot CLI.
 
 ## Required on every task
 
+A link never proves that a file loaded. Open it. Read adjoining files, callers and the documents that refer to the change.
+
 Before every task, you must read `.agent-rules/core.md` in full.
 Do this before planning, investigation, edits or review, even for a question or a one-line change.
 Resolve all paths from the repository root. Read consecutive ranges if a view is cut short.
@@ -782,8 +786,10 @@ yourself. This option checks nothing else about the folder.
 
 Treat any returned problem or error as a failed check, except a result for a
 personal `CLAUDE.local.md`, which goes to its owner.
-The checker expects the exact unconditional sentence under the every-task
-heading and a nonempty core file. Older layouts can fail this new check.
+The checker expects the exact reminder followed by the unconditional read
+under the every-task heading and a nonempty core file. Check by inspection
+that the block precedes guidance links and that earlier wording elsewhere
+has been reconciled. Older layouts can fail this new check.
 Report the difference against the approved release before proposing a move.
 If the maintainer approves retaining the previous full root because the
 new delivery failed or could not be verified, defer the affected R14 and
@@ -818,7 +824,7 @@ Sort each passage by when it must be seen, not by its length.
 | A rule for some files or one folder | Its scoped owner, with a “must read” line in the root |
 | A procedure for one kind of work | An existing topic guide with a required read beside the root safeguard, or an agent-only rule file with its read under File-specific guidance |
 | Prior decisions and rejected proposals | The decision record, required before reopening a decision. Keep current limits visible |
-| A location | The repository index, with one optional link |
+| A location | The repository index, with one optional link. Reconcile any temporary navigation file with the index and preserve distinct instructions at their owners |
 | Empty placeholders or obsolete advice | Propose removal after checking for active instructions, approvals and inbound links |
 
 These examples show proposed results. They approve no change to either project.
@@ -965,7 +971,7 @@ A review proposes these changes. Removing an entry needs approval. See a
 
 Use [R21](bootstrap.md#r21--repository-layout) for placement decisions.
 These example trees show selected paths relative to the repository root.
-Each starts with the mandatory core read. The trees omit maintenance and records.
+Each starts with the reminder and mandatory core read. The trees omit maintenance and records.
 Follow the links described below from each project's README. Omit the
 roadmap and its link when the project has none.
 

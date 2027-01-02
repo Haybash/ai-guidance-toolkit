@@ -7,6 +7,8 @@ repositories that use the toolkit. The toolkit's skill folder is
 
 ## Required on every task
 
+A link never proves that a file loaded. Open it. Read adjoining files, callers and the documents that refer to the change.
+
 Before every task, you must read `.agent-rules/core.md` in full.
 Do this before planning, investigation, edits or review, even for a question or a one-line change.
 Resolve all paths from the repository root. Read consecutive ranges if a view is cut short.

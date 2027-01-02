@@ -12,7 +12,7 @@ python3 -I -B tests/guidance/smoke.py /path/to/utility-skills \
 ## Offline checks
 
 The default command uses the toolkit's [layout checker](../../skills/ai-guidance-toolkit/scripts/layout.py)
-on native v2.17 guidance. It checks the unconditional core read, named
+on native v2.18 guidance. It checks the exact opening reminder, unconditional core read, named
 topic paths and any tracked owner digests. It also lists expected routes.
 An explicit profile can check visible safeguards, trigger wording and
 misplaced procedures against expectations independent of the checkout.
@@ -23,8 +23,11 @@ to a manifest-only review. No model, network, or adopter code runs.
 Use a trusted checkout without concurrent edits. The inventory skips Git,
 node_modules, Python caches, .venv and Claude worktrees. It rejects linked
 guidance files, personal Claude overrides and files over 2 MB. It handles
-Markdown lock owners, the 22 v2.17 rule decisions and native discovery.
-Import-based layouts need a separate check.
+Markdown lock owners, the 22 v2.18 rule decisions and native discovery.
+Import-based layouts need a separate check. A v2.17 layout without the
+new opening reminder fails this version. Compare that result with the
+approved baseline before proposing an update. A reminder alone does not
+establish that an adopter has reconciled the full v2.18 release.
 
 ## Live checks cost model calls
 
