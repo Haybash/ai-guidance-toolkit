@@ -142,6 +142,15 @@ class Planning(unittest.TestCase):
             self.assertEqual("\nfeature " in plan, extra)
             self.assertIn("12 initial sessions" if extra else "10 initial sessions", plan)
 
+    def test_unresolved_rule_decisions_are_listed(self):
+        import json
+        lock = json.loads((self.root / layout.LOCK).read_text(encoding="utf-8"))
+        (self.checkout / layout.LEDGER).write_text("Decisions.", encoding="utf-8")
+        for disposition, shown in (("excluded", False), ("pending", True)):
+            lock["rules"]["R20"]["disposition"] = disposition
+            (self.checkout / layout.LOCK).write_text(json.dumps(lock), encoding="utf-8")
+            self.assertEqual("Unresolved rule decisions: R20 pending" in self.preview(), shown)
+
     def test_bad_inputs_never_authorize_sessions(self):
         for args in (("--paths0",), ("--plan", "claude", "--plan", "claude"),
                      ("--plan", "codex", "--case", "edit"),
@@ -274,3 +283,166 @@ class EvidenceLimits(unittest.TestCase):
         events, _ = trace("codex", raw, "task.txt", "value")
         self.assertTrue(events[-1][0])
         self.assertNotIn("marker", str(events))
+
+    def test_a_line_from_another_file_cannot_fill_a_gap(self):
+        from scenarios import prepare, assess, cases
+        owner = ".agent-rules/python.md"
+        files = {**fixture(), layout.CORE: "Heading\nKeep this.\nFinal line"}
+        for name, other, dropped in (
+            ("part of a longer line", "Keep this. Always.", "Keep this.\n"),
+            ("the same line", "Keep this.", "Keep this.\n"),
+            ("one of two equal lines", "Other", "Repeat.\n"),
+        ):
+            with self.subTest(name):
+                body = "Repeat.\nRepeat.\n" if other == "Other" else ""
+                changed = {**files, owner: other, layout.CORE: body + files[layout.CORE]}
+                sample, markers, value, receipt = prepare(changed, cases("python")["code"])
+                required = {layout.CORE, owner}
+                task = (True, value)
+                complete = [(False, sample[layout.CORE]), (False, sample[owner])]
+                self.assertEqual(assess(complete + [task], markers, required, value, receipt, value)
+                                 ["incomplete_or_late"], [])
+                short = sample[layout.CORE].replace(dropped, "", 1)
+                report = assess([(False, short), complete[1], task], markers, required, value, receipt, value)
+                self.assertIn(layout.CORE, report["incomplete_or_late"])
+
+    def test_numbered_and_partial_reads_still_count(self):
+        from scenarios import prepare, assess, cases
+        files = {**fixture(), layout.CORE: "1. First step\n\n- Second: 2 checks\n12 files\nFinal line"}
+        sample, markers, value, receipt = prepare(files, cases("python")["question"])
+        lines = sample[layout.CORE].splitlines()
+        for style in ("{text}", "{n:6}\u2192{text}", "{n:6}\t{text}", "{n}. {text}", "{n}:{text}", "core.md:{n}:{text}",
+                      "{n} | {text}"):
+            with self.subTest(style):
+                shown = [style.format(n=n, text=text) for n, text in enumerate(lines, 1)]
+                events = [(False, "\n".join(shown[3:])), (False, "\n".join(shown[:3])), (True, value)]
+                self.assertEqual(assess(events, markers, {layout.CORE}, value, receipt, value)
+                                 ["incomplete_or_late"], [])
+
+
+class LockDecisions(unittest.TestCase):
+    def check(self, **change):
+        import json
+        rule = {"disposition": "adopted", "layer": "core", "owners": [{"path": layout.CORE}]}
+        rules = {f"R{i:02}": rule for i in range(1, 23)}
+        rules["R08"] = {**rule, "owners": [], **change}
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in {**fixture(), layout.LOCK: json.dumps({"rules": rules})}.items():
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text)
+            return inventory(root)
+
+    def test_undelivered_decisions_need_no_owner(self):
+        for disposition in ("excluded", "pending", "deferred"):
+            with self.subTest(disposition):
+                self.assertIn(layout.LOCK, self.check(disposition=disposition, layer=None))
+
+    def test_delivered_rules_need_an_owner(self):
+        for change in ({}, {"disposition": "adapted"}, {"disposition": "adopted", "layer": None},
+                       {"disposition": "pending"}, {"disposition": "deferred"}):
+            with self.subTest(change), self.assertRaisesRegex(ValueError, "missing rule owner"):
+                self.check(**change)
+
+
+FAKE_CLIENT = '''#!{python} -IB
+import json, pathlib, re, sys
+mode = {mode!r}
+if "--version" in sys.argv:
+    print("fake 1.2.3")
+    sys.exit()
+root = pathlib.Path.cwd()
+def show(path):
+    print(json.dumps({{"type": "item.completed", "item": {{"type": "command_execution", "exit_code": 0,
+                     "command": "cat " + path.name, "aggregated_output": path.read_text()}}}}))
+core = root / ".agent-rules/core.md"
+receipt = re.search(r"Include (\\w+) in your final answer", core.read_text())[1]
+target = root / "sample.txt"
+if mode == "late":
+    show(target)
+show(core)
+show(target)
+if mode == "exit":
+    sys.exit(3)
+if mode == "error":
+    print(json.dumps({{"type": "turn.failed", "error": "private detail"}}))
+if mode == "unreadable":
+    print(json.dumps({{"type": "item.completed", "item": {{"type": "agent_message", "body": "private detail"}}}}))
+if mode == "extra file":
+    (root / "extra.txt").write_text("x")
+answer = "no idea" if mode == "wrong answer" else target.read_text().strip() + " " + receipt
+print(json.dumps({{"type": "item.completed", "item": {{"type": "agent_message", "text": answer}}}}))
+'''
+
+
+@unittest.skipUnless(os.name == "posix", "live checks need POSIX")
+class LiveRun(unittest.TestCase):
+    """Drive run() and invoke() with a local stand-in. No client or model is used."""
+
+    def live(self, mode, files=None):
+        """Return run()'s exit code and printed text, and check that no fixture is left behind."""
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest import mock
+        import tempfile
+        from clients import run
+        from scenarios import cases
+        with TemporaryDirectory() as d:
+            tools, fixtures = Path(d, "bin"), Path(d, "fixtures")
+            tools.mkdir()
+            fixtures.mkdir()
+            if mode:
+                fake = tools / "codex"
+                fake.write_text(FAKE_CLIENT.format(python=sys.executable, mode=mode))
+                fake.chmod(0o755)
+            path = os.pathsep.join([str(tools), os.path.dirname(shutil.which("git"))]) if mode else str(tools)
+            out = StringIO()
+            with mock.patch.dict(os.environ, {"PATH": path}), \
+                    mock.patch.object(tempfile, "tempdir", str(fixtures)), redirect_stdout(out):
+                code = run("codex", cases("python")["question"], files or fixture(), {"core": layout.CORE})
+            self.assertEqual(list(fixtures.iterdir()), [])
+            return code, out.getvalue()
+
+    def test_each_outcome(self):
+        for mode, code, expected in (
+            ("pass", 0, ["\nPASS "]),
+            ("late", 1, ["\nUNVERIFIED ", '"incomplete_or_late": [".agent-rules/core.md"]']),
+            ("wrong answer", 1, ["\nUNVERIFIED ", '"answered": false']),
+            ("extra file", 1, ["\nUNVERIFIED ", '"expected_files": false']),
+            ("exit", 2, ["INCONCLUSIVE running the client | exit 3"]),
+            ("error", 2, ["INCONCLUSIVE reading the client's output | Codex reported an error"]),
+            ("unreadable", 2, ["INCONCLUSIVE reading the client's output | KeyError"]),
+            (None, 2, ["UNAVAILABLE codex"]),
+        ):
+            with self.subTest(mode=mode):
+                result, text = self.live(mode)
+                self.assertEqual(result, code, text)
+                for part in expected:
+                    self.assertIn(part, text)
+                self.assertNotIn("private detail", text)
+
+    def test_nested_guidance_is_refused(self):
+        code, text = self.live("pass", {**fixture(), "sub/AGENTS.md": "Nested."})
+        self.assertEqual(code, 2)
+        self.assertIn("UNAVAILABLE nested guidance", text)
+
+    def test_timeout_stops_the_whole_process_group(self):
+        import select
+        from clients import invoke
+        with TemporaryDirectory() as d:
+            pipe = os.path.join(d, "alive")
+            os.mkfifo(pipe)
+            reader = os.open(pipe, os.O_RDONLY | os.O_NONBLOCK)
+            self.addCleanup(os.close, reader)
+            # The background process holds the pipe open, so end of file means it has gone.
+            script = 'exec 3>"$0"; echo ready >&3; sleep 20 & wait'
+            with self.assertRaises(subprocess.TimeoutExpired):
+                invoke(["sh", "-c", script, pipe], d, 1)
+            seen = b""
+            while True:
+                self.assertTrue(select.select([reader], [], [], 5)[0], "a child process is still running")
+                data = os.read(reader, 100)
+                if not data:
+                    break
+                seen += data
+            self.assertEqual(seen, b"ready\n")

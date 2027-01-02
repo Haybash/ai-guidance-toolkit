@@ -19,6 +19,7 @@ def sections(text):
 
 
 def phrases(values):
+    """Return the profile's phrases, or raise ValueError unless they are a nonempty list of nonblank text."""
     if not isinstance(values, list) or not values or any(
             not isinstance(v, str) or not v.strip() for v in values):
         raise ValueError("expected a nonempty list of phrases")
@@ -26,16 +27,22 @@ def phrases(values):
 
 
 def unique(groups, name):
+    """Return the lines of the only section with this name, or raise ValueError."""
     if len(groups.get(name, [])) != 1:
         raise ValueError("missing or ambiguous root section: " + name)
     return groups[name][0]
 
 
 def active(text):
+    """Return the visible text on one line, so that wrapping cannot hide a phrase."""
     return " ".join(" ".join(line.split()) for _, _, line, _ in layout._active_lines(text))
 
 
 def check_sections(files, profile, routes):
+    """Raise ValueError unless the root and topic files hold what the profile's section fields expect.
+
+    routes maps each topic to its file. The guidance tests guide describes the fields.
+    """
     root = files["AGENTS.md"]
     groups = sections(root)
     for key in ("sections", "triggers", "scoped"):

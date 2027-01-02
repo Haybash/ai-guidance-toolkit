@@ -62,7 +62,8 @@ def inventory(root):
         if set(rules) != {f"R{i:02}" for i in range(1, 23)}:
             raise ValueError("expected all 22 rule decisions in lock")
         for rule in rules.values():
-            if not rule["owners"] and rule["disposition"] != "excluded":
+            delivered = rule["disposition"] in ("adopted", "adapted") or rule["layer"] is not None
+            if delivered and not rule["owners"]:
                 raise ValueError("missing rule owner in lock")
             for owner in rule["owners"]:
                 key = owner["path"]
@@ -184,6 +185,7 @@ def plan(scenarios, topics, clients, changes, files):
 
 
 def main():
+    """Run the command line and return its exit code: 0 passed, 1 failed or unverified, 2 not run."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
     parser.add_argument("--profile", type=Path, help="local JSON topic overrides")
@@ -212,6 +214,12 @@ def main():
         files = inventory(args.repo.resolve(strict=True))
         topics = routes(files, profile)
         print("PASS static | native layout | profile expectations only, client behavior untested |", "tracked" if layout.LOCK in files else "untracked")
+        if layout.LOCK in files:
+            rules = json.loads(files[layout.LOCK])["rules"]
+            unresolved = [f"{key} {rules[key]['disposition']}" for key in sorted(rules)
+                          if rules[key]["disposition"] in ("pending", "deferred")]
+            if unresolved:
+                print("Unresolved rule decisions:", ", ".join(unresolved))
         scenarios = cases(profile.get("language", "python"), profile.get("also_read"))
         if args.plan:
             changes = changed_paths(sys.stdin.buffer.read()) if args.paths0 else None

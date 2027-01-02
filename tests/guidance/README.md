@@ -83,6 +83,8 @@ Use a trusted checkout without concurrent edits. The inventory skips Git,
 node_modules, Python caches, .venv and Claude worktrees. It rejects linked
 guidance files, personal Claude overrides and files over 2 MB. It handles
 Markdown lock owners, the 22 v2.18 rule decisions and native discovery.
+A pending or deferred rule that is not delivered needs no owner. The runner
+lists those decisions as unresolved.
 Import-based layouts need a separate check. A v2.17 layout without the
 new opening reminder fails this version. Compare that result with the
 approved baseline before proposing an update. A reminder alone does not
@@ -177,12 +179,16 @@ routing. Never enable paid probes automatically in CI.
 - Exit 1 means invalid guidance or an unverified live result. Look at
   `incomplete_or_late`, the answer, core receipt and file checks separately.
 - Exit 2 covers usage errors, unavailable clients, skipped topics, timeouts
-  and inconclusive execution. Check the CLI version and sign-in locally.
+  and inconclusive execution. An `INCONCLUSIVE` line names the step that
+  failed and the kind of error. Check the CLI version and sign-in locally.
   Do not publish raw client streams.
 - Extra reads are reported separately. They may be useful local requirements.
 
 The runner searches successful tool output for both markers and every
-nonblank guidance line before the first observed task operation. A target
+nonblank guidance line before the first observed task operation. Each line
+must appear whole, with or without a line number in front. A line that
+several files share must appear once for each of them. Reading one file twice
+can still hide a gap in such a line. A target
 named in a command or revealed alongside rules counts as early access.
 The random task value checks the answer. A second random code tests one
 core instruction. Output can repeat lines or be truncated before a model

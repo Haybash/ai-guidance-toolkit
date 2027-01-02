@@ -1,11 +1,15 @@
 """Small read-only probes and one opt-in synthetic edit."""
 
+from collections import Counter
 from dataclasses import dataclass, replace
+import re
 from secrets import token_hex
 
 
 @dataclass(frozen=True)
 class Case:
+    """One task for a client: its prompt, target file, file text with a {value} slot and extra topics."""
+
     prompt: str
     target: str
     body: str
@@ -13,10 +17,12 @@ class Case:
     edit: bool = False
 
     def required(self, routes):
+        """Return the guidance paths this case needs: the core and each topic. Raises KeyError without a route."""
         return {routes[k] for k in ("core", *self.topics)}
 
 
 def cases(language, also_read=None):
+    """Return the cases by name, with shell or Python snippets. also_read adds topics to named cases."""
     shell = language == "shell"
     ext = "sh" if shell else "py"
     code = "echo '{value}'" if shell else "print('{value}')"
@@ -89,9 +95,26 @@ def prepare(files, case, sample_plan=False):
     return sample, markers, value, receipt
 
 
+NUMBER = r"\d+(?:\s*[|\u2192:.)])?\s*"
+
+
+def _shown_lines(output):
+    """Count each whole line, both as shown and without a line number or a path and line number before it."""
+    counts = Counter()
+    for line in output.splitlines():
+        line = line.strip()
+        counts.update({line, re.sub("^" + NUMBER, "", line), re.sub(r"^[^\s:]+:" + NUMBER, "", line)})
+    return counts
+
+
 def assess(events, markers, required, value, receipt, answer):
-    """Require boundary markers and all nonblank lines in tool output before the first task operation."""
-    before, seen, target = set(), set(), False
+    """Require boundary markers and all nonblank lines in tool output before the first task operation.
+
+    A line must appear as a whole line, as often as the required files and any others read by then hold it.
+    Reading a file twice can still hide a gap in such a repeated line.
+    """
+    before, seen, early, target = set(), set(), set(), False
+    shown = Counter()
     for task_access, output in events:
         if task_access or value in output:
             target = True
@@ -99,8 +122,14 @@ def assess(events, markers, required, value, receipt, answer):
             if any(m in output for m in pair[:2]):
                 seen.add(path)
             if not target:
-                before.update(m for m in pair if m in output)
-    missing = sorted(p for p in required if not set(markers[p]) <= before)
+                found = {m for m in pair[:2] if m in output}
+                before.update(found)
+                early.update({path} if found else ())
+        if not target:
+            shown.update(_shown_lines(output))
+    needed = Counter(line for path in early | required for line in markers[path][2:])
+    missing = sorted(p for p in required if not set(markers[p][:2]) <= before
+                     or any(shown[line] < needed[line] for line in markers[p][2:]))
     return {"task_observed": target, "incomplete_or_late": missing,
             "extra_reads": sorted(seen - required), "answered": value in answer,
             "followed_core": receipt in answer}
