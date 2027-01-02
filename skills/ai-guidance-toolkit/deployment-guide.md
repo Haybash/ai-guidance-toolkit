@@ -828,9 +828,9 @@ Treat any returned problem or error as a failed check, except a result for a
 personal `CLAUDE.local.md`, which goes to its owner.
 If the user chose to keep the lock file or ledger elsewhere, or to keep an old
 set as history, `missing record` and `unresolved legacy record` only restate
-that choice. Report them and check the chosen records by inspection. While a
-move waits for its live check, `shared copy`, `missing import` and `broken import`
-can be open questions too. Check 3 in
+that choice. Report them and check the chosen records by inspection.
+`shared copy`, `missing import` and `broken import` can be open questions that do
+not block the records. Check 3 in
 [Phase 5](bootstrap.md#phase-5--validate-and-hand-off) says when.
 The checker expects the exact reminder followed by the unconditional read
 under the every-task heading and a nonempty core file. Check by inspection

@@ -8,7 +8,8 @@ symlinks (including linked rule directories) and for a personal
 CLAUDE.local.md, whose text stays private. Include every guidance file,
 client rule, tracked record, owner and SKILL.md in a confirmed skill folder.
 Keep any unrelated files out.
-A nonempty result fails the check. The examples use synthetic inputs.
+A nonempty result fails the check, except for the open questions named in
+the bootstrap's Phase 5. The examples use synthetic inputs.
 
 >>> root, topic, nested = "AGENTS.md", ".agent-rules/python.md", "api/AGENTS.md"
 >>> required = "## Required on every task\n" + REMINDER + "\n\n" + CORE_READ + "\n"

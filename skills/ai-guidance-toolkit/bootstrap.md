@@ -1545,11 +1545,12 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    instruction, a shared copy or link in a client rules folder, or competing
    owners. Compare sections as well as filenames, including renamed copies
    and rules mixed with client-only text.
-   While a move waits for its live check, two results are open questions, not
-   failures. One is a matching copy of a local rule still at its source. The
-   other is a client file that stays without an import. The Python example can
-   return `shared copy`, `missing import` or `broken import` for them. Report
-   each with its file and the waiting move. They do not block the records.
+   Two results are open questions and do not block the records. One is a
+   matching copy of a local rule at its source, while that rule's move waits for
+   its live check. The other is a missing import where neither native discovery
+   nor imports are verified, whether or not a client file exists. The Python
+   example can return `shared copy`, `missing import` or `broken import` for
+   them. Report each with its file and reason.
 4. Check each complete heading and body against its approved source,
    including inside shared sections. Check replacements and additions
    against their own approvals. For tracked guidance, follow the
