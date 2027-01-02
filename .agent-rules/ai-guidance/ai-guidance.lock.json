@@ -198,7 +198,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Preparing and merging a release",
-          "sha256": "c5ea2f453035c5ba919a7389077543789667d7196235726752a0b47050bab473"
+          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
         },
         {
           "path": "AGENTS.md",
@@ -391,7 +391,7 @@
         {
           "path": ".agent-rules/release.md",
           "section": "Preparing and merging a release",
-          "sha256": "c5ea2f453035c5ba919a7389077543789667d7196235726752a0b47050bab473"
+          "sha256": "cdf8b8571c95b79cbcd6665e92f1c4eda768273e4acc157bf0e7f1ad76204d26"
         },
         {
           "path": "AGENTS.md",
@@ -452,7 +452,7 @@
         {
           "path": ".agent-rules/layout.md",
           "section": "Current paths",
-          "sha256": "f76470e6dfe7ee9a6a00ecb0b0a6ac51afb77786453d359b8d33af698cddc881"
+          "sha256": "2fa02deb88394af7619e4669542511c35125f2fdb1be3b8d071903af2060968c"
         }
       ],
       "checked_on": "2027-01-01"

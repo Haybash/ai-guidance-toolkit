@@ -1,5 +1,15 @@
 # AI Guidance Toolkit adoption
 
+## README link to the index · 2027-01-02
+
+Under TASK-42.4 the maintainer asked for release 2.19.0 to be prepared, so root
+`README.md` now links to the [repository index](../../docs/REPO_INDEX.md). This
+ends the temporary exception described in the next entry, and its notes are
+removed. Two recorded sections changed for that reason: "Current paths" in
+[layout.md](../layout.md) and "Preparing and merging a release" in
+[release.md](../release.md). Only their digests were updated. No rule text,
+required read or decision changed, and this checkout still follows v2.18.0.
+
 ## Repository layout · 2027-01-02
 
 Under TASK-42.2 the maintainer approved adding the
