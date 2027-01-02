@@ -16,25 +16,40 @@ INDEX = "docs/REPO_INDEX.md"
 PENDING = ["README.md does not link to docs/REPO_INDEX.md"]
 
 
+def local_links(text: str) -> list[str]:
+    """Return the local Markdown link targets a reader can click, without anchors. Comments and code don't count."""
+    visible = re.sub(r"(?s)<!--.*?-->|```.*?```|`[^`\n]*`", "", text)
+    targets = re.findall(r"(?<!!)\[[^]]*\]\(([^)\s]+)\)", visible)
+    return [os.path.normpath(target.partition("#")[0]) for target in targets if ":" not in target]
+
+
 def index_problems(root: Path, files: list[str]) -> list[str]:
     """Compare the index with the links to it and the folders that hold the given files.
 
     Each folder needs its own row or a row for a folder above it. The root row covers only root files.
     """
     problems = [f"{name} does not link to {INDEX}" for name in ("README.md", "AGENTS.md")
-                if f"]({INDEX})" not in (root / name).read_text(encoding="utf-8")]
+                if INDEX not in local_links((root / name).read_text(encoding="utf-8"))]
     folders = {parent for name in files for parent in Path(name).parents}
     listed = set()
-    for row in re.findall(r"(?m)^\|(.*)\|$", (root / INDEX).read_text(encoding="utf-8"))[2:]:
-        link = re.fullmatch(r"[^|]+\| \[`([^`]+/)`\]\(([^)\s]+)\) \|[^|]+", row)
-        if not link:
-            problems.append("row needs a group, one folder link and contents:" + row)
+    for block in re.split(r"\n\s*\n", (root / INDEX).read_text(encoding="utf-8")):
+        lines = [line.strip() for line in block.strip().splitlines()]
+        if not lines or not lines[0].startswith("|"):
+            problems += [f"text links to missing {target}" for target in local_links(block)
+                         if not (root / INDEX).parent.joinpath(target).exists()]
             continue
-        listed.add(Path(link[1]))
-        if Path(os.path.normpath(Path(INDEX).parent / link[2])) != Path(link[1]):
-            problems.append(f"link for {link[1]} goes to {link[2]}")
-        if Path(link[1]) not in folders:
-            problems.append(f"lists missing {link[1]}")
+        if lines[0] != "| Group | Directory | Contents |" or not re.fullmatch(r"\|( *:?-+:? *\|){3}", "".join(lines[1:2])):
+            problems.append("table needs Group, Directory and Contents headings: " + lines[0])
+        for row in lines[2:]:
+            link = re.fullmatch(r"\| *[^|\s][^|]*\| \[`([^`]+/)`\]\(([^)\s]+)\) \| *[^|\s][^|]*\|", row)
+            if not link:
+                problems.append("row needs a group, one folder link and contents: " + row)
+                continue
+            listed.add(Path(link[1]))
+            if Path(os.path.normpath(Path(INDEX).parent / link[2])) != Path(link[1]):
+                problems.append(f"link for {link[1]} goes to {link[2]}")
+            if Path(link[1]) not in folders:
+                problems.append(f"lists missing {link[1]}")
     for folder in {Path(name).parent for name in files}:
         if folder not in listed and not listed & set(folder.parents) - {Path(".")}:
             problems.append(f"misses {folder.as_posix()}/")
@@ -66,7 +81,21 @@ class RepoIndexTest(unittest.TestCase):
             ("link not from docs/", {INDEX: good.replace("(../src/)", "(src/)")}, files,
              ["link for src/ goes to src/"]),
             ("row without a link", {INDEX: good + "| Source | src/ | Source |\n"}, files,
-             ["row needs a group, one folder link and contents: Source | src/ | Source "]),
+             ["row needs a group, one folder link and contents: | Source | src/ | Source |"]),
+            ("row without a group", {INDEX: good + "| | [`src/app/`](../src/app/) | App |\n"}, files,
+             ["row needs a group, one folder link and contents: | | [`src/app/`](../src/app/) | App |"]),
+            ("broken row with a space after it", {INDEX: good + "| Source | [`src/app/`] | App | \n"}, files,
+             ["row needs a group, one folder link and contents: | Source | [`src/app/`] | App |"]),
+            ("broken line under the headings", {INDEX: good.replace("|---|---|---|", "|broken|")}, files,
+             ["table needs Group, Directory and Contents headings: | Group | Directory | Contents |"]),
+            ("other headings", {INDEX: good.replace("| Contents |", "| Notes |")}, files,
+             ["table needs Group, Directory and Contents headings: | Group | Directory | Notes |"]),
+            ("broken link in the text", {INDEX: "See the [guide](gone.md).\n\n" + good}, files,
+             ["text links to missing gone.md"]),
+            ("two tables", {INDEX: head + root_row + docs_row + "\n## Source\n\n" + head + source_row}, files, []),
+            ("same link written another way", {"README.md": "[Index](./docs/REPO_INDEX.md#folders)\n"}, files, []),
+            ("hidden link", {"AGENTS.md": f"<!-- {link.strip()} -->\n"}, files,
+             [f"AGENTS.md does not link to {INDEX}"]),
         )
         for name, changes, tracked, problems in cases:
             with self.subTest(name), tempfile.TemporaryDirectory() as folder:

@@ -1,6 +1,6 @@
 # Repository index
 
-This index lists what each folder holds. The [README](../README.md) introduces the toolkit and links to its guides.
+This index lists what each folder holds. The [README](../README.md) introduces the toolkit and links to its guides. The README doesn't link here yet: see the [temporary exception](../.agent-rules/layout.md#current-paths).
 
 | Group | Directory | Contents |
 |---|---|---|
@@ -15,3 +15,5 @@ This index lists what each folder holds. The [README](../README.md) introduces t
 | Guides | [`docs/`](./) | This index |
 | Guides | [`.agent-rules/`](../.agent-rules/) | Rules for working on this repository that `AGENTS.md` tells agents to read, by topic |
 | Guides | [`.agent-rules/ai-guidance/`](../.agent-rules/ai-guidance/) | How to change those rules, with this repository's own lock file and ledger |
+
+Two files in the skill folder are generated, so don't edit them by hand. [`write-release-files`](../.githooks/write-release-files) makes `rule-history.md` from the rule text and the release tags, and `CHECKSUMS` from the other files in that folder.
