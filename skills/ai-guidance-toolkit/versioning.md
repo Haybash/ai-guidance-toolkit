@@ -189,6 +189,19 @@ whole file, only if it holds just this rule. Never invent a digest.
 | deferred | Requested change considered but not applied; keep the previous `revision` and `source_sha256` (or `null`) and record the reason in the ledger |
 | pending | Evidence or decision is missing; do not claim adoption |
 
+**Adapted, or a separate local rule?** Ask whether the source rule already
+settles the same case and the local text settles it differently.
+
+| Local text beside the complete source rule | Record |
+| --- | --- |
+| It changes the outcome: stricter, looser or with an exception. For example, R08 allows a necessary, justified dependency, and the project says “Use only the standard library.” | `adapted`. List both sections as owners and explain the change in the ledger |
+| It covers a case the source rule leaves open. For example, “Never read or print the files in `samples/private/`.” | The source rule stays `adopted`. List the local rule in the ledger without a source ID |
+| It replaces the source rule in some scope | `adapted`, always |
+
+If it is still unclear, keep `adopted` and list the local rule. Both texts are
+delivered in full either way. Do not change an existing entry only to fit this
+test.
+
 Illustrative entry only; placeholders are deliberately **not an adoption record**:
 
 ```json
@@ -329,7 +342,8 @@ adoption.
    Repeat per-rule verification on the final text. Recompute all affected
    section digests together. Treat shared edits and their record updates
    as one change. If any part lacks approval, ownership is disputed or a
-   required check fails or cannot run, keep all dependent records intact.
+   [required check](bootstrap.md#live-checks-and-records) fails or cannot run,
+   keep all dependent records intact.
    Preserve original guidance for failed moves. Never use a refresh to
    absorb an unresolved edit, even to a neighboring rule.
    No new tooling or project execution just for a policy update.

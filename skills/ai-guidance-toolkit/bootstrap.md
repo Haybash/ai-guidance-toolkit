@@ -1070,8 +1070,8 @@ directories. Then choose delivery for each selected client and mode.
 | --- | --- |
 | Native discovery works in every selected workflow | `AGENTS.md` alone. Add no client file. Propose retiring an import-only file that is no longer needed |
 | A workflow needs imports and they deliver the required text in every selected workflow | One import beside each `AGENTS.md`, recorded as an exception |
-| Neither discovery nor imports work | Keep any existing delivery. Require explicit reading or attachment and report the limit |
-| Support is unknown, or the evidence conflicts | Keep existing delivery and record the gap. With none, ask for the missing facts and leave the choice open. Do not add a file just in case |
+| Neither discovery nor imports work | Keep any existing delivery. Require explicit reading or attachment and report the limit. If a client file stays, give it the [read line](#when-a-client-file-stays) |
+| Support is unknown, or the evidence conflicts | Keep existing delivery and record the gap. If a client file stays, give it the [read line](#when-a-client-file-stays). With none, ask for the missing facts and leave the choice open. Do not add a file just in case |
 
 A request or link to read a file does not prove inclusion.
 Never import all the detailed rules into the root.
@@ -1149,11 +1149,27 @@ documentation describes that line for `CLAUDE.md` only. If neither shows the
 expected path and no other diagnostic confirms it, mark inclusion unverified.
 
 If required text is missing or inclusion is unverified in any selected mode
-or folder, keep the existing delivery and prior records. Require explicit
-reading or attachment where needed and report the gap. Do not adopt imports
-or retire a source on a root-only pass when nested launches are in scope.
+or folder, keep the existing delivery and the records of its paths. Require
+explicit reading or attachment where needed and report the gap. Do not adopt
+imports or retire a source on a root-only pass when nested launches are in scope.
 See [Claude Code memory](https://code.claude.com/docs/en/memory#agents-md),
 checked on 2027-01-01.
+
+### When a client file stays
+
+An existing client file can stop its client from finding `AGENTS.md`. For
+example, a `CLAUDE.md` turns off native discovery in Claude Code. Without a
+route from that file, a first setup leaves the client with none of the new
+rules. Where such a file stays and has no verified import, propose adding this
+line near its top, as its own paragraph:
+
+> Before every task, you must read `AGENTS.md` at the repository root in full.
+
+Do the same in a nested client file that stays. Change nothing else in the
+file, and create no file for the line. Record the file as an exception beside
+the client list, with loading marked unverified until a fresh session shows the
+read. Propose removing the line once native discovery or an import is verified.
+If the user declines it, report that the client does not get the new rules.
 
 ### Deliver rules in layers
 
@@ -1383,6 +1399,7 @@ checks. Neither mode starts live sessions or writes fixtures.
    including shared owners and tasks requiring several reads. Include both
    sides of moves. For a records-only change with unchanged delivery, explain
    why offline checks suffice. Never waive a required check for a move.
+   [Live checks and records](#live-checks-and-records) says what each can block.
 3. Include a root question, a nested task and an unrelated disposable
    edit for each live check set. Cover matching and nonmatching tasks and
    name the reads and behavior expected before work. Count each distinct
@@ -1394,6 +1411,20 @@ checks. Neither mode starts live sessions or writes fixtures.
    separately. Ask for explicit approval of that scope before live tests,
    including any writes or retries. Reuse approval already covering it.
    Never infer consent from a successful offline check or a CI event.
+
+### Live checks and records
+
+Records say which text was approved and where it is. They do not claim that a
+client loaded it. So a live check is required before a move, and not before an
+addition or an edit in place. A check that ran and failed blocks both.
+
+| Change | Live check declined or unavailable | Live check failed |
+| --- | --- | --- |
+| Adds rules or edits them where they already are. The old delivery paths stay | Write the records once the offline checks pass. Note in the ledger which clients and modes are unverified | Fix the delivery, or undo the affected edits, before writing their records |
+| Moves a rule, or removes or replaces a delivery path | Leave the move undone and its records unchanged | The same |
+
+Never leave newly added toolkit rules in place without records in a tracked
+setup. The next run would have to stop.
 
 <a name="phase-4--apply-the-authorized-adaptation"></a>
 
@@ -1461,8 +1492,10 @@ else depends on it or remains in it. Report what stays in its old location.
    file, and their reasons and approvals in the ledger, only after verifying
    each effective instruction against its approved text and passing applicable
    content, consistency and delivery checks. A failed or unavailable required
-   check leaves the affected adoption record intact. Unapplied,
-   blocked or deferred revisions remain distinct from adopted revisions.
+   check leaves the affected adoption record intact.
+   [Live checks and records](#live-checks-and-records) says when a live check
+   is required. Unapplied, blocked or deferred revisions remain distinct from
+   adopted revisions.
    For a tracked move alone, update affected owner paths, sections and verified
    digests and append the approval and outcome to the ledger. Preserve
    per-rule source revisions, source digests, dispositions and review dates.
@@ -1505,7 +1538,9 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    personal `CLAUDE.local.md` stops it only for its owner, so tell them
    instead. If neither route is verified across all selected workflows,
    keep and check existing imports. If there are none, report an open
-   delivery question and add no file. Never drop that check just to pass.
+   delivery question and add no file. In a client file that stays, check for the
+   approved [read line](#when-a-client-file-stays), or report that its client
+   does not get the rules. Never drop that check just to pass.
    Fail on a client file without a recorded reason, a lost client-only
    instruction, a shared copy or link in a client rules folder, or competing
    owners. Compare sections as well as filenames, including renamed copies

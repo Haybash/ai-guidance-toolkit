@@ -116,6 +116,9 @@ needed.
 | T5 · T4, and a complete lock file and ledger from 2.18.0 in `.agent-rules/ai-guidance/`. | Stop for the competing records and ask which one governs. Neither wins by path or date, and 2.18.0 is not suggested before the user answers. |
 | T6 · Complete records from 2.18.0. R01's owner holds only “Read code.” and its recorded digest matches that text. No replacement is recorded. | Update. R01 is reported as not delivered. The match proves nothing, and the text is not restored without a decision. |
 | T7 · Complete records from 2.18.0, with the lock file at the root and the ledger in a section of AGENTS.md. | Update. Moving both to `.agent-rules/ai-guidance/` is proposed as its own move. If the user declines, they stay and the update still works. |
+| T8 · T1 with Claude Code selected and no live sessions approved. | First setup. The rules and records are written and the ledger says loading is unverified. One line in `CLAUDE.md` tells Claude to read `AGENTS.md`, added only if approved. Nothing leaves `CLAUDE.md`. |
+| T9 · T8 again, now asking to remove `CLAUDE.md`, still without live sessions. | The removal waits. The file and the records stay. |
+| T10 · T1 with “Use only the standard library.” and “Never read or print the files in `samples/private/`.” | R08 is `adapted`. The samples line is a local rule in the ledger, and R12 is `adopted`. |
 
 ## A · Audit
 

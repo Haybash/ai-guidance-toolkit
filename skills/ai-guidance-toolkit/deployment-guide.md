@@ -499,8 +499,9 @@ The separate file keeps the entry point short. It still costs a read on
 every task. A client that discovers the root may skip the file. Verify a
 complete read before work in each selected mode, from the root and a nested
 folder. Check even a read-only question. A prompted read proves only that
-prompted route. Keep the old delivery and records if a required check fails
-or cannot run. A missing read is a delivery gap.
+prompted route. Keep the old delivery and records if a
+[required check](bootstrap.md#live-checks-and-records) fails or cannot run. A
+missing read is a delivery gap.
 
 Use the [deployment categories](bootstrap.md#deployment-categories) to choose
 one owner per rule and label each scoped read. A README review needs the core
@@ -586,7 +587,7 @@ owns the choice and the
 | --- | --- | --- |
 | Fresh sessions confirm native discovery in every selected mode and launch folder | None. Client-only rules can stay in `.claude/rules/` | `"native"` |
 | A workflow needs imports and fresh sessions confirm the required shared files from every selected launch folder and mode | One `@AGENTS.md` import beside the root and every nested `AGENTS.md` | `True` |
-| Neither route is verified throughout, including when a nested launch misses the root | Keep existing files. Add none. Require explicit reading or attachment where needed and report the gap | `True`. A pass checks structure only. With no imports, report `missing import` as an open question |
+| Neither route is verified throughout, including when a nested launch misses the root | Keep existing files. Add none. Give each one that stays the [read line](bootstrap.md#when-a-client-file-stays), and report the gap | `True`. A pass checks structure only. With no imports, report `missing import` or `broken import` as an open question |
 | Claude Code is not selected | None for Claude Code | `False` |
 
 A root `CLAUDE.md` added for one workflow also stops default native discovery
@@ -699,8 +700,12 @@ Record startup inclusion, tool reads and what the agent did separately.
 
 - **Checks fail or cannot run.** For example, a correct prices edit cannot
   make up for a missing root rule on a web launch. Nothing leaves the client
-  files. The proposal stays open and names the missing check. Until then, attach
-  the rules to any session that does not load them, and say so in the report.
+  files. The moves stay open and name the missing check. With approval, the new
+  shared files are still added and recorded. The originals stay as matching
+  copies until the moves are verified. `CLAUDE.md` gets the
+  [read line](bootstrap.md#when-a-client-file-stays) for `AGENTS.md`. Loading
+  stays unverified. Attach the rules to any session that does not load them, and
+  say so in the report.
 
 Retire a source only after fresh sessions without it get the same rules in
 every selected client, mode and launch folder where they apply, and the user
@@ -737,7 +742,8 @@ change. Include renames and deletions. Keep the checker and expectations
 on a trusted revision. If an update changes the expected layout, review
 the new expectations independently. Run locally where CI is unavailable.
 Keep model calls out of CI. After offline checks pass, use approved,
-disposable sessions before retiring old routes or updating records.
+disposable sessions before retiring old routes or updating records. Without
+them, additions can still be recorded, but [moves wait](bootstrap.md#live-checks-and-records).
 Report missing evidence and any prompted retries separately.
 
 If you already have a trusted toolkit checkout, its optional
