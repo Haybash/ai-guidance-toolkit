@@ -77,11 +77,11 @@ same_content() {
 
 # Prints the files of the source's skill folder that CHECKSUMS covers, relative
 # to the folder and sorted: every file except CHECKSUMS and operating-system
-# metadata. On disk it also skips Python bytecode, so check-release rejects any
-# that is committed.
+# metadata. On disk it also skips Python bytecode, so committing it leaves an
+# unlisted file when using the generated CHECKSUMS.
 skill_files() {
   if [ "$1" = WORKTREE ]; then
-    (cd "$top/$skill_dir" && find . -name __pycache__ -prune -o -type f -print | sed 's#^\./##')
+    (cd "$top/$skill_dir" && find . -name __pycache__ -prune -o -type f ! -name '*.pyc' -print | sed 's#^\./##')
   else
     git ls-tree -r --name-only "$1" -- "$skill_dir/" | sed "s#^$skill_dir/##"
   fi | awk -F/ -v noise=" $os_noise " '

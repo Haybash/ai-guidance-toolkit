@@ -170,8 +170,11 @@ g add -f "$S/.DS_Store"; commit_raw t-noise-2
 check fail "operating-system metadata" "committed operating-system metadata is rejected" "$CR" t-noise
 rm -f "$S/.DS_Store"
 fresh t-bytecode; declare_release 9.9.9; mkdir -p "$S/scripts/__pycache__"; echo "x" > "$S/scripts/__pycache__/a.pyc"
-commit t-bytecode
-check fail "does not list scripts/__pycache__/a.pyc" "Python bytecode cannot enter a release" "$CR" t-bytecode
+g add -f "$S/scripts/__pycache__/a.pyc"; commit t-bytecode
+check fail "does not list scripts/__pycache__/a.pyc" "generated checksums omit cached bytecode" "$CR" t-bytecode
+fresh t-bytecode-2; declare_release 9.9.9; mkdir -p "$S/scripts"; echo "x" > "$S/scripts/a.pyc"
+g add -f "$S/scripts/a.pyc"; commit t-bytecode-2
+check fail "does not list scripts/a.pyc" "generated checksums omit standalone bytecode" "$CR" t-bytecode-2
 
 echo "== license"
 add_license_field() { perl -pi -e 's/^(disable-model-invocation: true)$/$1\nlicense: MIT/' "$S/SKILL.md"; }

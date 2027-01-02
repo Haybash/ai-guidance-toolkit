@@ -5,6 +5,7 @@ desktop.ini
 
 # Python bytecode
 __pycache__/
+*.pyc
 
 # Local session notes
 .handoff/
