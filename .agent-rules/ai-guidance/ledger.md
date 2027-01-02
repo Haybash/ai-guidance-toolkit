@@ -1,5 +1,14 @@
 # AI Guidance Toolkit adoption
 
+## License check wording · 2027-01-02
+
+Under TASK-54.4 the maintainer approved correcting what
+[release.md](../release.md#release-checks-and-file-boundaries) says the license
+check covers. Only that section's digest was updated, in the four entries that
+list it. No rule text, required read or decision changed, and this checkout
+still follows v2.18.0. The same task produced the
+[assessment record](#adherence-assessments) below.
+
 ## README link to the index · 2027-01-02
 
 Under TASK-42.4 the maintainer asked for release 2.19.0 to be prepared, so root
@@ -157,3 +166,37 @@ owner and source digests, relative links and native layout. A repeat on
 the unchanged proposal required no edits. Client checks used synthetic
 edits and temporary markers in copies of the proposed guidance. A marker
 in a reply alone cannot establish discovery or general compliance.
+
+## Adherence assessments
+
+These records follow the toolkit's remediation workflow. They show what was
+assessed and are kept apart from the adoption decisions above.
+
+| Field | A-001 · 2027-01-02 |
+| --- | --- |
+| Kit | 2.19.0, CHECKSUMS `db2e5ab6761fd05acbba67dd8caf40ef2ad70f85ffd47e6abdb8146f6ed07024`, tag v2.19.0 at `fe88da0` |
+| Method | Remediation revision 9, plan mode. Nothing was run or changed. GPT Astra 6.3 at medium effort reviewed it independently |
+| Target | `fe88da0`, no uncommitted changes. First assessment |
+| Rules | The v2.18.0 rules and local additions in the lock at that commit. R20 excluded. All 21 delivered rules matched their source and all 54 section digests matched |
+| Scope | Hooks, layout checker, guidance tests and profiles, root documents and checkout guidance. The skill's documents were read for contradictions. Past approvals and process, live client behavior and use outside this repository were not assessed |
+
+Every finding below was found and last checked in A-001.
+
+| ID | Rule | Finding | Status | Resolution |
+| --- | --- | --- | --- | --- |
+| F-001 | R09 | Live check outcomes and process cleanup had no tests | Resolved | B-01, `48e0a4d` |
+| F-002 | R05 | An inconclusive live check hid the failed step | Resolved | B-01, `48e0a4d` |
+| F-003 | R04 | Contract docstrings missing in the guidance tests | Resolved | B-01, `48e0a4d` |
+| F-004 | R12 | Python bytecode could enter a release (optional safeguard) | Resolved | B-02, `57cd0a8` |
+| F-005 | R14, R21 | The index described the layout checker wrongly | Resolved | B-03, `a425073` |
+| F-006 | R14 | A test note pointed to a finished milestone (editorial) | Resolved | B-03, `a425073` |
+| F-007 | R11, R18 | No instruction to run the checker's tests | Not reproduced. The guidance tests guide and the checker's docstring give the commands | None |
+| F-008 | R14 | SKILL.md named a removed maintainer file (editorial) | Resolved | B-04, `ed41ebe` |
+| F-009 | R06 | The pre-push hook checked the local tag, not the pushed one | Resolved | B-02, `57cd0a8` |
+| F-010 | R09, R11 | A partial read could pass with a line from another file | Resolved, with a documented limit for files read twice | B-01, `48e0a4d` |
+| F-011 | R04, R06 | The offline check rejected undelivered pending rules | Resolved | B-01, `48e0a4d` |
+| F-012 | R14 | release.md overstated the license check | Resolved | B-02, `57cd0a8` |
+| F-013 | R16 | The layout checker accepted one opening paragraph | Resolved | B-04, `ed41ebe` |
+| F-014 | R11 | Some hook tests passed when their command failed | Resolved | B-02, `57cd0a8` |
+| F-015 | R14 | versioning.md left the root LICENSE out of a release | Resolved | B-04, `ed41ebe` |
+| F-016 | R21 | README had no link to the tests or root `AGENTS.md` | Resolved | B-04, `ed41ebe` |
