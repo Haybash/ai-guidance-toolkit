@@ -18,9 +18,6 @@ Follow the [release authorization and Git safeguards](../AGENTS.md#releases-happ
 
 ## Preparing and merging a release
 
-**In the next release only:** add the [pending README link](layout.md#current-paths)
-to the repository index, then remove this line.
-
 1. Compare the branch with the last release tag (`git diff vX.Y.Z`), classify
    each change as meaning, workflow or editorial, and set the affected rule and
    component revisions following

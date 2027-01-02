@@ -2,16 +2,16 @@
   "schema_version": 1,
   "kit_id": "ai-guidance-toolkit",
   "name": "AI Guidance Toolkit",
-  "release": "2.18.0",
+  "release": "2.19.0",
   "maturity": "production",
-  "released_on": "2027-01-01",
+  "released_on": "2027-01-02",
   "author": "Aneez Bashorun",
   "components": {
-    "bootstrap": {"revision": 20, "owner": "bootstrap.md"},
-    "remediation": {"revision": 8, "owner": "remediation.md"},
-    "versioning": {"revision": 6, "owner": "versioning.md"},
-    "deployment-guide": {"revision": 14, "owner": "deployment-guide.md"},
-    "skill": {"revision": 5, "owner": "SKILL.md"}
+    "bootstrap": {"revision": 21, "owner": "bootstrap.md"},
+    "remediation": {"revision": 9, "owner": "remediation.md"},
+    "versioning": {"revision": 7, "owner": "versioning.md"},
+    "deployment-guide": {"revision": 15, "owner": "deployment-guide.md"},
+    "skill": {"revision": 6, "owner": "SKILL.md"}
   },
   "rules": {
     "R01": {"revision": 1, "status": "active", "owner": "bootstrap.md#r01--evidence-and-existing-conventions"},

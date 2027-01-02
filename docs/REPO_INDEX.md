@@ -1,6 +1,6 @@
 # Repository index
 
-This index lists what each folder holds. The [README](../README.md) introduces the toolkit and links to its guides. The README doesn't link here yet: see the [temporary exception](../.agent-rules/layout.md#current-paths).
+This index lists what each folder holds. The [README](../README.md) introduces the toolkit and links to its guides.
 
 | Group | Directory | Contents |
 |---|---|---|

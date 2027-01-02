@@ -14,6 +14,31 @@ a source archive and SHA-256 inventory under `releases/<version>/` in their
 tagged commit. Their entries list those pinned digests with the tag and commit,
 so a ledger reference that names a digest can be matched to its tag.
 
+## 2.19.0 — 2027-01-02 — first setup, update or stop
+
+- Bootstrap revision 21, versioning revision 7 and skill revision 6 pick one
+  path for every run: a first setup, an update or a stop. An update needs a
+  complete lock file and ledger from release 2.14.0 or later, wherever they are
+  kept. Missing, damaged, competing or older records stop the run. Nothing is
+  written, even in apply mode with every recommendation accepted.
+- The steps that converted rules shortened or reworded before 2.14.0 are
+  retired. Release 2.18.0 is the last one that has them.
+- Records no longer wait for live client sessions when a change only adds rules
+  or edits them in place. The ledger says which clients are unverified. Moving
+  or removing guidance still needs the live check first.
+- An existing `CLAUDE.md` can keep Claude Code from finding `AGENTS.md`. When a
+  client file like that stays, the run proposes one line in it that requires
+  reading `AGENTS.md`.
+- A short test separates an `adapted` rule from a separate local rule. Existing
+  lock entries do not need to change.
+- Remediation revision 9 and deployment guide revision 15 follow these changes.
+  The README links to the repository index. Client and installation notes were
+  rechecked against their official sources on 2027-01-02.
+- No rule text or rule revision changes, and no lock schema change. Adopters on
+  2.14.0 to 2.18.0 can update directly. Adopters with older records should
+  convert with 2.18.0 first. Loading of the new line in a client file is
+  untested in live sessions.
+
 ## 2.18.0 — 2027-01-01 — visible read reminder and whole-root review
 
 - R16 revision 7 requires a verbatim reminder before the unconditional core

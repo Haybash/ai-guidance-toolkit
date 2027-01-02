@@ -96,6 +96,8 @@ approval. Every combination, with example prompts, is in
 
 ## Where things live
 
+This table lists the documents. To find a folder, see the [Repository index](docs/REPO_INDEX.md).
+
 | Document | Owns |
 | --- | --- |
 | [deployment-guide.md](skills/ai-guidance-toolkit/deployment-guide.md) | Installing, running without skill support, settings and their combinations, what a run generates, deployment options and checked client sources |

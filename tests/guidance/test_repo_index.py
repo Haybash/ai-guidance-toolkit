@@ -13,8 +13,6 @@ from urllib.parse import unquote
 
 REPO = Path(__file__).resolve().parents[2]
 INDEX = "docs/REPO_INDEX.md"
-# README.md is release content. Empty this when the next release adds the link (.agent-rules/layout.md).
-PENDING = ["README.md does not link to docs/REPO_INDEX.md"]
 
 
 def visible(text: str) -> str:
@@ -75,7 +73,7 @@ def index_problems(root: Path, files: list[str]) -> list[str]:
 class RepoIndexTest(unittest.TestCase):
     def test_the_index_matches_the_tracked_folders(self):
         tracked = subprocess.run(["git", "ls-files", "-z"], cwd=REPO, check=True, capture_output=True, text=True)
-        self.assertEqual(index_problems(REPO, [name for name in tracked.stdout.split("\0") if name]), PENDING)
+        self.assertEqual(index_problems(REPO, [name for name in tracked.stdout.split("\0") if name]), [])
 
     def test_each_problem_is_named(self):
         head = "| Group | Directory | Contents |\n|---|---|---|\n"
