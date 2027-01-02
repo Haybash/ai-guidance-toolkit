@@ -38,8 +38,10 @@ Take input values from the user's request, for example
 [optional inputs](bootstrap.md#optional-inputs) define every input and its
 default; the defaults are `MODE=propose` and `REMEDIATION=off`.
 
-Audit and propose write nothing. Compare existing wording with the source
-even if a legacy digest matches. For propose or apply, present a
+Decide first whether the target needs a
+[first setup or an update](bootstrap.md#first-setup-or-update). Stop if its
+records fit neither. Audit and propose write nothing. Compare existing wording
+with the source even if a recorded digest matches. For propose or apply, present a
 [single proposal](bootstrap.md#one-proposal-and-approval).
 Apply only authorized changes. Keep selected rules intact, additions separate
 and only the approved replacement in its scope. Verify delivery before

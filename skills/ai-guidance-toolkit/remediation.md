@@ -62,10 +62,10 @@ pushes, publishing, deployments or remote-record edits without authorization.
 1. Confirm the root, current revision/change state where available, approved rule
    sources and target packages. Preserve and distinguish preexisting changes.
    Look in `.agent-rules/ai-guidance/` for `ai-guidance.lock.json` and
-   `ledger.md`. Also check the old root lock, embedded ledger and assessment
-   sections and agreed record locations, including on partially moved targets.
-   Report conflicts and leave affected conclusions open. Do not move records
-   during assessment. Where a lock file and ledger exist, read their per-rule
+   `ledger.md`. Also check agreed record locations and the rest of the
+   guidance for a lock file, ledger or assessment kept somewhere else.
+   Report missing, incomplete or conflicting records and leave affected
+   conclusions open. Do not move records during assessment. Where a lock file and ledger exist, read their per-rule
    source/adoption decisions and actual local owners, including pending updates
    and stronger variations.
 
@@ -82,8 +82,8 @@ pushes, publishing, deployments or remote-record edits without authorization.
    compatible additions, stronger local rules and exceptions. In a
    replacement's scope assess only the approved replacement and applicable
    additions. Respect exclusions and prior policy still in force during
-   deferral. For a legacy adoption, establish what was actually approved
-   before treating an omitted source clause as binding. If unclear, leave
+   deferral. Where local wording omits a source clause, establish what was
+   actually approved before treating that clause as binding. If unclear, leave
    that conclusion unknown and continue with confirmed rules. Neither a
    newer source nor an earlier finding can impose an extra requirement.
    A source-revision match does not establish adherence; stale/missing tracking
@@ -496,8 +496,7 @@ implementation batch is part of that batch when its plan names the update.
 
 **Location.** Reuse the existing assessment record. For a new one, use a
 separate section of `.agent-rules/ai-guidance/ledger.md` when present, or an
-agreed owner otherwise. Only an explicitly approved guidance migration may
-relocate it. Preserve every run, finding ID, status, exception and resolution
+agreed owner otherwise. Relocate it only with explicit approval. Preserve every run, finding ID, status, exception and resolution
 reference. Keep this evidence out of routine reading and separate from
 adoption decisions. A move does not establish adherence.
 
@@ -554,10 +553,8 @@ Return:
    changes) and whether it was saved.
 
 On rerun compare with the latest assessment covering each rule and area.
-Keep earlier runs and finding history. Apply all relevant rows. After
-migration to verbatim rules, recommend a one-time full reassessment because
-earlier reviews may have missed obligations. Respect the requested scope.
-Report outstanding coverage until reassessed.
+Keep earlier runs and finding history. Apply all relevant rows. Respect the
+requested scope. Report outstanding coverage until reassessed.
 
 | Compared with the last relevant run | Rerun response |
 | --- | --- |

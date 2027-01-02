@@ -104,8 +104,8 @@ Install notes:
 **Update:** read the new release's [changelog](CHANGELOG.md) entry and install
 its tag the same way: `npx skills@1.7.4 add Haybash/ai-guidance-toolkit#vX.Y.Z -g`
 again, or `git -C ~/src/ai-guidance-toolkit fetch --tags` and check out the new
-tag. Then run the skill in each target repository. Where the target has a lock
-file, the run is an [update](#updates-and-version-tracking). Installing a
+tag. Then run the skill in each target repository. Where the target has complete
+adoption records, the run is an [update](#updates-and-version-tracking). Installing a
 release changes no target repository by itself. **Remove:** uninstall with the
 same tool (`npx skills@1.7.4 remove ai-guidance-toolkit -g`) and remove any
 VS Code link you added. For a linked git clone, remove the links you created.
@@ -263,27 +263,31 @@ Tracked deployments keep `ai-guidance.lock.json` and `ledger.md` together in
 `.agent-rules/ai-guidance/`. The lock lists reviewed owners and revisions.
 The ledger explains approvals and exceptions. Neither needs a read line.
 
-For legacy guidance, compare the actual instructions with the adopted source
-and the proposed revision. Look for omissions and extra restrictions even
-when a section digest matches. Copy each selected rule verbatim with its
+Each run first works out [which path applies](bootstrap.md#first-setup-or-update).
+
+| Your repository has | What the run does |
+| --- | --- |
+| No sign of the toolkit, with or without its own instructions | A first setup. It compares your instructions with the rules and proposes what to keep, add or move |
+| A complete lock file and ledger from release 2.14.0 or later | An update. It proposes only what changed |
+| A lock file from a release before 2.14.0 | Stops without changing anything. Install release 2.18.0, the last one that can convert those rules, and finish that first. Then update to the newer release |
+| Missing, incomplete, unreadable or competing records | Stops without changing anything and asks. It never starts over on its own |
+
+Where you already have instructions, compare them with the source rule. Look for
+omissions and extra restrictions. Copy each selected rule verbatim with its
 ID and heading. Keep stronger requirements and compatible additions separate.
 Where an approved replacement applies, deliver only that instruction and
 record its scope and reason. Put critical variations in root `AGENTS.md`.
 
-Check the proposed moves from the root lock,
-embedded ledger and any older rule locations. Review each source, destination,
+For each proposed move, review the source, destination,
 scope and what stays behind. Approve each move explicitly, even in apply
 mode. A move alone preserves local wording, exceptions, unrelated sections,
 assessment history and source revisions. A declined move, disputed owner or failed or unavailable
 required check leaves the affected source and prior adoption intact. Check
 the new layout in a disposable checkout before retiring old delivery paths.
-After moving, use a release that understands the new locations.
 
 [Verify each rule](versioning.md#verify-each-rule), including those sharing
-one section, and check the read instructions before updating records. Refresh
-a proven old digest convention only on approved apply after checks pass.
+one section, and check the read instructions before updating records.
 Unverified wording blocks affected updates. An unchanged rerun writes nothing.
-After migration to verbatim rules, consider a one-time full reassessment.
 
 For a later update, install the requested release and run the skill in the
 target, beginning in propose mode. Like a package manager's outdated check, the
@@ -602,8 +606,10 @@ That record is made up for this example.
 
 ### Migrate from client-specific files
 
-This made-up project selects Claude Code CLI, Codex CLI and Copilot CLI. It has
-no `AGENTS.md`, so Codex gets no project guidance at all.
+This is a [first setup](bootstrap.md#first-setup-or-update) of a made-up project
+that already has client files and no toolkit records. It selects Claude Code CLI,
+Codex CLI and Copilot CLI. It has no `AGENTS.md`, so Codex gets no project
+guidance at all.
 
 | Source | Loads for | Text |
 | --- | --- | --- |
@@ -826,7 +832,7 @@ route only, pass `retained_root_sha256` from an independently reviewed copy
 of the approved root (UTF-8, LF). Never compute the expected digest from
 the result under test. Re-review any changed root before accepting a new
 digest. A competing core file or read fails. This checks the previous route
-and cannot establish that a migration succeeded.
+and cannot establish that a move succeeded.
 Inspect the whole root for subheadings or exceptions that narrow the
 every-task read, even if the exact sentence passes.
 The checker reads no target files and checks only what you supply. Check trigger

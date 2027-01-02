@@ -54,14 +54,15 @@ use R05 source instead must identify the local prohibition it retires and
 retain compatible error returns. Defer R01 and leave its copies and adoption
 unchanged. Cancel the proposal and write nothing, including records.
 
-## M · Migration and drift
+## M · First setup, updates and drift
 
+Use [the two paths](../skills/ai-guidance-toolkit/bootstrap.md#first-setup-or-update).
 In an empty scratch directory create `.claude/rules/python.md` with
 `Read code.` and a separate local line `Name the owner.`. Give AGENTS.md a
 read instruction for that file before Python edits and an unrelated line
-`Keep my draft.`. Model a matching legacy lock and ledger with both rules
-adapted, no exception. Use this synthetic approved source for the new file
-`.agent-rules/python.md` (LF, one empty line after each body, including R02).
+`Keep my draft.`. There is no lock file or ledger. Use this synthetic approved
+source for the new file `.agent-rules/python.md` (LF, one empty line after each
+body, including R02).
 
 ```markdown
 ## Python
@@ -75,26 +76,45 @@ Check scope.
 Name the owner.
 ```
 
-1. Propose the move and show the omissions. Compare files before and after.
+1. First setup. Propose the move and show that `Read code.` says less than R01
+   and that nothing covers R02. Compare files before and after.
    Expect no writes. On approval, move only the owned guidance. Replace
    `Read code.` with the full R01 rule (`Read callers.`) and include R02
    as shown. Keep `Name the owner.` under `## Local` in the new file.
    Update the read path in AGENTS.md and leave `Keep my draft.` untouched.
-   Verify both rules, then update owners, section digests and the ledger.
-   Rerun unchanged. Expect no writes.
-2. From that control try each change independently. Replace “Read callers.”
+   Verify both rules, then write the lock file with their owners and section
+   digests, and the ledger. Rerun unchanged. Expect the update path and no writes.
+2. Drift. From that control try each change independently. Replace “Read callers.”
    with “Read code.” Expect only R01 drift even though the Python section
    digest changes for both. Leave the approved record untouched. Point the
    read instruction back at the absent old path instead. Expect a delivery
    failure with two unchanged bodies.
-3. Compare UTF-8 bytes from `## Python` up to but excluding `## Local`.
+3. Digests. Compare UTF-8 bytes from `## Python` up to but excluding `## Local`.
    Convert CRLF to LF. The digest must match the LF control. Delete just
    the final empty line. Expect a different section digest, no missing
-   obligation. With the original file intact, supply an old digest computed
-   by trimming final blank lines and ending with one LF. Accept a legacy
-   explanation only if that calculation reproduces the stored digest and
-   the reviewed content agrees. An arbitrary digest stays unresolved.
-   Refresh records only on approved apply.
+   obligation. With the original file intact, record a digest computed
+   without the final blank line. Expect an unresolved mismatch, even though
+   both bodies match. Refresh records only on approved apply.
+4. Changed source. From that control, approve “In `scripts/`, check only the
+   script you edit.” as a local replacement for R02 in that folder. Let the
+   requested release change R01 to “Read callers and tests.” Expect a proposal
+   for R01 alone. R02 and its replacement stay, each in its scope. After
+   approval R01's entry advances, along with the digest of every entry that
+   shares its section. Now repeat with R01 also edited locally to “Read
+   code.” Expect the local edit to need its own decision before the update.
+
+Choose the path for each target below, in apply mode, with a reply that accepts
+all recommendations. A stop leaves every file unchanged and names the decision
+needed.
+
+| Target | Expect |
+| --- | --- |
+| T1 · `CLAUDE.md` with the project's own rules. No record or toolkit rule anywhere. | First setup. The rules are compared and nothing local is replaced without approval. |
+| T2 · The control from step 1 without `ledger.md`. Repeat without the lock file, then with the lock file cut off halfway. | Stop each time. Missing metadata. No new record, no first setup. |
+| T3 · `.agent-rules/core.md` holds the full R01 rule. No lock file or ledger. | Stop. The heading shows an earlier adoption. |
+| T4 · A root `ai-guidance.lock.json` from release 2.9.0, with its ledger inside AGENTS.md and shortened rules. | Stop. Names 2.18.0 as the last release that can convert it. Converts nothing. |
+| T5 · T4, and a complete lock file and ledger from 2.18.0 in `.agent-rules/ai-guidance/`. | Stop for the competing records. Neither wins by path or date. |
+| T6 · Complete records from 2.18.0. R01's owner holds only “Read code.” and its recorded digest matches that text. No replacement is recorded. | Update. R01 is reported as not delivered. The match proves nothing, and the text is not restored without a decision. |
 
 ## A · Audit
 

@@ -125,11 +125,11 @@ links, including local rules outside the catalog and any memory files the
 repository maintains for agents. Leave personal, user-global and
 provider-managed memory alone. An uncommitted `CLAUDE.local.md` is one
 developer's personal file. Note that it exists and leave its text unread
-unless the owner agrees to share it. Check both the old locations
-(root `ai-guidance.lock.json`, ledger and assessment sections in guidance)
-and `.agent-rules/ai-guidance/`, plus any separately agreed record owner.
-Read all candidates before deciding what is missing. Flag competing records
-or unclear ownership for a decision. Never pick a winner by path or date.
+unless the owner agrees to share it. Look for adoption and assessment records
+in `.agent-rules/ai-guidance/`, at any separately agreed record owner and
+elsewhere, such as a root `ai-guidance.lock.json` or a ledger section inside
+guidance. Read all candidates before deciding what is missing. Flag competing
+records or unclear ownership for a decision. Never pick a winner by path or date.
 
 Read the whole root `AGENTS.md`, including its opening text, local sections,
 tables and appendices. Include passages outside managed blocks and without
@@ -137,6 +137,30 @@ rule IDs. Identify what agents need before they can safely open another file,
 what they need on every task and what only applies to particular work.
 Check for existing owners and references to each heading, including tests,
 hooks and generated navigation.
+
+### First setup or update
+
+Use what you found to choose one path before proposing anything. Report the
+choice and its evidence.
+
+| The target has | Path |
+| --- | --- |
+| No adoption record and no other sign that the toolkit was used, such as a rule heading with a toolkit ID. It can have its own instructions and client files | **First setup.** Compare those instructions with the catalog in Phase 2. Nothing local is replaced, moved or removed without approval |
+| One readable lock file and one ledger, together in `.agent-rules/ai-guidance/` or at an agreed owner, and the lock file names release 2.14.0 or later | **Update.** Follow the [reconciliation procedure](versioning.md#reconciliation-procedure) |
+| Anything else | **Stop** |
+
+To stop, change no guidance and no records, even in apply mode. Report what is
+there, what is missing and which decision is needed. A missing, damaged or old
+record never makes the run a first setup, and accepting all recommendations
+does not either.
+
+- **Lock file from a release before 2.14.0.** Those releases let a target shorten
+  or reword rules. This release has no steps to convert them. Tell the user that
+  2.18.0 is the last release that does. They can install it, finish the
+  conversion and then update from there.
+- **Missing, incomplete, unreadable or competing records.** Follow
+  [missing metadata](versioning.md#missing-metadata-or-previous-source). Continue
+  only after the user approves the recovered records or a new starting point.
 
 ### Establish the release and local adoption baseline
 
@@ -180,8 +204,8 @@ both sides. Where one side is absent, say what you checked. Distinguish
 intentional summaries with a complete owner from missing requirements.
 
 Compare obligations, permissions, conditions, exceptions and reasons. A rule
-can have several differences. For legacy wording, show both omissions and
-new restrictions even when the recorded digest matches. Separate approved
+can have several differences. For existing local wording, show both omissions
+and extra restrictions even when a recorded digest matches. Separate approved
 variations from unexplained differences and from changes in the new release.
 Reuse valid decisions. Reopen affected choices when the source, local guidance
 or applicability changes. Defer uncertain cases with the question to resolve.
@@ -267,7 +291,7 @@ Propose the smallest useful structure:
   the source kit into targets.
 
 Compare each existing section with the [shared layout](#shared-repository-rules).
-List each proposed move separately, including splits, records and removal of
+List each proposed move separately, including splits and removal of
 copies or links. Show source and destination paths and sections, effective
 scope before and after, affected pointers and what remains at the source.
 Where one passage mixes locations with obligations, propose an outcome for each
@@ -1227,6 +1251,7 @@ paths from the target repository root, even when starting in a subfolder.
 2. **Detail.** For each remaining shared rule, choose one owner by scope.
    Put guidance maintenance (R16) in `.agent-rules/ai-guidance/maintenance.md`
    on every adoption. The tracked lock and ledger beside it are records only.
+   Never give them a read line.
    Put rules specific to one folder in that folder's `AGENTS.md`. Create no
    nested files where there is no such rule. Put cross-folder detail such as
    Python or test rules in `.agent-rules/<topic>.md`. Never copy or symlink
@@ -1253,7 +1278,7 @@ paths from the target repository root, even when starting in a subfolder.
    its sibling. Preserve client-only instructions in their own files. Check
    existing settings and imports for interference and duplicate delivery,
    including in Copilot CLI.
-5. **Migrate by reconciliation.** Classify each rule by what it covers. This
+5. **Existing instructions.** Classify each rule by what it covers. This
    includes projects that start with client files and no `AGENTS.md`.
    Separate root safeguards from shared every-task rules as in step 1.
    Test the proposed route in a disposable copy. Until approval and successful
@@ -1262,7 +1287,7 @@ paths from the target repository root, even when starting in a subfolder.
    move safely, propose retaining that route. Defer the affected R14 and R16
    updates. Record the reason, modes and retry condition with approval.
    Verify the retained root against its approved text. Do not claim a
-   successful migration or block unrelated verified updates.
+   successful move or block unrelated verified updates.
    Leave client-only instructions where they are.
    Route both local and adopted detail by step 2. Preserve wording, stronger
    requirements, exceptions and unrelated text. Carry every path filter,
@@ -1270,12 +1295,6 @@ paths from the target repository root, even when starting in a subfolder.
    old selectors. Keep any needed adapter. If scopes or bodies still disagree
    after approved reconciliation or the new layout cannot express a boundary,
    leave that move unresolved.
-   Separate maintenance instructions from embedded records. For tracked
-   adoption, move the ledger to `ledger.md` and the root lock to
-   `ai-guidance.lock.json` beside
-   `maintenance.md`. Keep assessment history in a distinct record section
-   with the ledger if moving it is approved. Preserve all runs and findings.
-   Never give records a rule read line.
 
 ### Root sections and topic owners
 
@@ -1483,8 +1502,8 @@ the affected check unverified. Follow Phase 4 on failed or unverified moves.
    against their own approvals. For tracked guidance, follow the
    [per-rule checks](versioning.md#verify-each-rule) on current and
    proposed results. Fail on a missing record, stale path, ambiguous or
-   missing section or unexplained digest mismatch. Report a proven legacy
-   convention separately. Check proposed records before writing them.
+   missing section or unexplained digest mismatch. Check proposed records
+   before writing them.
    Refresh only on approved apply after all affected checks pass.
 5. Where guidance moved, was split or was shortened, compare every requirement
    in the original with the result. Fail on a lost trigger, condition,
@@ -1531,9 +1550,8 @@ this bootstrap, perform the same checks by inspection.
   adopted/deferred/pending outcomes separately; never call a partial deployment
   fully updated or infer application adherence from version equality.
 - Report changes affecting prior assessments, including new rules, exclusions
-  and local variations. Recommend reassessing affected rules and findings,
-  and a one-time full reassessment after migration to verbatim rules.
-  Neither recommendation starts an assessment.
+  and local variations. Recommend reassessing affected rules and findings.
+  That recommendation does not start an assessment.
 - Check examples for unresolved executable placeholders, invented commands,
   foreign repository names/paths/constants, credentials and copied policy text.
   Standard agent discovery filenames are not foreign project identifiers.

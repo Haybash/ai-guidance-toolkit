@@ -139,15 +139,15 @@ or kit files into targets for tracking.
 
 ### Existing deployments
 
-Check both locations for each record independently. Look for a root
-`ai-guidance.lock.json`, ledger sections in existing guidance and assessment
-history there or at an agreed owner, even if some files have already moved.
-Read the actual sections and follow the bootstrap's
+The bootstrap decides whether a target needs a
+[first setup, an update or a stop](bootstrap.md#first-setup-or-update). An update
+starts from one complete lock file and ledger. Look for each record
+independently, including outside `.agent-rules/ai-guidance/`, and read the
+actual text. Keep the complete ledger and any approved assessment history,
+including exceptions and unresolved decisions. Preserve historical references
+as evidence. Never merge conflicting records by guesswork or start a fresh
+baseline over an unresolved record. Moving a record follows the bootstrap's
 [move proposal and approval steps](bootstrap.md#phase-2--decide-applicability-and-propose-ownership).
-Split mixed files by section. Carry forward the complete ledger and any
-approved assessment history, including exceptions and unresolved decisions.
-Preserve historical references as evidence. Never merge conflicting records
-by guesswork or start a fresh baseline over an unresolved record.
 
 ### Lock file
 
@@ -210,10 +210,9 @@ Illustrative entry only; placeholders are deliberately **not an adoption record*
 }
 ```
 
-Use these meanings for new decisions. Preserve older entries as evidence of
-their original decisions. No label proves exact delivery or approval of
-a particular omission. For a replacement, the source fields still identify
-the toolkit text reviewed. Track the actual local instruction in `owners`.
+No label proves exact delivery or approval of a particular omission. For a
+replacement, the source fields still identify the toolkit text reviewed.
+Track the actual local instruction in `owners`.
 
 ### Ledger
 
@@ -266,17 +265,12 @@ adoption.
    scope. Expect only the replacement where it applies. Check summaries,
    read paths and remaining local text against their approvals too. Report
    missing, ambiguous, duplicate, conflicting or edited instructions by
-   ID and location. For legacy prose without identifiable boundaries,
-   compare the actual clauses and report what cannot be verified. Never
-   infer a replacement from a paraphrase or a matching digest.
+   ID and location. Where neither the complete rule nor its approved
+   replacement is present, report the rule as not delivered, whatever the
+   records say. Never infer a replacement from a paraphrase or a matching digest.
 4. Check each recorded section independently. A change to R01 in a shared
    section can invalidate both owner digests while R02 still matches exactly.
    Separate wording differences, delivery failures and record issues.
-   For a mismatch, test a known legacy convention on the same section,
-   removing only final empty lines and ending with one LF. Accept that
-   explanation only if it reproduces the stored digest and evidence
-   confirms the reviewed content, including separators. If a change in
-   actual blank lines could explain it just as well, report the uncertainty.
    Never excuse content drift or an unknown digest as formatting.
 
 ## Reconciliation procedure
@@ -317,8 +311,8 @@ adoption.
    no-op areas and workflow-only outcomes. Do not weaken local requirements or
    infer approval from metadata. New/retired/split rules need applicability and
    successor mapping; source retirement is not authority to delete local rules.
-   Include any legacy digest refresh and all entries sharing affected
-   sections. If nothing changed, propose no edits, date updates or log entries.
+   Include all entries sharing affected sections. If nothing changed, propose no
+   edits, date updates or log entries.
 6. **Apply only authorized guidance.** Keep existing owners except for explicitly
    approved [moves](bootstrap.md#phase-4--apply-the-approved-guidance).
    Leave declined moves and dependent edits untouched. Resolve material
@@ -352,19 +346,22 @@ adoption.
    section digests within rule entries. Preserve source revisions and digests,
    dispositions, layers and review dates, including null values. Record the
    verified release used for a lock write and append the approved move and
-   outcome to the ledger. For approved digest maintenance alone (including
-   a proven legacy convention or unchanged neighbors), follow the same
+   outcome to the ledger. For approved digest maintenance alone (such as
+   unchanged neighbors in an edited section), follow the same
    limits and change only the affected owner digests within entries.
    Leave deferred work intact unless recording the deferral itself was
    approved. An unchanged rerun writes nothing, even after rechecking.
 
 ### Missing metadata or previous source
 
-For a deployment without a lock file, inspect actual approved guidance and
-recover provenance only from reliable records/content evidence. Do not equate
-similarity with confirmed adoption or backdate revision claims. Record unknown
-history in the ledger and propose a new verified starting baseline through
-explicit review/approval.
+For a deployment without a complete, readable lock file and ledger, inspect
+actual approved guidance and recover provenance only from reliable
+records/content evidence. Do not equate similarity with confirmed adoption or
+backdate revision claims. Propose the recovered records, or a new verified
+starting baseline, through explicit review/approval. Until then leave the
+guidance and any remaining records as they are. Record unknown history in the
+ledger once approved. A lock file from a release before 2.14.0 is not missing
+metadata: the run [stops](bootstrap.md#first-setup-or-update).
 
 If a previous source cannot be verified, do not claim a true three-way
 comparison. Use a clearly labeled two-way/manual review of actual local guidance
