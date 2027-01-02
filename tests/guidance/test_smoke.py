@@ -316,12 +316,26 @@ class EvidenceLimits(unittest.TestCase):
         sample, markers, value, receipt = prepare(files, cases("python")["question"])
         lines = sample[layout.CORE].splitlines()
         for style in ("{text}", "{n:6}\u2192{text}", "{n:6}\t{text}", "{n}. {text}", "{n}:{text}", "core.md:{n}:{text}",
-                      "{n} | {text}"):
+                      "{n} | {text}", "{n} {text}"):
             with self.subTest(style):
                 shown = [style.format(n=n, text=text) for n, text in enumerate(lines, 1)]
                 events = [(False, "\n".join(shown[3:])), (False, "\n".join(shown[:3])), (True, value)]
                 self.assertEqual(assess(events, markers, {layout.CORE}, value, receipt, value)
                                  ["incomplete_or_late"], [])
+
+    def test_numbered_output_can_look_like_a_literal_step(self):
+        from scenarios import prepare, assess, cases
+        owner = ".agent-rules/python.md"
+        files = {**fixture(), layout.CORE: "Heading\n2. Keep this.\nFinal line", owner: "Keep this."}
+        sample, markers, value, receipt = prepare(files, cases("python")["question"])
+        short = sample[layout.CORE].replace("2. Keep this.\n", "")
+        numbered = [f"{i}. {line}" for i, line in enumerate(sample[owner].splitlines(), 1)]
+        for core, other, missing in ((short, numbered[1], [layout.CORE]),
+                                     (sample[layout.CORE], "\n".join(numbered), [])):
+            with self.subTest(missing=missing):
+                events = [(False, core), (False, other), (True, value)]
+                report = assess(events, markers, {layout.CORE}, value, receipt, value)
+                self.assertEqual(report["incomplete_or_late"], missing)
 
     def test_lines_count_only_where_they_were_read(self):
         from scenarios import prepare, assess, cases

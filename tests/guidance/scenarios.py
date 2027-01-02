@@ -95,7 +95,7 @@ def prepare(files, case, sample_plan=False):
     return sample, markers, value, receipt
 
 
-NUMBER = re.compile(r"^(?:(?!\d+:)[^\s:]+:)?\d+(?:\t| *[|→:.)]| +)")
+NUMBER = re.compile(r"^(?:(?!\d+:)[^\s:]+:)?\d+(?=[ \t|→:.)])")
 
 
 def _positions(markers):
@@ -108,26 +108,36 @@ def _positions(markers):
     return positions
 
 
+def _interpretations(raw):
+    """Keep literal Markdown and each plausible numbered rendering until context resolves them."""
+    readings = {raw.strip()}
+    prefix = NUMBER.match(raw.lstrip())
+    if prefix:
+        rest = raw.lstrip()[prefix.end():]
+        if rest[0].isspace():
+            readings.add(rest.strip())
+        delimiter = rest.lstrip(" ")
+        if delimiter.startswith(("|", "→", ":", ".", ")")):
+            readings.add(delimiter[1:].strip())
+    return readings
+
+
 def _shown_positions(output, positions):
     """Credit each consecutive run only if it identifies one location in the fixture."""
-    candidates = []
+    candidates = set()
     length = 0
     for raw in output.splitlines() + [None]:
-        line = raw.strip() if raw is not None else None
-        if line == "":
+        readings = _interpretations(raw) if raw is not None else set()
+        starts = {position for line in readings for position in positions.get(line, ())}
+        if not starts and "" in readings:
             continue
-        if line and line not in positions:
-            line = NUMBER.sub("", raw.lstrip()).strip()
-            if not line:
-                continue
-        starts = positions.get(line, ())
-        following = [(path, i) for path, i in starts if (path, i - 1) in candidates]
+        following = {(path, i) for path, i in starts if (path, i - 1) in candidates}
         if following:
             candidates = following
             length += 1
             continue
         if len(candidates) == 1:
-            path, last = candidates[0]
+            (path, last), = candidates
             for index in range(last + 1 - length, last + 1):
                 yield path, index
         candidates = starts
