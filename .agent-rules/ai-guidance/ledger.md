@@ -189,7 +189,7 @@ Every finding below was found and last checked in A-001.
 | F-007 | R11, R18 | No instruction to run the checker's tests | Not reproduced. The guidance tests guide and the checker's docstring give the commands | None |
 | F-008 | R14 | SKILL.md named a removed maintainer file (editorial) | Resolved | B-04, `ed41ebe` |
 | F-009 | R06 | The pre-push hook checked the local tag, not the pushed one | Resolved | B-02, `57cd0a8` |
-| F-010 | R09, R11 | A partial read could pass with a line from another file | Resolved for unambiguous runs of lines | B-01, `48e0a4d`, `b47b30b` |
+| F-010 | R09, R11 | A partial read could pass with a line from another file | Resolved for unambiguous runs of lines | B-01, `48e0a4d`, `b47b30b`, `1ed2cfe` |
 | F-011 | R04, R06 | The offline check rejected undelivered pending rules | Resolved | B-01, `48e0a4d`, `b47b30b` |
 | F-012 | R14 | release.md overstated the license check | Resolved | B-02, `57cd0a8` |
 | F-013 | R16 | The layout checker accepted one opening paragraph | Resolved | B-04, `ed41ebe`, `ae94206` |
