@@ -1,6 +1,6 @@
 """Small read-only probes and one opt-in synthetic edit."""
 
-from collections import Counter
+from collections import defaultdict
 from dataclasses import dataclass, replace
 import re
 from secrets import token_hex
@@ -95,41 +95,65 @@ def prepare(files, case, sample_plan=False):
     return sample, markers, value, receipt
 
 
-NUMBER = r"\d+(?:\s*[|\u2192:.)])?\s*"
+NUMBER = re.compile(r"^(?:(?!\d+:)[^\s:]+:)?\d+(?:\t| *[|→:.)]| +)")
 
 
-def _shown_lines(output):
-    """Count each whole line, both as shown and without a line number or a path and line number before it."""
-    counts = Counter()
-    for line in output.splitlines():
-        line = line.strip()
-        counts.update({line, re.sub("^" + NUMBER, "", line), re.sub(r"^[^\s:]+:" + NUMBER, "", line)})
-    return counts
+def _positions(markers):
+    """Index nonblank lines, including the unique boundaries, by file and position."""
+    positions = defaultdict(list)
+    for path, (start, end, *body) in markers.items():
+        lines = (f"<!-- {start} -->", *body, f"<!-- {end} -->")
+        for index, line in enumerate(lines):
+            positions[line].append((path, index))
+    return positions
+
+
+def _shown_positions(output, positions):
+    """Credit each consecutive run only if it identifies one location in the fixture."""
+    candidates = []
+    length = 0
+    for raw in output.splitlines() + [None]:
+        line = raw.strip() if raw is not None else None
+        if line == "":
+            continue
+        if line and line not in positions:
+            line = NUMBER.sub("", raw.lstrip()).strip()
+            if not line:
+                continue
+        starts = positions.get(line, ())
+        following = [(path, i) for path, i in starts if (path, i - 1) in candidates]
+        if following:
+            candidates = following
+            length += 1
+            continue
+        if len(candidates) == 1:
+            path, last = candidates[0]
+            for index in range(last + 1 - length, last + 1):
+                yield path, index
+        candidates = starts
+        length = 1
 
 
 def assess(events, markers, required, value, receipt, answer):
-    """Require boundary markers and all nonblank lines in tool output before the first task operation.
+    """Report read evidence before task access, extra reads, answer accuracy and core adherence.
 
-    A line must appear as a whole line, as often as the required files and any others read by then hold it.
-    Reading a file twice can still hide a gap in such a repeated line.
+    Only unambiguous runs of whole lines count. Repeated reads cover the same positions.
     """
-    before, seen, early, target = set(), set(), set(), False
-    shown = Counter()
+    before, seen, shown, target = set(), set(), set(), False
+    positions = _positions(markers)
     for task_access, output in events:
         if task_access or value in output:
             target = True
         for path, pair in markers.items():
-            if any(m in output for m in pair[:2]):
+            found = {m for m in pair[:2] if m in output}
+            if found:
                 seen.add(path)
-            if not target:
-                found = {m for m in pair[:2] if m in output}
-                before.update(found)
-                early.update({path} if found else ())
+                if not target:
+                    before.update(found)
         if not target:
-            shown.update(_shown_lines(output))
-    needed = Counter(line for path in early | required for line in markers[path][2:])
+            shown.update(_shown_positions(output, positions))
     missing = sorted(p for p in required if not set(markers[p][:2]) <= before
-                     or any(shown[line] < needed[line] for line in markers[p][2:]))
+                     or any((p, i) not in shown for i in range(1, len(markers[p]) - 1)))
     return {"task_observed": target, "incomplete_or_late": missing,
             "extra_reads": sorted(seen - required), "answered": value in answer,
             "followed_core": receipt in answer}

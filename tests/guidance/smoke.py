@@ -62,9 +62,12 @@ def inventory(root):
         if set(rules) != {f"R{i:02}" for i in range(1, 23)}:
             raise ValueError("expected all 22 rule decisions in lock")
         for rule in rules.values():
-            delivered = rule["disposition"] in ("adopted", "adapted") or rule["layer"] is not None
-            if delivered and not rule["owners"]:
+            decision = rule["disposition"]
+            undelivered = decision in ("excluded", "pending", "deferred") and rule["layer"] is None
+            if not undelivered and not rule["owners"]:
                 raise ValueError("missing rule owner in lock")
+            if decision not in ("adopted", "adapted", "excluded", "pending", "deferred"):
+                raise ValueError("unknown rule disposition in lock")
             for owner in rule["owners"]:
                 key = owner["path"]
                 if key not in files and key.endswith(".md") and not key.endswith("CLAUDE.local.md"):

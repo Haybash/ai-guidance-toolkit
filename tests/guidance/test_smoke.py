@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -310,7 +311,8 @@ class EvidenceLimits(unittest.TestCase):
 
     def test_numbered_and_partial_reads_still_count(self):
         from scenarios import prepare, assess, cases
-        files = {**fixture(), layout.CORE: "1. First step\n\n- Second: 2 checks\n12 files\nFinal line"}
+        files = {**fixture(), layout.CORE: "1. First step\n\n- Second: 2 checks\n12 files\n"
+                                            "| Level | Use |\n| --- | --- |\n: note\nFinal line"}
         sample, markers, value, receipt = prepare(files, cases("python")["question"])
         lines = sample[layout.CORE].splitlines()
         for style in ("{text}", "{n:6}\u2192{text}", "{n:6}\t{text}", "{n}. {text}", "{n}:{text}", "core.md:{n}:{text}",
@@ -320,6 +322,25 @@ class EvidenceLimits(unittest.TestCase):
                 events = [(False, "\n".join(shown[3:])), (False, "\n".join(shown[:3])), (True, value)]
                 self.assertEqual(assess(events, markers, {layout.CORE}, value, receipt, value)
                                  ["incomplete_or_late"], [])
+
+    def test_lines_count_only_where_they_were_read(self):
+        from scenarios import prepare, assess, cases
+        owner = ".agent-rules/python.md"
+        files = {**fixture(), layout.CORE: "Heading\nKeep this.\nFinal line"}
+        for name, other, gap, read, missing in (
+            ("a numbered step is one line", "1. Keep this.", True, slice(None), [layout.CORE]),
+            ("part of an optional file", "Before\nKeep this.\nAfter", True, slice(2, 4), [layout.CORE]),
+            ("a shared line on its own", "Before\nKeep this.\nAfter", True, slice(2, 3), [layout.CORE]),
+            ("the gap's own file read twice", "Other", True, None, [layout.CORE]),
+            ("the start of an optional file", "Before\nKeep this.\nAfter", False, slice(0, 1), []),
+        ):
+            with self.subTest(name):
+                sample, markers, value, receipt = prepare({**files, owner: other}, cases("python")["question"])
+                core = sample[layout.CORE].replace("Keep this.\n", "") if gap else sample[layout.CORE]
+                second = core if read is None else "\n".join(sample[owner].splitlines()[read])
+                events = [(False, core), (False, second), (True, value)]
+                self.assertEqual(assess(events, markers, {layout.CORE}, value, receipt, value)
+                                 ["incomplete_or_late"], missing)
 
 
 class LockDecisions(unittest.TestCase):
@@ -340,15 +361,19 @@ class LockDecisions(unittest.TestCase):
             with self.subTest(disposition):
                 self.assertIn(layout.LOCK, self.check(disposition=disposition, layer=None))
 
+    def test_unknown_decision_with_an_owner(self):
+        with self.assertRaisesRegex(ValueError, "unknown rule disposition"):
+            self.check(disposition="typo", owners=[{"path": layout.CORE}])
+
     def test_delivered_rules_need_an_owner(self):
         for change in ({}, {"disposition": "adapted"}, {"disposition": "adopted", "layer": None},
-                       {"disposition": "pending"}, {"disposition": "deferred"}):
+                       {"disposition": "pending"}, {"disposition": "deferred"},
+                       {"disposition": "typo", "layer": None}):
             with self.subTest(change), self.assertRaisesRegex(ValueError, "missing rule owner"):
                 self.check(**change)
 
 
-FAKE_CLIENT = '''#!{python} -IB
-import json, pathlib, re, sys
+FAKE_CLIENT = '''import json, pathlib, re, sys
 mode = {mode!r}
 if "--version" in sys.argv:
     print("fake 1.2.3")
@@ -394,8 +419,9 @@ class LiveRun(unittest.TestCase):
             tools.mkdir()
             fixtures.mkdir()
             if mode:
-                fake = tools / "codex"
-                fake.write_text(FAKE_CLIENT.format(python=sys.executable, mode=mode))
+                script, fake = Path(d, "client.py"), tools / "codex"
+                script.write_text(FAKE_CLIENT.format(mode=mode))
+                fake.write_text("#!/bin/sh\nexec " + shlex.join([sys.executable, "-IB", str(script)]) + ' "$@"\n')
                 fake.chmod(0o755)
             path = os.pathsep.join([str(tools), os.path.dirname(shutil.which("git"))]) if mode else str(tools)
             out = StringIO()
@@ -437,9 +463,9 @@ class LiveRun(unittest.TestCase):
             reader = os.open(pipe, os.O_RDONLY | os.O_NONBLOCK)
             self.addCleanup(os.close, reader)
             # The background process holds the pipe open, so end of file means it has gone.
-            script = 'exec 3>"$0"; echo ready >&3; sleep 20 & wait'
+            script = 'exec 3>"$0"; (echo ready >&3; exec sleep 20) & wait'
             with self.assertRaises(subprocess.TimeoutExpired):
-                invoke(["sh", "-c", script, pipe], d, 1)
+                invoke(["sh", "-c", script, pipe], d, 3)
             seen = b""
             while True:
                 self.assertTrue(select.select([reader], [], [], 5)[0], "a child process is still running")

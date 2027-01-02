@@ -186,9 +186,10 @@ routing. Never enable paid probes automatically in CI.
 
 The runner searches successful tool output for both markers and every
 nonblank guidance line before the first observed task operation. Each line
-must appear whole, with or without a line number in front. A line that
-several files share must appear once for each of them. Reading one file twice
-can still hide a gap in such a line. A target
+must appear whole, with or without a line number in front. Consecutive
+lines must match a unique location in the fixture. Repeated reads cover
+the same positions. An isolated line shared by two files is ambiguous,
+so read it with the surrounding lines. A target
 named in a command or revealed alongside rules counts as early access.
 The random task value checks the answer. A second random code tests one
 core instruction. Output can repeat lines or be truncated before a model
