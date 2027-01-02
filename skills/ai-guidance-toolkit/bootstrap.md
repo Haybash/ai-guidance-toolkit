@@ -160,7 +160,7 @@ does not either.
 - **More than one lock file or ledger.** Ask the user which one governs and what
   happens to the others, whatever releases they name. Then choose the path
   again, counting only the records they chose. Once approved, note the answer in
-  the governing ledger so that later runs do not ask again.
+  the governing ledger. If that ledger already holds the answer, do not ask again.
 - **Records from a release before 2.14.0.** Use the release in the lock file. If
   that is missing or unreadable, use the latest one the ledger names. Those
   releases let a target shorten or reword rules. This release has no steps to

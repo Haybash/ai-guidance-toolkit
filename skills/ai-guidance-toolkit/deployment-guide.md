@@ -263,7 +263,7 @@ Tracked deployments keep `ai-guidance.lock.json` and `ledger.md` together in
 `.agent-rules/ai-guidance/`. The lock lists reviewed owners and revisions.
 The ledger explains approvals and exceptions. Neither needs a read line.
 
-Each run first works out [which path applies](bootstrap.md#first-setup-or-update).
+Each setup or update first works out [which path applies](bootstrap.md#first-setup-or-update).
 
 | Your repository has | What the run does |
 | --- | --- |
@@ -820,6 +820,9 @@ yourself. This option checks nothing else about the folder.
 
 Treat any returned problem or error as a failed check, except a result for a
 personal `CLAUDE.local.md`, which goes to its owner.
+If the user chose to keep the lock file or ledger elsewhere, or to keep an old
+set as history, `missing record` and `unresolved legacy record` only restate
+that choice. Report them and check the chosen records by inspection.
 The checker expects the exact reminder followed by the unconditional read
 under the every-task heading and a nonempty core file. Check by inspection
 that the block precedes guidance links and that earlier wording elsewhere

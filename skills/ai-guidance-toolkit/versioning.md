@@ -359,10 +359,11 @@ adoption.
 For a deployment without a complete, readable lock file and ledger, inspect
 actual approved guidance and recover provenance only from reliable
 records/content evidence. Do not equate similarity with confirmed adoption or
-backdate revision claims. Propose the recovered records, or a new verified
-starting baseline, through explicit review/approval. Until then leave the
-guidance and any remaining records as they are. Record unknown history in the
-ledger once approved. Competing records, and records from a release before
+backdate revision claims. Propose the recovered records, a new verified
+starting baseline or working without records, through explicit review/approval.
+Until then leave the guidance and any remaining records as they are. Once
+records are approved, note unknown history in the ledger. Without records, leave
+any remaining ones in place and say that the next run will ask again. Competing records, and records from a release before
 2.14.0, are not missing metadata. The bootstrap says
 [what to do with each](bootstrap.md#first-setup-or-update).
 
